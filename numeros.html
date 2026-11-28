@@ -43,6 +43,19 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
 .start p{margin:0;font-size:20px;opacity:.95}
 .start button{font:800 26px Nunito,sans-serif;min-height:72px;padding:0 44px;border-radius:999px;border:0;background:#fff;color:#ff7a45;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .start.gone{display:none}
+.start .alt{background:transparent;color:#fff;border:3px solid #fff;box-shadow:none;font-size:22px;min-height:64px}
+.start .note{font-size:15px;opacity:.9;max-width:30ch}
+.listen{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:10px;
+  background:rgba(255,255,255,.95);color:#222;border-radius:999px;padding:10px 20px 10px 12px;font:800 20px Nunito,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.2);white-space:nowrap;border:0;cursor:pointer}
+.listen.on{display:flex}
+.listen .mic{width:40px;height:40px;border-radius:50%;background:#ff5d5d;display:grid;place-items:center;flex:none}
+.listen.hear .mic{animation:pulse 1.1s ease-in-out infinite}
+.listen.ok{background:#3ec46d;color:#fff}.listen.ok .mic{background:#fff}
+.listen.ok .mic svg path{stroke:#3ec46d}
+.listen.ko{background:#fff3b0}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,93,93,.25)}}
+.slide.done .word::after{content:" ✓"}
+@media (prefers-reduced-motion:reduce){.listen.hear .mic{animation:none}}
 @media (prefers-reduced-motion:reduce){.num.say,.things svg{animation:none}}
 </style>
 </head>
@@ -50,8 +63,10 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
 <a href="./" aria-label="Torna a Quebiroc" style="position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));left:10px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="start" id="start">
   <h1>Comptem fins a 10!</h1>
-  <p>Toca el número per escoltar-lo.</p>
-  <button type="button" id="go">Comença ▶</button>
+  <p>Escolta cada número i repeteix-lo en veu alta per passar al següent.</p>
+  <button type="button" id="go-talk">Comença ▶</button>
+  <button type="button" id="go" class="alt">Només escoltar</button>
+  <p class="note" id="nomic" hidden>Aquest navegador no pot escoltar la teva veu. Prova-ho a la web de Quebiroc amb Chrome.</p>
 </div>
 
 <main class="deck" id="deck" aria-label="Números de l'1 al 10"></main>
@@ -61,6 +76,7 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
   <button type="button" id="hear"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Escolta</button>
   <button type="button" id="next" aria-label="Següent">▶</button>
 </nav>
+<button class="listen" id="listen" type="button" aria-live="polite"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span><span id="listen-t">T'escolto…</span></button>
 
 <script>
 {
@@ -109,21 +125,78 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
   try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch {}
   const clips = AUDIO.map(src => new Audio(src));
 
-  const say = i => {
+  const say = (i, then) => {
     const b = deck.querySelectorAll('.num')[i];
     b.classList.remove('say'); void b.offsetWidth; b.classList.add('say');
+    let done = false; const fin = () => { if (done) return; done = true; if (then) then(); };
     if (caVoice) {
       try {
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(nums[i].w);
         u.voice = caVoice; u.lang = caVoice.lang; u.rate = .8; u.pitch = 1.1;
+        u.onend = fin; u.onerror = fin; setTimeout(fin, 2500);
         speechSynthesis.speak(u);
         return;
       } catch {}
     }
-    clips.forEach(c => { c.pause(); c.currentTime = 0; });
-    clips[i].play().catch(() => {});
+    clips.forEach(c => { c.pause(); c.currentTime = 0; c.onended = null; });
+    clips[i].onended = fin; setTimeout(fin, 2500);
+    clips[i].play().catch(fin);
   };
+
+  // ---------- repeat-after-me: speech recognition ----------
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const OK = [
+    ['un','u','una','hun','1'], ['dos','dues','2'], ['tres','3','tre'], ['quatre','catre','cuatre','4'], ['cinc','sinc','cink','sink','cing','5'],
+    ['sis','6','cis'], ['set','sed','sep','7'], ['vuit','buit','huit','bruit','vuitt','8'], ['nou','now','nau','9'], ['deu','deo','dew','dieu','10']
+  ];
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+  const pill = document.getElementById('listen'), pillT = document.getElementById('listen-t');
+  const show = (txt, cls) => { pill.className = 'listen on ' + (cls || ''); pillT.textContent = txt; };
+  const hide = () => { pill.className = 'listen'; };
+  let talk = false, rec = null, listening = false, tries = 0, token = 0;
+  const chime = ok => { try { const a = new (window.AudioContext || window.webkitAudioContext)(); const n = ok ? [523, 659, 784] : [330, 262];
+    n.forEach((f, k) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = f; const t = a.currentTime + k * .1;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .35); }); } catch {} };
+  const stopListen = () => { token++; listening = false; try { rec && rec.abort(); } catch {} };
+  const listen = () => {
+    if (!talk || !SR) return;
+    stopListen();
+    const my = ++token, want = cur;
+    rec = new SR(); rec.lang = 'ca-ES'; rec.interimResults = true; rec.maxAlternatives = 5; rec.continuous = false;
+    let heard = false;
+    rec.onresult = ev => {
+      if (my !== token) return;
+      for (let r = ev.resultIndex; r < ev.results.length; r++) {
+        for (let k = 0; k < ev.results[r].length; k++) {
+          if (norm(ev.results[r][k].transcript).some(w => OK[want].includes(w))) {
+            heard = true; stopListen(); success(want); return;
+          }
+        }
+        if (ev.results[r].isFinal) heard = 'wrong';
+      }
+    };
+    rec.onerror = ev => { if (my !== token) return; if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { show('Cal permís per al micròfon', 'ko'); talk = false; } };
+    rec.onend = () => {
+      if (my !== token || heard === true || !talk) return;
+      listening = false;
+      tries++;
+      if (heard === 'wrong') { chime(false); show(`Torna-ho a provar: ${nums[want].w}`, 'ko'); setTimeout(() => { if (my === token) say(want, listen); }, 900); }
+      else if (tries < 3) listen();
+      else show('Toca per tornar a provar', 'ko');
+    };
+    try { rec.start(); listening = true; show(`Digues: ${nums[want].w}`, 'hear'); } catch { show('Toca per tornar a provar', 'ko'); }
+  };
+  const success = i => {
+    tries = 0; chime(true);
+    deck.children[i].classList.add('done');
+    show('Molt bé!', 'ok');
+    setTimeout(() => {
+      if (i < nums.length - 1) go(i + 1);
+      else { show('Molt bé! Has dit tots els números!', 'ok'); talk = false; }
+    }, 1000);
+  };
+  pill.addEventListener('click', () => { if (talk && !listening) { tries = 0; say(cur, listen); } });
 
   let cur = 0, started = false;
   const go = i => { i = Math.max(0, Math.min(nums.length - 1, i)); deck.children[i].scrollIntoView({behavior: 'smooth', inline: 'start'}); };
@@ -137,20 +210,28 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
     es.forEach(e => {
       if (e.isIntersecting && e.intersectionRatio > .6) {
         const i = [...deck.children].indexOf(e.target);
-        if (i !== cur) { cur = i; mark(); if (started) say(cur); }
+        if (i !== cur) { cur = i; mark(); stopListen(); tries = 0; if (started) say(cur, talk ? listen : null); }
       }
     });
   }, {root: deck, threshold: [.6]});
   [...deck.children].forEach(s => io.observe(s));
 
-  deck.addEventListener('click', e => { const b = e.target.closest('.num'); if (b) say(Number(b.dataset.i)); });
+  deck.addEventListener('click', e => { const b = e.target.closest('.num'); if (b) { stopListen(); say(Number(b.dataset.i), talk ? listen : null); } });
   document.getElementById('prev').addEventListener('click', () => go(cur - 1));
   document.getElementById('next').addEventListener('click', () => go(cur + 1));
-  document.getElementById('hear').addEventListener('click', () => say(cur));
+  document.getElementById('hear').addEventListener('click', () => { stopListen(); say(cur, talk ? listen : null); });
   document.getElementById('go').addEventListener('click', () => {
-    started = true;
+    started = true; talk = false;
     document.getElementById('start').classList.add('gone');
     say(0);
+  });
+  const goTalk = document.getElementById('go-talk');
+  if (!SR) { goTalk.textContent = 'Comença ▶'; document.getElementById('nomic').hidden = false; document.getElementById('go').hidden = true; }
+  goTalk.addEventListener('click', () => {
+    started = true; talk = !!SR;
+    document.getElementById('start').classList.add('gone');
+    deck.querySelectorAll('.slide').forEach(x => x.classList.remove('done'));
+    say(0, talk ? listen : null);
   });
   addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') go(cur + 1);
