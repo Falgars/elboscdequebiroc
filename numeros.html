@@ -67,12 +67,12 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
 <a href="./" aria-label="Torna a Quebiroc" style="position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));left:10px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="start" id="start">
   <h1>Comptem fins a 10!</h1>
-  <p><b>Repeteix:</b> escolta el número i digues-lo per passar al següent (o toca ▶).<br><b>Mira i escolta:</b> les targetes passen soles.</p>
-  <button type="button" id="go-talk">Repeteix</button>
-  <button type="button" id="go-auto" class="alt">Mira i escolta</button>
+  <p><b>1 · Mira i escolta:</b> les targetes passen soles.<br><b>2 · Repeteix:</b> digues el número per passar al següent (o toca ▶).</p>
+  <button type="button" id="go-auto">1 · Mira i escolta</button>
   <div class="speed" id="speed" role="group" aria-label="Velocitat">
     <button type="button" data-g="4500">Lent</button><button type="button" data-g="3000" aria-pressed="true">Normal</button><button type="button" data-g="1800">Ràpid</button>
   </div>
+  <button type="button" id="go-talk" class="alt">2 · Repeteix</button>
   <button type="button" id="go" class="alt">Només escoltar</button>
   <p class="note" id="nomic" hidden>Aquest navegador no pot escoltar la teva veu. Prova-ho a la web de Quebiroc amb Chrome.</p>
 </div>
@@ -265,7 +265,7 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
     document.getElementById('start').classList.add('gone');
   });
   const goTalk = document.getElementById('go-talk');
-  if (!SR) { goTalk.textContent = 'Repeteix (tocant)'; document.getElementById('nomic').hidden = false; }
+  if (!SR) { goTalk.textContent = '2 · Repeteix (tocant)'; document.getElementById('nomic').hidden = false; }
   goTalk.addEventListener('click', () => {
     started = true; talk = !!SR; auto = false;
     document.getElementById('start').classList.add('gone');
