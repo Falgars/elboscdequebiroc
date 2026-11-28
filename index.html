@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Bosc de Quebiroc</title>
+<meta name="theme-color" content="#12352a">
+<meta name="description" content="Entre pins, alzines i cuques de llum, hi ha un camí que només es veu al capvespre.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quebiroc">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
@@ -36,8 +44,9 @@ nav ul a{text-decoration:none;opacity:.85;padding:10px 2px;display:inline-block}
 nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
 
 /* hero */
-.hero{position:relative;background:var(--forest);color:#f4f1e6;min-height:min(92vh,760px);display:grid;align-items:end;overflow:hidden}
+.hero{position:relative;background:var(--forest);color:#f4f1e6;min-height:min(92vh,760px);min-height:min(100svh,760px);display:grid;align-items:end;overflow:hidden}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to bottom,rgba(11,34,25,0),rgba(11,34,25,.85) 60%,#0b2219);z-index:1}
 .hero .copy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(40px,8vh,90px);max-width:1240px;margin:0 auto;width:100%}
 .hero h1{font-size:clamp(44px,8vw,96px);max-width:11ch}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:18px 0 26px;color:#dbe6d8}
@@ -60,6 +69,7 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .card svg{width:56px;height:56px}
 .card h3{font-size:24px}
+.card div{display:grid;gap:8px}
 .card p{margin:0;color:#c6d6c8}
 .note{font-size:13px;color:#9fb5a5;margin-top:22px}
 
@@ -74,8 +84,44 @@ footer{background:var(--forest);color:#c6d6c8;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 footer strong{font-family:"Young Serif",serif;font-weight:400;font-size:20px;color:#f4f1e6}
 
+/* install popup */
+.install{position:fixed;z-index:10;left:50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));
+  transform:translate(-50%,calc(100% + 40px));transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  background:#0f2c22;color:#eef3ea;border:1px solid rgba(242,193,78,.35);border-radius:20px;padding:16px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:center}
+.install.show{transform:translate(-50%,0)}
+.install img{width:56px;height:56px;border-radius:14px;grid-row:span 2}
+.install h3{font-size:19px}
+.install p{margin:0;font-size:14px;color:#c6d6c8}
+.install .acts{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.install button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;border:0}
+.install .later{background:transparent;color:#c6d6c8}
+.install .later:hover{color:#fff}
+.install .go{background:var(--gold);color:#14261e}
+.install button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.install .ios{display:none}
+.install.is-ios .ios{display:inline}.install.is-ios .go{display:none}
+.share{display:inline-block;vertical-align:-3px;width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.install{transition:none}}
+
 @media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav ul{gap:0 14px;font-size:15px}.log li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:600px){
+  nav{padding:max(14px,env(safe-area-inset-top)) 18px 0;flex-wrap:nowrap}
+  nav ul{gap:0 12px;font-size:14px}
+  nav ul a{padding:12px 2px}
+  .hero svg{height:74%}
+  .hero::after{height:50%}
+  .hero .copy{padding:0 20px max(36px,env(safe-area-inset-bottom))}
+  .hero h1{font-size:clamp(40px,12vw,56px)}
+  .hero p{font-size:17px;margin:14px 0 22px}
+  .btn{width:100%;justify-content:center;min-height:52px}
+  .band{padding:44px 20px}
+  .card{padding:18px;flex-direction:row;align-items:flex-start;gap:14px}
+  .card svg{flex:none;width:44px;height:44px}
+  .card div{display:grid;gap:4px}
+  .card h3{font-size:21px}
+  .log li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
 </style>
 </head>
 <body>
@@ -180,6 +226,19 @@ footer strong{font-family:"Young Serif",serif;font-weight:400;font-size:20px;col
   </div>
 </footer>
 
+<aside class="install" id="install" role="dialog" aria-labelledby="install-t" aria-hidden="true">
+  <img src="icons/icon-192.png" alt="">
+  <h3 id="install-t">Porta el bosc a la butxaca</h3>
+  <p>
+    <span class="std">Instal·la Quebiroc com una app i obre-la des de la pantalla d'inici.</span>
+    <span class="ios">Toca <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Comparteix"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> i després «Afegeix a la pantalla d'inici».</span>
+  </p>
+  <div class="acts">
+    <button class="later" id="install-later" type="button">Ara no</button>
+    <button class="go" id="install-go" type="button">Instal·la</button>
+  </div>
+</aside>
+
 <script>
 {
   const icons = {
@@ -195,13 +254,61 @@ footer strong{font-family:"Young Serif",serif;font-weight:400;font-size:20px;col
     {i:'cova', t:'La Cova de les Cuques', d:'Quan es fa fosc, centenars de llumetes surten d\'aquí i il·luminen el camí.'}
   ];
   document.getElementById('grid').innerHTML = racons.map(r =>
-    `<article class="card">${icons[r.i]}<h3>${r.t}</h3><p>${r.d}</p></article>`).join('');
+    `<article class="card">${icons[r.i]}<div><h3>${r.t}</h3><p>${r.d}</p></div></article>`).join('');
 
   const log = [
+    {d:'28 nov 2026', t:"El bosc es pot instal·lar com una app al mòbil."},
     {d:'28 nov 2026', t:'Primera llavor: es planta la web del bosc.'}
   ];
   document.getElementById('log').innerHTML = log.map(e =>
     `<li><time>${e.d}</time><span>${e.t}</span></li>`).join('');
+
+  // --- PWA: service worker + install popup ---
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+
+  const box = document.getElementById('install');
+  const KEY = 'quebiroc-install-dismissed';
+  const store = {
+    get(){ try { return Number(localStorage.getItem(KEY)) || 0; } catch { return 0; } },
+    set(){ try { localStorage.setItem(KEY, String(Date.now())); } catch {} }
+  };
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const snoozed = Date.now() - store.get() < 14 * 864e5; // 14 dies
+  let deferred = null;
+
+  const show = () => { if (standalone || snoozed) return; box.classList.add('show'); box.setAttribute('aria-hidden','false'); };
+  const hide = () => { box.classList.remove('show'); box.setAttribute('aria-hidden','true'); };
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferred = e;
+    setTimeout(show, 2500);
+  });
+
+  document.getElementById('install-go').addEventListener('click', async () => {
+    hide();
+    if (!deferred) return;
+    deferred.prompt();
+    try { const { outcome } = await deferred.userChoice; if (outcome === 'dismissed') store.set(); } catch {}
+    deferred = null;
+  });
+  document.getElementById('install-later').addEventListener('click', () => { hide(); store.set(); });
+  window.addEventListener('appinstalled', hide);
+
+  // iOS Safari has no install event: show manual instructions instead
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (ua.includes('Mac') && navigator.maxTouchPoints > 1);
+  const safari = /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua);
+  if (ios && safari) { box.classList.add('is-ios'); setTimeout(show, 2500); }
+
+  // Preview hook: the phone-frame preview can force the popup open for review
+  window.addEventListener('message', e => {
+    if (e.data === 'quebiroc:show-install') { box.classList.add('show'); box.setAttribute('aria-hidden','false'); }
+  });
 }
 </script>
 </body>
