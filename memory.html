@@ -87,6 +87,10 @@ h1{font:700 clamp(26px,6vw,40px)/1 Quicksand,sans-serif;margin:0;text-shadow:0 3
 @media (prefers-reduced-motion:reduce){.nut.new{animation:none}}
 canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:11}
 @media (prefers-reduced-motion:reduce){.in{transition:none}.card.done,.card.no .in{animation:none}}
+.clock{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:10px;min-width:64px;height:36px;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.2);color:#fff;font:700 18px Quicksand,sans-serif;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.bestbar{padding-right:80px;white-space:nowrap;font-size:16px;gap:6px}
+.bestbar span{flex:none;padding:4px 10px}
+@media(max-width:380px){.bestbar svg{display:none}}
 /* compact one-screen layout: no header, no tree */
 header{display:none!important}
 .tree{display:none!important}
@@ -108,7 +112,6 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:
   <h1>Memory dels números</h1>
   <div class="stats">
     <span class="pill" id="score">0 / 5</span>
-    <span class="pill" id="time" aria-live="off">0 s</span>
     <button class="icon" id="log-btn" type="button" aria-label="Registre de temps">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0zM5 5H3v1a4 4 0 0 0 4 4M19 5h2v1a4 4 0 0 1-4 4M12 12v4M8 20h8M9 16h6v4H9z" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
     </button>
@@ -123,6 +126,7 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:
     </button>
   </div>
 </header>
+<span class="clock" id="time" aria-live="off">0 s</span>
 <p class="bestbar" id="bestbar" aria-live="polite"></p>
 <main class="board" id="board" aria-label="Taulell de cartes"></main>
 
