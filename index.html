@@ -14,12 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: storybook, warm, a little mysterious — an invitation into a forest
    IDEA: the page behaves like the opening spread of an illustrated forest tale
    PICTURE: layered night-to-dusk forest scene with fireflies and a lit path
-   COLOUR and TYPE: deep forest green field, fern support, firefly-gold accent; Young Serif + Nunito Sans
+   COLOUR and TYPE: deep forest green field, fern support, firefly-gold accent; Quicksand
    LAYOUT: full-bleed scene with the name over it, then cards of corners, a ruled log, footer */
 :root{color-scheme:light dark;
   --bg:light-dark(#f4f1e6,#0b1a14);
@@ -30,15 +30,15 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Quicksand,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Quicksand,system-ui,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
 a{color:inherit}
 .band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 
 /* nav */
 nav{position:absolute;inset:0 0 auto;z-index:3;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding:18px max(5vw,16px);color:#f4f1e6}
-nav .brand{font-family:"Young Serif",serif;font-size:19px;text-decoration:none}
+nav .brand{font-family:Quicksand,sans-serif;font-weight:700;font-size:19px;text-decoration:none}
 nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
 nav ul a{text-decoration:none;opacity:.85;padding:10px 2px;display:inline-block}
 nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
@@ -82,7 +82,7 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
 
 footer{background:var(--forest);color:#c6d6c8;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
-footer strong{font-family:"Young Serif",serif;font-weight:400;font-size:20px;color:#f4f1e6}
+footer strong{font-family:Quicksand,sans-serif;font-weight:700;font-size:20px;color:#f4f1e6}
 
 .jocs h2{font-size:clamp(32px,4vw,48px);margin-bottom:8px}
 .jocs .lede{color:var(--soft);margin:0 0 24px}
@@ -90,9 +90,9 @@ footer strong{font-family:"Young Serif",serif;font-weight:400;font-size:20px;col
 .joc{display:flex;gap:16px;align-items:center;padding:18px;border-radius:20px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.15);transition:transform .15s}
 .joc:hover{transform:translateY(-2px)}
 .joc:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.joc b{flex:none;width:72px;height:72px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font:400 26px "Young Serif",serif}
+.joc b{flex:none;width:72px;height:72px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font:700 26px Quicksand,sans-serif}
 .joc span{display:grid;gap:2px}
-.joc strong{font:400 22px "Young Serif",serif}
+.joc strong{font:700 22px Quicksand,sans-serif}
 
 /* install popup */
 .install{position:fixed;z-index:10;left:50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));
