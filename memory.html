@@ -73,6 +73,11 @@ h1{font:800 clamp(26px,6vw,40px)/1 "Baloo 2",sans-serif;margin:0;text-shadow:0 3
 .bestbar:empty{display:none}
 .bestbar svg{flex:none}
 .bestbar span{background:#fff;color:#ff7a45;border-radius:999px;padding:4px 14px;white-space:nowrap}
+.acorn{width:clamp(120px,30vw,170px);height:auto;filter:drop-shadow(0 0 24px rgba(255,224,102,.9));animation:acorn 1.2s cubic-bezier(.3,1.6,.5,1) both, bob 2.4s ease-in-out 1.2s infinite}
+@keyframes acorn{0%{transform:scale(0) rotate(-40deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.gla{font-weight:800;font-size:22px!important}
+@media (prefers-reduced-motion:reduce){.acorn{animation:none}}
 canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:11}
 @media (prefers-reduced-motion:reduce){.in{transition:none}.card.done,.card.no .in{animation:none}}
 </style>
@@ -102,7 +107,17 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 <main class="board" id="board" aria-label="Taulell de cartes"></main>
 
 <div class="win" id="win" role="dialog" aria-labelledby="win-t">
+  <svg class="acorn" id="acorn" viewBox="0 0 120 140" aria-hidden="true">
+    <ellipse cx="60" cy="132" rx="34" ry="6" fill="rgba(0,0,0,.18)"/>
+    <path d="M24 62c0 34 16 62 36 62s36-28 36-62z" fill="#c97b3a"/>
+    <path d="M30 66c2 28 14 50 30 52-12-8-20-28-22-52z" fill="#e3a062"/>
+    <path d="M14 58c0-20 20-32 46-32s46 12 46 32c0 6-6 10-12 10H26c-6 0-12-4-12-10z" fill="#7a4a24"/>
+    <g stroke="#5c3518" stroke-width="2.5" fill="none" opacity=".7"><path d="M24 50l10 10M40 42l12 14M60 38v18M80 42 68 56M96 50 86 60"/></g>
+    <path d="M60 26c0-10 4-18 12-22" stroke="#5c3518" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="80" cy="12" rx="12" ry="6" fill="#52b788" transform="rotate(-20 80 12)"/>
+  </svg>
   <h2 id="win-t">Molt bé!</h2>
+  <p class="gla" id="gla"></p>
   <p id="win-p">Has trobat totes les parelles.</p>
   <p id="win-rec" class="rec"></p>
   <button type="button" id="replay">Torna a jugar</button>
@@ -291,11 +306,12 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
   const cv = document.getElementById('confetti'), g = cv.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let bits = [], raf = 0;
-  const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); };
+  let W = 0, H = 0;
+  const size = () => { W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); };
   size(); addEventListener('resize', size);
   const loop = () => {
-    g.clearRect(0, 0, innerWidth, innerHeight);
-    bits = bits.filter(b => b.life > 0 && b.y < innerHeight + 30);
+    g.clearRect(0, 0, W, H);
+    bits = bits.filter(b => b.life > 0 && b.y < H + 30);
     for (const b of bits) {
       b.x += b.vx; b.y += b.vy; b.vy += b.grav; b.vx *= b.drag; b.vy *= b.drag; b.a += b.va; b.life--;
       const fade = b.spark ? Math.min(1, b.life / 20) : 1;
@@ -310,7 +326,7 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
     }
     raf = bits.length ? requestAnimationFrame(loop) : 0;
   };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  const kick = () => { if (!raf) { size(); raf = requestAnimationFrame(loop); } };
   const sparks = (el, color) => {
     if (calm.matches) return;
     const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -337,8 +353,13 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
     runs.push({t:Date.now(), s:sec, n:tries}); save(runs); renderBest();
     document.getElementById('win-p').textContent = `Has trobat totes les parelles en ${tries} intents.`;
     document.getElementById('win-rec').textContent = sec < prevBest ? `Nou rècord: ${fmt(sec)}!` : `Temps: ${fmt(sec)} · rècord ${fmt(prevBest)}`;
-    document.getElementById('win').classList.add('show');
+    let glans = 0; try { glans = (Number(localStorage.getItem(KEY + '-glans')) || 0) + 1; localStorage.setItem(KEY + '-glans', String(glans)); } catch { glans = 1; }
+    document.getElementById('gla').textContent = glans === 1 ? 'Has guanyat una gla!' : `Has guanyat una gla! Ja en tens ${glans}.`;
+    const w = document.getElementById('win'), ac2 = document.getElementById('acorn');
+    ac2.style.animation = 'none'; void ac2.offsetWidth; ac2.style.animation = '';
+    w.classList.add('show');
     play('win'); confetti();
+    [300, 800, 1400, 2100].forEach(ms => setTimeout(() => { if (w.classList.contains('show')) sparks(ac2, '#ffe066'); }, ms));
   };
 
   const restart = () => { document.getElementById('win').classList.remove('show'); stopMusic(); deal(); };
