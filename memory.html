@@ -247,7 +247,7 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:
       nextT += S; step++;
     }
   };
-  const FULL = .7, LOW = .16;
+  const FULL = .7, LOW = 0;
   let playing = false; // a game is in progress
   const level = () => playing ? LOW : FULL;
   const setLevel = (v, secs = .8) => { if (!musicGain || !musicTimer || !ac) return; const t = ac.currentTime; musicGain.gain.cancelScheduledValues(t); musicGain.gain.setValueAtTime(musicGain.gain.value, t); musicGain.gain.linearRampToValueAtTime(v, t + secs); };
@@ -265,7 +265,7 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:
     clearInterval(musicTimer); musicTimer = 0;
     if (musicGain && ac) { musicGain.gain.cancelScheduledValues(ac.currentTime); musicGain.gain.setValueAtTime(musicGain.gain.value, ac.currentTime); musicGain.gain.linearRampToValueAtTime(0, ac.currentTime + .3); }
   };
-  const duck = () => { // lower the music while the match tune + voice play
+  const duck = () => { if (playing) return; // music is silent during play // lower the music while the match tune + voice play
     if (!musicGain || !musicTimer) return;
     const t = ac.currentTime; musicGain.gain.cancelScheduledValues(t);
     musicGain.gain.setValueAtTime(.05, t); musicGain.gain.setValueAtTime(.05, t + 1.4); musicGain.gain.linearRampToValueAtTime(level(), t + 2);
