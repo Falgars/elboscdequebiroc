@@ -48,6 +48,11 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
 .speed button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:#fff;box-shadow:none;cursor:pointer}
 .speed button[aria-pressed=true]{background:#fff;color:#ff7a45}
 #pause[hidden]{display:none}
+body.auto .bar button{display:none}
+body.auto .bar{pointer-events:none}
+body.auto .slide{padding-bottom:60px}
+.paused-tag{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;z-index:7;background:rgba(0,0,0,.25);color:#fff;font:800 15px Nunito,sans-serif;border-radius:999px;padding:6px 14px;display:none}
+body.auto.paused .paused-tag{display:block}
 .start .note{font-size:15px;opacity:.9;max-width:30ch}
 .listen{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:10px;
   background:rgba(255,255,255,.95);color:#222;border-radius:999px;padding:10px 20px 10px 12px;font:800 20px Nunito,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.2);white-space:nowrap;border:0;cursor:pointer}
@@ -85,6 +90,7 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
   <button type="button" id="next" aria-label="Següent">▶</button>
   <button type="button" id="pause" aria-label="Pausa" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path id="pause-ico" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg></button>
 </nav>
+<span class="paused-tag" aria-live="polite">En pausa · toca per continuar</span>
 <button class="listen" id="listen" type="button" aria-live="polite"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span><span id="listen-t">T'escolto…</span></button>
 
 <script>
@@ -218,7 +224,7 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
     }, gap);
   };
   const setPaused = p => {
-    paused = p;
+    paused = p; document.body.classList.toggle('paused', p);
     document.getElementById('pause-ico').setAttribute('d', p ? 'M8 5l11 7-11 7z' : 'M7 5h3v14H7zM14 5h3v14h-3z');
     pauseBtn.setAttribute('aria-label', p ? 'Continua' : 'Pausa');
     if (!p) { hide(); if (cur === nums.length - 1 && pill.textContent.startsWith('Fi')) go(0); else say(cur, autoNext); }
@@ -251,7 +257,7 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
   }, {root: deck, threshold: [.6]});
   [...deck.children].forEach(s => io.observe(s));
 
-  deck.addEventListener('click', e => { const b = e.target.closest('.num'); if (b) { stopListen(); clearTimeout(autoT); say(Number(b.dataset.i), after()); } });
+  deck.addEventListener('click', e => { if (auto) { setPaused(!paused); return; } const b = e.target.closest('.num'); if (b) { stopListen(); clearTimeout(autoT); say(Number(b.dataset.i), after()); } });
   document.getElementById('prev').addEventListener('click', () => go(cur - 1));
   document.getElementById('next').addEventListener('click', () => go(cur + 1));
   document.getElementById('hear').addEventListener('click', () => { stopListen(); clearTimeout(autoT); say(cur, after()); });
@@ -261,7 +267,7 @@ body{font:18px/1.4 Nunito,system-ui,sans-serif;color:#fff;background:#222}
     say(0);
   });
   document.getElementById('go-auto').addEventListener('click', () => {
-    started = true; talk = false; auto = true; pauseBtn.hidden = false; setPaused(false);
+    started = true; talk = false; auto = true; document.body.classList.add('auto'); setPaused(false);
     document.getElementById('start').classList.add('gone');
   });
   const goTalk = document.getElementById('go-talk');
