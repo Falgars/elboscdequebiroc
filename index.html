@@ -84,6 +84,16 @@ footer{background:var(--forest);color:#c6d6c8;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 footer strong{font-family:"Young Serif",serif;font-weight:400;font-size:20px;color:#f4f1e6}
 
+.jocs h2{font-size:clamp(32px,4vw,48px);margin-bottom:8px}
+.jocs .lede{color:var(--soft);margin:0 0 24px}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.joc{display:flex;gap:16px;align-items:center;padding:18px;border-radius:20px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.15);transition:transform .15s}
+.joc:hover{transform:translateY(-2px)}
+.joc:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.joc b{flex:none;width:72px;height:72px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font:400 26px "Young Serif",serif}
+.joc span{display:grid;gap:2px}
+.joc strong{font:400 22px "Young Serif",serif}
+
 /* install popup */
 .install{position:fixed;z-index:10;left:50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));
   transform:translate(-50%,calc(100% + 40px));transition:transform .45s cubic-bezier(.2,.8,.2,1);
@@ -132,6 +142,7 @@ footer strong{font-family:"Young Serif",serif;font-weight:400;font-size:20px;col
     <ul>
       <li><a href="#el-bosc">El bosc</a></li>
       <li><a href="#racons">Racons</a></li>
+      <li><a href="#jocs">Jocs</a></li>
       <li><a href="#bitacola">Bitàcola</a></li>
     </ul>
   </nav>
@@ -211,6 +222,17 @@ footer strong{font-family:"Young Serif",serif;font-weight:400;font-size:20px;col
     </div>
   </section>
 
+  <section class="band jocs" id="jocs">
+    <div class="wrap">
+      <h2>Jocs</h2>
+      <p class="lede">Per aprendre jugant: els números en català.</p>
+      <div class="jgrid">
+        <a class="joc" href="numeros.html" style="--c:#ff7a45"><b>1 2 3</b><span><strong>Els números</strong>Del 1 al 10, amb dibuixos i veu.</span></a>
+        <a class="joc" href="memory.html" style="--c:#7c5cff"><b>?</b><span><strong>Memory</strong>Troba les parelles: número i paraula.</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="band log" id="bitacola">
     <div class="wrap">
       <h2>Quadern de bitàcola</h2>
@@ -257,6 +279,7 @@ footer strong{font-family:"Young Serif",serif;font-weight:400;font-size:20px;col
     `<article class="card">${icons[r.i]}<div><h3>${r.t}</h3><p>${r.d}</p></div></article>`).join('');
 
   const log = [
+    {d:'28 nov 2026', t:'Arriben els primers jocs: els números i el memory.'},
     {d:'28 nov 2026', t:"El bosc es pot instal·lar com una app al mòbil."},
     {d:'28 nov 2026', t:'Primera llavor: es planta la web del bosc.'}
   ];
