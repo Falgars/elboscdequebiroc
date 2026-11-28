@@ -94,6 +94,17 @@ footer strong{font-family:Quicksand,sans-serif;font-weight:700;font-size:20px;co
 .joc span{display:grid;gap:2px}
 .joc strong{font:700 22px Quicksand,sans-serif}
 
+/* folders */
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:34px 18px;margin-top:34px;isolation:isolate;max-width:640px}
+.folder{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;aspect-ratio:5/4;padding:18px;border-radius:4px 20px 20px 20px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 60%);color:#fff;text-decoration:none;box-shadow:0 6px 0 var(--t);transition:transform .15s}
+.folder::before{content:"";position:absolute;z-index:-1;left:0;top:-16px;width:46%;height:30px;background:var(--t);border-radius:14px 14px 0 0}
+.folder:hover{transform:translateY(-3px)}
+.folder:active{transform:translateY(2px)}
+.folder:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.folder strong{font:700 clamp(26px,6vw,34px)/1.05 Quicksand,sans-serif}
+.folder small{font-size:14px;opacity:.92}
+
 /* install popup */
 .install{position:fixed;z-index:10;left:50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));
   transform:translate(-50%,calc(100% + 40px));transition:transform .45s cubic-bezier(.2,.8,.2,1);
@@ -142,7 +153,7 @@ footer strong{font-family:Quicksand,sans-serif;font-weight:700;font-size:20px;co
     <ul>
       <li><a href="#el-bosc">El bosc</a></li>
       <li><a href="#racons">Racons</a></li>
-      <li><a href="#jocs">Jocs</a></li>
+      <li><a href="#jocs">Carpetes</a></li>
       <li><a href="#bitacola">Bitàcola</a></li>
     </ul>
   </nav>
@@ -224,11 +235,11 @@ footer strong{font-family:Quicksand,sans-serif;font-weight:700;font-size:20px;co
 
   <section class="band jocs" id="jocs">
     <div class="wrap">
-      <h2>Jocs</h2>
-      <p class="lede">Per aprendre jugant: els números en català.</p>
-      <div class="jgrid">
-        <a class="joc" href="numeros.html" style="--c:#ff7a45"><b>1 2 3</b><span><strong>Els números</strong>Del 1 al 10, amb dibuixos i veu.</span></a>
-        <a class="joc" href="memory.html" style="--c:#7c5cff"><b>?</b><span><strong>Memory</strong>Troba les parelles: número i paraula.</span></a>
+      <h2>Aprèn i juga</h2>
+      <p class="lede">Tria una carpeta.</p>
+      <div class="folders">
+        <a class="folder" href="apren.html" style="--c:#3e9b57;--t:#2b7a42"><strong>Aprèn</strong><small>Els números · 2 carpetes</small></a>
+        <a class="folder" href="jocs.html" style="--c:#ff8a2b;--t:#d9680f"><strong>Jocs</strong><small>Memory</small></a>
       </div>
     </div>
   </section>
@@ -279,6 +290,7 @@ footer strong{font-family:Quicksand,sans-serif;font-weight:700;font-size:20px;co
     `<article class="card">${icons[r.i]}<div><h3>${r.t}</h3><p>${r.d}</p></div></article>`).join('');
 
   const log = [
+    {d:'29 nov 2026', t:'Dues carpetes: Aprèn, amb les presentacions dels números, i Jocs, amb el memory.'},
     {d:'28 nov 2026', t:'Arriben els primers jocs: els números i el memory.'},
     {d:'28 nov 2026', t:"El bosc es pot instal·lar com una app al mòbil."},
     {d:'28 nov 2026', t:'Primera llavor: es planta la web del bosc.'}
