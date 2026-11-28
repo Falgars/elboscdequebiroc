@@ -75,7 +75,7 @@ body.auto.paused .paused-tag{display:block}
   <p><b>1 · Mira i escolta:</b> les targetes passen soles.<br><b>2 · Repeteix:</b> digues el número per passar al següent (o toca ▶).</p>
   <button type="button" id="go-auto">1 · Mira i escolta</button>
   <div class="speed" id="speed" role="group" aria-label="Velocitat">
-    <button type="button" data-g="4500">Lent</button><button type="button" data-g="3000" aria-pressed="true">Normal</button><button type="button" data-g="1800">Ràpid</button>
+    <button type="button" data-g="1800" aria-pressed="true">Lent</button><button type="button" data-g="900">Ràpid</button>
   </div>
   <button type="button" id="go-talk" class="alt">2 · Repeteix</button>
   <button type="button" id="go" class="alt">Només escoltar</button>
@@ -212,7 +212,7 @@ body.auto.paused .paused-tag{display:block}
     }, 1000);
   };
   // ---------- automatic mode: shows, says, waits, moves on ----------
-  let auto = false, paused = false, gap = 3000, autoT = 0;
+  let auto = false, paused = false, gap = 1800, autoT = 0;
   const pauseBtn = document.getElementById('pause');
   const autoNext = () => {
     clearTimeout(autoT);
