@@ -1,5 +1,5 @@
 // Service worker del Bosc de Quebiroc: xarxa primer, memòria cau si no hi ha connexió.
-const CACHE = 'quebiroc-v5';
+const CACHE = 'quebiroc-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './numeros.html', './memory.html'];
 
 self.addEventListener('install', e => {
@@ -16,8 +16,10 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const same = new URL(e.request.url).origin === location.origin;
   e.respondWith(
-    fetch(e.request)
+    // same-origin: always revalidate with the server (GitHub Pages caches for 10 min otherwise)
+    fetch(e.request, same ? { cache: 'no-cache' } : undefined)
       .then(res => {
         if (res.ok && new URL(e.request.url).origin === location.origin) {
           const copy = res.clone();
