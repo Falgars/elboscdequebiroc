@@ -18,11 +18,11 @@ h1{margin:0;font:700 clamp(32px,8vw,44px)/1.1 Quicksand,sans-serif}
 header p{grid-column:2;margin:0;opacity:.92}
 main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.topic{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;align-content:end;min-height:112px;padding:14px;border-radius:18px;background:var(--t);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15);transition:transform .15s}
+.topic{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;align-content:center;min-height:104px;padding:14px 16px;border-radius:18px;background:var(--t);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15);transition:transform .15s}
 .topic:active{transform:translateY(2px)}
 .topic:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .topic b{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:15px;margin-bottom:auto}
-.topic strong{font-size:18px;line-height:1.15}
+.topic strong{font-size:clamp(21px,6vw,26px);line-height:1.12}
 .topic small{font-size:13px;opacity:.9}
 .words{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .words button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;background:#fff;border:2px solid color-mix(in srgb,var(--t) 40%,#fff);font-weight:700;font-size:18px;line-height:1.2}
@@ -37,7 +37,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .folder:active{transform:translateY(2px)}
 .folder:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .folder b{flex:none;width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center;font:700 20px Quicksand,sans-serif}
-.folder strong{display:block;font-size:22px;line-height:1.1}
+.folder strong{display:block;font-size:clamp(23px,6.5vw,28px);line-height:1.1}
 .folder small{font-size:14px;opacity:.95}
 .folders.sub{margin:16px 0 26px}
 .folder b{font-size:24px}
@@ -109,7 +109,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   $('topics').innerHTML = topics.map(([t], i) =>
-    `<button class="topic" type="button" data-i="${i}" style="--t:${cols[i % cols.length]}"><b>${i + 1}</b><strong>${esc(t)}</strong></button>`).join('');
+    `<button class="topic" type="button" data-i="${i}" style="--t:${cols[i % cols.length]}"><strong>${esc(t)}</strong></button>`).join('');
 
   let voice = null;
   const pick = () => { try { voice = speechSynthesis.getVoices().find(v => /^ca(-|_|$)/i.test(v.lang)) || null; } catch { voice = null; } };
