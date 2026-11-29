@@ -189,18 +189,6 @@
           const nx = arena.querySelector(`.slot[data-i="${st.pos}"]`); if (nx) nx.classList.add('cur');
           if (st.pos >= st.chars.length) { good(arena.querySelector('.slots'), st.n); later(() => this.next(), 800); } }
         else { bad(b); setTimeout(() => b.classList.remove('bad'), 400); } } },
-    { id:'completa', cat:'Paraules', name:'Completa la paraula', desc:'Hi falten les vocals! Tria la que va a cada forat. Compte amb els accents!', c:'#f4a261', t:'#2a1a0e', time:45, penalty:2, tag:'45 s · error = −2 s', ico:6,
-      next() { const n = st.n = nextN(); st.chars = [...W[n]]; st.holes = st.chars.map((c, i) => /[aeiouàèéíòóúï]/.test(c) ? i : -1).filter(i => i >= 0); st.h = 0; this.draw(); },
-      draw() {
-        const cur = st.holes[st.h], done = st.h >= st.holes.length;
-        let opts = '';
-        if (!done) { const want = st.chars[cur], base = want.normalize('NFD')[0], all = ['a', 'e', 'i', 'o', 'u', 'à', 'è', 'é', 'í', 'ò', 'ó', 'ú'];
-          const o = [want, ...shuffle(all.filter(v => v !== want && v.normalize('NFD')[0] === base)).slice(0, 1)];
-          for (const v of shuffle(['a', 'e', 'i', 'o', 'u'])) if (o.length < 4 && !o.includes(v)) o.push(v);
-          opts = `<div class="opts four">${shuffle(o).map(v => `<button class="opt vow" type="button" data-ch="${v}">${v}</button>`).join('')}</div>`; }
-        arena.innerHTML = `<div class="q qs">${blob(st.n)}</div><div class="slots">${st.chars.map((ch, i) => ch === ' ' ? '<span class="gap"></span>' : st.holes.includes(i) && st.holes.indexOf(i) >= st.h ? `<span class="slot${i === cur ? ' cur' : ''}"></span>` : `<span class="slot on">${ch}</span>`).join('')}</div>${opts}`;
-      },
-      tap(b) { if (b.dataset.ch === st.chars[st.holes[st.h]]) { st.h++; tone([700], 'triangle', .12, .1); this.draw(); if (st.h >= st.holes.length) { good(arena.querySelector('.slots'), st.n); later(() => this.next(), 800); } } else bad(b); } },
     { id:'parelles', cat:'Paraules', name:'Parelles ràpides', desc:'Uneix cada nom amb el seu color: toca el nom i després el color.', c:'#577590', time:0, lower:true, tag:'Cronòmetre · 6 parelles · error = +2 s', ico:2,
       start() { st.pen = 0; st.done = 0; st.sel = null; $('slabel').textContent = 'segons'; const six = shuffle([...Array(N).keys()]).slice(0, 6);
         arena.innerHTML = `<div class="pairs"><div class="col">${shuffle([...six]).map(v => `<button class="opt pw${wcls(W[v])}" type="button" data-v="${v}" data-k="w">${W[v]}</button>`).join('')}</div><div class="col">${shuffle([...six]).map(v => `<button class="opt pb" type="button" data-v="${v}" data-k="b" aria-label="Color">${blob(v)}</button>`).join('')}</div></div>`; },
@@ -301,7 +289,7 @@
   ];
 
   // ---------- stars, stickers, daily challenge, streak ----------
-  const STARS = {lletres:[3, 6, 9], completa:[4, 8, 12], parelles:[40, 28, 20], falta:[3, 4, 5], simon:[4, 6, 8], pluja:[5, 10, 15], barreja:[5, 9, 13], classifica:[8, 13, 18], trampa:[6, 12, 18], endevinalles:[3, 4, 5], quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
+  const STARS = {lletres:[3, 6, 9], parelles:[40, 28, 20], falta:[3, 4, 5], simon:[4, 6, 8], pluja:[5, 10, 15], barreja:[5, 9, 13], classifica:[8, 13, 18], trampa:[6, 12, 18], endevinalles:[3, 4, 5], quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
   const starsFor = (g, v) => { const t = STARS[g.id] || []; return g.lower ? t.filter(x => v <= x).length : t.filter(x => v >= x).length; };
   const STICKERS = [['🐦', 'El pit-roig'], ['🦎', 'El tritó del Montseny'], ['🐿️', 'L\u2019esquirol'], ['🦉', 'El mussol'], ['🦊', 'La guineu'], ['🦔', 'L\u2019eriçó'],
                     ['🦋', 'La papallona'], ['🐞', 'La marieta'], ['🐌', 'El cargol'], ['🍄', 'El bolet'], ['🌳', 'El faig'], ['🏡', 'La cabana']];
