@@ -34,6 +34,11 @@ button{font:inherit;cursor:pointer}
 .dots{display:flex;gap:6px;flex-basis:100%;justify-content:center;order:-1}
 .dots i{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.18)}
 .dots i.on{background:#2a1a0e;transform:scale(1.3)}
+.restart{position:fixed;z-index:8;left:16px;bottom:calc(96px + env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#fff;color:#2a1a0e;font-weight:700;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.18);animation:rin .4s ease both}
+.restart.on{display:flex}
+.restart:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.restart:focus-visible{outline:3px solid #2a1a0e;outline-offset:2px}
+@keyframes rin{from{opacity:0;transform:translateX(-20px)}}
 body.auto .bar button{display:none}
 body.auto .slide{padding-bottom:60px}
 .back{position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));left:10px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center}
@@ -64,6 +69,7 @@ body.auto.paused .paused-tag{display:block}
 <div class="speed" role="group" aria-label="Velocitat"><button type="button" id="slow" aria-pressed="false">Lent</button><button type="button" id="fast" aria-pressed="true">Ràpid</button></div>
 <div class="cd" id="cd" aria-live="assertive"><b id="cdn">3</b></div>
 <main class="deck" id="deck" aria-label="Els colors"></main>
+<button type="button" class="restart" id="restart"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Torna a l’inici</button>
 <nav class="bar">
   <button type="button" id="prev" aria-label="Anterior">◀</button>
   <button type="button" id="hear">Escolta</button>
@@ -83,7 +89,7 @@ body.auto.paused .paused-tag{display:block}
   let cur = 0, started = false, auto = false, paused = false, gap = 400, autoT = 0, talk = false;
   const bump = i => { const b = deck.querySelectorAll('.big')[i]; b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); };
   const say = (i, then) => { bump(i); sayCa(COLORS[i].w, then); };
-  const mark = () => { dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === cur)); $('prev').disabled = cur === 0; $('next').disabled = cur === COLORS.length - 1; };
+  const mark = () => { dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === cur)); $('prev').disabled = cur === 0; $('next').disabled = cur === COLORS.length - 1; $('restart').classList.toggle('on', cur === COLORS.length - 1); };
   const go = i => { i = Math.max(0, Math.min(COLORS.length - 1, i)); deck.children[i].scrollIntoView({behavior: 'smooth', inline: 'start'}); onSlide(i); };
   const pill = $('pill');
   const show = (t, cls) => { pill.className = 'pill on ' + (cls || ''); $('pill-t').textContent = t; };
@@ -128,6 +134,13 @@ body.auto.paused .paused-tag{display:block}
   deck.addEventListener('click', e => {
     if (auto) { paused = !paused; document.body.classList.toggle('paused', paused); if (!paused) say(cur, autoNext); else clearTimeout(autoT); return; }
     const b = e.target.closest('.big'); if (b) { stopListen(); say(+b.dataset.i, after()); }
+  });
+  $('restart').addEventListener('click', e => {
+    e.stopPropagation(); stopListen(); clearTimeout(autoT); hide(); tries = 0;
+    deck.querySelectorAll('.slide.done').forEach(x => x.classList.remove('done'));
+    if (mode === 'mira') { auto = true; paused = false; document.body.classList.add('auto'); document.body.classList.remove('paused'); }
+    else talk = !!SR;
+    go(0);
   });
   $('prev').addEventListener('click', () => go(cur - 1));
   $('next').addEventListener('click', () => go(cur + 1));
