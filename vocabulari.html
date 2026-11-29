@@ -30,6 +30,17 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .words button.say{background:color-mix(in srgb,var(--t) 15%,#fff)}
 .words button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .hint{margin:0 0 16px;color:#4a5c52;font-size:15px}
+.folders{isolation:isolate;margin:14px 0 22px}
+.folder{position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:4px 20px 20px 20px;text-decoration:none;color:#fff;
+  background:linear-gradient(160deg,#ffb347,#ff9f1c 60%);box-shadow:0 6px 0 #d97f00;transition:transform .15s}
+.folder::before{content:"";position:absolute;z-index:-1;left:0;top:-14px;width:40%;height:26px;background:#d97f00;border-radius:12px 12px 0 0}
+.folder:active{transform:translateY(2px)}
+.folder:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.folder b{flex:none;width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center;font:700 20px Quicksand,sans-serif}
+.folder strong{display:block;font-size:22px;line-height:1.1}
+.folder small{font-size:14px;opacity:.95}
+.words.nums button{font-size:22px}
+.words.nums button i{width:44px;height:44px;font-size:22px;border-radius:12px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -40,6 +51,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   <p id="sub">30 temes, 20 paraules cada un.</p>
 </header>
 <main>
+  <div class="folders" id="folders"><a class="folder" href="#numeros"><b>1-10</b><span><strong>Números</strong><small>De l'1 al 10</small></span></a></div>
   <div class="grid" id="topics"></div>
   <section id="detail" hidden>
     <p class="hint" id="hint">Toca una paraula per sentir-la.</p>
@@ -80,6 +92,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
     ["Verbs d'acció", 'menjar, beure, dormir, jugar, córrer, saltar, caminar, nedar, llegir, escriure, dibuixar, cantar, ballar, parlar, escoltar, mirar, riure, plorar, obrir, tancar'],
     ['Contraris', 'gran / petit, alt / baix, llarg / curt, gros / prim, ràpid / lent, calent / fred, nou / vell, net / brut, ple / buit, fort / fluix']
   ];
+  const NUMS = ['un', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou', 'deu'];
   const cols = ['#1d8f8a', '#3d7bf0', '#ff7a45', '#7c5cff', '#2f8a4c', '#d65cd6', '#e0a100', '#ff5d5d'];
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -92,9 +105,19 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   const say = w => { if (!voice) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.voice = voice; u.lang = voice.lang; u.rate = .85; speechSynthesis.speak(u); } catch {} };
 
   function render() {
+    if (location.hash === '#numeros') {
+      $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
+      $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
+      $('title').textContent = 'Números'; $('sub').textContent = 'De l\'1 al 10';
+      $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#ff9f1c');
+      $('words').className = 'words nums';
+      $('words').innerHTML = NUMS.map((w, k) => `<li><button type="button"><i>${k + 1}</i>${w}</button></li>`).join('');
+      scrollTo(0, 0); return;
+    }
+    $('words').className = 'words';
     const m = /^#tema-(\d+)$/.exec(location.hash), i = m ? Number(m[1]) - 1 : -1;
     const t = topics[i];
-    $('topics').hidden = !!t; $('detail').hidden = !t;
+    $('topics').hidden = $('folders').hidden = !!t; $('detail').hidden = !t;
     $('back').href = t ? '#' : './';
     $('back').setAttribute('aria-label', t ? 'Torna als temes' : 'Torna a Quebiroc');
     if (!t) { $('title').textContent = 'Vocabulari'; $('sub').textContent = '30 temes, 20 paraules cada un.'; return; }
