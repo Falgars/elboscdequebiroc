@@ -65,11 +65,11 @@
       tap(b) { if (+b.dataset.v === st.n) { b.classList.add('done'); sGood(); say(W[st.n]); if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; $('tbar').style.transform = `scaleX(${st.left16.length / N})`; }
         else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.pen += 2; flash('+2 s', '#ff5d5d'); } },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
-    { id:'cert', name:'Cert o fals', desc:'L\u2019animal i el nom coincideixen? Decideix volant!', c:'#8a63ff', time:30, penalty:3, combo:true, tag:'30 s · ratxa de 5 = punts dobles', ico:9,
+    { id:'cert', name:'Qui és qui?', desc:'L\u2019animal i el nom coincideixen? Decideix volant!', c:'#8a63ff', time:30, penalty:3, combo:true, tag:'30 s · ratxa de 5 = punts dobles', ico:9,
       next() { const n = st.n = nextN(); st.truth = Math.random() < .5; const w = st.truth ? n : near(n, 3).find(v => v !== n);
         arena.innerHTML = `<div class="q">${animal(n)}</div><div class="word wsmall">${W[w]}</div><div class="tf"><button class="opt yes" type="button" data-v="1" aria-label="Cert">✓</button><button class="opt no" type="button" data-v="0" aria-label="Fals">✗</button></div>`; },
       tap(b) { if ((b.dataset.v === '1') === st.truth) { good(b, st.truth ? st.n : null); if (st.streak === 5) flash('×2', '#8a63ff'); later(() => this.next(), 200); } else { bad(b); later(() => this.next(), 450); } } },
-    { id:'bombolles', name:'Caça bombolles', desc:'Rebenta les bombolles de l\u2019animal que et demanen abans que s\u2019escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'45 s · 3 vides', ico:16,
+    { id:'bombolles', name:'Bombolles de la granja', desc:'Rebenta les bombolles de l\u2019animal que et demanen abans que s\u2019escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'45 s · 3 vides', ico:16,
       start() { st.lives = 3; st.bubs = []; st.spawn = 0; arena.className = 'arena bub';
         arena.innerHTML = `<div class="target">Caça <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
       newTarget() { st.n = nextN(); $('tg').textContent = W[st.n]; },

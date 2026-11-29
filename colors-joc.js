@@ -109,11 +109,11 @@
       tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); say(W[st.n]); if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; $('tbar').style.transform = `scaleX(${st.left16.length / N})`; }
         else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.pen += 2; flash('+2 s', '#ff5d5d'); } },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
-    { id:'cert', name:'Cert o fals', desc:'La taca i el nom diuen el mateix color? Decideix volant!', c:'#8a63ff', time:30, penalty:3, combo:true, tag:'30 s · ratxa de 5 = punts dobles', ico:9,
+    { id:'cert', name:'Veritat o mentida?', desc:'La taca i el nom diuen el mateix color? Decideix volant!', c:'#8a63ff', time:30, penalty:3, combo:true, tag:'30 s · ratxa de 5 = punts dobles', ico:9,
       next() { const n = st.n = nextN(); st.truth = Math.random() < .5; const w = st.truth ? n : near(n, 3).find(v => v !== n);
         arena.innerHTML = `<div class="q">${blob(n)}</div><div class="word wsmall">${W[w]}</div><div class="tf"><button class="opt yes" type="button" data-v="1" aria-label="Cert">✓</button><button class="opt no" type="button" data-v="0" aria-label="Fals">✗</button></div>`; },
       tap(b) { if ((b.dataset.v === '1') === st.truth) { good(b, st.truth ? st.n : null); if (st.streak === 5) flash('×2', '#8a63ff'); later(() => this.next(), 200); } else { bad(b); later(() => this.next(), 450); } } },
-    { id:'bombolles', name:'Caça bombolles', desc:'Rebenta les bombolles del color que et demanen abans que s\u2019escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'45 s · 3 vides', ico:16,
+    { id:'bombolles', name:'Bombolles de colors', desc:'Rebenta les bombolles del color que et demanen abans que s\u2019escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'45 s · 3 vides', ico:16,
       start() { st.lives = 3; st.bubs = []; st.spawn = 0; arena.className = 'arena bub';
         arena.innerHTML = `<div class="target">Caça el <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
       newTarget() { st.n = nextN(); $('tg').textContent = W[st.n]; },
@@ -178,19 +178,138 @@
         else { st.lock = true; setTimeout(() => { [a, c].forEach(x => x.classList.add('no')); sBad(); }, 450);
           setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up', 'no'); x.textContent = '?'; }); st.lock = false; }, 1100); }
       },
-      value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } }
+      value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
+    { id:'lletres', cat:'Paraules', name:'Lletres boges', desc:'Les lletres s’han barrejat! Toca-les en ordre per escriure el color.', c:'#e76f51', time:45, penalty:2, tag:'45 s · error = −2 s', ico:0,
+      next() { const n = st.n = nextN(); st.chars = [...W[n]]; st.pos = 0;
+        const letters = shuffle(st.chars.map(ch => ch).filter(ch => ch !== ' '));
+        arena.innerHTML = `<div class="q qs">${blob(n)}</div><div class="slots">${st.chars.map((ch, i) => ch === ' ' ? '<span class="gap"></span>' : `<span class="slot${i === 0 ? ' cur' : ''}" data-i="${i}"></span>`).join('')}</div><div class="letters">${letters.map(ch => `<button class="opt let" type="button" data-ch="${ch}">${ch}</button>`).join('')}</div>`; },
+      tap(b) { if (b.disabled) return; const want = st.chars[st.pos];
+        if (b.dataset.ch === want) { b.disabled = true; b.classList.add('used'); const sl = arena.querySelector(`.slot[data-i="${st.pos}"]`); sl.textContent = want; sl.classList.remove('cur'); sl.classList.add('on'); tone([520 + st.pos * 45], 'triangle', .12, .1);
+          st.pos++; while (st.chars[st.pos] === ' ') st.pos++;
+          const nx = arena.querySelector(`.slot[data-i="${st.pos}"]`); if (nx) nx.classList.add('cur');
+          if (st.pos >= st.chars.length) { good(arena.querySelector('.slots'), st.n); later(() => this.next(), 800); } }
+        else { bad(b); setTimeout(() => b.classList.remove('bad'), 400); } } },
+    { id:'completa', cat:'Paraules', name:'Completa la paraula', desc:'Hi falten les vocals! Tria la que va a cada forat. Compte amb els accents!', c:'#f4a261', t:'#2a1a0e', time:45, penalty:2, tag:'45 s · error = −2 s', ico:6,
+      next() { const n = st.n = nextN(); st.chars = [...W[n]]; st.holes = st.chars.map((c, i) => /[aeiouàèéíòóúï]/.test(c) ? i : -1).filter(i => i >= 0); st.h = 0; this.draw(); },
+      draw() {
+        const cur = st.holes[st.h], done = st.h >= st.holes.length;
+        let opts = '';
+        if (!done) { const want = st.chars[cur], base = want.normalize('NFD')[0], all = ['a', 'e', 'i', 'o', 'u', 'à', 'è', 'é', 'í', 'ò', 'ó', 'ú'];
+          const o = [want, ...shuffle(all.filter(v => v !== want && v.normalize('NFD')[0] === base)).slice(0, 1)];
+          for (const v of shuffle(['a', 'e', 'i', 'o', 'u'])) if (o.length < 4 && !o.includes(v)) o.push(v);
+          opts = `<div class="opts four">${shuffle(o).map(v => `<button class="opt vow" type="button" data-ch="${v}">${v}</button>`).join('')}</div>`; }
+        arena.innerHTML = `<div class="q qs">${blob(st.n)}</div><div class="slots">${st.chars.map((ch, i) => ch === ' ' ? '<span class="gap"></span>' : st.holes.includes(i) && st.holes.indexOf(i) >= st.h ? `<span class="slot${i === cur ? ' cur' : ''}"></span>` : `<span class="slot on">${ch}</span>`).join('')}</div>${opts}`;
+      },
+      tap(b) { if (b.dataset.ch === st.chars[st.holes[st.h]]) { st.h++; tone([700], 'triangle', .12, .1); this.draw(); if (st.h >= st.holes.length) { good(arena.querySelector('.slots'), st.n); later(() => this.next(), 800); } } else bad(b); } },
+    { id:'parelles', cat:'Paraules', name:'Parelles ràpides', desc:'Uneix cada nom amb el seu color: toca el nom i després el color.', c:'#577590', time:0, lower:true, tag:'Cronòmetre · 6 parelles · error = +2 s', ico:2,
+      start() { st.pen = 0; st.done = 0; st.sel = null; $('slabel').textContent = 'segons'; const six = shuffle([...Array(N).keys()]).slice(0, 6);
+        arena.innerHTML = `<div class="pairs"><div class="col">${shuffle([...six]).map(v => `<button class="opt pw${wcls(W[v])}" type="button" data-v="${v}" data-k="w">${W[v]}</button>`).join('')}</div><div class="col">${shuffle([...six]).map(v => `<button class="opt pb" type="button" data-v="${v}" data-k="b" aria-label="Color">${blob(v)}</button>`).join('')}</div></div>`; },
+      tap(b) { if (b.classList.contains('done')) return;
+        if (!st.sel || st.sel.dataset.k === b.dataset.k) { if (st.sel) st.sel.classList.remove('sel'); st.sel = b; b.classList.add('sel'); tone([500], 'sine', .06, .06); return; }
+        const a = st.sel; st.sel = null; a.classList.remove('sel');
+        if (a.dataset.v === b.dataset.v) { [a, b].forEach(x => x.classList.add('done')); burst(b); sGood(); markOk(+b.dataset.v); say(W[+b.dataset.v]); st.done++; $('tbar').style.transform = `scaleX(${1 - st.done / 6})`; if (st.done === 6) setTimeout(finish, 400); }
+        else { [a, b].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); setTimeout(() => x.classList.remove('bad'), 400); }); sBad(); vib(80); st.pen += 2; flash('+2 s', '#ff5d5d'); markKo(+(a.dataset.k === 'b' ? a : b).dataset.v); } },
+      value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
+    { id:'falta', cat:'Memòria', name:'Què ha desaparegut?', desc:'Mira bé els 6 colors… quan se n’amagui un, digues quin falta!', c:'#6d597a', time:0, count:true, Q:5, T:10, tag:'5 rondes · 10 s per respondre', ico:11,
+      start() { st.q = 0; $('slabel').textContent = 'encerts'; this.round(); },
+      round() {
+        st.wait = true; st.lock = true; $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
+        const six = shuffle([...Array(N).keys()]).slice(0, 6); st.six = six; st.n = six[rnd(6)];
+        arena.innerHTML = `<div class="riddle"><small>Ronda ${st.q + 1} de ${this.Q}</small><p>Mira bé aquests colors!</p></div><div class="grid6">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts" id="fopts"></div>`;
+        setTimeout(() => { if (st.end) return;
+          const c = arena.querySelector(`.cell[data-v="${st.n}"]`); c.classList.add('gone'); c.innerHTML = '<b>?</b>'; arena.querySelector('.riddle p').textContent = 'Quin color ha desaparegut?';
+          const opts = shuffle([st.n, ...shuffle(six.filter(v => v !== st.n)).slice(0, 1), ...shuffle([...Array(N).keys()].filter(v => !six.includes(v))).slice(0, 2)]);
+          $('fopts').innerHTML = opts.map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('');
+          st.qleft = this.T; st.wait = false; st.lock = false; }, 3200);
+      },
+      reveal() { const ok = arena.querySelector(`.opt[data-v="${st.n}"]`); if (ok) ok.classList.add('good'); const c = arena.querySelector('.cell.gone'); if (c) { c.classList.remove('gone'); c.innerHTML = blob(st.n); } },
+      after(ms) { st.wait = true; st.lock = true; setTimeout(() => { if (st.end) return; st.q++; if (st.q >= this.Q) finish(); else this.round(); }, ms); },
+      frame(dt) {
+        if (st.wait) return;
+        const before = Math.ceil(st.qleft); st.qleft -= dt;
+        if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
+        $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 5);
+        if (st.qleft <= 0) { markKo(st.n); sBad(); flash('Temps!', '#ff5d5d'); this.reveal(); $('gh').classList.remove('low'); this.after(1600); }
+      },
+      tap(b) { if (st.wait) return; if (+b.dataset.v === st.n) { good(b, st.n); this.reveal(); this.after(1100); } else { bad(b); this.reveal(); this.after(1700); } },
+      value() { return st.score; } },
+    { id:'simon', cat:'Memòria', name:'Simon dels colors', desc:'Els colors s’encenen en ordre: repeteix la sèrie! Cada ronda, un color més.', c:'#118ab2', time:0, count:true, unit:'rondes', T:5, tag:'5 s per tocar · fins on arribaràs?', ico:15,
+      start() { $('slabel').textContent = 'rondes'; st.six = shuffle([...Array(N).keys()]).slice(0, 6); st.seq = [];
+        arena.innerHTML = `<p class="next" id="sm">Mira i escolta…</p><div class="grid6 simon">${st.six.map(v => `<button class="opt sbtn" type="button" data-v="${v}" aria-label="${W[v]}">${blob(v)}<small>${W[v]}</small></button>`).join('')}</div>`; this.more(); },
+      more() { st.seq.push(st.six[rnd(6)]); st.pos = 0; st.wait = true; st.lock = true; $('sm').textContent = 'Mira i escolta…'; $('tbar').style.transform = 'scaleX(1)';
+        st.seq.forEach((v, k) => setTimeout(() => { if (!st.end) this.light(v, true); }, 700 + k * 800));
+        setTimeout(() => { if (st.end) return; st.wait = false; st.lock = false; st.qleft = this.T; $('sm').textContent = 'Ara tu!'; }, 700 + st.seq.length * 800); },
+      light(v, speak) { const b = arena.querySelector(`.sbtn[data-v="${v}"]`); if (!b) return; b.classList.remove('lit'); void b.offsetWidth; b.classList.add('lit'); tone([300 + st.six.indexOf(v) * 90], 'triangle', .3, .15); if (speak) say(W[v]); setTimeout(() => b.classList.remove('lit'), 500); },
+      frame(dt) { if (st.wait) return; st.qleft -= dt; $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; if (st.qleft <= 0) { flash('Temps!', '#ff5d5d'); sBad(); st.wait = true; setTimeout(finish, 700); } },
+      tap(b) { if (st.wait) return; const v = +b.dataset.v; this.light(v);
+        if (v === st.seq[st.pos]) { st.pos++; st.qleft = this.T; markOk(v);
+          if (st.pos === st.seq.length) { st.score = st.seq.length; setScore(st.score); burst(b); sGood(); st.wait = true; $('sm').textContent = 'Molt bé!'; setTimeout(() => { if (!st.end) this.more(); }, 900); } }
+        else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = `Era el ${W[st.seq[st.pos]]}!`; setTimeout(() => this.light(st.seq[st.pos]), 300); setTimeout(finish, 1500); } },
+      value() { return st.score; } },
+    { id:'pluja', cat:'Arcade', name:'Pluja de colors', desc:'Arrossega la cistella i recull només el color que et demanen!', c:'#1d3557', time:45, tag:'45 s · 3 vides', ico:1,
+      start() { st.lives = 3; st.drops = []; st.spawn = 0; arena.className = 'arena bub'; arena.style.touchAction = 'none'; st.bx = arena.clientWidth / 2;
+        arena.innerHTML = `<div class="target">Recull el <b id="tg"></b><span class="lives" id="lv"></span></div><div class="basket" id="basket" aria-hidden="true"></div>`;
+        const mv = e => { const r = arena.getBoundingClientRect(); st.bx = Math.max(50, Math.min(r.width - 50, e.clientX - r.left)); };
+        arena.onpointerdown = mv; arena.onpointermove = mv;
+        this.newTarget(); this.lives(); },
+      newTarget() { st.n = nextN(); $('tg').textContent = W[st.n]; },
+      lives() { $('lv').textContent = '♥'.repeat(st.lives) + '♡'.repeat(3 - st.lives); },
+      frame(dt) {
+        const H = arena.clientHeight, Wd = arena.clientWidth, size = Math.min(72, Wd / 5.5), by = H - 80, bk = $('basket');
+        bk.style.transform = `translate(${st.bx - 55}px,${by}px)`;
+        st.spawn -= dt;
+        if (st.spawn <= 0) { st.spawn = Math.max(.45, 1 - st.score * .03); let n = st.n; if (Math.random() >= .4) { do n = rnd(N); while (n === st.n); }
+          const el = document.createElement('span'); el.className = 'drop'; el.style.setProperty('--s', size + 'px'); el.innerHTML = blob(n); arena.appendChild(el);
+          st.drops.push({el, n, x: rnd(Math.max(1, Wd - size)), y: -size, v: 110 + st.score * 8 + rnd(60)}); }
+        for (const d of st.drops) {
+          if (d.gone) continue; d.y += d.v * dt; d.el.style.transform = `translate(${d.x}px,${d.y}px)`;
+          if (d.y + size > by + 8 && d.y < by + 40 && Math.abs(d.x + size / 2 - st.bx) < 58) { d.gone = true; d.el.remove();
+            if (d.n === st.n) { good(bk, d.n); this.newTarget(); }
+            else { flash('Ai!', '#ff5d5d'); markKo(st.n); st.lives--; this.lives(); sBad(); vib(120); if (st.lives <= 0) return finish(); } }
+          else if (d.y > H) { d.gone = true; d.el.remove(); }
+        }
+        st.drops = st.drops.filter(d => !d.gone);
+      } },
+    { id:'barreja', cat:'Ciència dels colors', name:'Barreja de colors', desc:'Com a la paleta d’un pintor: quin color surt si barreges aquests dos?', c:'#9b5de5', time:45, bonus:3, penalty:3, tag:'45 s · +3 s cada 5 encerts', ico:9,
+      // [colour A, colour B, result, colours too close to the result to offer]
+      MIX: [[0, 3, 6, [3]], [3, 1, 4, [5, 15]], [3, 2, 5, [4, 15]], [0, 2, 9, [8, 19, 11]], [0, 13, 7, [19, 8]], [12, 13, 14, [17]], [2, 13, 1, [15]], [0, 12, 11, [10, 9]], [0, 5, 10, [11, 14, 12]], [9, 13, 8, [7, 19]], [1, 4, 15, [5]]],
+      next() { let k; do k = rnd(this.MIX.length); while (k === st.pk); st.pk = k; const [a, b, r, ex] = this.MIX[k]; st.n = r;
+        const pool = shuffle([...Array(N).keys()].filter(v => v !== r && v !== a && v !== b && !ex.includes(v)));
+        arena.innerHTML = `<div class="mix"><span class="m">${blob(a)}<small>${W[a]}</small></span><b>+</b><span class="m">${blob(b)}<small>${W[b]}</small></span><b>=</b><span class="m r" id="mixr"><i>?</i></span></div><div class="opts">${shuffle([r, ...pool.slice(0, 3)]).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="Color">${blob(v)}</button>`).join('')}</div>`; },
+      tap(b) { if (+b.dataset.v === st.n) { $('mixr').innerHTML = blob(st.n) + `<small>${W[st.n]}</small>`; $('mixr').classList.add('done'); good(b, st.n); later(() => this.next(), 1000); } else bad(b); } },
+    { id:'classifica', cat:'Ciència dels colors', name:'Càlids o freds?', desc:'Els càlids recorden el foc i el sol; els freds, l’aigua i el gel. Classifica’ls!', c:'#e9c46a', t:'#2a1a0e', time:30, bonus:3, penalty:3, tag:'30 s · +3 s cada 5 encerts', ico:6,
+      WARM: [0, 3, 6, 7, 10, 11, 16], COLD: [1, 2, 5, 8, 9, 15, 17],
+      next() { const pool = [...this.WARM, ...this.COLD]; let n; do n = pool[rnd(pool.length)]; while (n === st.prev); st.prev = st.n = n; st.warm = this.WARM.includes(n);
+        arena.innerHTML = `<div class="q">${blob(n)}</div><p class="next"><b style="color:var(--ink);font-size:30px">${W[n]}</b></p><div class="tf"><button class="opt warm" type="button" data-v="1">🔥<small>Càlid</small></button><button class="opt cold" type="button" data-v="0">❄️<small>Fred</small></button></div>`; },
+      tap(b) { if ((b.dataset.v === '1') === st.warm) { good(b, st.n); later(() => this.next(), 350); } else { bad(b); flash(st.warm ? 'És càlid!' : 'És fred!', '#ff5d5d'); later(() => this.next(), 900); } } },
+    { id:'trampa', cat:'Ciència dels colors', name:'Paraula trampa', desc:'Toca el color de la TINTA, no el que diu la paraula. El cervell et vol enganyar!', c:'#264653', time:30, penalty:3, combo:true, tag:'30 s · ratxa de 5 = punts dobles', ico:12,
+      INK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 19],
+      next() { const ink = st.n = this.INK[rnd(this.INK.length)]; let w; do w = rnd(N); while (w === ink); st.word = w;
+        const others = shuffle([...Array(N).keys()].filter(v => v !== ink && v !== w)).slice(0, 2);
+        arena.innerHTML = `<p class="next">De quin color és la <b>tinta</b>?</p><div class="ink" style="color:${COLORS[ink].c}">${W[w]}</div><div class="opts">${shuffle([ink, w, ...others]).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="Color">${blob(v)}</button>`).join('')}</div>`; },
+      tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); if (st.streak === 5) flash('×2', '#264653'); later(() => this.next(), 250); } else { bad(b); later(() => this.next(), 600); } } },
+    { id:'duel', cat:'Per a dos', duel:true, name:'Duel', desc:'Dos jugadors, un mòbil. Qui toca primer el color bo guanya el punt. El primer a 5 guanya!', c:'#ef476f', time:0, count:true, tag:'2 jugadors · el primer a 5', ico:19,
+      start() { st.pts = [0, 0]; arena.className = 'arena duel'; $('slabel').textContent = 'dalt – baix'; $('tbar').style.transform = 'scaleX(0)'; this.round(); },
+      round() { st.wait = false; const n = st.n = nextN(), set = near(n, 4);
+        const half = p => `<div class="half${p ? '' : ' top'}"><p class="dtarget">Toca el <b>${W[n]}</b></p><div class="opts four">${shuffle([...set]).map(v => `<button class="opt picopt" type="button" data-v="${v}" data-p="${p}" aria-label="Color">${blob(v)}</button>`).join('')}</div><b class="dpts">${st.pts[p]}</b></div>`;
+        arena.innerHTML = half(0) + half(1); setScore(`${st.pts[0]}–${st.pts[1]}`); },
+      tap(b) { if (st.wait) return; const p = +b.dataset.p, h = b.closest('.half'); if (h.classList.contains('locked')) return;
+        if (+b.dataset.v === st.n) { st.wait = true; st.pts[p]++; b.classList.add('good'); burst(b); sGood(); say(W[st.n]); setScore(`${st.pts[0]}–${st.pts[1]}`); flash(p ? 'Punt per a baix!' : 'Punt per a dalt!', '#2fbf71');
+          if (st.pts[p] >= 5) { st.winner = p; setTimeout(finish, 800); } else setTimeout(() => { if (!st.end) this.round(); }, 900); }
+        else { b.classList.add('bad'); sBad(); vib(80); h.classList.add('locked'); setTimeout(() => { h.classList.remove('locked'); b.classList.remove('bad'); }, 1200); } },
+      value() { return 0; } }
   ];
 
   // ---------- stars, stickers, daily challenge, streak ----------
-  const STARS = {endevinalles:[3, 4, 5], quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
-  const starsFor = (g, v) => { const t = STARS[g.id]; return g.lower ? t.filter(x => v <= x).length : t.filter(x => v >= x).length; };
+  const STARS = {lletres:[3, 6, 9], completa:[4, 8, 12], parelles:[40, 28, 20], falta:[3, 4, 5], simon:[4, 6, 8], pluja:[5, 10, 15], barreja:[5, 9, 13], classifica:[8, 13, 18], trampa:[6, 12, 18], endevinalles:[3, 4, 5], quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
+  const starsFor = (g, v) => { const t = STARS[g.id] || []; return g.lower ? t.filter(x => v <= x).length : t.filter(x => v >= x).length; };
   const STICKERS = [['🐦', 'El pit-roig'], ['🦎', 'El tritó del Montseny'], ['🐿️', 'L\u2019esquirol'], ['🦉', 'El mussol'], ['🦊', 'La guineu'], ['🦔', 'L\u2019eriçó'],
                     ['🦋', 'La papallona'], ['🐞', 'La marieta'], ['🐌', 'El cargol'], ['🍄', 'El bolet'], ['🌳', 'El faig'], ['🏡', 'La cabana']];
   const PER = 5;   // stars for each sticker
   const owned = () => Math.min(STICKERS.length, Math.floor(ls.get('stars', 0) / PER));
   const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
   const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
-  const dailyGame = () => { let h = 0; for (const ch of dayKey()) h = (h * 31 + ch.charCodeAt(0)) % 9973; return h % GAMES.length; };
+  const dailyGame = () => { let h = 0; for (const ch of dayKey()) h = (h * 31 + ch.charCodeAt(0)) % 9973; const solo = GAMES.map((g, i) => i).filter(i => !GAMES[i].duel); return solo[h % solo.length]; };
   const streakNow = () => { const s = ls.get('streak', {n: 0, last: ''}); return s.last === dayKey() || s.last === yesterday() ? s.n : 0; };
   const squirrel = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 86C6 82 4 52 18 38c10-10 26-6 26 8 0 8-8 10-12 6" fill="#c8642a"/><path d="M30 86C10 80 10 56 20 46" fill="none" stroke="#e8935a" stroke-width="4" stroke-linecap="round"/><ellipse cx="58" cy="70" rx="20" ry="22" fill="#d9773a"/><ellipse cx="64" cy="73" rx="10" ry="15" fill="#f6e2c0"/><circle cx="64" cy="40" r="17" fill="#d9773a"/><path d="M52 28l2-14 8 12zM68 26l6-13 4 14z" fill="#b85a24"/><circle cx="70" cy="38" r="3.4" fill="#1a0e06"/><circle cx="71" cy="37" r="1.1" fill="#fff"/><circle cx="80" cy="44" r="2.4" fill="#3a1a08"/><ellipse cx="73" cy="64" rx="6" ry="7" fill="#8a5a2a"/><ellipse cx="73" cy="58" rx="7" ry="3" fill="#5a3416"/></svg>`;
   $('guide1').innerHTML = squirrel(); $('guide2').innerHTML = squirrel();
@@ -202,8 +321,11 @@
     d.innerHTML = `<span class="ic">${done ? '✓' : '🎯'}</span><span><strong>Repte del dia</strong><span>${dg.name}${done ? ' · fet!' : ' · +2 ★ extra'}</span></span><em>${streak} 🔥</em>`;
     const msgs = streak > 1 ? [`Portes ${streak} dies seguits! No perdis la ratxa!`] : done ? ['Repte fet! Vols aconseguir més estrelles?'] : m === N ? ['Ja domines tots els colors! Ets un crac!'] : ['Hola! Juguem amb els colors?', 'Cada 5 estrelles, un cromo nou!', 'Fes el repte del dia i comença una ratxa!'];
     $('gtxt').textContent = msgs[Math.floor(Math.random() * msgs.length)];
-    $('cards').innerHTML = GAMES.map((g, i) => { const b = store.get(g.id), s = b === null ? 0 : starsFor(g, b);
-      return `<button class="card" type="button" data-i="${i}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${i * .06}s">${blob(g.ico)}<span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em><i class="best">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</i></span></button>`; }).join('');
+    const CATS = ['Contrarellotge', 'Paraules', 'Memòria', 'Arcade', 'Ciència dels colors', 'Per a dos'];
+    const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
+    let d0 = 0;
+    $('cards').innerHTML = CATS.map(c => `<h3 class="cat">${c}</h3>` + GAMES.map((g, i) => [g, i]).filter(([g]) => catOf(g) === c).map(([g, i]) => { const b = store.get(g.id), s = b === null ? 0 : starsFor(g, b);
+      return `<button class="card" type="button" data-i="${i}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s">${blob(g.ico)}<span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em>${g.duel ? '' : `<i class="best">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</i>`}</span></button>`; }).join('')).join('');
   }
   function album() {
     const have = owned(), stars = ls.get('stars', 0);
@@ -221,7 +343,7 @@
     $('menu').hidden = true; $('game').hidden = false; $('res').hidden = true;
     $('gname').textContent = G.name; $('slabel').textContent = 'punts'; setScore(0);
     $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
-    arena.className = 'arena'; arena.innerHTML = '';
+    arena.className = 'arena'; arena.innerHTML = ''; arena.style.touchAction = ''; arena.onpointerdown = arena.onpointermove = null;
     st = {score: 0, streak: 0, lock: true, end: false, daily};
     tone([1], 'sine', .01, .001);           // unlock audio on the tap
     let k = 3; const cn = $('countn'); $('count').hidden = false;
@@ -253,13 +375,20 @@
   }
   function finish() {
     if (st.end) return; st.end = true; cancelAnimationFrame(raf); $('gh').classList.remove('low');
+    if (G.duel) {
+      sEnd(); vib([60, 40, 60]);
+      $('rt').textContent = st.winner ? 'Guanya el jugador de baix!' : 'Guanya el jugador de dalt!'; $('rs').textContent = `${st.pts[0]} – ${st.pts[1]}`; $('ru').textContent = 'dalt – baix'; $('rb').textContent = '';
+      $('rstars').hidden = true; $('rearn').textContent = 'Torna-hi per fer la revenja!'; $('rsticker').hidden = true; $('rgtxt').textContent = 'Quin duel més emocionant!';
+      setTimeout(confetti, 500); setTimeout(() => { $('res').hidden = false; }, 350); return;
+    }
+    $('rstars').hidden = false;
     const v = G.lower ? G.value() : st.score, best = store.get(G.id);
     const rec = best === null ? v > 0 || G.lower : (G.lower ? v < best : v > best);
     if (rec) store.set(G.id, v);
     sEnd(); vib([60, 40, 60]);
     $('rt').textContent = rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Sense vides!' : G.lower ? 'Ho has aconseguit!' : 'Temps!';
     $('rs').textContent = G.lower ? v.toFixed(1) : v;
-    $('ru').textContent = G.lower ? 'segons' : G.Q ? `encerts de ${G.Q}` : v === 1 ? 'punt' : 'punts';
+    $('ru').textContent = G.lower ? 'segons' : G.Q ? `encerts de ${G.Q}` : G.unit ? (v === 1 ? 'ronda' : G.unit) : v === 1 ? 'punt' : 'punts';
     $('rb').textContent = best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? best.toFixed(1) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? best.toFixed(1) + ' s' : best}`;
     // stars, daily challenge and stickers
     const s = starsFor(G, v); let earned = s;
