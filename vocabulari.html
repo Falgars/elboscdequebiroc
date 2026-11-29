@@ -42,6 +42,8 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .folders.sub{margin:16px 0 26px}
 .folder b{font-size:24px}
 .words.nums button{font-size:22px}
+.words.anim button i{width:46px;height:46px;background:none;border-radius:0}
+.words.anim button i svg{width:100%;height:100%}
 .words.cols button i{width:36px;height:36px;border:2px solid rgba(0,0,0,.15);border-radius:50%}
 .words.nums button i{width:44px;height:44px;font-size:22px;border-radius:12px}
 [hidden]{display:none!important}
@@ -65,11 +67,16 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
       <a class="folder" href="colors-apren.html" style="--fc:#3e9b57;--ft:#2b7a42"><b>▶</b><span><strong>Aprèn</strong></span></a>
       <a class="folder" href="colors-joc.html" style="--fc:#ff8a2b;--ft:#d9680f"><b>★</b><span><strong>Jocs</strong></span></a>
     </div>
+    <div class="folders sub" id="granjafolders" hidden>
+      <a class="folder" href="granja-apren.html" style="--fc:#3e9b57;--ft:#2b7a42"><b>▶</b><span><strong>Aprèn</strong></span></a>
+      <a class="folder" href="granja-joc.html" style="--fc:#ff8a2b;--ft:#d9680f"><b>★</b><span><strong>Jocs</strong></span></a>
+    </div>
     <p class="hint" id="hint">Toca una paraula per sentir-la.</p>
     <ul class="words" id="words"></ul>
   </section>
 </main>
 <script src="colors-data.js"></script>
+<script src="granja-data.js"></script>
 <script>
 {
   const topics = [
@@ -126,6 +133,17 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
       $('words').innerHTML = NUMS.map((w, k) => `<li><button type="button"><i>${k + 1}</i>${w}</button></li>`).join('');
       scrollTo(0, 0); return;
     }
+    $('granjafolders').hidden = true;
+    if (location.hash === '#granja') {
+      $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
+      $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
+      $('sub').hidden = true; $('title').textContent = 'Animals de la granja';
+      $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#1d8f8a');
+      $('numfolders').hidden = true; $('colfolders').hidden = true; $('granjafolders').hidden = false;
+      $('words').className = 'words anim';
+      $('words').innerHTML = GRANJA.map((k, j) => `<li><button type="button"><i>${animal(j, 'mini')}</i>${k.w}</button></li>`).join('');
+      scrollTo(0, 0); return;
+    }
     if (location.hash === '#colors') {
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
       $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
@@ -149,7 +167,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
     $('words').innerHTML = t[1].split(', ').map((w, k) => `<li><button type="button"><i>${k + 1}</i>${esc(w)}</button></li>`).join('');
     scrollTo(0, 0);
   }
-  $('topics').addEventListener('click', e => { const b = e.target.closest('.topic'); if (!b) return; location.hash = topics[+b.dataset.i][0] === 'Colors' ? 'colors' : 'tema-' + (Number(b.dataset.i) + 1); });
+  $('topics').addEventListener('click', e => { const b = e.target.closest('.topic'); if (!b) return; const nm = topics[+b.dataset.i][0]; location.hash = nm === 'Colors' ? 'colors' : nm === 'Animals de la granja' ? 'granja' : 'tema-' + (Number(b.dataset.i) + 1); });
   $('words').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; say(b.lastChild.textContent.replace(' / ', ', ')); b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); });
   addEventListener('hashchange', render);
   render();
