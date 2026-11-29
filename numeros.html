@@ -76,6 +76,12 @@ body.auto .speedbtn{display:block}
 .sound-hint{position:fixed;z-index:13;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 50px));transform:translateX(-50%);background:rgba(255,255,255,.95);color:#222;font:700 16px Quicksand,sans-serif;border-radius:999px;padding:8px 16px;white-space:nowrap;display:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .sound-hint.on{display:block}
 body.auto .paused-tag{top:auto;bottom:max(40px,env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}
+.cd{position:fixed;inset:0;z-index:14;display:none;place-items:center;background:#ff7a45}
+.cd.show{display:grid}
+.cd b{font:700 clamp(120px,40vw,200px)/1 Quicksand,sans-serif;color:#fff;text-shadow:0 10px 0 rgba(0,0,0,.25);animation:cdpop .5s}
+.cd b.go{font-size:clamp(60px,18vw,96px)}
+@keyframes cdpop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.cd b{animation:none}}
 </style>
 </head>
 <body>
@@ -84,6 +90,7 @@ body.auto .paused-tag{top:auto;bottom:max(40px,env(safe-area-inset-bottom));righ
 <button type="button" class="speedbtn" id="speedbtn" aria-label="Velocitat: ràpid. Toca per anar lent">Ràpid</button>
 <span class="sound-hint" id="sound-hint">Toca la pantalla per sentir la veu</span>
 
+<div class="cd" id="cd" aria-live="assertive"><b id="cdn">3</b></div>
 <main class="deck" id="deck" aria-label="Números de l'1 al 10"></main>
 
 <nav class="bar">
@@ -279,6 +286,19 @@ body.auto .paused-tag{top:auto;bottom:max(40px,env(safe-area-inset-bottom));righ
     setTimeout(() => { phase.classList.remove('show'); then(); }, 1800);
   };
   phase.addEventListener('click', () => { if (!unlocked) { unlocked = true; hint.classList.remove('on'); } });
+  function countdown(then) {
+    const box = document.getElementById('cd'), num = document.getElementById('cdn');
+    const beep = (fs, len) => { try { const a = new (window.AudioContext || window.webkitAudioContext)();
+      fs.forEach((f, k) => { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + k * .08; o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.15, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(a.destination); o.start(t); o.stop(t + len + .05); }); } catch {} };
+    box.classList.add('show'); let k = 3;
+    const step = () => {
+      num.className = ''; void num.offsetWidth;
+      if (k > 0) { num.textContent = k; beep([784], .1); k--; setTimeout(step, 650); }
+      else { num.textContent = 'Som-hi!'; num.className = 'go'; beep([523, 659, 784, 1047], .25); setTimeout(() => { box.classList.remove('show'); then(); }, 550); }
+    };
+    step();
+  }
   const toFirst = () => { deck.children[0].scrollIntoView({inline: 'start'}); cur = 0; mark(); };
   const startWatch = () => {
     talk = false; auto = true; started = true; document.body.classList.add('auto');
@@ -287,19 +307,19 @@ body.auto .paused-tag{top:auto;bottom:max(40px,env(safe-area-inset-bottom));righ
   };
   function startRepeat() {
     auto = false; clearTimeout(autoT); document.body.classList.remove('auto', 'paused');
-    showPhase('2', 'Repeteix', () => {
+    showPhase('2', 'Repeteix', () => countdown(() => {
       talk = !!SR; started = true;
       toFirst();
       if (!SR) show('Toca ▶ per passar', 'ko');
       say(0, talk ? listen : null);
-    });
+    }));
   }
   function finishWatch() {
     auto = false; clearTimeout(autoT); document.body.classList.remove('auto', 'paused');
     show('Molt bé! Has vist tots els números', 'ok'); setTimeout(hide, 3000);
   }
   if (mode === 'repeteix') startRepeat();
-  else showPhase('1', 'Mira i escolta', startWatch);
+  else showPhase('1', 'Mira i escolta', () => countdown(startWatch));
   addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') go(cur + 1);
     else if (e.key === 'ArrowLeft') go(cur - 1);
