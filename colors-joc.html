@@ -206,9 +206,10 @@ h3.cat::after{content:"";flex:1;height:2px;background:#ead9c4;border-radius:2px}
 .cell{aspect-ratio:1;border-radius:18px;background:#fff;display:grid;place-items:center;padding:6px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .cell .blob{width:100%;height:100%}
 .cell.gone{background:#f1e6da;font:700 48px Quicksand,sans-serif;color:#b8a48c;animation:pop .4s}
-.simon .sbtn{min-height:0;aspect-ratio:1;padding:6px;display:grid;place-items:center;font-size:14px;gap:2px;transition:transform .15s}
-.simon .sbtn .blob{width:78%;height:auto;aspect-ratio:1}
-.simon .sbtn small{font-size:13px;line-height:1.1}
+.grid6.simon{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:min(440px,52vh)}
+.simon .sbtn{min-height:0;aspect-ratio:1;padding:6px;display:grid;place-items:center;align-content:center;font-size:16px;gap:2px;transition:transform .15s}
+.simon .sbtn .blob{width:86%;height:auto;aspect-ratio:1}
+.simon .sbtn small{font-size:16px;line-height:1.1}
 .simon .sbtn.lit{transform:scale(1.12);box-shadow:0 0 0 5px #fff,0 0 28px 10px rgba(255,230,120,.9)}
 .basket{position:absolute;left:0;top:0;width:110px;height:56px;z-index:2;border-radius:6px 6px 40px 40px;background:repeating-linear-gradient(90deg,#c88a4a 0 10px,#a96c32 10px 20px);box-shadow:inset 0 6px 0 #e0a868,0 6px 0 rgba(0,0,0,.15)}
 .basket::before{content:"";position:absolute;left:10px;right:10px;top:-30px;height:40px;border:5px solid #a96c32;border-bottom:0;border-radius:40px 40px 0 0}
