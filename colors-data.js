@@ -4,7 +4,7 @@ const COLORS = [
   {w:'verd clar', c:'#8fdc6a'}, {w:'verd fosc', c:'#1e6b3a'}, {w:'taronja', c:'#ff8c1a'}, {w:'rosa', c:'#ff7eb6'},
   {w:'lila', c:'#c39bea'}, {w:'morat', c:'#6a2c91'}, {w:'marró', c:'#8b5a2b'}, {w:'granat', c:'#a5172f'},
   {w:'negre', c:'#1b1b1b'}, {w:'blanc', c:'#ffffff'}, {w:'gris', c:'#8d99ae'}, {w:'turquesa', c:'#2ed3c6'},
-  {w:'daurat', c:'#d4a017', g:['#fff1a8', '#d4a017', '#9a6b00']}, {w:'platejat', c:'#c0c4cc', g:['#ffffff', '#c0c4cc', '#7d8590']}, {w:'beix', c:'#e9d8b6'}, {w:'fúcsia', c:'#e0218a'}
+  {w:'daurat', c:'#e8b41e', g:['#fffbe2', '#ffe27a', '#f2bb1c', '#c2860a', '#7a4a02', '#b9800e']}, {w:'platejat', c:'#c0c4cc', g:['#ffffff', '#c0c4cc', '#7d8590']}, {w:'beix', c:'#e9d8b6'}, {w:'fúcsia', c:'#e0218a'}
 ];
 // Words that identify each colour when it is said aloud (without accents); two-word colours go by their second word
 const COLOR_SAY = [
@@ -14,7 +14,7 @@ const COLOR_SAY = [
   ['negre', 'negra', 'negro'], ['blanc', 'blanca', 'blan', 'blank', 'blanco'], ['gris', 'griz', 'grisa'], ['turquesa', 'turquessa', 'turkesa'],
   ['daurat', 'dorat', 'daurada', 'dourat'], ['platejat', 'platejada', 'plateat', 'platejad'], ['beix', 'beig', 'beige', 'beish', 'bech'], ['fucsia', 'fuksia', 'fuxia', 'fusia', 'fucsi']
 ];
-const colorCss = i => { const k = COLORS[i]; return k.g ? `linear-gradient(135deg,${k.g[0]},${k.g[1]} 50%,${k.g[2]})` : k.c; };
+const colorCss = i => { const k = COLORS[i]; return k.g ? `linear-gradient(135deg,${k.g.map((c, j) => `${c} ${Math.round(j / (k.g.length - 1) * 100)}%`).join(',')})` : k.c; };
 let blobId = 0;
 // mix a hex colour towards white (t > 0) or black (t < 0)
 const shade = (hex, t) => {
@@ -26,7 +26,7 @@ const shade = (hex, t) => {
 const blob = (i, cls = 'blob') => {
   const k = COLORS[i], id = 'cg' + (++blobId);
   const light = k.g ? k.g[0] : shade(k.c, k.c === '#ffffff' ? 0 : .45), mid = k.g ? k.g[1] : k.c, dark = k.g ? k.g[2] : shade(k.c, k.c === '#ffffff' ? -.22 : -.45);
-  return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="Color"><defs><radialGradient id="${id}" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="${light}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></radialGradient></defs>`
+  return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="Color"><defs><radialGradient id="${id}" cx=".36" cy=".32" r=".75">${k.g && k.g.length > 3 ? [0, .14, .4, .72, .92, 1].map((o, j) => `<stop offset="${o}" stop-color="${k.g[j]}"/>`).join('') : `<stop offset="0" stop-color="${light}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/>`}</radialGradient></defs>`
     + `<ellipse cx="50" cy="93" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><circle cx="50" cy="48" r="42" fill="url(#${id})" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>`
     + `<ellipse cx="35" cy="30" rx="13" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 35 30)"/><circle cx="52" cy="22" r="3" fill="#fff" opacity=".7"/></svg>`;
 };
