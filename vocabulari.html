@@ -120,7 +120,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
     if (location.hash === '#numeros') {
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
       $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
-      $('sub').hidden = false; $('title').textContent = 'Números'; $('sub').textContent = 'De l\'1 al 10';
+      $('sub').hidden = true; $('title').textContent = 'Números'; $('sub').textContent = 'De l\'1 al 10';
       $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#ff9f1c');
       $('words').className = 'words nums'; $('numfolders').hidden = false; $('colfolders').hidden = true;
       $('words').innerHTML = NUMS.map((w, k) => `<li><button type="button"><i>${k + 1}</i>${w}</button></li>`).join('');
@@ -129,7 +129,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
     if (location.hash === '#colors') {
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
       $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
-      $('sub').hidden = false; $('title').textContent = 'Colors'; $('sub').textContent = COLORS.length + ' colors';
+      $('sub').hidden = true; $('title').textContent = 'Colors'; $('sub').textContent = COLORS.length + ' colors';
       $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#d65cd6');
       $('numfolders').hidden = true; $('colfolders').hidden = false;
       $('words').className = 'words cols';
@@ -143,7 +143,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
     $('back').href = t ? '#' : './';
     $('back').setAttribute('aria-label', t ? 'Torna als temes' : 'Torna a Quebiroc');
     if (!t) { $('title').textContent = 'Vocabulari'; $('sub').textContent = ''; $('sub').hidden = true; return; }
-    $('sub').hidden = false; $('title').textContent = t[0]; $('sub').textContent = `Tema ${i + 1} de 30 · 20 paraules`;
+    $('sub').hidden = true; $('title').textContent = t[0]; $('sub').textContent = `Tema ${i + 1} de 30 · 20 paraules`;
     $('hint').hidden = !voice;
     $('detail').style.setProperty('--t', cols[i % cols.length]);
     $('words').innerHTML = t[1].split(', ').map((w, k) => `<li><button type="button"><i>${k + 1}</i>${esc(w)}</button></li>`).join('');
