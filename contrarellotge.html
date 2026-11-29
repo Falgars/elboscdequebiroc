@@ -309,11 +309,13 @@ button{font:inherit;color:inherit;cursor:pointer}
     $('rb').textContent = best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? best.toFixed(1) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? best.toFixed(1) + ' s' : best}`;
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
-  const toMenu = () => { if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; };
+  const direct = GAMES.findIndex(g => '#' + g.id === location.hash);
+  const toMenu = () => { if (direct >= 0) { if (st) st.end = true; cancelAnimationFrame(raf); location.href = 'jocs.html'; return; } if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; };
   arena.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
   $('again').addEventListener('click', () => start(GAMES.indexOf(G)));
   $('tomenu').addEventListener('click', toMenu);
   $('quit').addEventListener('click', toMenu);
+  if (direct >= 0) { $('menu').hidden = true; $('tomenu').textContent = 'Torna als jocs'; start(direct); }
   addEventListener('visibilitychange', () => { if (document.hidden && st && !st.end && G) toMenu(); });
 }
 </script>

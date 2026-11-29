@@ -16,12 +16,12 @@ header{background:var(--c);color:#fff;padding:max(14px,env(safe-area-inset-top))
 .back:focus-visible{outline:3px solid #fff;outline-offset:2px}
 h1{margin:0;font:700 clamp(32px,8vw,44px)/1.1 Quicksand,sans-serif}
 header p{grid-column:2;margin:0;opacity:.95}
-main{padding:28px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+main{display:grid;gap:14px;padding:28px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
 .joc{display:flex;gap:16px;align-items:center;padding:18px;border-radius:20px;background:#7c5cff;color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.15);transition:transform .15s}
 .joc:hover{transform:translateY(-2px)}
 .joc:active{transform:translateY(2px)}
 .joc:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.joc b{flex:none;width:72px;height:72px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font:700 30px Quicksand,sans-serif}
+.joc b{flex:none;width:72px;height:72px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font:700 26px Quicksand,sans-serif;white-space:nowrap}
 .joc span{display:grid;gap:2px}
 .joc strong{font:700 22px Quicksand,sans-serif}
 </style>
@@ -32,8 +32,12 @@ main{padding:28px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
   <h1>Jocs</h1>
   <p>Per aprendre jugant.</p>
 </header>
-<main>
-  <a class="joc" href="contrarellotge.html" style="background:#ff5d5d;margin-bottom:14px"><b>⏱</b><span><strong>Contrarellotge</strong>5 jocs dels números per córrer contra el temps.</span></a>
+<main class="list">
+  <a class="joc" href="contrarellotge.html#compta" style="background:#ff7a45"><b>3</b><span><strong>Compta ràpid</strong>Compta el dibuix i toca la paraula.</span></a>
+  <a class="joc" href="contrarellotge.html#busca" style="background:#2fbf71"><b>abc</b><span><strong>Busca el dibuix</strong>Llegeix la paraula i troba el dibuix.</span></a>
+  <a class="joc" href="contrarellotge.html#ordena" style="background:#1fa9d6"><b style="font-size:19px">1→10</b><span><strong>De l’1 al 10</strong>Toca les fitxes en ordre, contra el rellotge.</span></a>
+  <a class="joc" href="contrarellotge.html#cert" style="background:#8a63ff"><b>✓✗</b><span><strong>Cert o fals</strong>El dibuix i la paraula diuen el mateix?</span></a>
+  <a class="joc" href="contrarellotge.html#bombolles" style="background:#f4b400;color:#2a1a0e"><b style="font-size:34px">◎</b><span><strong>Caça bombolles</strong>Rebenta les bombolles abans que s’escapin.</span></a>
   <a class="joc" href="memory.html"><b>?</b><span><strong>Memory</strong>Troba les parelles: número i paraula.</span></a>
 </main>
 <script src="tabbar.js"></script>
