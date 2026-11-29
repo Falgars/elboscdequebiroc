@@ -28,6 +28,29 @@
     prevN = n; return n;
   };
   const wcls = w => w.length > 7 ? ' long' : '';
+  // one short riddle per colour (same order as COLORS)
+  const RIDDLES = [
+    'Soc el color de les maduixes i dels tomàquets madurs. Al semàfor, vol dir «atura\u2019t».',
+    'Soc el color del cel en un dia clar i assolellat.',
+    'Soc un blau molt fosc, com el mar profund i els vestits de mariner.',
+    'Soc el color del sol, dels plàtans i de les llimones.',
+    'Soc el color de les fulles tendres de la primavera i de la gespa nova.',
+    'Soc el color de les agulles dels pins i dels avets, tot l\u2019any.',
+    'Em dic igual que una fruita rodona i sucosa que es menja a l\u2019hivern.',
+    'Soc el color dels flamencs i de molts xiclets.',
+    'Soc el color de les flors de lavanda, suau i delicat.',
+    'Soc el color de les albergínies i del raïm negre.',
+    'Soc el color de la xocolata i dels troncs dels arbres.',
+    'Soc un vermell fosc, com el vi negre. El meu nom ve de la magrana.',
+    'Soc el color de la nit sense lluna i del carbó.',
+    'Soc el color de la neu, de la llet i dels núvols de bon temps.',
+    'Soc el color dels elefants, dels ratolins i dels núvols de tempesta.',
+    'Soc entre el blau i el verd, com l\u2019aigua clara de les cales de Menorca.',
+    'Brillo com les medalles dels campions i els tresors dels pirates.',
+    'Brillo com la lluna, les culleres i la medalla del segon lloc.',
+    'Soc el color de la sorra de la platja i del cafè amb llet.',
+    'Soc un rosa molt viu i intens, com la flor que porta el meu nom.'
+  ];
   // ---------- sound & voice ----------
   let ac = null;
   const tone = (fs, type = 'triangle', len = .25, vol = .18, gap = .09) => { try {
@@ -119,6 +142,27 @@
         if (b.gone || st.end) return; b.gone = true; b.el.classList.add('pop'); setTimeout(() => b.el.remove(), 260);
         if (b.n === st.n) { good(null, b.n); this.newTarget(); } else { flash('Ai!', '#ff5d5d'); this.hurt(); }
       } },
+    { id:'endevinalles', name:'Endevinalles', desc:'Llegeix l\u2019endevinalla i toca el color. 15 segons cada una!', c:'#2a9d8f', time:0, count:true, tag:'5 endevinalles · 15 s cada una', ico:15, Q:5, T:15,
+      start() { st.q = 0; st.order = shuffle([...Array(N).keys()]).slice(0, this.Q); $('slabel').textContent = 'encerts'; this.ask(); },
+      ask() {
+        const n = st.n = st.order[st.q]; st.qleft = this.T; st.wait = false; st.lock = false; $('gh').classList.remove('low');
+        arena.innerHTML = `<div class="riddle"><small>Endevinalla ${st.q + 1} de ${this.Q}</small><p>${RIDDLES[n]}</p></div><div class="opts six">${near(n, 6).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="${W[v]}">${blob(v)}</button>`).join('')}</div>`;
+      },
+      reveal() { const ok = arena.querySelector(`.opt[data-v="${st.n}"]`); if (ok) ok.classList.add('good'); },
+      after(ms) { st.wait = true; st.lock = true; setTimeout(() => { if (st.end) return; st.q++; if (st.q >= this.Q) finish(); else this.ask(); }, ms); },
+      frame(dt) {
+        if (st.wait) return;
+        const before = Math.ceil(st.qleft); st.qleft -= dt;
+        if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
+        $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 5);
+        if (st.qleft <= 0) { markKo(st.n); sBad(); flash('Temps!', '#ff5d5d'); this.reveal(); $('gh').classList.remove('low'); this.after(1500); }
+      },
+      tap(b) {
+        if (st.wait) return;
+        if (+b.dataset.v === st.n) { good(b, st.n); this.after(900); }
+        else { bad(b); this.reveal(); this.after(1500); }
+      },
+      value() { return st.score; } },
     { id:'memory', name:'Memory dels colors', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'Cronòmetre · 6 parelles', ico:7,
       start() { st.pen = 0; st.found = 0; st.first = null; $('slabel').textContent = 'segons';
         const six = shuffle([...Array(N).keys()]).slice(0, 6);
@@ -138,7 +182,7 @@
   ];
 
   // ---------- stars, stickers, daily challenge, streak ----------
-  const STARS = {quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
+  const STARS = {endevinalles:[3, 4, 5], quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
   const starsFor = (g, v) => { const t = STARS[g.id]; return g.lower ? t.filter(x => v <= x).length : t.filter(x => v >= x).length; };
   const STICKERS = [['🐦', 'El pit-roig'], ['🦎', 'El tritó del Montseny'], ['🐿️', 'L\u2019esquirol'], ['🦉', 'El mussol'], ['🦊', 'La guineu'], ['🦔', 'L\u2019eriçó'],
                     ['🦋', 'La papallona'], ['🐞', 'La marieta'], ['🐌', 'El cargol'], ['🍄', 'El bolet'], ['🌳', 'El faig'], ['🏡', 'La cabana']];
@@ -203,7 +247,7 @@
       $('tbar').style.transform = `scaleX(${Math.max(0, st.left / G.time)})`;
       $('gh').classList.toggle('low', st.left <= 5);
       if (st.left <= 0) return finish();
-    } else setScore(G.value().toFixed(1));
+    } else if (!G.count) setScore(G.value().toFixed(1));
     if (G.frame) G.frame(dt);
     if (!st.end) raf = requestAnimationFrame(loop);
   }
@@ -215,7 +259,7 @@
     sEnd(); vib([60, 40, 60]);
     $('rt').textContent = rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Sense vides!' : G.lower ? 'Ho has aconseguit!' : 'Temps!';
     $('rs').textContent = G.lower ? v.toFixed(1) : v;
-    $('ru').textContent = G.lower ? 'segons' : v === 1 ? 'punt' : 'punts';
+    $('ru').textContent = G.lower ? 'segons' : G.Q ? `encerts de ${G.Q}` : v === 1 ? 'punt' : 'punts';
     $('rb').textContent = best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? best.toFixed(1) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? best.toFixed(1) + ' s' : best}`;
     // stars, daily challenge and stickers
     const s = starsFor(G, v); let earned = s;
