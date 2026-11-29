@@ -126,6 +126,8 @@ footer strong{font-family:Quicksand,sans-serif;font-weight:700;font-size:20px;co
 @media (prefers-reduced-motion:reduce){.install{transition:none}}
 
 @media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bottom)),760px)}
+@media(max-width:380px){nav ul{gap:0 9px!important;font-size:13px!important}nav .brand{font-size:17px}}
 @media(max-width:600px){
   nav{padding:max(14px,env(safe-area-inset-top)) 18px 0;flex-wrap:nowrap}
   nav ul{gap:0 12px;font-size:14px}
@@ -173,8 +175,8 @@ footer strong{font-family:Quicksand,sans-serif;font-weight:700;font-size:20px;co
       <g id="oak"><circle cx="0" cy="-90" r="70"/><circle cx="-50" cy="-50" r="52"/><circle cx="52" cy="-48" r="56"/><rect x="-10" y="-30" width="20" height="90"/></g>
     </defs>
     <rect width="1440" height="800" fill="url(#sky)"/>
-    <circle cx="1080" cy="190" r="170" fill="url(#moon)"/>
-    <circle cx="1080" cy="190" r="46" fill="#fff3cf"/>
+    <circle cx="840" cy="200" r="170" fill="url(#moon)"/>
+    <circle cx="840" cy="200" r="46" fill="#fff3cf"/>
     <!-- far ridge -->
     <path d="M0 470 Q200 400 380 450 T760 430 T1120 410 T1440 440 V800 H0Z" fill="#2c5a45"/>
     <g fill="#24503d">
