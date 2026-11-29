@@ -16,10 +16,19 @@ const COLOR_SAY = [
 ];
 const colorCss = i => { const k = COLORS[i]; return k.g ? `linear-gradient(135deg,${k.g[0]},${k.g[1]} 50%,${k.g[2]})` : k.c; };
 let blobId = 0;
+// mix a hex colour towards white (t > 0) or black (t < 0)
+const shade = (hex, t) => {
+  const n = parseInt(hex.slice(1), 16), to = t > 0 ? 255 : 0, k = Math.abs(t);
+  const c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v + (to - v) * k));
+  return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+};
+// a shiny ball of the colour, lit from the top left, with a reflection
 const blob = (i, cls = 'blob') => {
-  const k = COLORS[i], id = 'cg' + (++blobId), fill = k.g ? `url(#${id})` : k.c;
-  const defs = k.g ? `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${k.g[0]}"/><stop offset=".5" stop-color="${k.g[1]}"/><stop offset="1" stop-color="${k.g[2]}"/></linearGradient></defs>` : '';
-  return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="Color">${defs}<path d="M50 6c13 0 18 9 28 12s17 13 14 26-1 20-9 29-20 17-33 16S25 92 17 83 4 64 7 50 12 25 24 16 37 6 50 6z" fill="${fill}" stroke="rgba(0,0,0,.2)" stroke-width="2"/><ellipse cx="35" cy="30" rx="12" ry="7" fill="#fff" opacity=".38" transform="rotate(-30 35 30)"/></svg>`;
+  const k = COLORS[i], id = 'cg' + (++blobId);
+  const light = k.g ? k.g[0] : shade(k.c, k.c === '#ffffff' ? 0 : .45), mid = k.g ? k.g[1] : k.c, dark = k.g ? k.g[2] : shade(k.c, k.c === '#ffffff' ? -.22 : -.45);
+  return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="Color"><defs><radialGradient id="${id}" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="${light}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></radialGradient></defs>`
+    + `<ellipse cx="50" cy="93" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><circle cx="50" cy="48" r="42" fill="url(#${id})" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>`
+    + `<ellipse cx="35" cy="30" rx="13" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 35 30)"/><circle cx="52" cy="22" r="3" fill="#fff" opacity=".7"/></svg>`;
 };
 // Catalan voice, when the device has one
 const CA = {voice: null};
