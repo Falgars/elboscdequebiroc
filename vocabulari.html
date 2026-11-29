@@ -22,7 +22,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .topic:active{transform:translateY(2px)}
 .topic:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .topic b{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:15px;margin-bottom:auto}
-.topic strong{font-size:clamp(21px,6vw,26px);line-height:1.12}
+.topic strong{font-size:clamp(23px,7vw,30px);line-height:1.1;hyphens:auto;-webkit-hyphens:auto}
 .topic small{font-size:13px;opacity:.9}
 .words{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .words button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;background:#fff;border:2px solid color-mix(in srgb,var(--t) 40%,#fff);font-weight:700;font-size:18px;line-height:1.2}
@@ -37,7 +37,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .folder:active{transform:translateY(2px)}
 .folder:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .folder b{flex:none;width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center;font:700 20px Quicksand,sans-serif}
-.folder strong{display:block;font-size:clamp(23px,6.5vw,28px);line-height:1.1}
+.folder strong{display:block;font-size:clamp(26px,7.5vw,32px);line-height:1.1}
 .folder small{font-size:14px;opacity:.95}
 .folders.sub{margin:16px 0 26px}
 .folder b{font-size:24px}
@@ -51,7 +51,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 <header>
   <a class="back" id="back" href="./" aria-label="Torna a Quebiroc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <h1 id="title">Vocabulari</h1>
-  <p id="sub">30 temes, 20 paraules cada un.</p>
+  <p id="sub" hidden></p>
 </header>
 <main>
   <div class="folders" id="folders"><a class="folder" href="#numeros" style="--fc:#ff9f1c;--ft:#d97f00"><b>1-10</b><span><strong>Números</strong></span></a></div>
@@ -120,7 +120,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
     if (location.hash === '#numeros') {
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
       $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
-      $('title').textContent = 'Números'; $('sub').textContent = 'De l\'1 al 10';
+      $('sub').hidden = false; $('title').textContent = 'Números'; $('sub').textContent = 'De l\'1 al 10';
       $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#ff9f1c');
       $('words').className = 'words nums'; $('numfolders').hidden = false; $('colfolders').hidden = true;
       $('words').innerHTML = NUMS.map((w, k) => `<li><button type="button"><i>${k + 1}</i>${w}</button></li>`).join('');
@@ -129,7 +129,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
     if (location.hash === '#colors') {
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
       $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
-      $('title').textContent = 'Colors'; $('sub').textContent = COLORS.length + ' colors';
+      $('sub').hidden = false; $('title').textContent = 'Colors'; $('sub').textContent = COLORS.length + ' colors';
       $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#d65cd6');
       $('numfolders').hidden = true; $('colfolders').hidden = false;
       $('words').className = 'words cols';
@@ -142,8 +142,8 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
     $('topics').hidden = $('folders').hidden = !!t; $('detail').hidden = !t;
     $('back').href = t ? '#' : './';
     $('back').setAttribute('aria-label', t ? 'Torna als temes' : 'Torna a Quebiroc');
-    if (!t) { $('title').textContent = 'Vocabulari'; $('sub').textContent = '30 temes, 20 paraules cada un.'; return; }
-    $('title').textContent = t[0]; $('sub').textContent = `Tema ${i + 1} de 30 · 20 paraules`;
+    if (!t) { $('title').textContent = 'Vocabulari'; $('sub').textContent = ''; $('sub').hidden = true; return; }
+    $('sub').hidden = false; $('title').textContent = t[0]; $('sub').textContent = `Tema ${i + 1} de 30 · 20 paraules`;
     $('hint').hidden = !voice;
     $('detail').style.setProperty('--t', cols[i % cols.length]);
     $('words').innerHTML = t[1].split(', ').map((w, k) => `<li><button type="button"><i>${k + 1}</i>${esc(w)}</button></li>`).join('');
