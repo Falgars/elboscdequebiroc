@@ -54,7 +54,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   <p id="sub">30 temes, 20 paraules cada un.</p>
 </header>
 <main>
-  <div class="folders" id="folders"><a class="folder" href="#numeros" style="--fc:#ff9f1c;--ft:#d97f00"><b>1-10</b><span><strong>Números</strong><small>De l'1 al 10</small></span></a></div>
+  <div class="folders" id="folders"><a class="folder" href="#numeros" style="--fc:#ff9f1c;--ft:#d97f00"><b>1-10</b><span><strong>Números</strong></span></a></div>
   <div class="grid" id="topics"></div>
   <section id="detail" hidden>
     <div class="folders sub" id="numfolders" hidden>
@@ -109,7 +109,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   $('topics').innerHTML = topics.map(([t], i) =>
-    `<button class="topic" type="button" data-i="${i}" style="--t:${cols[i % cols.length]}"><b>${i + 1}</b><strong>${esc(t)}</strong><small>${t === 'Colors' ? COLORS.length + ' colors' : '20 paraules'}</small></button>`).join('');
+    `<button class="topic" type="button" data-i="${i}" style="--t:${cols[i % cols.length]}"><b>${i + 1}</b><strong>${esc(t)}</strong></button>`).join('');
 
   let voice = null;
   const pick = () => { try { voice = speechSynthesis.getVoices().find(v => /^ca(-|_|$)/i.test(v.lang)) || null; } catch { voice = null; } };

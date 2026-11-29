@@ -1,5 +1,5 @@
 // Service worker del Bosc de Quebiroc: xarxa primer, memòria cau si no hi ha connexió.
-const CACHE = 'quebiroc-v21';
+const CACHE = 'quebiroc-v22';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './numeros.html', './memory.html', './apren.html', './jocs.html', './vocabulari.html', './comunicacio.html', './gramatica.html', './professional.html', './tabbar.js', './contrarellotge.html', './presentacio.html', './colors-data.js', './colors-pres.html', './colors-apren.html', './colors-joc.html', './colors-joc.js'];
 
 self.addEventListener('install', e => {
