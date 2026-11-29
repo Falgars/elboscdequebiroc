@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrarellotge · El Bosc de Quebiroc</title>
+<meta name="theme-color" content="#ff8a2b">
+<link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: breathless, cheerful, a race against the clock for a child
+   IDEA: an arcade cabinet of five number games, each with its own colour
+   PICTURE: big counting drawings (suns, apples, stars...) and big Catalan words
+   COLOUR and TYPE: one saturated colour per game on warm cream; Quicksand
+   LAYOUT: full-screen phone games: header with clock bar, play area, big buttons */
+:root{color-scheme:light;--bg:#fff4ea;--ink:#2a1a0e;--c:#ff8a2b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Quicksand,system-ui,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column}
+.back{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.2);display:grid;place-items:center;color:#fff;font-size:26px;line-height:1;text-decoration:none}
+.back:focus-visible,.card:focus-visible,.opt:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* menu */
+#menu{overflow-y:auto}
+.mh{background:var(--c);color:#fff;padding:max(14px,env(safe-area-inset-top)) 20px 24px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:center}
+.mh h1{margin:0;font:700 clamp(30px,8vw,40px)/1.1 Quicksand,sans-serif}
+.mh p{grid-column:2;margin:0;opacity:.95}
+.cards{display:grid;gap:14px;padding:22px 16px max(24px,env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto}
+.card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border:0;padding:14px;border-radius:22px;background:var(--gc);color:var(--gt,#fff);box-shadow:0 6px 0 rgba(0,0,0,.16);transition:transform .12s}
+.card:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.16)}
+.card .pic{width:76px;height:76px;border-radius:18px}
+.card strong{display:block;font-size:21px;line-height:1.15}
+.card span{display:block;font-size:14.5px;opacity:.95}
+.card em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;background:rgba(0,0,0,.16);border-radius:999px;padding:2px 10px}
+
+/* game */
+#game{background:var(--bg)}
+.gh{flex:none;background:var(--gc);color:var(--gt,#fff);padding:max(10px,env(safe-area-inset-top)) 14px 12px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center}
+.gh .back{background:rgba(0,0,0,.2);color:inherit}
+.gt strong{display:block;font-size:17px;line-height:1.1;margin-bottom:6px}
+.bar{height:14px;border-radius:999px;background:rgba(0,0,0,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;border-radius:999px;background:#fff;transform-origin:left;transition:background .2s}
+.low .bar i{background:#ff3b3b;animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.45}}
+.score{min-width:64px;text-align:center;background:rgba(0,0,0,.16);border-radius:16px;padding:4px 10px}
+.score b{display:block;font-size:26px;line-height:1.05;font-variant-numeric:tabular-nums}
+.score small{display:block;font-size:11px;font-weight:700;opacity:.9}
+.arena{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.5vh,24px);padding:14px 16px max(16px,env(safe-area-inset-bottom));overflow:hidden}
+.pic{display:block;border-radius:22px}
+.q .pic{width:min(62vw,36vh,300px);height:min(62vw,36vh,300px);box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.word{font:700 clamp(54px,16vw,96px)/1 Quicksand,sans-serif;color:var(--gc);text-shadow:0 5px 0 rgba(0,0,0,.08);text-align:center}
+.wsmall{font-size:clamp(40px,12vw,64px)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:460px}
+.opt{min-height:66px;border:0;border-radius:18px;background:#fff;color:var(--ink);font-size:26px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.14);padding:8px;transition:transform .08s}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.opt.picopt{padding:8px;display:grid;place-items:center}
+.opt.picopt .pic{width:100%;height:auto;aspect-ratio:1;max-height:21vh;max-width:21vh;border-radius:14px}
+.opt.good{background:#2fbf71;color:#fff;animation:pop .3s}
+.opt.bad{background:#ff5d5d;color:#fff;animation:shake .35s}
+.tf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:460px}
+.tf .opt{min-height:96px;font-size:44px;color:#fff}
+.tf .yes{background:#2fbf71}.tf .no{background:#ff5d5d}
+.tf .opt.good{background:#1d9a57}.tf .opt.bad{background:#b3261e}
+@keyframes pop{50%{transform:scale(1.08)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ordena */
+.grid10{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:460px}
+.grid10 .opt{min-height:0;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(22px,6.5vw,30px);padding:6px}
+.grid10 .opt .pic{width:100%;height:100%;border-radius:12px}
+.grid10 .opt.done{visibility:hidden}
+.grid10 .opt:last-child{grid-column:2}
+.next{font-weight:700;font-size:18px;text-align:center}
+.next b{color:var(--gc);font-size:24px}
+
+/* bombolles */
+.arena.bub{justify-content:flex-start;padding:0}
+.target{position:relative;z-index:3;margin-top:10px;background:#fff;border-radius:999px;padding:6px 22px;box-shadow:0 4px 0 rgba(0,0,0,.12);display:flex;gap:14px;align-items:center;font-weight:700}
+.target b{font-size:34px;color:var(--gc);line-height:1.1}
+.lives{color:#ff5d5d;font-size:22px;letter-spacing:2px}
+.bubble{position:absolute;left:0;top:0;width:var(--s);height:var(--s);border:0;padding:0;border-radius:50%;background:transparent;will-change:transform}
+.bubble .pic{width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.6),0 6px 14px rgba(0,0,0,.18)}
+.bubble.pop{animation:popout .25s forwards}
+@keyframes popout{to{opacity:0;scale:1.6}}
+
+.flash{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:30;font:700 44px Quicksand,sans-serif;color:#fff;background:var(--fc,#2fbf71);border-radius:999px;padding:6px 26px;pointer-events:none;opacity:0}
+.flash.on{animation:flash .8s ease-out}
+@keyframes flash{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
+
+/* overlays */
+.over{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(20,12,4,.55);padding:20px}
+#count b{font:700 clamp(120px,40vw,200px)/1 Quicksand,sans-serif;color:#fff;text-shadow:0 10px 0 rgba(0,0,0,.25);animation:pop .5s}
+#count b.go{font-size:clamp(60px,18vw,96px)}
+.box{width:min(400px,100%);background:#fff;border-radius:28px;padding:26px 22px 22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.box h2{margin:0;font:700 30px/1.1 Quicksand,sans-serif;color:var(--gc)}
+.box .big{margin:10px 0 2px;font:700 64px/1 Quicksand,sans-serif;font-variant-numeric:tabular-nums}
+.box .unit{margin:0;font-weight:700;color:#7a6656}
+.box .best{margin:12px 0 0;font-weight:700}
+.acts{display:grid;gap:10px;margin-top:20px}
+.acts button{min-height:56px;border:0;border-radius:999px;background:var(--gc);color:var(--gt,#fff);font-size:20px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.acts .ghost{background:#f1e6da;color:var(--ink);box-shadow:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="screen" id="menu">
+  <header class="mh">
+    <a class="back" href="jocs.html" aria-label="Torna a la carpeta Jocs"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <h1>Contrarellotge</h1>
+    <p>5 jocs dels números de l'1 al 10. Corre, que el temps vola!</p>
+  </header>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="screen" id="game" hidden>
+  <header class="gh" id="gh">
+    <button class="back" id="quit" type="button" aria-label="Surt del joc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="gt"><strong id="gname"></strong><div class="bar"><i id="tbar"></i></div></div>
+    <div class="score"><b id="score">0</b><small id="slabel">punts</small></div>
+  </header>
+  <div class="arena" id="arena"></div>
+</section>
+<div class="flash" id="flash"></div>
+<div class="over" id="count" hidden><b id="countn">3</b></div>
+<div class="over" id="res" hidden>
+  <div class="box">
+    <h2 id="rt">Temps!</h2>
+    <p class="big" id="rs">0</p>
+    <p class="unit" id="ru">punts</p>
+    <p class="best" id="rb"></p>
+    <div class="acts"><button type="button" id="again">Torna-hi</button><button type="button" class="ghost" id="tomenu">Altres jocs</button></div>
+  </div>
+</div>
+
+<script>
+{
+  const W = ['un', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou', 'deu'];
+  const BG = ['#ff5d5d', '#ff9f1c', '#e0a100', '#2fbf71', '#1fa9d6', '#3d7bf0', '#8a63ff', '#d65cd6', '#ff6fa3', '#2a9d8f'];
+  const SH = {
+    sun:'<circle cx="30" cy="30" r="13" fill="#ffe066"/><g stroke="#ffe066" stroke-width="5" stroke-linecap="round"><path d="M30 4v8M30 48v8M4 30h8M48 30h8M11 11l6 6M43 43l6 6M49 11l-6 6M17 43l-6 6"/></g>',
+    apple:'<path d="M30 18c-6-5-20-4-20 12 0 14 10 24 20 20 10 4 20-6 20-20 0-16-14-17-20-12z" fill="#e63946" stroke="#fff" stroke-width="2"/><path d="M30 18c0-6 3-10 8-12" stroke="#5a3d2b" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="10" rx="7" ry="4" fill="#52b788" transform="rotate(-25 38 10)"/>',
+    star:'<path d="M30 4l7.6 16 17.4 2.2-12.8 12 3.3 17.3L30 43l-15.5 8.5 3.3-17.3L5 22.2 22.4 20z" fill="#fff3b0" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+    fish:'<path d="M6 30c10-14 30-16 40 0-10 16-30 14-40 0z" fill="#ffd166"/><path d="M44 30l12-10v20z" fill="#ffd166"/><circle cx="18" cy="27" r="3" fill="#222"/>',
+    heart:'<path d="M30 52S6 38 6 21c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 17-24 31-24 31z" fill="#ffd6e7"/>',
+    flower:'<g fill="#fff"><circle cx="30" cy="14" r="9"/><circle cx="46" cy="26" r="9"/><circle cx="40" cy="44" r="9"/><circle cx="20" cy="44" r="9"/><circle cx="14" cy="26" r="9"/></g><circle cx="30" cy="30" r="8" fill="#ffd166"/>',
+    ball:'<circle cx="30" cy="30" r="22" fill="#fff"/><path d="M8 30h44M30 8c-8 8-8 36 0 44M30 8c8 8 8 36 0 44" stroke="#ff6fa3" stroke-width="3" fill="none"/>',
+    tree:'<path d="M30 4L48 34H12z" fill="#d8f3dc"/><path d="M30 16L52 46H8z" fill="#b7e4c7"/><rect x="26" y="46" width="8" height="10" rx="2" fill="#7f5539"/>',
+    leaf:'<path d="M8 52C8 24 26 8 54 6c0 28-16 46-46 46z" fill="#d8f3dc"/><path d="M10 50L44 16" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round"/>'
+  };
+  const SK = Object.keys(SH);
+  const LAY = {1:[1], 2:[2], 3:[3], 4:[2,2], 5:[3,2], 6:[3,3], 7:[4,3], 8:[4,4], 9:[3,3,3], 10:[5,5]};
+  const rnd = n => Math.floor(Math.random() * n);
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pick = a => a[rnd(a.length)];
+  const pic = (n, shape = pick(SK), bg = pick(BG)) => {
+    const rows = LAY[n], R = rows.length, C = Math.max(...rows), cell = Math.min(92 / C, 92 / R), s = cell / 60 * .9;
+    let g = '', y = 50 - R * cell / 2;
+    rows.forEach(c => {
+      const x0 = 50 - c * cell / 2;
+      for (let k = 0; k < c; k++) g += `<g transform="translate(${(x0 + k * cell + (cell - 60 * s) / 2).toFixed(2)} ${(y + (cell - 60 * s) / 2).toFixed(2)}) scale(${s.toFixed(3)})">${SH[shape]}</g>`;
+      y += cell;
+    });
+    return `<svg class="pic" viewBox="0 0 100 100" style="background:${bg}" role="img" aria-label="${n}">${g}</svg>`;
+  };
+  const near = (n, k) => {          // n plus k-1 other numbers, mostly close to n
+    const pool = shuffle([...Array(10)].map((_, i) => i + 1).filter(x => x !== n)).sort((a, b) => Math.abs(a - n) - Math.abs(b - n) + (Math.random() - .5) * 3);
+    return shuffle([n, ...pool.slice(0, k - 1)]);
+  };
+  let prevN = 0;
+  const nextN = () => { let n; do n = rnd(10) + 1; while (n === prevN); prevN = n; return n; };
+
+  // ---------- sound & voice ----------
+  let ac = null;
+  const tone = (fs, type = 'triangle', len = .25, vol = .18, gap = .09) => { try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    fs.forEach((f, k) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + k * gap; o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + .05); });
+  } catch {} };
+  const sGood = () => tone([660, 880], 'triangle', .18, .16, .07);
+  const sBad = () => tone([200, 150], 'sawtooth', .22, .1, .1);
+  const sTick = () => tone([1200], 'square', .05, .05);
+  const sGo = () => tone([523, 659, 784, 1047], 'triangle', .3, .16, .1);
+  const sEnd = () => tone([784, 659, 523, 392], 'triangle', .35, .14, .13);
+  let voice = null;
+  const pv = () => { try { voice = speechSynthesis.getVoices().find(v => /^ca(-|_|$)/i.test(v.lang)) || null; } catch {} };
+  try { pv(); speechSynthesis.onvoiceschanged = pv; } catch {}
+  const say = w => { if (!voice) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.voice = voice; u.lang = voice.lang; u.rate = 1.1; speechSynthesis.speak(u); } catch {} };
+  const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+
+  // ---------- engine ----------
+  const $ = id => document.getElementById(id);
+  const arena = $('arena');
+  let G = null, st = null, raf = 0, last = 0;
+  const store = {
+    get: k => { try { return JSON.parse(localStorage.getItem('quebiroc-crono-' + k)); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem('quebiroc-crono-' + k, JSON.stringify(v)); } catch {} }
+  };
+  const flash = (txt, col) => { const f = $('flash'); f.textContent = txt; f.style.setProperty('--fc', col); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  const addTime = s => { if (!G.time) return; st.left = Math.min(G.time, st.left + s); flash((s > 0 ? '+' : '−') + Math.abs(s) + ' s', s > 0 ? '#2fbf71' : '#ff5d5d'); };
+  const setScore = v => { $('score').textContent = v; };
+  const good = (el, n) => {
+    st.score += st.streak >= 5 && G.combo ? 2 : 1; st.streak++; setScore(st.score);
+    if (el) el.classList.add('good'); sGood(); if (n) say(W[n - 1]);
+    if (G.bonus && st.streak % 5 === 0) addTime(G.bonus);
+  };
+  const bad = el => { st.streak = 0; if (el) el.classList.add('bad'); sBad(); vib(80); if (G.penalty) addTime(-G.penalty); };
+  const later = (fn, ms = 260) => { st.lock = true; setTimeout(() => { if (!st.end) { st.lock = false; fn(); } }, ms); };
+
+  const GAMES = [
+    { id:'compta', name:'Compta ràpid', desc:'Mira el dibuix i toca la paraula correcta.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'30 s · +3 s cada 5 encerts',
+      next() { const n = st.n = nextN(); arena.innerHTML = `<div class="q">${pic(n)}</div><div class="opts">${near(n, 4).map(v => `<button class="opt" type="button" data-v="${v}">${W[v - 1]}</button>`).join('')}</div>`; },
+      tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
+    { id:'busca', name:'Busca el dibuix', desc:'Llegeix la paraula i troba el dibuix que hi va.', c:'#2fbf71', time:30, bonus:3, penalty:3, tag:'30 s · +3 s cada 5 encerts',
+      next() { const n = st.n = nextN(), sh = pick(SK); arena.innerHTML = `<div class="word">${W[n - 1]}</div><div class="opts">${near(n, 4).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="Dibuix">${pic(v, sh)}</button>`).join('')}</div>`; },
+      tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
+    { id:'ordena', name:'De l’1 al 10', desc:'Toca les fitxes en ordre, de l’1 al 10, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'Cronòmetre · error = +2 s',
+      start() { st.next = 1; st.pen = 0; $('slabel').textContent = 'segons'; const kinds = shuffle([...Array(10)].map((_, i) => i % 2));
+        arena.innerHTML = `<p class="next">Busca el <b id="nx">un</b></p><div class="grid10">${shuffle([...Array(10)].map((_, i) => i + 1)).map((v, i) => `<button class="opt" type="button" data-v="${v}">${kinds[i] ? pic(v) : W[v - 1]}</button>`).join('')}</div>`; },
+      tap(b) { if (+b.dataset.v === st.next) { b.classList.add('done'); sGood(); say(W[st.next - 1]); st.next++; if (st.next > 10) return finish(); $('nx').textContent = W[st.next - 1]; $('tbar').style.transform = `scaleX(${1 - (st.next - 1) / 10})`; }
+        else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.pen += 2; flash('+2 s', '#ff5d5d'); } },
+      value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
+    { id:'cert', name:'Cert o fals', desc:'El dibuix i la paraula diuen el mateix? Decideix volant!', c:'#8a63ff', time:30, penalty:3, combo:true, tag:'30 s · ratxa de 5 = punts dobles',
+      next() { const n = st.n = nextN(); st.truth = Math.random() < .5; const w = st.truth ? n : near(n, 3).find(v => v !== n);
+        arena.innerHTML = `<div class="q">${pic(n)}</div><div class="word wsmall">${W[w - 1]}</div><div class="tf"><button class="opt yes" type="button" data-v="1" aria-label="Cert">✓</button><button class="opt no" type="button" data-v="0" aria-label="Fals">✗</button></div>`; },
+      tap(b) { if ((b.dataset.v === '1') === st.truth) { good(b, st.truth ? st.n : 0); if (st.streak === 5) flash('×2', '#8a63ff'); later(() => this.next(), 200); } else { bad(b); later(() => this.next(), 450); } } },
+    { id:'bombolles', name:'Caça bombolles', desc:'Rebenta les bombolles amb el número que et demanen abans que s’escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'45 s · 3 vides',
+      start() { st.lives = 3; st.bubs = []; st.spawn = 0; arena.className = 'arena bub';
+        arena.innerHTML = `<div class="target">Caça el <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
+      newTarget() { st.n = nextN(); $('tg').textContent = W[st.n - 1]; },
+      lives() { $('lv').textContent = '♥'.repeat(st.lives) + '♡'.repeat(3 - st.lives); },
+      hurt() { st.lives--; this.lives(); sBad(); vib(120); if (st.lives <= 0) finish(); },
+      frame(dt) {
+        const H = arena.clientHeight, Wd = arena.clientWidth, size = Math.min(110, Wd / 3.6), speed = 70 + st.score * 6;
+        st.spawn -= dt;
+        if (st.spawn <= 0) {
+          st.spawn = Math.max(.45, .95 - st.score * .03);
+          const n = Math.random() < .42 ? st.n : nextNotTarget();
+          const el = document.createElement('button'); el.type = 'button'; el.className = 'bubble'; el.style.setProperty('--s', size + 'px'); el.innerHTML = pic(n); el.setAttribute('aria-label', 'Bombolla');
+          const b = {el, n, x: rnd(Math.max(1, Wd - size)), y: H + 10, v: speed * (.85 + Math.random() * .4), w: Math.random() * 6};
+          el.addEventListener('pointerdown', e => { e.preventDefault(); this.hit(b); });
+          arena.appendChild(el); st.bubs.push(b);
+        }
+        for (const b of st.bubs) {
+          if (b.gone) continue;
+          b.y -= b.v * dt; b.w += dt * 2;
+          b.el.style.transform = `translate(${b.x + Math.sin(b.w) * 10}px,${b.y}px)`;
+          if (b.y < -size) { b.gone = true; b.el.remove(); if (b.n === st.n) { this.hurt(); if (st.end) return; } }
+        }
+        st.bubs = st.bubs.filter(b => !b.gone);
+      },
+      hit(b) {
+        if (b.gone || st.end) return; b.gone = true; b.el.classList.add('pop'); setTimeout(() => b.el.remove(), 260);
+        if (b.n === st.n) { good(null, b.n); this.newTarget(); } else { flash('Ai!', '#ff5d5d'); this.hurt(); }
+      } }
+  ];
+  const nextNotTarget = () => { let n; do n = rnd(10) + 1; while (n === st.n); return n; };
+
+  $('cards').innerHTML = GAMES.map((g, i) => `<button class="card" type="button" data-i="${i}" style="--gc:${g.c};--gt:${g.t || '#fff'}">${pic([3, 7, 10, 5, 6][i], SK[i], 'rgba(255,255,255,.22)')}<span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em></span></button>`).join('');
+  $('cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) start(+c.dataset.i); });
+
+  function start(i) {
+    G = GAMES[i]; cancelAnimationFrame(raf);
+    document.body.style.setProperty('--gc', G.c); document.body.style.setProperty('--gt', G.t || '#fff');
+    $('menu').hidden = true; $('game').hidden = false; $('res').hidden = true;
+    $('gname').textContent = G.name; $('slabel').textContent = 'punts'; setScore(0);
+    $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
+    arena.className = 'arena'; arena.innerHTML = '';
+    st = {score: 0, streak: 0, lock: true, end: false};
+    tone([1], 'sine', .01, .001);           // unlock audio on the tap
+    let k = 3; const cn = $('countn'); $('count').hidden = false;
+    const step = () => {
+      if (G === null) return;
+      cn.className = ''; void cn.offsetWidth;
+      if (k > 0) { cn.textContent = k; sTick(); k--; setTimeout(step, 650); }
+      else { cn.textContent = 'Som-hi!'; cn.className = 'go'; sGo(); setTimeout(() => { $('count').hidden = true; go(); }, 550); }
+    };
+    step();
+  }
+  function go() {
+    st.lock = false; st.t0 = last = performance.now(); st.left = G.time;
+    if (G.start) G.start(); if (G.next) G.next();
+    raf = requestAnimationFrame(loop);
+  }
+  function loop(now) {
+    if (st.end) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    if (G.time) {
+      const before = Math.ceil(st.left); st.left -= dt;
+      if (Math.ceil(st.left) < before && before <= 5 && st.left > 0) sTick();
+      $('tbar').style.transform = `scaleX(${Math.max(0, st.left / G.time)})`;
+      $('gh').classList.toggle('low', st.left <= 5);
+      if (st.left <= 0) return finish();
+    } else setScore(G.value().toFixed(1));
+    if (G.frame) G.frame(dt);
+    if (!st.end) raf = requestAnimationFrame(loop);
+  }
+  function finish() {
+    if (st.end) return; st.end = true; cancelAnimationFrame(raf); $('gh').classList.remove('low');
+    const v = G.lower ? G.value() : st.score, best = store.get(G.id);
+    const rec = best === null ? v > 0 || G.lower : (G.lower ? v < best : v > best);
+    if (rec) store.set(G.id, v);
+    sEnd(); vib([60, 40, 60]);
+    $('rt').textContent = rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Sense vides!' : G.lower ? 'Ho has aconseguit!' : 'Temps!';
+    $('rs').textContent = G.lower ? v.toFixed(1) : v;
+    $('ru').textContent = G.lower ? 'segons' : v === 1 ? 'punt' : 'punts';
+    $('rb').textContent = best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? best.toFixed(1) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? best.toFixed(1) + ' s' : best}`;
+    setTimeout(() => { $('res').hidden = false; }, 350);
+  }
+  const toMenu = () => { if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; };
+  arena.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
+  $('again').addEventListener('click', () => start(GAMES.indexOf(G)));
+  $('tomenu').addEventListener('click', toMenu);
+  $('quit').addEventListener('click', toMenu);
+  addEventListener('visibilitychange', () => { if (document.hidden && st && !st.end && G) toMenu(); });
+}
+</script>
+</body>
+</html>

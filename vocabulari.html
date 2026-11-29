@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulari · El Bosc de Quebiroc</title>
+<meta name="theme-color" content="#1d8f8a">
+<link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--c:#1d8f8a;--bg:#ecf7f6;--ink:#14261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.5 Quicksand,system-ui,sans-serif}
+header{background:var(--c);color:#fff;padding:max(14px,env(safe-area-inset-top)) 20px 26px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:center}
+.back{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center}
+.back:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1{margin:0;font:700 clamp(32px,8vw,44px)/1.1 Quicksand,sans-serif}
+header p{grid-column:2;margin:0;opacity:.92}
+main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.topic{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;align-content:end;min-height:112px;padding:14px;border-radius:18px;background:var(--t);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15);transition:transform .15s}
+.topic:active{transform:translateY(2px)}
+.topic:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.topic b{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:15px;margin-bottom:auto}
+.topic strong{font-size:18px;line-height:1.15}
+.topic small{font-size:13px;opacity:.9}
+.words{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.words button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;background:#fff;border:2px solid color-mix(in srgb,var(--t) 40%,#fff);font-weight:700;font-size:18px;line-height:1.2}
+.words button i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+.words button.say{background:color-mix(in srgb,var(--t) 15%,#fff)}
+.words button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hint{margin:0 0 16px;color:#4a5c52;font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body data-tab="voc">
+<header>
+  <a class="back" id="back" href="./" aria-label="Torna a Quebiroc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1 id="title">Vocabulari</h1>
+  <p id="sub">30 temes, 20 paraules cada un.</p>
+</header>
+<main>
+  <div class="grid" id="topics"></div>
+  <section id="detail" hidden>
+    <p class="hint" id="hint">Toca una paraula per sentir-la.</p>
+    <ul class="words" id="words"></ul>
+  </section>
+</main>
+<script>
+{
+  const topics = [
+    ['Animals de la granja', "la vaca, el bou, el vedell, el porc, l'ovella, el xai, la cabra, el cavall, l'ase, la mula, la gallina, el gall, el pollet, l'ànec, l'oca, el gall dindi, el conill, el gos, el gat, el colom"],
+    ['Animals salvatges', "el lleó, el tigre, l'elefant, la girafa, la zebra, el mico, l'os, el llop, la guineu, el cérvol, el senglar, l'esquirol, el rinoceront, l'hipopòtam, el cocodril, la serp, el camell, el cangur, el lleopard, el pingüí"],
+    ['Insectes i bestioles', "la formiga, l'abella, la vespa, la mosca, el mosquit, la papallona, la marieta, l'aranya, el cargol, el llimac, el cuc, la llagosta, el grill, la libèl·lula, l'escarabat, la cuca de llum, la paparra, la puça, el centpeus, l'eruga"],
+    ['Animals del mar', "el peix, la balena, el dofí, el tauró, el pop, el calamar, la medusa, el cranc, la gamba, l'estrella de mar, l'eriçó de mar, la tortuga, la foca, el cavallet de mar, la sardina, la tonyina, el musclo, el llamàntol, la rajada, l'orca"],
+    ['Ocells', "el pardal, l'oreneta, la merla, el gaig, el corb, la garsa, l'àliga, el falcó, l'òliba, el mussol, el pit-roig, la cigonya, el flamenc, el lloro, el pigot, la cadernera, el cigne, la perdiu, el voltor, el canari"],
+    ['Colors', 'vermell, blau, groc, verd, taronja, lila, rosa, negre, blanc, gris, marró, daurat, platejat, beix, turquesa, morat, granat, blau cel, verd fosc, crema'],
+    ['Formes', "el cercle, el quadrat, el triangle, el rectangle, l'òval, el rombe, el pentàgon, l'hexàgon, l'estrella, el cor, la línia, el punt, la fletxa, la creu, l'esfera, el cub, el con, el cilindre, la piràmide, l'espiral"],
+    ['El cos', "el cap, els cabells, la cara, els ulls, el nas, la boca, les orelles, les dents, la llengua, el coll, l'espatlla, el braç, el colze, la mà, els dits, la panxa, l'esquena, la cama, el genoll, el peu"],
+    ['La família', "la mare, el pare, el germà, la germana, l'avi, l'àvia, el fill, la filla, l'oncle, la tia, el cosí, la cosina, el nebot, la neboda, el nét, la néta, el padrí, la padrina, el marit, la dona"],
+    ['La roba', "la samarreta, els pantalons, la faldilla, el vestit, la jaqueta, l'abric, el jersei, la camisa, els mitjons, les sabates, les botes, les sabatilles, el barret, la gorra, la bufanda, els guants, el pijama, el banyador, el cinturó, l'impermeable"],
+    ['El menjar', "el pa, la llet, l'ou, el formatge, la carn, la truita, l'arròs, la pasta, la sopa, l'amanida, el pollastre, el pernil, la mantega, la melmelada, la xocolata, la galeta, el iogurt, el sucre, la sal, l'oli"],
+    ['Fruites', "la poma, la pera, el plàtan, la taronja, la maduixa, el raïm, la síndria, el meló, la cirera, el préssec, l'albercoc, la pinya, la llimona, la mandarina, la pruna, la figa, el kiwi, el mango, el gerd, el nabiu"],
+    ['Verdures', "la pastanaga, el tomàquet, l'enciam, la patata, la ceba, l'all, el pebrot, el cogombre, la carbassa, el carbassó, l'albergínia, el bròquil, la coliflor, la col, els pèsols, les mongetes, els espinacs, el blat de moro, la remolatxa, el porro"],
+    ['La casa', "la casa, la porta, la finestra, la paret, el sostre, el terra, l'escala, la cuina, el menjador, la sala d'estar, el dormitori, el bany, el passadís, el balcó, la terrassa, el jardí, la teulada, la xemeneia, el garatge, la clau"],
+    ['Mobles i objectes', "la taula, la cadira, el llit, el sofà, l'armari, la prestatgeria, el calaix, la làmpada, el mirall, la catifa, la cortina, el coixí, el llençol, la manta, la nevera, el forn, la rentadora, la televisió, el rellotge, la dutxa"],
+    ['A la cuina', "el plat, el got, la tassa, la forquilla, el ganivet, la cullera, la cullereta, l'olla, la paella, el bol, la gerra, l'ampolla, el tovalló, les estovalles, la safata, el colador, la batedora, el microones, l'aixeta, la pica"],
+    ["L'escola", "l'escola, la classe, el mestre, la mestra, l'alumne, la pissarra, el llibre, la llibreta, el llapis, la goma, la maquineta, el bolígraf, les tisores, la cola, el regle, la motxilla, l'estoig, el pupitre, el pati, els deures"],
+    ['Joguines i jocs', "la pilota, la nina, el peluix, el trencaclosques, els blocs, el cotxet, les bales, el gronxador, el tobogan, la corda, la baldufa, el patinet, el io-io, els patins, l'estel, el globus, els daus, les cartes, el joc de taula, el titella"],
+    ['El temps', "el sol, la pluja, el núvol, el vent, la neu, la boira, la tempesta, el llamp, el tro, l'arc de Sant Martí, la calamarsa, la gelada, la rosada, la calor, el fred, la humitat, el cel, la temperatura, el paraigua, assolellat"],
+    ['Estacions i dies', "la primavera, l'estiu, la tardor, l'hivern, dilluns, dimarts, dimecres, dijous, divendres, dissabte, diumenge, el dia, la setmana, el mes, l'any, avui, ahir, demà, el matí, la nit"],
+    ['La natura', "el bosc, l'arbre, la fulla, la branca, l'arrel, el tronc, la flor, l'herba, la muntanya, el turó, el riu, el llac, la font, la roca, la pedra, la cova, el camí, el prat, la platja, el mar"],
+    ['Arbres, plantes i flors', "el pi, l'alzina, el roure, el faig, el castanyer, l'olivera, el pollancre, la palmera, l'avet, el bolet, la molsa, la falguera, el romaní, la farigola, la rosa, la margarida, el gira-sol, la rosella, la tulipa, el clavell"],
+    ['Transports', "el cotxe, l'autobús, el tren, el metro, l'avió, el vaixell, la barca, la bicicleta, la moto, el camió, el taxi, l'helicòpter, el tramvia, la furgoneta, l'ambulància, el camió de bombers, el tractor, el globus aerostàtic, el coet, el submarí"],
+    ['La ciutat', "el carrer, la plaça, la vorera, el semàfor, el pas de zebra, l'edifici, la botiga, el mercat, el supermercat, l'hospital, la farmàcia, la biblioteca, el museu, el parc, l'estació, l'ajuntament, l'església, el banc, el restaurant, el pont"],
+    ['Oficis', 'el metge, la infermera, el bomber, el policia, el pagès, el forner, el cuiner, el carter, el pilot, el conductor, el mecànic, el fuster, el paleta, el pintor, el músic, el perruquer, el dentista, el veterinari, el pescador, el botiguer'],
+    ['Esports', "el futbol, el bàsquet, el tennis, la natació, el ciclisme, l'atletisme, l'handbol, el voleibol, el rugbi, l'esquí, el patinatge, la gimnàstica, el judo, l'escalada, la vela, el golf, el waterpolo, l'hoquei, l'equip, el gol"],
+    ['La música', "la cançó, la veu, el cor, la guitarra, el piano, el violí, la flauta, el tambor, la trompeta, el saxòfon, la bateria, l'arpa, l'acordió, les maraques, el xilòfon, la gralla, la nota, el ritme, el concert, el director"],
+    ['Emocions', "content, feliç, trist, enfadat, espantat, sorprès, cansat, avorrit, nerviós, tranquil, orgullós, avergonyit, gelós, preocupat, il·lusionat, tímid, valent, l'alegria, la tristesa, la por"],
+    ["Verbs d'acció", 'menjar, beure, dormir, jugar, córrer, saltar, caminar, nedar, llegir, escriure, dibuixar, cantar, ballar, parlar, escoltar, mirar, riure, plorar, obrir, tancar'],
+    ['Contraris', 'gran / petit, alt / baix, llarg / curt, gros / prim, ràpid / lent, calent / fred, nou / vell, net / brut, ple / buit, fort / fluix']
+  ];
+  const cols = ['#1d8f8a', '#3d7bf0', '#ff7a45', '#7c5cff', '#2f8a4c', '#d65cd6', '#e0a100', '#ff5d5d'];
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('topics').innerHTML = topics.map(([t], i) =>
+    `<button class="topic" type="button" data-i="${i}" style="--t:${cols[i % cols.length]}"><b>${i + 1}</b><strong>${esc(t)}</strong><small>20 paraules</small></button>`).join('');
+
+  let voice = null;
+  const pick = () => { try { voice = speechSynthesis.getVoices().find(v => /^ca(-|_|$)/i.test(v.lang)) || null; } catch { voice = null; } };
+  try { pick(); speechSynthesis.onvoiceschanged = () => { pick(); render(); }; } catch {}
+  const say = w => { if (!voice) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.voice = voice; u.lang = voice.lang; u.rate = .85; speechSynthesis.speak(u); } catch {} };
+
+  function render() {
+    const m = /^#tema-(\d+)$/.exec(location.hash), i = m ? Number(m[1]) - 1 : -1;
+    const t = topics[i];
+    $('topics').hidden = !!t; $('detail').hidden = !t;
+    $('back').href = t ? '#' : './';
+    $('back').setAttribute('aria-label', t ? 'Torna als temes' : 'Torna a Quebiroc');
+    if (!t) { $('title').textContent = 'Vocabulari'; $('sub').textContent = '30 temes, 20 paraules cada un.'; return; }
+    $('title').textContent = t[0]; $('sub').textContent = `Tema ${i + 1} de 30 · 20 paraules`;
+    $('hint').hidden = !voice;
+    $('detail').style.setProperty('--t', cols[i % cols.length]);
+    $('words').innerHTML = t[1].split(', ').map((w, k) => `<li><button type="button"><i>${k + 1}</i>${esc(w)}</button></li>`).join('');
+    scrollTo(0, 0);
+  }
+  $('topics').addEventListener('click', e => { const b = e.target.closest('.topic'); if (b) location.hash = 'tema-' + (Number(b.dataset.i) + 1); });
+  $('words').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; say(b.lastChild.textContent.replace(' / ', ', ')); b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); });
+  addEventListener('hashchange', render);
+  render();
+}
+</script>
+<script src="tabbar.js"></script>
+</body>
+</html>
