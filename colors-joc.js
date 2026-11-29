@@ -5,7 +5,7 @@
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const W = COLORS.map(k => k.w);
   // colours easy to mix up are offered together more often
-  const FAM = [[1, 2, 15], [4, 5, 3], [8, 9, 7, 11], [10, 11, 18, 6], [13, 14, 17], [16, 3, 18, 6], [0, 11, 7, 6]];
+  const FAM = [[1, 2, 15], [4, 5, 3], [8, 9, 7, 11], [10, 11, 18, 6], [13, 14, 17], [16, 3, 18, 6], [0, 11, 7, 6], [7, 19, 9, 0]];
   const near = (n, k) => {
     const fam = FAM.filter(f => f.includes(n)).flat().filter(x => x !== n);
     const pool = shuffle([...new Set([...shuffle(fam), ...shuffle([...Array(N).keys()])])].filter(x => x !== n)).sort(() => 0);

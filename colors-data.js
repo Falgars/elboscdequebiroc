@@ -4,7 +4,7 @@ const COLORS = [
   {w:'verd clar', c:'#8fdc6a'}, {w:'verd fosc', c:'#1e6b3a'}, {w:'taronja', c:'#ff8c1a'}, {w:'rosa', c:'#ff7eb6'},
   {w:'lila', c:'#c39bea'}, {w:'morat', c:'#6a2c91'}, {w:'marró', c:'#8b5a2b'}, {w:'granat', c:'#7a1f2b'},
   {w:'negre', c:'#1b1b1b'}, {w:'blanc', c:'#ffffff'}, {w:'gris', c:'#8d99ae'}, {w:'turquesa', c:'#2ed3c6'},
-  {w:'daurat', c:'#d4a017', g:['#fff1a8', '#d4a017', '#9a6b00']}, {w:'platejat', c:'#c0c4cc', g:['#ffffff', '#c0c4cc', '#7d8590']}, {w:'beix', c:'#e9d8b6'}
+  {w:'daurat', c:'#d4a017', g:['#fff1a8', '#d4a017', '#9a6b00']}, {w:'platejat', c:'#c0c4cc', g:['#ffffff', '#c0c4cc', '#7d8590']}, {w:'beix', c:'#e9d8b6'}, {w:'fúcsia', c:'#e0218a'}
 ];
 // Words that identify each colour when it is said aloud (without accents); two-word colours go by their second word
 const COLOR_SAY = [
@@ -12,7 +12,7 @@ const COLOR_SAY = [
   ['clar', 'clara', 'klar'], ['fosc', 'fosca', 'fos', 'fosk'], ['taronja', 'taronga', 'tarongia'], ['rosa', 'rossa'],
   ['lila', 'lilla', 'lilas'], ['morat', 'murat', 'morada', 'morad'], ['marro', 'maro', 'marron', 'marrom'], ['granat', 'granate', 'granada', 'granad'],
   ['negre', 'negra', 'negro'], ['blanc', 'blanca', 'blan', 'blank', 'blanco'], ['gris', 'griz', 'grisa'], ['turquesa', 'turquessa', 'turkesa'],
-  ['daurat', 'dorat', 'daurada', 'dourat'], ['platejat', 'platejada', 'plateat', 'platejad'], ['beix', 'beig', 'beige', 'beish', 'bech']
+  ['daurat', 'dorat', 'daurada', 'dourat'], ['platejat', 'platejada', 'plateat', 'platejad'], ['beix', 'beig', 'beige', 'beish', 'bech'], ['fucsia', 'fuksia', 'fuxia', 'fusia', 'fucsi']
 ];
 const colorCss = i => { const k = COLORS[i]; return k.g ? `linear-gradient(135deg,${k.g[0]},${k.g[1]} 50%,${k.g[2]})` : k.c; };
 let blobId = 0;
