@@ -205,6 +205,11 @@ h3.cat::after{content:"";flex:1;height:2px;background:#ead9c4;border-radius:2px}
 .grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:min(400px,46vh)}
 .cell{aspect-ratio:1;border-radius:18px;background:#fff;display:grid;place-items:center;padding:6px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .cell .blob{width:100%;height:100%}
+.grid6.big{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:min(440px,max(250px,calc((100dvh - 370px) * .68)))}
+.grid6.big .cell{padding:4px;border-radius:20px}
+.riddle.compact{padding:10px 14px}
+.riddle.compact p{margin-top:6px;font-size:clamp(18px,5vw,22px)}
+.opts.fopts .opt{min-height:52px;font-size:22px}
 .cell.gone{background:#f1e6da;font:700 48px Quicksand,sans-serif;color:#b8a48c;animation:pop .4s}
 .grid6.simon{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:min(440px,52vh)}
 .simon .sbtn{min-height:0;aspect-ratio:1;padding:6px;display:grid;place-items:center;align-content:center;font-size:16px;gap:2px;transition:transform .15s}

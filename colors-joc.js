@@ -203,7 +203,7 @@
       round() {
         st.wait = true; st.lock = true; $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
         const six = shuffle([...Array(N).keys()]).slice(0, 6); st.six = six; st.n = six[rnd(6)];
-        arena.innerHTML = `<div class="riddle"><small>Ronda ${st.q + 1} de ${this.Q}</small><p>Mira bé aquests colors!</p></div><div class="grid6">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts" id="fopts"></div>`;
+        arena.innerHTML = `<div class="riddle compact"><small>Ronda ${st.q + 1} de ${this.Q}</small><p>Mira bé aquests colors!</p></div><div class="grid6 big">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts fopts" id="fopts"></div>`;
         setTimeout(() => { if (st.end) return;
           const c = arena.querySelector(`.cell[data-v="${st.n}"]`); c.classList.add('gone'); c.innerHTML = '<b>?</b>'; arena.querySelector('.riddle p').textContent = 'Quin color ha desaparegut?';
           const opts = shuffle([st.n, ...shuffle(six.filter(v => v !== st.n)).slice(0, 1), ...shuffle([...Array(N).keys()].filter(v => !six.includes(v))).slice(0, 2)]);
