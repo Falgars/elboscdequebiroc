@@ -42,6 +42,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .folders.sub{margin:16px 0 26px}
 .folder b{font-size:24px}
 .words.nums button{font-size:22px}
+.words.cols button i{width:36px;height:36px;border:2px solid rgba(0,0,0,.15);border-radius:50%}
 .words.nums button i{width:44px;height:44px;font-size:22px;border-radius:12px}
 [hidden]{display:none!important}
 </style>
@@ -60,10 +61,15 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
       <a class="folder" href="apren.html" style="--fc:#3e9b57;--ft:#2b7a42"><b>▶</b><span><strong>Aprèn</strong><small>Presentacions: Mira i escolta · Repeteix</small></span></a>
       <a class="folder" href="jocs.html" style="--fc:#ff8a2b;--ft:#d9680f"><b>★</b><span><strong>Jocs</strong><small>5 jocs contrarellotge i el memory</small></span></a>
     </div>
+    <div class="folders sub" id="colfolders" hidden>
+      <a class="folder" href="colors-apren.html" style="--fc:#3e9b57;--ft:#2b7a42"><b>▶</b><span><strong>Aprèn</strong><small>Presentacions: Mira i escolta · Repeteix</small></span></a>
+      <a class="folder" href="colors-joc.html" style="--fc:#ff8a2b;--ft:#d9680f"><b>★</b><span><strong>Jocs</strong><small>5 jocs contrarellotge i el memory</small></span></a>
+    </div>
     <p class="hint" id="hint">Toca una paraula per sentir-la.</p>
     <ul class="words" id="words"></ul>
   </section>
 </main>
+<script src="colors-data.js"></script>
 <script>
 {
   const topics = [
@@ -103,7 +109,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   $('topics').innerHTML = topics.map(([t], i) =>
-    `<button class="topic" type="button" data-i="${i}" style="--t:${cols[i % cols.length]}"><b>${i + 1}</b><strong>${esc(t)}</strong><small>20 paraules</small></button>`).join('');
+    `<button class="topic" type="button" data-i="${i}" style="--t:${cols[i % cols.length]}"><b>${i + 1}</b><strong>${esc(t)}</strong><small>${t === 'Colors' ? COLORS.length + ' colors' : '20 paraules'}</small></button>`).join('');
 
   let voice = null;
   const pick = () => { try { voice = speechSynthesis.getVoices().find(v => /^ca(-|_|$)/i.test(v.lang)) || null; } catch { voice = null; } };
@@ -116,11 +122,21 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
       $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
       $('title').textContent = 'Números'; $('sub').textContent = 'De l\'1 al 10';
       $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#ff9f1c');
-      $('words').className = 'words nums'; $('numfolders').hidden = false;
+      $('words').className = 'words nums'; $('numfolders').hidden = false; $('colfolders').hidden = true;
       $('words').innerHTML = NUMS.map((w, k) => `<li><button type="button"><i>${k + 1}</i>${w}</button></li>`).join('');
       scrollTo(0, 0); return;
     }
-    $('words').className = 'words'; $('numfolders').hidden = true;
+    if (location.hash === '#colors') {
+      $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
+      $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
+      $('title').textContent = 'Colors'; $('sub').textContent = COLORS.length + ' colors';
+      $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#d65cd6');
+      $('numfolders').hidden = true; $('colfolders').hidden = false;
+      $('words').className = 'words cols';
+      $('words').innerHTML = COLORS.map((k, j) => `<li><button type="button"><i style="background:${colorCss(j)}"></i>${k.w}</button></li>`).join('');
+      scrollTo(0, 0); return;
+    }
+    $('words').className = 'words'; $('numfolders').hidden = true; $('colfolders').hidden = true;
     const m = /^#tema-(\d+)$/.exec(location.hash), i = m ? Number(m[1]) - 1 : -1;
     const t = topics[i];
     $('topics').hidden = $('folders').hidden = !!t; $('detail').hidden = !t;
@@ -133,7 +149,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
     $('words').innerHTML = t[1].split(', ').map((w, k) => `<li><button type="button"><i>${k + 1}</i>${esc(w)}</button></li>`).join('');
     scrollTo(0, 0);
   }
-  $('topics').addEventListener('click', e => { const b = e.target.closest('.topic'); if (b) location.hash = 'tema-' + (Number(b.dataset.i) + 1); });
+  $('topics').addEventListener('click', e => { const b = e.target.closest('.topic'); if (!b) return; location.hash = topics[+b.dataset.i][0] === 'Colors' ? 'colors' : 'tema-' + (Number(b.dataset.i) + 1); });
   $('words').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; say(b.lastChild.textContent.replace(' / ', ', ')); b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); });
   addEventListener('hashchange', render);
   render();
