@@ -120,6 +120,60 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bubble .blob{width:100%;height:100%}
 .bubble i{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
 .card .blob{width:76px;height:76px}
+
+/* ---------- fun layer: stars, stickers, streak, mascot, confetti ---------- */
+.hud{display:grid;gap:14px;padding:18px 16px 0;max-width:640px;width:100%;margin:0 auto}
+.guide{display:flex;align-items:flex-end;gap:10px}
+.guide svg{flex:none;width:76px;height:76px;animation:bob 2.4s ease-in-out infinite}
+.bubbletxt{position:relative;background:#fff;border-radius:18px;padding:10px 14px;font-weight:700;font-size:16px;line-height:1.3;box-shadow:0 4px 0 rgba(0,0,0,.08);animation:rise .5s both}
+.bubbletxt::before{content:"";position:absolute;left:-8px;bottom:14px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:#fff;border-radius:16px;padding:8px 4px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.stat b{display:block;font-size:24px;line-height:1.1}
+.stat small{font-size:12px;font-weight:700;color:#7a6656}
+.stat:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.prog{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.08);font-weight:700;font-size:15px}
+.prog .pb{height:12px;border-radius:999px;background:#f1e6da;overflow:hidden;margin-top:6px}
+.prog .pb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff7a45,#f4b400,#2fbf71,#1fa9d6,#8a63ff);transition:width .8s}
+.daily{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border-radius:22px;color:#fff;
+  background:linear-gradient(120deg,#ff5d8f,#ff9f1c);box-shadow:0 6px 0 #c94a2a;position:relative;overflow:hidden}
+.daily::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.daily .ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:30px}
+.daily strong{display:block;font-size:19px;line-height:1.15}
+.daily span{font-size:14px;opacity:.95}
+.daily em{font-style:normal;font-weight:700;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap}
+.daily.done{background:linear-gradient(120deg,#2fbf71,#1fa9d6);box-shadow:0 6px 0 #1d7a4a}
+.daily:active{transform:translateY(3px)}
+.cards .card{animation:rise .5s both;animation-delay:var(--d,0s)}
+.card .best{display:inline-block;margin-left:6px;font-style:normal;font-size:13px;letter-spacing:1px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.stars{display:flex;justify-content:center;gap:8px;margin:12px 0 0}
+.stars i{font-style:normal;font-size:46px;line-height:1;color:#e8dccd;transform:scale(.4);opacity:0}
+.stars i.on{color:#f4b400;text-shadow:0 3px 0 #c98a00}
+.stars.go i{animation:starpop .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.stars.go i:nth-child(2){animation-delay:.25s}.stars.go i:nth-child(3){animation-delay:.5s}
+@keyframes starpop{to{transform:scale(1);opacity:1}}
+.earn{margin:6px 0 0;font-weight:700;color:#c98a00}
+.newsticker{margin-top:12px;padding:12px;border-radius:18px;background:linear-gradient(120deg,#fff4c2,#ffe0f0);font-weight:700;animation:rise .5s both .8s}
+.newsticker b{display:block;font-size:52px;line-height:1.1;animation:bob 1.6s ease-in-out infinite}
+.rguide{display:flex;gap:10px;align-items:center;text-align:left;margin-top:12px;font-weight:700;font-size:15px}
+.rguide svg{flex:none;width:52px;height:52px}
+.box{animation:boxin .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes boxin{from{transform:scale(.8);opacity:0}}
+.album{max-height:86vh;overflow-y:auto}
+.album .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.album .st{border-radius:16px;padding:10px 4px;background:linear-gradient(160deg,#fff8e8,#ffe9c8);box-shadow:0 3px 0 rgba(0,0,0,.08);font-size:12.5px;font-weight:700;line-height:1.2}
+.album .st b{display:block;font-size:38px;line-height:1.2}
+.album .st.locked{background:#efe7dd;color:#a89888}
+.album .st.locked b{filter:grayscale(1) opacity(.35)}
+.album .next{margin:12px 0 0;font-weight:700;color:#7a6656}
+.burst{position:fixed;z-index:35;pointer-events:none;width:10px;height:10px;border-radius:50%;animation:burst .6s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.plus{position:fixed;z-index:35;pointer-events:none;font:700 26px Quicksand,sans-serif;color:#2fbf71;text-shadow:0 2px 0 #fff;animation:plus .8s ease-out forwards}
+@keyframes plus{to{transform:translateY(-50px);opacity:0}}
+#confetti{position:fixed;inset:0;z-index:45;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -130,6 +184,16 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h1>Jocs dels colors</h1>
     <p>Corre, que el temps vola!</p>
   </header>
+  <div class="hud">
+    <div class="guide"><span id="guide1"></span><p class="bubbletxt" id="gtxt">Hola! Juguem amb els colors?</p></div>
+    <div class="stats">
+      <button class="stat" type="button" id="sStars"><b id="nStars">0 ★</b><small>estrelles</small></button>
+      <button class="stat" type="button" id="sStreak"><b id="nStreak">0 🔥</b><small>dies seguits</small></button>
+      <button class="stat" type="button" id="sAlbum"><b id="nAlbum">0/12</b><small>cromos</small></button>
+    </div>
+    <div class="prog" id="prog"></div>
+    <button class="daily" type="button" id="daily"></button>
+  </div>
   <div class="cards" id="cards"></div>
 </section>
 
@@ -142,12 +206,25 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="arena" id="arena"></div>
 </section>
 <div class="flash" id="flash"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="over" id="album" hidden>
+  <div class="box album">
+    <h2>El teu àlbum del bosc</h2>
+    <div class="grid" id="agrid"></div>
+    <p class="next" id="anext"></p>
+    <div class="acts"><button type="button" id="aclose">Tanca</button></div>
+  </div>
+</div>
 <div class="over" id="count" hidden><b id="countn">3</b></div>
 <div class="over" id="res" hidden>
   <div class="box">
     <h2 id="rt">Temps!</h2>
     <p class="big" id="rs">0</p>
     <p class="unit" id="ru">punts</p>
+    <div class="stars" id="rstars"><i>★</i><i>★</i><i>★</i></div>
+    <p class="earn" id="rearn"></p>
+    <div class="newsticker" id="rsticker" hidden></div>
+    <div class="rguide"><span id="guide2"></span><span id="rgtxt"></span></div>
     <p class="best" id="rb"></p>
     <div class="acts"><button type="button" id="again">Torna-hi</button><button type="button" class="ghost" id="tomenu">Altres jocs</button></div>
   </div>

@@ -44,6 +44,10 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .words.nums button{font-size:22px}
 .words.anim button i{width:46px;height:46px;background:none;border-radius:0}
 .words.anim button i svg{width:100%;height:100%}
+.progli{grid-column:1/-1;background:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;border:2px solid #f1e6da}
+.progli .pb{display:block;height:12px;border-radius:999px;background:#f1e6da;overflow:hidden;margin-top:6px}
+.progli .pb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff7a45,#f4b400,#2fbf71,#1fa9d6,#8a63ff)}
+.tick{color:#2fbf71;margin-left:auto}
 .words.cols button i{width:36px;height:36px;border:2px solid rgba(0,0,0,.15);border-radius:50%}
 .words.nums button i{width:44px;height:44px;font-size:22px;border-radius:12px}
 [hidden]{display:none!important}
@@ -151,7 +155,9 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
       $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#d65cd6');
       $('numfolders').hidden = true; $('colfolders').hidden = false;
       $('words').className = 'words cols';
-      $('words').innerHTML = COLORS.map((k, j) => `<li><button type="button"><i style="background:${colorCss(j)}"></i>${k.w}</button></li>`).join('');
+      let okc = []; try { okc = JSON.parse(localStorage.getItem('quebiroc-colors-ok')) || []; } catch {}
+      const dom = COLORS.filter((_, j) => (okc[j] || 0) >= 3).length;
+      $('words').innerHTML = `<li class="progli">Colors que ja domines: ${dom} de ${COLORS.length}<span class="pb"><i style="width:${dom / COLORS.length * 100}%"></i></span></li>` + COLORS.map((k, j) => `<li><button type="button"><i style="background:${colorCss(j)}"></i>${k.w}${(okc[j] || 0) >= 3 ? ' <span class="tick">✓</span>' : ''}</button></li>`).join('');
       scrollTo(0, 0); return;
     }
     $('words').className = 'words'; $('numfolders').hidden = true; $('colfolders').hidden = true;
@@ -168,7 +174,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
     scrollTo(0, 0);
   }
   $('topics').addEventListener('click', e => { const b = e.target.closest('.topic'); if (!b) return; const nm = topics[+b.dataset.i][0]; location.hash = nm === 'Colors' ? 'colors' : nm === 'Animals de la granja' ? 'granja' : 'tema-' + (Number(b.dataset.i) + 1); });
-  $('words').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; say(b.lastChild.textContent.replace(' / ', ', ')); b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); });
+  $('words').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; say([...b.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim().replace(' / ', ', ')); b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); });
   addEventListener('hashchange', render);
   render();
 }

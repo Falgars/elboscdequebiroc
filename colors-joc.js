@@ -12,8 +12,21 @@
     const first = shuffle(fam).slice(0, 1), rest = pool.filter(x => !first.includes(x));
     return shuffle([n, ...first, ...rest].slice(0, k));
   };
+  // ---------- what the player knows, kept on this phone ----------
+  const PFX = 'quebiroc-colors-';
+  const ls = { get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(PFX + k)); return v === null ? d : v; } catch { return d; } },
+               set: (k, v) => { try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch {} } };
+  const arr = k => { const a = ls.get(k, []); while (a.length < N) a.push(0); return a; };
+  const markOk = n => { if (n === undefined || n === null) return; const a = arr('ok'); a[n]++; ls.set('ok', a); };
+  const markKo = n => { if (n === undefined || n === null) return; const a = arr('ko'); a[n]++; ls.set('ko', a); };
+  const mastered = () => arr('ok').filter(x => x >= 3).length;
+  // colours not yet mastered, and those that were missed, come up more often
   let prevN = -1;
-  const nextN = () => { let n; do n = rnd(N); while (n === prevN); prevN = n; return n; };
+  const nextN = () => {
+    const ok = arr('ok'), ko = arr('ko'), w = ok.map((o, i) => i === prevN ? 0 : (o < 3 ? 3 : 1) + Math.min(ko[i], 4));
+    let r = Math.random() * w.reduce((a, b) => a + b, 0), n = 0; while (r >= w[n]) { r -= w[n]; n++; }
+    prevN = n; return n;
+  };
   const wcls = w => w.length > 7 ? ' long' : '';
   // ---------- sound & voice ----------
   let ac = null;
@@ -34,19 +47,28 @@
   const $ = id => document.getElementById(id);
   const arena = $('arena');
   let G = null, st = null, raf = 0, last = 0;
-  const store = {
-    get: k => { try { return JSON.parse(localStorage.getItem('quebiroc-crono-' + k)); } catch { return null; } },
-    set: (k, v) => { try { localStorage.setItem('quebiroc-crono-' + k, JSON.stringify(v)); } catch {} }
-  };
+  const store = { get: k => ls.get('best-' + k, null), set: (k, v) => ls.set('best-' + k, v) };
+  // little celebrations
+  const burst = el => { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (let k = 0; k < 12; k++) { const s = document.createElement('i'), a = k / 12 * 6.28; s.className = 'burst'; s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.background = ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#8a63ff', '#ff6fa3'][k % 6]; s.style.setProperty('--x', Math.cos(a) * 70 + 'px'); s.style.setProperty('--y', Math.sin(a) * 70 + 'px');
+      document.body.appendChild(s); setTimeout(() => s.remove(), 650); }
+    const p = document.createElement('b'); p.className = 'plus'; p.textContent = '+1'; p.style.left = x - 12 + 'px'; p.style.top = y - 30 + 'px'; document.body.appendChild(p); setTimeout(() => p.remove(), 850); };
+  const confetti = () => { const c = $('confetti'), g = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    const ps = [...Array(150)].map(() => ({x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6.28, s: 6 + Math.random() * 6, c: ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#8a63ff', '#ff6fa3'][Math.floor(Math.random() * 6)]}));
+    const t0 = performance.now(); const tick = now => { g.clearRect(0, 0, c.width, c.height);
+      ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .05; p.r += .1; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); });
+      if (now - t0 < 3000) requestAnimationFrame(tick); else g.clearRect(0, 0, c.width, c.height); };
+    requestAnimationFrame(tick); };
   const flash = (txt, col) => { const f = $('flash'); f.textContent = txt; f.style.setProperty('--fc', col); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
   const addTime = s => { if (!G.time) return; st.left = Math.min(G.time, st.left + s); flash((s > 0 ? '+' : '−') + Math.abs(s) + ' s', s > 0 ? '#2fbf71' : '#ff5d5d'); };
   const setScore = v => { $('score').textContent = v; };
   const good = (el, n) => {
     st.score += st.streak >= 5 && G.combo ? 2 : 1; st.streak++; setScore(st.score);
-    if (el) el.classList.add('good'); sGood(); if (n !== undefined && n !== null) say(COLORS[n].w);
+    if (el) { el.classList.add('good'); burst(el); } sGood(); markOk(n); if (n !== undefined && n !== null) say(COLORS[n].w);
     if (G.bonus && st.streak % 5 === 0) addTime(G.bonus);
   };
-  const bad = el => { st.streak = 0; if (el) el.classList.add('bad'); sBad(); vib(80); if (G.penalty) addTime(-G.penalty); };
+  const bad = el => { if (G && G.id !== 'cert') markKo(st.n); st.streak = 0; if (el) el.classList.add('bad'); sBad(); vib(80); if (G.penalty) addTime(-G.penalty); };
   const later = (fn, ms = 260) => { st.lock = true; setTimeout(() => { if (!st.end) { st.lock = false; fn(); } }, ms); };
 
 
@@ -61,8 +83,8 @@
       start() { st.left16 = shuffle([...Array(N).keys()]); st.pen = 0; $('slabel').textContent = 'segons';
         arena.innerHTML = `<p class="next">Busca el <b id="nx"></b></p><div class="grid16">${shuffle([...Array(N).keys()]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
         st.n = st.left16.pop(); $('nx').textContent = W[st.n]; },
-      tap(b) { if (+b.dataset.v === st.n) { b.classList.add('done'); sGood(); say(W[st.n]); if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; $('tbar').style.transform = `scaleX(${st.left16.length / N})`; }
-        else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.pen += 2; flash('+2 s', '#ff5d5d'); } },
+      tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); say(W[st.n]); if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; $('tbar').style.transform = `scaleX(${st.left16.length / N})`; }
+        else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.pen += 2; flash('+2 s', '#ff5d5d'); } },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
     { id:'cert', name:'Cert o fals', desc:'La taca i el nom diuen el mateix color? Decideix volant!', c:'#8a63ff', time:30, penalty:3, combo:true, tag:'30 s · ratxa de 5 = punts dobles', ico:9,
       next() { const n = st.n = nextN(); st.truth = Math.random() < .5; const w = st.truth ? n : near(n, 3).find(v => v !== n);
@@ -108,23 +130,55 @@
         const v = +c.dataset.v; c.classList.add('up'); c.innerHTML = c.dataset.k === 'b' ? blob(v) : `<span>${W[v]}</span>`; tone([700], 'sine', .08, .08);
         if (!st.first) { st.first = c; return; }
         const a = st.first; st.first = null;
-        if (a.dataset.v === c.dataset.v) { [a, c].forEach(x => { x.classList.remove('up'); x.classList.add('done'); }); st.found++; sGood(); say(W[v]); $('tbar').style.transform = `scaleX(${1 - st.found / 6})`; if (st.found === 6) setTimeout(finish, 400); }
+        if (a.dataset.v === c.dataset.v) { [a, c].forEach(x => { x.classList.remove('up'); x.classList.add('done'); }); st.found++; sGood(); markOk(v); burst(c); say(W[v]); $('tbar').style.transform = `scaleX(${1 - st.found / 6})`; if (st.found === 6) setTimeout(finish, 400); }
         else { st.lock = true; setTimeout(() => { [a, c].forEach(x => x.classList.add('no')); sBad(); }, 450);
           setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up', 'no'); x.textContent = '?'; }); st.lock = false; }, 1100); }
       },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } }
   ];
 
-  $('cards').innerHTML = GAMES.map((g, i) => `<button class="card" type="button" data-i="${i}" style="--gc:${g.c};--gt:${g.t || '#fff'}">${blob(g.ico)}<span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em></span></button>`).join('');
+  // ---------- stars, stickers, daily challenge, streak ----------
+  const STARS = {quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
+  const starsFor = (g, v) => { const t = STARS[g.id]; return g.lower ? t.filter(x => v <= x).length : t.filter(x => v >= x).length; };
+  const STICKERS = [['🐦', 'El pit-roig'], ['🦎', 'El tritó del Montseny'], ['🐿️', 'L\u2019esquirol'], ['🦉', 'El mussol'], ['🦊', 'La guineu'], ['🦔', 'L\u2019eriçó'],
+                    ['🦋', 'La papallona'], ['🐞', 'La marieta'], ['🐌', 'El cargol'], ['🍄', 'El bolet'], ['🌳', 'El faig'], ['🏡', 'La cabana']];
+  const PER = 5;   // stars for each sticker
+  const owned = () => Math.min(STICKERS.length, Math.floor(ls.get('stars', 0) / PER));
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
+  const dailyGame = () => { let h = 0; for (const ch of dayKey()) h = (h * 31 + ch.charCodeAt(0)) % 9973; return h % GAMES.length; };
+  const streakNow = () => { const s = ls.get('streak', {n: 0, last: ''}); return s.last === dayKey() || s.last === yesterday() ? s.n : 0; };
+  const squirrel = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 86C6 82 4 52 18 38c10-10 26-6 26 8 0 8-8 10-12 6" fill="#c8642a"/><path d="M30 86C10 80 10 56 20 46" fill="none" stroke="#e8935a" stroke-width="4" stroke-linecap="round"/><ellipse cx="58" cy="70" rx="20" ry="22" fill="#d9773a"/><ellipse cx="64" cy="73" rx="10" ry="15" fill="#f6e2c0"/><circle cx="64" cy="40" r="17" fill="#d9773a"/><path d="M52 28l2-14 8 12zM68 26l6-13 4 14z" fill="#b85a24"/><circle cx="70" cy="38" r="3.4" fill="#1a0e06"/><circle cx="71" cy="37" r="1.1" fill="#fff"/><circle cx="80" cy="44" r="2.4" fill="#3a1a08"/><ellipse cx="73" cy="64" rx="6" ry="7" fill="#8a5a2a"/><ellipse cx="73" cy="58" rx="7" ry="3" fill="#5a3416"/></svg>`;
+  $('guide1').innerHTML = squirrel(); $('guide2').innerHTML = squirrel();
+  function hud() {
+    const stars = ls.get('stars', 0), streak = streakNow(), m = mastered(), dg = GAMES[dailyGame()], done = ls.get('daily', '') === dayKey();
+    $('nStars').textContent = stars + ' ★'; $('nStreak').textContent = streak + ' 🔥'; $('nAlbum').textContent = owned() + '/' + STICKERS.length;
+    $('prog').innerHTML = `Colors que ja domines: ${m} de ${N}<div class="pb"><i style="width:${m / N * 100}%"></i></div>`;
+    const d = $('daily'); d.classList.toggle('done', done); d.style.setProperty('--gc', dg.c);
+    d.innerHTML = `<span class="ic">${done ? '✓' : '🎯'}</span><span><strong>Repte del dia</strong><span>${dg.name}${done ? ' · fet!' : ' · +2 ★ extra'}</span></span><em>${streak} 🔥</em>`;
+    const msgs = streak > 1 ? [`Portes ${streak} dies seguits! No perdis la ratxa!`] : done ? ['Repte fet! Vols aconseguir més estrelles?'] : m === N ? ['Ja domines tots els colors! Ets un crac!'] : ['Hola! Juguem amb els colors?', 'Cada 5 estrelles, un cromo nou!', 'Fes el repte del dia i comença una ratxa!'];
+    $('gtxt').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+    $('cards').innerHTML = GAMES.map((g, i) => { const b = store.get(g.id), s = b === null ? 0 : starsFor(g, b);
+      return `<button class="card" type="button" data-i="${i}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${i * .06}s">${blob(g.ico)}<span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em><i class="best">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</i></span></button>`; }).join('');
+  }
+  function album() {
+    const have = owned(), stars = ls.get('stars', 0);
+    $('agrid').innerHTML = STICKERS.map(([e, n], i) => i < have ? `<div class="st"><b>${e}</b>${n}</div>` : `<div class="st locked"><b>${e}</b>?</div>`).join('');
+    $('anext').textContent = have < STICKERS.length ? `Et falten ${PER - stars % PER} ★ per al cromo següent` : 'Has completat l\u2019àlbum! 🎉';
+    $('album').hidden = false;
+  }
+  $('sAlbum').addEventListener('click', album); $('sStars').addEventListener('click', album); $('aclose').addEventListener('click', () => { $('album').hidden = true; });
+  $('daily').addEventListener('click', () => start(dailyGame(), true));
   $('cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) start(+c.dataset.i); });
-  function start(i) {
-    G = GAMES[i]; cancelAnimationFrame(raf);
+  hud();
+  function start(i, daily = false) {
+    G = GAMES[i]; cancelAnimationFrame(raf); $('album').hidden = true;
     document.body.style.setProperty('--gc', G.c); document.body.style.setProperty('--gt', G.t || '#fff');
     $('menu').hidden = true; $('game').hidden = false; $('res').hidden = true;
     $('gname').textContent = G.name; $('slabel').textContent = 'punts'; setScore(0);
     $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
     arena.className = 'arena'; arena.innerHTML = '';
-    st = {score: 0, streak: 0, lock: true, end: false};
+    st = {score: 0, streak: 0, lock: true, end: false, daily};
     tone([1], 'sine', .01, .001);           // unlock audio on the tap
     let k = 3; const cn = $('countn'); $('count').hidden = false;
     const step = () => {
@@ -163,10 +217,23 @@
     $('rs').textContent = G.lower ? v.toFixed(1) : v;
     $('ru').textContent = G.lower ? 'segons' : v === 1 ? 'punt' : 'punts';
     $('rb').textContent = best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? best.toFixed(1) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? best.toFixed(1) + ' s' : best}`;
+    // stars, daily challenge and stickers
+    const s = starsFor(G, v); let earned = s;
+    if (st.daily && ls.get('daily', '') !== dayKey()) {
+      ls.set('daily', dayKey()); earned += 2;
+      const sk = ls.get('streak', {n: 0, last: ''}); ls.set('streak', {n: sk.last === yesterday() ? sk.n + 1 : sk.last === dayKey() ? sk.n : 1, last: dayKey()});
+    }
+    const before = owned(); ls.set('stars', ls.get('stars', 0) + earned); const after = owned();
+    const rs = $('rstars'); rs.className = 'stars'; [...rs.children].forEach((x, k) => x.classList.toggle('on', k < s)); void rs.offsetWidth; rs.classList.add('go');
+    $('rearn').textContent = earned ? `+${earned} ★${st.daily ? ' (amb el repte del dia)' : ''}` : 'Torna-hi per guanyar estrelles!';
+    const ns = $('rsticker'); ns.hidden = after === before;
+    if (after > before) { const [e, n] = STICKERS[after - 1]; ns.innerHTML = `<b>${e}</b>Cromo nou: ${n}!`; }
+    $('rgtxt').textContent = [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s];
+    if (s === 3 || rec || after > before) setTimeout(confetti, 600);
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
   const direct = GAMES.findIndex(g => '#' + g.id === location.hash);
-  const toMenu = () => { if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; };
+  const toMenu = () => { if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; hud(); scrollTo(0, 0); };
   arena.addEventListener('click', e => { const m = e.target.closest('.mcard'); if (m && st && !st.end && G && G.flip) { G.flip(m); return; } const b = e.target.closest('.opt'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
   $('again').addEventListener('click', () => start(GAMES.indexOf(G)));
   $('tomenu').addEventListener('click', toMenu);
