@@ -86,7 +86,7 @@ body.auto .paused-tag{top:auto;bottom:max(40px,env(safe-area-inset-bottom));righ
 </head>
 <body>
 <a href="apren.html" aria-label="Torna a la carpeta Aprèn" style="position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));left:10px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<div class="phase show" id="phase" aria-live="polite"><span class="ph-n" id="ph-n">1</span><span class="ph-t" id="ph-t">Mira i escolta</span></div>
+<div class="phase" id="phase" aria-live="polite"><span class="ph-n" id="ph-n">1</span><span class="ph-t" id="ph-t">Mira i escolta</span></div>
 <button type="button" class="speedbtn" id="speedbtn" aria-label="Velocitat: ràpid. Toca per anar lent">Ràpid</button>
 <span class="sound-hint" id="sound-hint">Toca la pantalla per sentir la veu</span>
 
@@ -307,19 +307,19 @@ body.auto .paused-tag{top:auto;bottom:max(40px,env(safe-area-inset-bottom));righ
   };
   function startRepeat() {
     auto = false; clearTimeout(autoT); document.body.classList.remove('auto', 'paused');
-    showPhase('2', 'Repeteix', () => countdown(() => {
+    countdown(() => {
       talk = !!SR; started = true;
       toFirst();
       if (!SR) show('Toca ▶ per passar', 'ko');
       say(0, talk ? listen : null);
-    }));
+    });
   }
   function finishWatch() {
     auto = false; clearTimeout(autoT); document.body.classList.remove('auto', 'paused');
     show('Molt bé! Has vist tots els números', 'ok'); setTimeout(hide, 3000);
   }
   if (mode === 'repeteix') startRepeat();
-  else showPhase('1', 'Mira i escolta', () => countdown(startWatch));
+  else countdown(startWatch);
   addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') go(cur + 1);
     else if (e.key === 'ArrowLeft') go(cur - 1);
