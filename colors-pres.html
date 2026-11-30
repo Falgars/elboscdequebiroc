@@ -88,9 +88,10 @@ body.auto.paused .paused-tag{display:block}
 
   let cur = 0, started = false, auto = false, paused = false, gap = 400, autoT = 0, talk = false;
   const bump = i => { const b = deck.querySelectorAll('.big')[i]; b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); };
-  const say = (i, then) => { bump(i); sayCa(COLORS[i].w, then); };
+  let sayTok = 0;
+  const say = (i, then) => { const my = ++sayTok; bump(i); sayCa(COLORS[i].w, () => { if (my === sayTok && then) then(); }); };
   const mark = () => { dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === cur)); $('prev').disabled = cur === 0; $('next').disabled = cur === COLORS.length - 1; $('restart').classList.toggle('on', cur === COLORS.length - 1); };
-  const go = i => { i = Math.max(0, Math.min(COLORS.length - 1, i)); deck.children[i].scrollIntoView({behavior: 'smooth', inline: 'start'}); onSlide(i); };
+  const go = (i, jump) => { i = Math.max(0, Math.min(COLORS.length - 1, i)); deck.children[i].scrollIntoView({behavior: jump ? 'instant' : 'smooth', inline: 'start'}); onSlide(i); };
   const pill = $('pill');
   const show = (t, cls) => { pill.className = 'pill on ' + (cls || ''); $('pill-t').textContent = t; };
   const hide = () => { pill.className = 'pill'; };
@@ -140,7 +141,7 @@ body.auto.paused .paused-tag{display:block}
     deck.querySelectorAll('.slide.done').forEach(x => x.classList.remove('done'));
     if (mode === 'mira') { auto = true; paused = false; document.body.classList.add('auto'); document.body.classList.remove('paused'); }
     else talk = !!SR;
-    go(0);
+    go(0, true);
   });
   $('prev').addEventListener('click', () => go(cur - 1));
   $('next').addEventListener('click', () => go(cur + 1));
