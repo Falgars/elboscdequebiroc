@@ -126,7 +126,7 @@
         arena.innerHTML = `<p class="bigname" id="nx"></p><div class="grid16">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
         st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (!this.lower) { $('slabel').textContent = 'colors';
           // Difícil: botó per tornar a començar, a baix de tot
-          arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a començar</button>');
+          arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a jugar</button>');
           $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; }
         else { // Fàcil i Mitjà: el rècord d'aquest nivell, a baix de tot
           const rb = store.get(recKey(G, G.lv)); arena.querySelector('.grid16').classList.add('wbtn');
@@ -230,13 +230,14 @@
         if (a.dataset.v === b.dataset.v) { [a, b].forEach(x => x.classList.add('done')); burst(b); sGood(); markOk(+b.dataset.v); say(W[+b.dataset.v]); st.done++; $('tbar').style.transform = `scaleX(${1 - st.done / this.pairs})`; if (st.done === this.pairs) setTimeout(finish, 400); }
         else { [a, b].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); setTimeout(() => x.classList.remove('bad'), 400); }); sBad(); vib(80); if (this.pen) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d'); } markKo(+(a.dataset.k === 'b' ? a : b).dataset.v); } },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
-    { id:'falta', cat:'Memòria', name:'Què ha desaparegut?', desc:'Mira bé els 6 colors… quan se n’amagui un, digues quin falta!', c:'#6d597a', time:0, count:true, Q:5, T:10, tag:'3 nivells · 5 rondes', ico:11,
+    { id:'falta', cat:'Memòria', name:'Quin color ha desaparegut?', desc:'Mira bé els 6 colors… quan se n’amagui un, digues quin falta!', c:'#6d597a', time:0, count:true, Q:5, T:10, tag:'3 nivells · 5 rondes', ico:11,
       levels: [{T:20, look:5000, opts:3}, {T:10, look:3200, opts:4}, {T:6, look:2000, opts:4}],
       start() { st.q = 0; $('slabel').textContent = 'encerts'; this.round(); },
       round() {
         st.wait = true; st.lock = true; $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
         const six = sixApart(); st.six = six; st.n = six[rnd(6)];
-        arena.innerHTML = `<div class="riddle compact"><small>Ronda ${st.q + 1} de ${this.Q}</small><p>Mira bé aquests colors!</p></div><div class="grid6 big ask">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts fopts${oc(this.opts, true)}" id="fopts">${'<button class="opt" type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">·</button>'.repeat(this.opts)}</div>`;   // espai reservat: res es mou quan surten les respostes
+        arena.innerHTML = `<div class="riddle compact"><small>Ronda ${st.q + 1} de ${this.Q}</small><p>Mira bé aquests colors!</p></div><div class="grid6 big ask">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts fopts${oc(this.opts, true)}" id="fopts">${'<button class="opt" type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">·</button>'.repeat(this.opts)}</div><button class="restart small" id="rst" type="button">↻ Torna a jugar</button>`;   // espai reservat: res es mou quan surten les respostes
+        $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); };
         const me = st; setTimeout(() => { if (st.end || st !== me) return;
           const c = arena.querySelector(`.cell[data-v="${st.n}"]`); c.classList.add('gone'); c.innerHTML = '<b>?</b>'; arena.querySelector('.riddle p').textContent = 'Quin color ha desaparegut?';
           const opts = shuffle(apart([st.n, ...shuffle(six.filter(v => v !== st.n)).slice(0, 1), ...shuffle([...Array(N).keys()].filter(v => !six.includes(v)))], this.opts));
@@ -244,7 +245,7 @@
           st.qleft = this.T; st.wait = false; st.lock = false; }, this.look);
       },
       reveal() { const ok = arena.querySelector(`.opt[data-v="${st.n}"]`); if (ok) ok.classList.add('good'); const c = arena.querySelector('.cell.gone'); if (c) { c.classList.remove('gone'); c.innerHTML = blob(st.n); } },
-      after(ms) { st.wait = true; st.lock = true; setTimeout(() => { if (st.end) return; st.q++; if (st.q >= this.Q) finish(); else this.round(); }, ms); },
+      after(ms) { st.wait = true; st.lock = true; const me = st; setTimeout(() => { if (st.end || st !== me) return; st.q++; if (st.q >= this.Q) finish(); else this.round(); }, ms); },
       frame(dt) {
         if (st.wait) return;
         const before = Math.ceil(st.qleft); st.qleft -= dt;
