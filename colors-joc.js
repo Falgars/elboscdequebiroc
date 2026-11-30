@@ -86,12 +86,12 @@
   const flash = (txt, col) => { const f = $('flash'); f.textContent = txt; f.style.setProperty('--fc', col); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
   const addTime = s => { if (!G.time) return; st.left = Math.min(G.time, st.left + s); flash((s > 0 ? '+' : '−') + Math.abs(s) + ' s', s > 0 ? '#2fbf71' : '#ff5d5d'); };
   const setScore = v => { $('score').textContent = v; };
-  const good = (el, n) => {
+  const good = (el, n) => { st.tried = true;
     st.score += st.streak >= 5 && G.combo ? 2 : 1; st.streak++; setScore(st.score);
     if (el) { el.classList.add('good'); burst(el); } sGood(); markOk(n); if (n !== undefined && n !== null) say(COLORS[n].w);
     if (G.bonus && st.streak % 5 === 0) addTime(G.bonus);
   };
-  const bad = el => { if (G && G.id !== 'cert') markKo(st.n); st.streak = 0; if (el) el.classList.add('bad'); sBad(); vib(80); if (G.penalty) addTime(-G.penalty); };
+  const bad = el => { st.tried = true; if (G && G.id !== 'cert') markKo(st.n); st.streak = 0; if (el) el.classList.add('bad'); sBad(); vib(80); if (G.penalty) addTime(-G.penalty); };
   const later = (fn, ms = 260) => { st.lock = true; setTimeout(() => { if (!st.end) { st.lock = false; fn(); } }, ms); };
 
 
@@ -290,7 +290,8 @@
 
   // ---------- stars, stickers, daily challenge, streak ----------
   const STARS = {lletres:[3, 6, 9], parelles:[40, 28, 20], falta:[3, 4, 5], simon:[4, 6, 8], pluja:[5, 10, 15], barreja:[5, 9, 13], classifica:[8, 13, 18], trampa:[6, 12, 18], endevinalles:[3, 4, 5], quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
-  const starsFor = (g, v) => { const t = STARS[g.id] || []; return g.lower ? t.filter(x => v <= x).length : t.filter(x => v >= x).length; };
+  // L'esforç sempre té premi: qui acaba un joc i ha intentat respondre té com a mínim 1 ★, encara que s'hagi equivocat.
+  const starsFor = (g, v) => { const t = STARS[g.id] || []; return Math.max(g.lower || v > 0 ? 1 : 0, g.lower ? t.filter(x => v <= x).length : t.filter(x => v >= x).length); };
   const STICKERS = [['🐦', 'El pit-roig'], ['🦎', 'El tritó del Montseny'], ['🐿️', 'L\u2019esquirol'], ['🦉', 'El mussol'], ['🦊', 'La guineu'], ['🦔', 'L\u2019eriçó'],
                     ['🦋', 'La papallona'], ['🐞', 'La marieta'], ['🐌', 'El cargol'], ['🍄', 'El bolet'], ['🌳', 'El faig'], ['🏡', 'La cabana']];
   const PER = 5;   // stars for each sticker
@@ -367,6 +368,7 @@
       sEnd(); vib([60, 40, 60]);
       $('rt').textContent = st.winner ? 'Guanya el jugador de baix!' : 'Guanya el jugador de dalt!'; $('rs').textContent = `${st.pts[0]} – ${st.pts[1]}`; $('ru').textContent = 'dalt – baix'; $('rb').textContent = '';
       $('rstars').hidden = true; $('rearn').textContent = 'Torna-hi per fer la revenja!'; $('rsticker').hidden = true; $('rgtxt').textContent = 'Quin duel més emocionant!';
+      if (typeof MISSIO !== 'undefined' && MISSIO.mark('joc')) $('rgtxt').textContent = 'Quin duel! I missió feta: el roure s\u2019ha despertat una mica 🌳';
       setTimeout(confetti, 500); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
     $('rstars').hidden = false;
@@ -374,12 +376,14 @@
     const rec = best === null ? v > 0 || G.lower : (G.lower ? v < best : v > best);
     if (rec) store.set(G.id, v);
     sEnd(); vib([60, 40, 60]);
-    $('rt').textContent = rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Sense vides!' : G.lower ? 'Ho has aconseguit!' : 'Temps!';
+    $('rt').textContent = rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Bona feina, has arribat fins aquí!' : G.lower ? 'Ho has aconseguit!' : 'Molt bé, has arribat al final!';
     $('rs').textContent = G.lower ? v.toFixed(1) : v;
     $('ru').textContent = G.lower ? 'segons' : G.Q ? `encerts de ${G.Q}` : G.unit ? (v === 1 ? 'ronda' : G.unit) : v === 1 ? 'punt' : 'punts';
-    $('rb').textContent = best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? best.toFixed(1) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? best.toFixed(1) + ' s' : best}`;
+    const lastV = ls.get('last-' + G.id, null); ls.set('last-' + G.id, v);
+    const better = lastV !== null && !rec && (G.lower ? v < lastV : v > lastV);
+    $('rb').textContent = better ? `Has millorat ${G.lower ? (lastV - v).toFixed(1) + ' s' : v - lastV} des de l’última vegada!` : best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? best.toFixed(1) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? best.toFixed(1) + ' s' : best}`;
     // stars, daily challenge and stickers
-    const s = starsFor(G, v); let earned = s;
+    const s = Math.max(starsFor(G, v), st.tried || G.lower ? 1 : 0); let earned = s;
     if (st.daily && ls.get('daily', '') !== dayKey()) {
       ls.set('daily', dayKey()); earned += 2;
       const sk = ls.get('streak', {n: 0, last: ''}); ls.set('streak', {n: sk.last === yesterday() ? sk.n + 1 : sk.last === dayKey() ? sk.n : 1, last: dayKey()});
@@ -389,8 +393,8 @@
     $('rearn').textContent = earned ? `+${earned} ★${st.daily ? ' (amb el repte del dia)' : ''}` : 'Torna-hi per guanyar estrelles!';
     const ns = $('rsticker'); ns.hidden = after === before;
     if (after > before) { const [e, n] = STICKERS[after - 1]; ns.innerHTML = `<b>${e}</b>Cromo nou: ${n}!`; }
-    const misOk = typeof MISSIO !== 'undefined' && MISSIO.mark('joc');
-    $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s];
+    const misOk = s >= 1 && typeof MISSIO !== 'undefined' && MISSIO.mark('joc'), misNear = s < 1 && typeof MISSIO !== 'undefined' && !MISSIO.joc();
+    $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s];
     if (s === 3 || rec || after > before || misOk) setTimeout(confetti, 600);
     setTimeout(() => { $('res').hidden = false; }, 350);
   }

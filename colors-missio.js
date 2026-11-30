@@ -55,5 +55,5 @@ const MISSIO = (() => {
     el.querySelectorAll('.rp').forEach(g => { const p = +g.dataset.p; if (p < n) { if (fresh && p === n - 1) { g.classList.add('new'); setTimeout(() => g.classList.add('on'), 50); } else g.classList.add('on'); } });
     if (fresh) set('roure-nou', false);
   };
-  return {mark, render, lit, N};
+  return {mark, render, lit, N, joc: () => today().joc};
 })();

@@ -11,6 +11,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Cada canvi publicat: puja la versió de la memòria cau a `sw.js` (`quebiroc-vN`).
 
 ## Com treballem
+- PRINCIPI: l'app ha de ser positiva i donar autonomia i autoconfiança. L'esforç sempre té premi (compta l'actitud de voler-ho fer bé);
+  la competició és només amb un mateix (rècords, «Has millorat…»). Mai rànquings contra altres ni missatges que desanimin.
 - Abans de publicar, ensenya captures a mida de mòbil (390 px). Publica només quan digui «Publica».
 - Ara ens centrem NOMÉS en Colors, que serà el model per a la resta de temes. No toquis cap altre tema sense que t'ho demani.
 - Vol crítiques constructives, no afalacs. Les aportacions són benvingudes.
@@ -21,7 +23,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## Estructura actual
 - Barra de baix (`tabbar.js`): Presentació (buida), Vocabulari, Comunicació, Gramàtica, Professional (aquestes tres diuen «Aviat»).
 - Vocabulari (`vocabulari.html`) → Colors (`#colors`): carpetes Aprèn i Jocs, «La teva missió», el roure i barra de progrés.
-  - Missió + roure (`colors-missio.js`, objecte `MISSIO`): 1 parada del sender acabada + 1 joc acabat = un tros del roure
+  - Missió + roure (`colors-missio.js`, objecte `MISSIO`): 1 parada del sender acabada + 1 joc acabat (qualsevol, també els de dos; acabar un joc havent intentat respondre ja dona 1 ★, les equivocacions s'accepten) = un tros del roure
     (5 trossos: arrels, tronc, capçada, glans, esquirol). SENSE límit per dia (ho vol així). El dibuix és provisional:
     ella farà la imatge amb Gemini (li he suggerit ~10 parts). Premi global: un paisatge per apartat (Vocabulari, Gramàtica…),
     cada tema il·lumina una zona (Colors = el roure).
@@ -31,10 +33,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
     (velocitats Lent/Mitjà/Ràpid, compte enrere, botó Torna a l'inici).
   - Jocs (`colors-joc.html` + `colors-joc.js`): 16 jocs per categories, estrelles, cromos (àlbum), repte del dia amb ratxa,
     esquirol guia, progrés per color (localStorage `quebiroc-colors-*`).
-  - La missió del dia (`colors-missio.js`, es mostra a `vocabulari.html#colors`): 1 parada del sender + 1 joc acabat.
-    Cada missió il·lumina 1 tros del roure (màx. 1 al dia, 5 trossos: arrels, tronc, capçada, glans, esquirol).
-    El roure és un dibuix SVG provisional: el canviarà per una imatge de Gemini.
-  - Idea acordada: cada apartat (Vocabulari, Gramàtica…) tindrà un paisatge gris que s'il·lumina per zones; cada tema = una zona.
 - Gràfics: els farà ella amb Gemini. Claude és la base de la feina.
 - Altres temes (Números, Animals de la granja) tenen una versió més antiga. A la granja els dibuixos són icones del mòbil
   i no li agraden: farà imatges amb IA (Gemini) i les enviarà.
