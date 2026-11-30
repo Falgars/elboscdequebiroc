@@ -20,7 +20,11 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## Estructura actual
 - Barra de baix (`tabbar.js`): Presentació (buida), Vocabulari, Comunicació, Gramàtica, Professional (aquestes tres diuen «Aviat»).
-- Vocabulari (`vocabulari.html`) → Colors (`#colors`): carpetes Aprèn i Jocs + barra de progrés.
+- Vocabulari (`vocabulari.html`) → Colors (`#colors`): carpetes Aprèn i Jocs, «La teva missió», el roure i barra de progrés.
+  - Missió + roure (`colors-missio.js`, objecte `MISSIO`): 1 parada del sender acabada + 1 joc acabat = un tros del roure
+    (5 trossos: arrels, tronc, capçada, glans, esquirol). SENSE límit per dia (ho vol així). El dibuix és provisional:
+    ella farà la imatge amb Gemini (li he suggerit ~10 parts). Premi global: un paisatge per apartat (Vocabulari, Gramàtica…),
+    cada tema il·lumina una zona (Colors = el roure).
   - 20 colors i esferes: `colors-data.js`.
   - Aprèn (`colors-apren.html`) és «El sender dels colors» (camí amb 4 parades; ✓ quan s'acaba l'activitat, localStorage `quebiroc-colors-sender`): 1 El cofre de paraules (`colors-llista.html`, ordre alfabètic),
     2 Mira i escolta, 3 Ara tu! (micròfon), 4 Com es diu? → `colors-pres.html?mode=mira|repeteix|pensa`
@@ -38,5 +42,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## Pendent / idees
 1. Fet: sender i roure de Colors. Falta el paisatge sencer de Vocabulari quan hi hagi més temes.
 2. Noms del bosc: La missió del dia, Foc de camp (ratxa), El quadern del bosc (àlbum).
-3. Gravar la seva veu dient els 20 colors (ara el so depèn de la veu del mòbil).
-4. Formes: decidir la llista científica (figures planes + cossos geomètrics).
+3. Eines només gratuïtes. Imatges: Gemini. Vídeos: no amb IA (Gemini gratis no en fa); animar les imatges amb codi.
+4. Gravar la seva veu dient els 20 colors (ara el so depèn de la veu del mòbil).
+5. Formes: decidir la llista científica (figures planes + cossos geomètrics).
