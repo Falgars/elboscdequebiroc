@@ -40,7 +40,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
     esquirol guia, progrés per color (localStorage `quebiroc-colors-*`).
   - NIVELLS (Fàcil 🌱 / Mitjà 🌿 / Difícil 🌳): pantalla «Tria el teu ritme» abans del 3-2-1, última tria marcada en verd
     (`quebiroc-colors-nivell`), rècord per nivell, mateix premi. Fàcil = per a un avi amb pocs reflexos; Difícil = adult llest.
-    PILOT només a «Quin color és?» (60 s·3 resp·sense penalització / 40 s·4 / 30 s·6). Falta estendre-ho als altres 15 jocs.
+    PILOT només a «De quin color és?» (60 s·3 resp·sense penalització / 40 s·4 / 30 s·6). Falta estendre-ho als altres 15 jocs.
 - Gràfics: els farà ella amb Gemini. Claude és la base de la feina.
 - Altres temes (Números, Animals de la granja) tenen una versió més antiga. A la granja els dibuixos són icones del mòbil
   i no li agraden: farà imatges amb IA (Gemini) i les enviarà.
