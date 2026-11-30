@@ -116,12 +116,12 @@
       next() { const n = st.n = nextN(); arena.innerHTML = `<div class="word${W[n].length > 7 ? ' wsmall' : ''}">${W[n]}</div><div class="opts${oc(this.opts)}">${near(n, this.opts).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
     { id:'tots', name:'Tots els colors', desc:'Troba els ' + N + ' colors, un darrere l\u2019altre, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'3 nivells', ico:1,
-      levels: [{k:12, pen:0}, {k:16, pen:1}, {k:N, pen:2}],
+      levels: [{k:12, pen:0}, {k:16, pen:1}, {k:N, pen:2, time:30, lower:false, unit:'colors', stars:[8, 14, 20]}],   // Difícil: compte enrere de 30 s
       start() { const set = this.k >= N ? [...Array(N).keys()] : apart(shuffle([...Array(N).keys()]), this.k); st.total = set.length; st.left16 = shuffle([...set]); st.pen = 0; $('slabel').textContent = 'segons';
         arena.innerHTML = `<p class="next">Busca el <b id="nx"></b></p><div class="grid16">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
-        st.n = st.left16.pop(); $('nx').textContent = W[st.n]; },
-      tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); say(W[st.n]); if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; $('tbar').style.transform = `scaleX(${st.left16.length / st.total})`; }
-        else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); sBad(); vib(80); if (this.pen) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d'); } } },
+        st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (!this.lower) $('slabel').textContent = 'colors'; },
+      tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); say(W[st.n]); st.tried = true; if (!this.lower) { st.score++; setScore(st.score); } if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (this.lower) $('tbar').style.transform = `scaleX(${st.left16.length / st.total})`; }
+        else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.tried = true; if (this.pen) { if (this.lower) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d'); } else addTime(-this.pen); } } },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
     { id:'cert', name:'Veritat o mentida?', desc:'La taca i el nom diuen el mateix color? Decideix volant!', c:'#8a63ff', time:30, penalty:3, combo:true, tag:'3 nivells · ratxa de 5 = punts dobles', ico:9,
       levels: [{time:60, penalty:0}, {time:40, penalty:2}, {time:30, penalty:3}],
@@ -318,7 +318,7 @@
   // ---------- stars, stickers, daily challenge, streak ----------
   const STARS = {lletres:[3, 6, 9], parelles:[40, 28, 20], falta:[3, 4, 5], simon:[4, 6, 8], pluja:[5, 10, 15], barreja:[5, 9, 13], classifica:[8, 13, 18], trampa:[6, 12, 18], endevinalles:[3, 4, 5], quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
   // L'esforç sempre té premi: qui acaba un joc i ha intentat respondre té com a mínim 1 ★, encara que s'hagi equivocat.
-  const starsFor = (g, v) => { const t = STARS[g.id] || []; return Math.max(g.lower || v > 0 ? 1 : 0, g.lower ? t.filter(x => v <= x).length : t.filter(x => v >= x).length); };
+  const starsFor = (g, v) => { const t = g.stars || STARS[g.id] || []; return Math.max(g.lower || v > 0 ? 1 : 0, g.lower ? t.filter(x => v <= x).length : t.filter(x => v >= x).length); };
   const STICKERS = [['🐦', 'El pit-roig'], ['🦎', 'El tritó del Montseny'], ['🐿️', 'L\u2019esquirol'], ['🦉', 'El mussol'], ['🦊', 'La guineu'], ['🦔', 'L\u2019eriçó'],
                     ['🦋', 'La papallona'], ['🐞', 'La marieta'], ['🐌', 'El cargol'], ['🍄', 'El bolet'], ['🌳', 'El faig'], ['🏡', 'La cabana']];
   const PER = 5;   // stars for each sticker
@@ -343,7 +343,7 @@
     const CATS = ['Contrarellotge', 'Paraules', 'Memòria', 'Arcade', 'Ciència dels colors', 'Per a dos'];
     const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
     let d0 = 0;
-    $('cards').innerHTML = CATS.map(c => `<h3 class="cat">${c}</h3>` + GAMES.map((g, i) => [g, i]).filter(([g]) => catOf(g) === c).map(([g, i]) => { const b = store.get(recKey(g, lvNow())), s = b === null ? 0 : starsFor(g, b);
+    $('cards').innerHTML = CATS.map(c => `<h3 class="cat">${c}</h3>` + GAMES.map((g, i) => [g, i]).filter(([g]) => catOf(g) === c).map(([g, i]) => { const b = store.get(recKey(g, lvNow())), gl = g.levels ? Object.assign(Object.create(g), g.levels[lvNow()]) : g, s = b === null ? 0 : starsFor(gl, b);
       const fet = ls.get('fets', []).includes(g.id);
       return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s">${blob(g.ico)}<b class="fet${fet ? ' on' : ''}" aria-hidden="true">★</b><span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em>${g.duel ? '' : `<i class="best">Rècord${g.levels ? ` (${LVN[lvNow()]})` : ''} ${'★'.repeat(s)}${'☆'.repeat(3 - s)}</i>`}</span></button>`; }).join('')).join('');
   }
