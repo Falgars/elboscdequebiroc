@@ -61,14 +61,14 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
   const order = COLORS.map((k, i) => i).sort((a, b) => COLORS[a].w.localeCompare(COLORS[b].w, 'ca'));
   const list = document.getElementById('list');
   list.innerHTML = order.map((i, n) => `<button class="col" type="button" data-i="${i}" style="--d:${n * .03}s">${blob(i)}<strong>${COLORS[i].w}</strong>${(ok[i] || 0) >= 3 ? '<span class="tick" aria-label="Ja el domines">✓</span>' : ''}</button>`).join('');
-  const dk = new Date().toDateString(); let heard = []; try { const h = JSON.parse(localStorage.getItem('quebiroc-colors-cofre')) || {}; if (h.day === dk) heard = h.heard || []; } catch {}
+  let heard = []; try { heard = JSON.parse(localStorage.getItem('quebiroc-colors-cofre')) || []; } catch {} if (!Array.isArray(heard)) heard = [];
   const goal = document.getElementById('goal');
   let missio = false, was = false; try { was = (JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || []).includes(0); } catch {}
   const count = () => { const full = heard.length >= COLORS.length; goal.classList.toggle('full', full);
-    goal.textContent = full ? (missio ? '🗝️ Has obert tot el cofre! I la missió del dia ja està feta 🌳' : '🗝️ Has obert tot el cofre! Ja pots seguir el sender.') : `🗝️ ${was ? 'Repassa' : 'Toca'} els 20 colors per ${was ? 'fer la missió del dia' : 'obrir el cofre'}: ${heard.length} de ${COLORS.length}`; };
+    goal.textContent = full ? (missio ? '🗝️ Has obert tot el cofre! I has completat la teva missió 🌳' : '🗝️ Has obert tot el cofre! Ja pots seguir el sender.') : `🗝️ ${was ? 'Repassa' : 'Toca'} els 20 colors per ${was ? 'a la teva missió' : 'obrir el cofre'}: ${heard.length} de ${COLORS.length}`; };
   count();
   list.addEventListener('click', e => { const b = e.target.closest('.col'); if (!b) return;
-    const i = +b.dataset.i; if (!heard.includes(i)) { heard.push(i); try { localStorage.setItem('quebiroc-colors-cofre', JSON.stringify({day: dk, heard})); } catch {} if (heard.length >= COLORS.length) { senderDone(0); missio = MISSIO.mark('apren'); } count(); } b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); setTimeout(() => b.classList.remove('say'), 400); sayCa(COLORS[+b.dataset.i].w); });
+    const i = +b.dataset.i; if (!heard.includes(i)) { heard.push(i); const full = heard.length >= COLORS.length; try { localStorage.setItem('quebiroc-colors-cofre', JSON.stringify(full ? [] : heard)); } catch {} if (full) { senderDone(0); missio = MISSIO.mark('apren'); } count(); } b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); setTimeout(() => b.classList.remove('say'), 400); sayCa(COLORS[+b.dataset.i].w); });
   const showHint = () => { document.getElementById('hint').hidden = !CA.voice; };
   showHint(); try { speechSynthesis.addEventListener('voiceschanged', showHint); } catch {}
 }

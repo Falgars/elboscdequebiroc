@@ -1,21 +1,17 @@
-// La missió del dia de Colors (1 parada del sender + 1 joc) i el roure que es desperta.
-// Cada missió feta il·lumina un tros del roure (màxim un tros al dia). Dibuix provisional: es canviarà per la imatge de Gemini.
+// La missió de Colors (1 parada del sender + 1 joc) i el roure que es desperta.
+// Cada missió feta il·lumina un tros del roure i en comença una de nova (sense límit diari). Dibuix provisional: es canviarà per la imatge de Gemini.
 const MISSIO = (() => {
   const K = 'quebiroc-colors-', N = 5;
   const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(K + k)); return v === null ? d : v; } catch { return d; } };
   const set = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch {} };
-  const day = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-  const today = () => { const m = get('missio', {}); return m.day === day() ? m : {day: day(), apren: false, joc: false}; };
+  const today = () => { const m = get('missio', {}); return {apren: !!m.apren, joc: !!m.joc}; };
   const lit = () => Math.min(N, get('roure', 0));
-  // Marca una part feta ('apren' o 'joc'). Torna true si amb això s'acaba de completar la missió d'avui.
+  // Marca una part feta ('apren' o 'joc'). Torna true si amb això s'acaba de completar la missió.
   const mark = part => {
     const m = today(); if (m[part]) return false;
-    m[part] = true; set('missio', m);
-    if (m.apren && m.joc && get('roure-dia', '') !== day()) {
-      set('roure-dia', day()); if (lit() < N) { set('roure', lit() + 1); set('roure-nou', true); }
-      return true;
-    }
-    return false;
+    m[part] = true;
+    if (m.apren && m.joc) { set('missio', {apren: false, joc: false}); if (lit() < N) { set('roure', lit() + 1); set('roure-nou', true); } return true; }
+    set('missio', m); return false;
   };
   const PARTS = ['Les arrels', 'El tronc', 'La capçada', 'Les glans', 'L’esquirol'];
   const svg = () => `<svg viewBox="0 0 300 230" role="img" aria-label="El roure de Colors">
@@ -47,14 +43,14 @@ const MISSIO = (() => {
   // Pinta la targeta de la missió i el roure dins de l'element donat.
   const render = el => {
     if (!document.getElementById('mis-css')) { const s = document.createElement('style'); s.id = 'mis-css'; s.textContent = CSS; document.head.appendChild(s); }
-    const m = today(), n = lit(), fresh = get('roure-nou', false), done = m.apren && m.joc;
-    const msg = n >= N ? '🌳 Has despertat tot el roure! Ets un gran explorador dels colors.' : done ? '✓ Missió feta! Torna demà per despertar més el roure.' : 'Fes les dues coses i el roure es despertarà una mica més.';
+    const m = today(), n = lit(), fresh = get('roure-nou', false);
+    const msg = n >= N ? '🌳 Has despertat tot el roure! Ets un gran explorador dels colors.' : fresh ? '✓ Missió feta! El roure s’ha despertat una mica. Comença’n una altra!' : 'Fes les dues coses i el roure es despertarà una mica més.';
     el.innerHTML = `<section class="mis">
-      <div class="mcard"><h2>🎯 La missió del dia</h2>
+      <div class="mcard"><h2>🎯 La teva missió</h2>
         <a class="mrow${m.apren ? ' ok' : ''}" href="colors-apren.html"><b>${m.apren ? '✓' : ''}</b>Acaba una parada del sender<small>Aprèn ›</small></a>
         <a class="mrow${m.joc ? ' ok' : ''}" href="colors-joc.html"><b>${m.joc ? '✓' : ''}</b>Acaba un joc<small>Jocs ›</small></a>
         <p class="mdone">${msg}</p></div>
-      <div class="rcard"><h2>El roure de Colors</h2><p>${n >= N ? 'El roure és ple de vida!' : n ? `Ja s’ha despertat: ${PARTS.slice(0, n).join(', ').toLowerCase()}.` : 'El roure dorm. Desperta’l amb la missió del dia!'}</p>
+      <div class="rcard"><h2>El roure de Colors</h2><p>${n >= N ? 'El roure és ple de vida!' : n ? `Ja s’ha despertat: ${PARTS.slice(0, n).join(', ').toLowerCase()}.` : 'El roure dorm. Desperta’l amb la teva missió!'}</p>
         ${svg()}<div class="rsteps">${PARTS.map((_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}</div><p>${n} de ${N}</p></div></section>`;
     el.querySelectorAll('.rp').forEach(g => { const p = +g.dataset.p; if (p < n) { if (fresh && p === n - 1) { g.classList.add('new'); setTimeout(() => g.classList.add('on'), 50); } else g.classList.add('on'); } });
     if (fresh) set('roure-nou', false);

@@ -109,7 +109,7 @@ body.auto.paused .paused-tag{display:block}
 
   // ---------- Mira i escolta: passes by itself ----------
   const autoNext = () => { clearTimeout(autoT); if (!auto || paused) return;
-    autoT = setTimeout(() => { if (!auto || paused) return; if (cur < COLORS.length - 1) go(cur + 1); else { auto = false; document.body.classList.remove('auto', 'paused'); senderDone(mode === 'pensa' ? 3 : 1); const mis = MISSIO.mark('apren'); show(mode === 'pensa' ? 'Molt bé! Has dit tots els colors' : 'Molt bé! Has vist tots els colors', 'ok'); setTimeout(() => { if (mis) { show('Missió del dia feta! El roure s\u2019ha despertat una mica 🌳', 'ok'); setTimeout(hide, 4000); } else hide(); }, 3000); } }, gap); };
+    autoT = setTimeout(() => { if (!auto || paused) return; if (cur < COLORS.length - 1) go(cur + 1); else { auto = false; document.body.classList.remove('auto', 'paused'); senderDone(mode === 'pensa' ? 3 : 1); const mis = MISSIO.mark('apren'); show(mode === 'pensa' ? 'Molt bé! Has dit tots els colors' : 'Molt bé! Has vist tots els colors', 'ok'); setTimeout(() => { if (mis) { show('Missió feta! El roure s\u2019ha despertat una mica 🌳', 'ok'); setTimeout(hide, 4000); } else hide(); }, 3000); } }, gap); };
   // three speeds: Lent, Mitjà, Ràpid (Ràpid by default)
   document.querySelector('.speed').addEventListener('click', e => { const b = e.target.closest('button'); e.stopPropagation(); if (!b) return;
     gap = +b.dataset.gap; document.querySelectorAll('.speed button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
@@ -149,7 +149,7 @@ body.auto.paused .paused-tag{display:block}
     try { rec.start(); listening = true; show(`Digues: ${COLORS[want].w}`, 'hear'); } catch { show('Toca per tornar a provar', 'ko'); }
   };
   const success = i => { tries = 0; chime(true); deck.children[i].classList.add('done'); show('Molt bé!', 'ok');
-    setTimeout(() => { if (i < COLORS.length - 1) go(i + 1); else { senderDone(2); show('Molt bé! Has dit tots els colors!', 'ok'); talk = false; if (MISSIO.mark('apren')) setTimeout(() => show('Missió del dia feta! El roure s\u2019ha despertat una mica 🌳', 'ok'), 3000); } }, 1000); };
+    setTimeout(() => { if (i < COLORS.length - 1) go(i + 1); else { senderDone(2); show('Molt bé! Has dit tots els colors!', 'ok'); talk = false; if (MISSIO.mark('apren')) setTimeout(() => show('Missió feta! El roure s\u2019ha despertat una mica 🌳', 'ok'), 3000); } }, 1000); };
   pill.addEventListener('click', () => { if (talk && !listening) { tries = 0; say(cur, listen); } });
 
   const after = () => talk ? listen : auto ? autoNext : null;
