@@ -295,7 +295,10 @@
   const STICKERS = [['🐦', 'El pit-roig'], ['🦎', 'El tritó del Montseny'], ['🐿️', 'L\u2019esquirol'], ['🦉', 'El mussol'], ['🦊', 'La guineu'], ['🦔', 'L\u2019eriçó'],
                     ['🦋', 'La papallona'], ['🐞', 'La marieta'], ['🐌', 'El cargol'], ['🍄', 'El bolet'], ['🌳', 'El faig'], ['🏡', 'La cabana']];
   const PER = 5;   // stars for each sticker
-  const owned = () => Math.min(STICKERS.length, Math.floor(ls.get('stars', 0) / PER));
+  // Premi global: cada joc acabat = 1 gla (siguin 1, 2 o 3 ★). Les estrelles només animen dins de cada joc.
+  const glans = () => ls.get('glans', ls.get('stars', 0));   // qui ja tenia estrelles no perd cap cromo
+  const owned = () => Math.min(STICKERS.length, Math.floor(glans() / PER));
+  const giveGla = n => { const b = owned(); ls.set('glans', glans() + n); const a = owned(); const ns = $('rsticker'); ns.hidden = a === b; if (a > b) { const [e, nm] = STICKERS[a - 1]; ns.innerHTML = `<b>${e}</b>Cromo nou: ${nm}!`; } return a > b; };
   const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
   const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
   const dailyGame = () => { let h = 0; for (const ch of dayKey()) h = (h * 31 + ch.charCodeAt(0)) % 9973; const solo = GAMES.map((g, i) => i).filter(i => !GAMES[i].duel); return solo[h % solo.length]; };
@@ -303,12 +306,12 @@
   const squirrel = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 86C6 82 4 52 18 38c10-10 26-6 26 8 0 8-8 10-12 6" fill="#c8642a"/><path d="M30 86C10 80 10 56 20 46" fill="none" stroke="#e8935a" stroke-width="4" stroke-linecap="round"/><ellipse cx="58" cy="70" rx="20" ry="22" fill="#d9773a"/><ellipse cx="64" cy="73" rx="10" ry="15" fill="#f6e2c0"/><circle cx="64" cy="40" r="17" fill="#d9773a"/><path d="M52 28l2-14 8 12zM68 26l6-13 4 14z" fill="#b85a24"/><circle cx="70" cy="38" r="3.4" fill="#1a0e06"/><circle cx="71" cy="37" r="1.1" fill="#fff"/><circle cx="80" cy="44" r="2.4" fill="#3a1a08"/><ellipse cx="73" cy="64" rx="6" ry="7" fill="#8a5a2a"/><ellipse cx="73" cy="58" rx="7" ry="3" fill="#5a3416"/></svg>`;
   $('guide1').innerHTML = squirrel(); $('guide2').innerHTML = squirrel();
   function hud() {
-    const stars = ls.get('stars', 0), streak = streakNow(), m = mastered(), dg = GAMES[dailyGame()], done = ls.get('daily', '') === dayKey();
-    $('nStars').textContent = stars + ' ★'; $('nStreak').textContent = streak + ' 🔥'; $('nAlbum').textContent = owned() + '/' + STICKERS.length;
+    const stars = glans(), streak = streakNow(), m = mastered(), dg = GAMES[dailyGame()], done = ls.get('daily', '') === dayKey();
+    $('nStars').textContent = stars + ' 🌰'; $('nStreak').textContent = streak + ' 🔥'; $('nAlbum').textContent = owned() + '/' + STICKERS.length;
     $('prog').innerHTML = `Colors que ja domines: ${m} de ${N}<div class="pb"><i style="width:${m / N * 100}%"></i></div>`;
     const d = $('daily'); d.classList.toggle('done', done); d.style.setProperty('--gc', dg.c);
-    d.innerHTML = `<span class="ic">${done ? '✓' : '🎯'}</span><span><strong>Repte del dia</strong><span>${dg.name}${done ? ' · fet!' : ' · +2 ★ extra'}</span></span><em>${streak} 🔥</em>`;
-    const msgs = streak > 1 ? [`Portes ${streak} dies seguits! No perdis la ratxa!`] : done ? ['Repte fet! Vols aconseguir més estrelles?'] : m === N ? ['Ja domines tots els colors! Ets un crac!'] : ['Hola! Juguem amb els colors?', 'Cada 5 estrelles, un cromo nou!', 'Fes el repte del dia i comença una ratxa!'];
+    d.innerHTML = `<span class="ic">${done ? '✓' : '🎯'}</span><span><strong>Repte del dia</strong><span>${dg.name}${done ? ' · fet!' : ' · +2 🌰 extra'}</span></span><em>${streak} 🔥</em>`;
+    const msgs = streak > 1 ? [`Portes ${streak} dies seguits! No perdis la ratxa!`] : done ? ['Repte fet! Vols superar el teu rècord?'] : m === N ? ['Ja domines tots els colors! Ets un crac!'] : ['Hola! Juguem amb els colors?', 'Cada 5 estrelles, un cromo nou!', 'Fes el repte del dia i comença una ratxa!'];
     $('gtxt').textContent = msgs[Math.floor(Math.random() * msgs.length)];
     const CATS = ['Contrarellotge', 'Paraules', 'Memòria', 'Arcade', 'Ciència dels colors', 'Per a dos'];
     const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
@@ -317,9 +320,9 @@
       return `<button class="card" type="button" data-i="${i}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s">${blob(g.ico)}<span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em>${g.duel ? '' : `<i class="best">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</i>`}</span></button>`; }).join('')).join('');
   }
   function album() {
-    const have = owned(), stars = ls.get('stars', 0);
+    const have = owned(), stars = glans();
     $('agrid').innerHTML = STICKERS.map(([e, n], i) => i < have ? `<div class="st"><b>${e}</b>${n}</div>` : `<div class="st locked"><b>${e}</b>?</div>`).join('');
-    $('anext').textContent = have < STICKERS.length ? `Et falten ${PER - stars % PER} ★ per al cromo següent` : 'Has completat l\u2019àlbum! 🎉';
+    $('anext').textContent = have < STICKERS.length ? `Et falten ${PER - stars % PER} 🌰 per al cromo següent` : 'Has completat l\u2019àlbum! 🎉';
     $('album').hidden = false;
   }
   $('sAlbum').addEventListener('click', album); $('sStars').addEventListener('click', album); $('aclose').addEventListener('click', () => { $('album').hidden = true; });
@@ -367,7 +370,7 @@
     if (G.duel) {
       sEnd(); vib([60, 40, 60]);
       $('rt').textContent = st.winner ? 'Guanya el jugador de baix!' : 'Guanya el jugador de dalt!'; $('rs').textContent = `${st.pts[0]} – ${st.pts[1]}`; $('ru').textContent = 'dalt – baix'; $('rb').textContent = '';
-      $('rstars').hidden = true; $('rearn').textContent = 'Torna-hi per fer la revenja!'; $('rsticker').hidden = true; $('rgtxt').textContent = 'Quin duel més emocionant!';
+      $('rstars').hidden = true; $('rearn').textContent = '+1 🌰 per a cadascú · Torna-hi per fer la revenja!'; giveGla(1); $('rgtxt').textContent = 'Quin duel més emocionant!';
       if (typeof MISSIO !== 'undefined' && MISSIO.mark('joc')) $('rgtxt').textContent = 'Quin duel! I missió feta: el roure s\u2019ha despertat una mica 🌳';
       setTimeout(confetti, 500); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
@@ -383,19 +386,17 @@
     const better = lastV !== null && !rec && (G.lower ? v < lastV : v > lastV);
     $('rb').textContent = better ? `Has millorat ${G.lower ? (lastV - v).toFixed(1) + ' s' : v - lastV} des de l’última vegada!` : best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? best.toFixed(1) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? best.toFixed(1) + ' s' : best}`;
     // stars, daily challenge and stickers
-    const s = Math.max(starsFor(G, v), st.tried || G.lower ? 1 : 0); let earned = s;
-    if (st.daily && ls.get('daily', '') !== dayKey()) {
+    const s = Math.max(starsFor(G, v), st.tried || G.lower ? 1 : 0); let earned = s ? 1 : 0;
+    if (st.daily && s && ls.get('daily', '') !== dayKey()) {
       ls.set('daily', dayKey()); earned += 2;
       const sk = ls.get('streak', {n: 0, last: ''}); ls.set('streak', {n: sk.last === yesterday() ? sk.n + 1 : sk.last === dayKey() ? sk.n : 1, last: dayKey()});
     }
-    const before = owned(); ls.set('stars', ls.get('stars', 0) + earned); const after = owned();
+    ls.set('stars', ls.get('stars', 0) + s); const got = earned ? giveGla(earned) : ($('rsticker').hidden = true, false);
     const rs = $('rstars'); rs.className = 'stars'; [...rs.children].forEach((x, k) => x.classList.toggle('on', k < s)); void rs.offsetWidth; rs.classList.add('go');
-    $('rearn').textContent = earned ? `+${earned} ★${st.daily ? ' (amb el repte del dia)' : ''}` : 'Torna-hi per guanyar estrelles!';
-    const ns = $('rsticker'); ns.hidden = after === before;
-    if (after > before) { const [e, n] = STICKERS[after - 1]; ns.innerHTML = `<b>${e}</b>Cromo nou: ${n}!`; }
+    $('rearn').textContent = earned ? `+${earned} 🌰${st.daily && earned > 1 ? ' (amb el repte del dia)' : ''}` : 'Respon almenys una vegada i guanyaràs una gla!';
     const misOk = s >= 1 && typeof MISSIO !== 'undefined' && MISSIO.mark('joc'), misNear = s < 1 && typeof MISSIO !== 'undefined' && !MISSIO.joc();
     $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s];
-    if (s === 3 || rec || after > before || misOk) setTimeout(confetti, 600);
+    if (s === 3 || rec || got || misOk) setTimeout(confetti, 600);
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
   const direct = GAMES.findIndex(g => '#' + g.id === location.hash);

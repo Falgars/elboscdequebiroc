@@ -31,7 +31,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
   - Aprèn (`colors-apren.html`) és «El sender dels colors» (camí amb 4 parades; ✓ quan s'acaba l'activitat, localStorage `quebiroc-colors-sender`): 1 El cofre de paraules (`colors-llista.html`, ordre alfabètic),
     2 Mira i escolta, 3 Ara tu! (micròfon), 4 Com es diu? → `colors-pres.html?mode=mira|repeteix|pensa`
     (velocitats Lent/Mitjà/Ràpid, compte enrere, botó Torna a l'inici).
-  - Jocs (`colors-joc.html` + `colors-joc.js`): 16 jocs per categories, estrelles, cromos (àlbum), repte del dia amb ratxa,
+  - Jocs (`colors-joc.html` + `colors-joc.js`): 16 jocs per categories. Estrelles (1-3) NOMÉS animen dins de cada joc;
+    premi global = glans 🌰 (1 per joc acabat, igual amb 1, 2 o 3 ★; +2 amb el repte del dia; 5 glans = 1 cromo), àlbum, repte del dia amb ratxa,
     esquirol guia, progrés per color (localStorage `quebiroc-colors-*`).
 - Gràfics: els farà ella amb Gemini. Claude és la base de la feina.
 - Altres temes (Números, Animals de la granja) tenen una versió més antiga. A la granja els dibuixos són icones del mòbil
