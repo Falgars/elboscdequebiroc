@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprèn les formes · El Bosc de Quebiroc</title>
+<meta name="theme-color" content="#3e9b57">
+<link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--c:#3e9b57;--t:#2b7a42;--bg:#eef6ef;--ink:#14261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.5 Quicksand,system-ui,sans-serif}
+header{background:var(--c);color:#fff;padding:max(14px,env(safe-area-inset-top)) 20px 26px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:center}
+.back{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center}
+.back:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1{margin:0;font:700 clamp(32px,8vw,44px)/1.1 Quicksand,sans-serif}
+header p{grid-column:2;margin:0;opacity:.92}
+main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:38px 18px;isolation:isolate}
+.folder{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;aspect-ratio:5/4;padding:16px;border-radius:4px 20px 20px 20px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 82%,#fff),var(--fc) 60%);color:#fff;text-decoration:none;box-shadow:0 6px 0 var(--ft);transition:transform .15s}
+.folder::before{content:"";position:absolute;z-index:-1;left:0;top:-16px;width:46%;height:30px;background:var(--ft);border-radius:14px 14px 0 0}
+.folder:hover{transform:translateY(-3px)}
+.folder:active{transform:translateY(2px)}
+.folder:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.folder b{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font:700 24px Quicksand,sans-serif;margin-bottom:auto}
+.folder strong{font:700 clamp(21px,5vw,26px)/1.1 Quicksand,sans-serif}
+.folder small{font-size:14px;opacity:.92}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="vocabulari.html#formes" aria-label="Torna a Formes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1>Aprèn</h1>
+  <p>Les formes, en català.</p>
+</header>
+<main>
+  <div class="folders">
+    <a class="folder" href="formes-pres.html?mode=mira" style="--fc:#4fae68;--ft:#2b7a42"><b>1</b><strong>Mira i escolta</strong></a>
+    <a class="folder" href="formes-pres.html?mode=repeteix" style="--fc:#2f8a4c;--ft:#1f6334"><b>2</b><strong>Repeteix</strong></a>
+  </div>
+</main>
+<script src="tabbar.js"></script>
+</body>
+</html>
