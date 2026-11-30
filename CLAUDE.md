@@ -27,6 +27,9 @@ La fa una mestra jubilada: parla-li en català i de tu.
     (5 trossos: arrels, tronc, capçada, glans, esquirol). SENSE límit per dia (ho vol així). El dibuix és provisional:
     ella farà la imatge amb Gemini (li he suggerit ~10 parts). Premi global: un paisatge per apartat (Vocabulari, Gramàtica…),
     cada tema il·lumina una zona (Colors = el roure).
+  - Estrella de «fet»: cada parada d'Aprèn i cada joc té una ★ grisa a la cantonada que s'encén en acabar (bé o malament)
+    i es queda encesa (`quebiroc-colors-sender`, `quebiroc-colors-fets`). Les 3 estrelles petites dels jocs porten «Rècord».
+  - Tot es guarda al mòbil (localStorage): l'endemà continua igual; es perd si canvia de mòbil o esborra dades.
   - 20 colors i esferes: `colors-data.js`.
   - Aprèn (`colors-apren.html`) és «El sender dels colors» (camí amb 4 parades; ✓ quan s'acaba l'activitat, localStorage `quebiroc-colors-sender`): 1 El cofre de paraules (`colors-llista.html`, ordre alfabètic),
     2 Mira i escolta, 3 Ara tu! (micròfon), 4 Com es diu? → `colors-pres.html?mode=mira|repeteix|pensa`
