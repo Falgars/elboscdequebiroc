@@ -43,7 +43,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
     l'última tria queda marcada en verd i val per a TOTS els jocs (`quebiroc-colors-nivell`), rècord per nivell, mateix premi. Fàcil = per a un avi amb pocs reflexos; Difícil = adult llest.
     ELS 16 JOCS tenen nivells (`levels:` a cada joc de `colors-joc.js`; el nivell sobreescriu propietats del joc). Fàcil: més temps,
     3 respostes (paraules una sota l'altra i grans, classe `big1`), sense penalització; Bombolles/Pluja més lentes i 5 vides;
-    Memory 4/6/8 parelles; Parelles 4/5/6; Tots els colors 8 i 16 amb cronòmetre, Difícil = 20 colors amb compte enrere de 30 s (els segons, de 30 a 0, al costat de la barra del temps, els últims 5 en vermell sobre blanc; sense el requadre de punts de dalt a la dreta; botó «↻ Torna a començar» a baix de tot); a tots els nivells només surt el NOM del color, gran i en negre (sense «Busca el»); Simon 4 colors i més lent; Duel 3/4/4 respostes.
+    Memory 4/6/8 parelles; Parelles 4/5/6; Tots els colors 8 i 16 amb cronòmetre, Difícil = 20 colors amb compte enrere de 30 s (els segons, de 30 a 0, al costat de la barra del temps, els últims 5 en vermell sobre blanc; sense el requadre de punts de dalt a la dreta; botó «↻ Torna a començar» a baix de tot); Fàcil i Mitjà: a baix «🏆 Últim rècord: X s» (decimals amb coma); a tots els nivells només surt el NOM del color, gran i en negre (sense «Busca el»); Simon 4 colors i més lent; Duel 3/4/4 respostes.
 - Gràfics: els farà ella amb Gemini. Claude és la base de la feina.
 - Altres temes (Números, Animals de la granja) tenen una versió més antiga. A la granja els dibuixos són icones del mòbil
   i no li agraden: farà imatges amb IA (Gemini) i les enviarà.

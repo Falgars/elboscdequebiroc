@@ -84,6 +84,7 @@
   // Nivells: Fàcil / Mitjà / Difícil. Es recorda l'última tria; cada nivell té el seu rècord; el premi (glans, missió) és el mateix.
   const LVN = ['Fàcil', 'Mitjà', 'Difícil'], LVI = ['🌱', '🌿', '🌳'];
   const lvNow = () => ls.get('nivell', 0);   // per defecte Fàcil; l'última tria val per a tots els jocs
+  const dec = x => x.toFixed(1).replace('.', ',');   // decimals amb coma, com en català
   const recKey = (g, lv) => g.levels ? `${g.id}-${lv}` : g.id;
   // little celebrations
   const burst = el => { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -126,7 +127,10 @@
         st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (!this.lower) { $('slabel').textContent = 'colors';
           // Difícil: botó per tornar a començar, a baix de tot
           arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a començar</button>');
-          $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; } },
+          $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; }
+        else { // Fàcil i Mitjà: el rècord d'aquest nivell, a baix de tot
+          const rb = store.get(recKey(G, G.lv)); arena.querySelector('.grid16').classList.add('wbtn');
+          arena.insertAdjacentHTML('beforeend', `<div class="restart lastrec">🏆 ${rb === null ? 'Encara no tens rècord' : `Últim rècord: ${dec(rb)} s`}</div>`); } },
       tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); say(W[st.n]); st.tried = true; if (!this.lower) { st.score++; setScore(st.score); } if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (this.lower) $('tbar').style.transform = `scaleX(${st.left16.length / st.total})`; }
         else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.tried = true; if (this.pen) { if (this.lower) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d'); } else addTime(-this.pen); } } },
       frame() { if (!this.lower) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },   // segons que queden, de 30 cap a 0
@@ -408,7 +412,7 @@
       $('tbar').style.transform = `scaleX(${Math.max(0, st.left / G.time)})`;
       $('gh').classList.toggle('low', st.left <= 5);
       if (st.left <= 0) return finish();
-    } else if (!G.count) setScore(G.value().toFixed(1));
+    } else if (!G.count) setScore(dec(G.value()));
     if (G.frame) G.frame(dt);
     if (!st.end) raf = requestAnimationFrame(loop);
   }
@@ -428,11 +432,11 @@
     if (rec) store.set(RK, v);
     sEnd(); vib([60, 40, 60]);
     $('rt').textContent = rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Bona feina, has arribat fins aquí!' : G.lower ? 'Ho has aconseguit!' : 'Molt bé, has arribat al final!';
-    $('rs').textContent = G.lower ? v.toFixed(1) : v;
+    $('rs').textContent = G.lower ? dec(v) : v;
     $('ru').textContent = G.lower ? 'segons' : G.Q ? `encerts de ${G.Q}` : G.unit ? (v === 1 ? 'ronda' : G.unit) : v === 1 ? 'punt' : 'punts';
     const lastV = ls.get('last-' + RK, null); ls.set('last-' + RK, v);
     const better = lastV !== null && !rec && (G.lower ? v < lastV : v > lastV);
-    $('rb').textContent = better ? `Has millorat ${G.lower ? (lastV - v).toFixed(1) + ' s' : v - lastV} des de l’última vegada!` : best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? best.toFixed(1) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? best.toFixed(1) + ' s' : best}`;
+    $('rb').textContent = better ? `Has millorat ${G.lower ? dec(lastV - v) + ' s' : v - lastV} des de l’última vegada!` : best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? dec(best) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? dec(best) + ' s' : best}`;
     // stars, daily challenge and stickers
     const s = Math.max(starsFor(G, v), st.tried || G.lower ? 1 : 0); let earned = s ? 1 : 0;
     if (st.daily && s && ls.get('daily', '') !== dayKey()) {
