@@ -157,7 +157,8 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
       $('words').className = 'words cols';
       let okc = []; try { okc = JSON.parse(localStorage.getItem('quebiroc-colors-ok')) || []; } catch {}
       const dom = COLORS.filter((_, j) => (okc[j] || 0) >= 3).length;
-      $('words').innerHTML = `<li class="progli">Colors que ja domines: ${dom} de ${COLORS.length}<span class="pb"><i style="width:${dom / COLORS.length * 100}%"></i></span></li>` + COLORS.map((k, j) => `<li><button type="button"><i style="background:${colorCss(j)}"></i>${k.w}${(okc[j] || 0) >= 3 ? ' <span class="tick">✓</span>' : ''}</button></li>`).join('');
+      $('words').innerHTML = `<li class="progli">Colors que ja domines: ${dom} de ${COLORS.length}<span class="pb"><i style="width:${dom / COLORS.length * 100}%"></i></span></li>`;
+      $('hint').hidden = true;
       scrollTo(0, 0); return;
     }
     $('words').className = 'words'; $('numfolders').hidden = true; $('colfolders').hidden = true;
