@@ -317,7 +317,8 @@
     const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
     let d0 = 0;
     $('cards').innerHTML = CATS.map(c => `<h3 class="cat">${c}</h3>` + GAMES.map((g, i) => [g, i]).filter(([g]) => catOf(g) === c).map(([g, i]) => { const b = store.get(g.id), s = b === null ? 0 : starsFor(g, b);
-      return `<button class="card" type="button" data-i="${i}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s">${blob(g.ico)}<span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em>${g.duel ? '' : `<i class="best">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</i>`}</span></button>`; }).join('')).join('');
+      const fet = ls.get('fets', []).includes(g.id);
+      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s">${blob(g.ico)}<b class="fet${fet ? ' on' : ''}" aria-hidden="true">★</b><span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em>${g.duel ? '' : `<i class="best">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</i>`}</span></button>`; }).join('')).join('');
   }
   function album() {
     const have = owned(), stars = glans();
@@ -367,6 +368,7 @@
   }
   function finish() {
     if (st.end) return; st.end = true; cancelAnimationFrame(raf); $('gh').classList.remove('low');
+    { const f = ls.get('fets', []); if (!f.includes(G.id)) { f.push(G.id); ls.set('fets', f); } }   // estrella de «fet»: es queda encesa
     if (G.duel) {
       sEnd(); vib([60, 40, 60]);
       $('rt').textContent = st.winner ? 'Guanya el jugador de baix!' : 'Guanya el jugador de dalt!'; $('rs').textContent = `${st.pts[0]} – ${st.pts[1]}`; $('ru').textContent = 'dalt – baix'; $('rb').textContent = '';
