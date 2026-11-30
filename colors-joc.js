@@ -440,7 +440,8 @@
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
   const direct = GAMES.findIndex(g => '#' + g.id === location.hash);
-  $('lback').addEventListener('click', () => { $('lvl').hidden = true; $('menu').hidden = false; });
+  // Tocar fora del requadre de «Tria el teu ritme» torna a la llista de jocs (sense botó extra)
+  $('lvl').addEventListener('click', e => { if (e.target === $('lvl')) { $('lvl').hidden = true; $('menu').hidden = false; } });
   const toMenu = () => { $('lvl').hidden = true; if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; hud(); scrollTo(0, 0); };
   arena.addEventListener('click', e => { const m = e.target.closest('.mcard'); if (m && st && !st.end && G && G.flip) { G.flip(m); return; } const b = e.target.closest('.opt'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
   $('again').addEventListener('click', () => start(G.idx, false, G.lv));
