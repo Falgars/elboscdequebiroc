@@ -31,7 +31,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
     i es queda encesa (`quebiroc-colors-sender`, `quebiroc-colors-fets`). Les 3 estrelles petites dels jocs porten «Rècord».
   - Tot es guarda al mòbil (localStorage): l'endemà continua igual; es perd si canvia de mòbil o esborra dades.
   - 20 colors i esferes: `colors-data.js`. Als jocs MAI surten juntes rosa-fúcsia, gris-platejat, taronja-daurat
-    (`CLASH` a `colors-joc.js`); excepció inevitable: «Tots els colors», que mostra els 20.
+    (`CLASH` a `colors-joc.js`); excepció inevitable: «Tots els colors» Difícil, que mostra els 20.
+    Al nivell FÀCIL tampoc surten junts colors de la mateixa família (`FAM`): com a màxim 8 colors compatibles.
   - Aprèn (`colors-apren.html`) és «El sender dels colors» (camí amb 4 parades; ✓ quan s'acaba l'activitat, localStorage `quebiroc-colors-sender`): 1 El cofre de paraules (`colors-llista.html`, ordre alfabètic),
     2 Mira i escolta, 3 Ara tu! (micròfon), 4 Com es diu? → `colors-pres.html?mode=mira|repeteix|pensa`
     (velocitats Lent/Mitjà/Ràpid, compte enrere, botó Torna a l'inici).
@@ -42,7 +43,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
     l'última tria queda marcada en verd i val per a TOTS els jocs (`quebiroc-colors-nivell`), rècord per nivell, mateix premi. Fàcil = per a un avi amb pocs reflexos; Difícil = adult llest.
     ELS 16 JOCS tenen nivells (`levels:` a cada joc de `colors-joc.js`; el nivell sobreescriu propietats del joc). Fàcil: més temps,
     3 respostes (paraules una sota l'altra i grans, classe `big1`), sense penalització; Bombolles/Pluja més lentes i 5 vides;
-    Memory 4/6/8 parelles; Parelles 4/5/6; Tots els colors 12 i 16 amb cronòmetre, Difícil = 20 colors amb compte enrere de 30 s; Simon 4 colors i més lent; Duel 3/4/4 respostes.
+    Memory 4/6/8 parelles; Parelles 4/5/6; Tots els colors 8 i 16 amb cronòmetre, Difícil = 20 colors amb compte enrere de 30 s; Simon 4 colors i més lent; Duel 3/4/4 respostes.
 - Gràfics: els farà ella amb Gemini. Claude és la base de la feina.
 - Altres temes (Números, Animals de la granja) tenen una versió més antiga. A la granja els dibuixos són icones del mòbil
   i no li agraden: farà imatges amb IA (Gemini) i les enviarà.

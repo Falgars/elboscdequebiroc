@@ -8,9 +8,12 @@
   const FAM = [[1, 2, 15], [4, 5, 3], [8, 9, 7, 11], [10, 11, 18, 6], [13, 14, 17], [16, 3, 18, 6], [0, 11, 7, 6], [7, 19, 9, 0]];
   // Parelles massa semblants que MAI surten juntes en un mateix exercici: rosa-fúcsia, gris-platejat, taronja-daurat
   const CLASH = [[7, 19], [14, 17], [6, 16]];
-  const clash = (a, b) => CLASH.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+  // Al nivell Fàcil, a més, mai surten junts colors de la mateixa família (els que s'assemblen: FAM)
+  const clash = (a, b) => CLASH.some(([x, y]) => (a === x && b === y) || (a === y && b === x)) || (typeof G !== 'undefined' && G && G.lv === 0 && FAM.some(f => f.includes(a) && f.includes(b)));
   const apart = (list, k) => { const out = []; for (const v of list) { if (out.length >= k) break; if (!out.includes(v) && !out.some(o => clash(o, v))) out.push(v); } return out; };
-  const sixApart = () => apart(shuffle([...Array(N).keys()]), 6);
+  // tria k colors que no xoquin; si l'atzar s'encalla, torna-ho a provar
+  const pickApart = k => { let best = []; for (let t = 0; t < 300 && best.length < k; t++) { const a = apart(shuffle([...Array(N).keys()]), k); if (a.length > best.length) best = a; } return best; };
+  const sixApart = () => pickApart(6);
   const near = (n, k) => {
     const fam = FAM.filter(f => f.includes(n)).flat().filter(x => x !== n);
     const pool = shuffle([...new Set([...shuffle(fam), ...shuffle([...Array(N).keys()])])].filter(x => x !== n)).sort(() => 0);
@@ -116,8 +119,8 @@
       next() { const n = st.n = nextN(); arena.innerHTML = `<div class="word${W[n].length > 7 ? ' wsmall' : ''}">${W[n]}</div><div class="opts${oc(this.opts)}">${near(n, this.opts).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
     { id:'tots', name:'Tots els colors', desc:'Troba els ' + N + ' colors, un darrere l\u2019altre, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'3 nivells', ico:1,
-      levels: [{k:12, pen:0}, {k:16, pen:1}, {k:N, pen:2, time:30, lower:false, unit:'colors', stars:[8, 14, 20]}],   // Difícil: compte enrere de 30 s
-      start() { const set = this.k >= N ? [...Array(N).keys()] : apart(shuffle([...Array(N).keys()]), this.k); st.total = set.length; st.left16 = shuffle([...set]); st.pen = 0; $('slabel').textContent = 'segons';
+      levels: [{k:8, pen:0}, {k:16, pen:1}, {k:N, pen:2, time:30, lower:false, unit:'colors', stars:[8, 14, 20]}],   // Difícil: compte enrere de 30 s
+      start() { const set = this.k >= N ? [...Array(N).keys()] : pickApart(this.k); st.total = set.length; st.left16 = shuffle([...set]); st.pen = 0; $('slabel').textContent = 'segons';
         arena.innerHTML = `<p class="next">Busca el <b id="nx"></b></p><div class="grid16">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
         st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (!this.lower) $('slabel').textContent = 'colors'; },
       tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); say(W[st.n]); st.tried = true; if (!this.lower) { st.score++; setScore(st.score); } if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (this.lower) $('tbar').style.transform = `scaleX(${st.left16.length / st.total})`; }
@@ -183,7 +186,7 @@
     { id:'memory', name:'Memory dels colors', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'3 nivells · cronòmetre', ico:7,
       levels: [{pairs:4}, {pairs:6}, {pairs:8}],
       start() { st.pen = 0; st.found = 0; st.first = null; $('slabel').textContent = 'segons';
-        const six = apart(shuffle([...Array(N).keys()]), this.pairs);
+        const six = pickApart(this.pairs);
         const cards = shuffle(six.flatMap(v => [{v, k:'b'}, {v, k:'w'}]));
         arena.innerHTML = `<div class="mgrid${this.pairs === 8 ? ' m4' : ''}">${cards.map(c => `<button class="mcard" type="button" data-v="${c.v}" data-k="${c.k}" aria-label="Carta tapada">?</button>`).join('')}</div>`; },
       tap() {},
@@ -210,7 +213,7 @@
         else { bad(b); setTimeout(() => b.classList.remove('bad'), 400); } } },
     { id:'parelles', cat:'Paraules', name:'Parelles ràpides', desc:'Uneix cada nom amb el seu color: toca el nom i després el color.', c:'#577590', time:0, lower:true, tag:'3 nivells · cronòmetre', ico:2,
       levels: [{pairs:4, pen:0}, {pairs:5, pen:1}, {pairs:6, pen:2}],
-      start() { st.pen = 0; st.done = 0; st.sel = null; $('slabel').textContent = 'segons'; const six = apart(shuffle([...Array(N).keys()]), this.pairs);
+      start() { st.pen = 0; st.done = 0; st.sel = null; $('slabel').textContent = 'segons'; const six = pickApart(this.pairs);
         arena.innerHTML = `<div class="pairs"><div class="col">${shuffle([...six]).map(v => `<button class="opt pw${wcls(W[v])}" type="button" data-v="${v}" data-k="w">${W[v]}</button>`).join('')}</div><div class="col">${shuffle([...six]).map(v => `<button class="opt pb" type="button" data-v="${v}" data-k="b" aria-label="Color">${blob(v)}</button>`).join('')}</div></div>`; },
       tap(b) { if (b.classList.contains('done')) return;
         if (!st.sel || st.sel.dataset.k === b.dataset.k) { if (st.sel) st.sel.classList.remove('sel'); st.sel = b; b.classList.add('sel'); tone([500], 'sine', .06, .06); return; }
@@ -244,7 +247,7 @@
       value() { return st.score; } },
     { id:'simon', cat:'Memòria', name:'Simon dels colors', desc:'Els colors s’encenen en ordre: repeteix la sèrie! Cada ronda, un color més.', c:'#118ab2', time:0, count:true, unit:'rondes', T:5, tag:'3 nivells · fins on arribaràs?', ico:15,
       levels: [{T:10, k:4, gap:1100}, {T:5, k:6, gap:800}, {T:3, k:6, gap:550}],
-      start() { $('slabel').textContent = 'rondes'; st.six = apart(shuffle([...Array(N).keys()]), this.k); st.seq = [];
+      start() { $('slabel').textContent = 'rondes'; st.six = pickApart(this.k); st.seq = [];
         arena.innerHTML = `<p class="next" id="sm">Mira i escolta…</p><div class="grid6 simon${st.six.length > 4 ? ' s3' : ''}">${st.six.map(v => `<button class="opt sbtn" type="button" data-v="${v}" aria-label="${W[v]}">${blob(v)}<small>${W[v]}</small></button>`).join('')}</div>`; this.more(); },
       more() { st.seq.push(st.six[rnd(st.six.length)]); st.pos = 0; st.wait = true; st.lock = true; $('sm').textContent = 'Mira i escolta…'; $('tbar').style.transform = 'scaleX(1)';
         st.seq.forEach((v, k) => setTimeout(() => { if (!st.end) this.light(v, true); }, 700 + k * this.gap));
