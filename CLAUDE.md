@@ -38,8 +38,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
   - Jocs (`colors-joc.html` + `colors-joc.js`): 16 jocs per categories. Estrelles (1-3) NOMÉS animen dins de cada joc;
     premi global = glans 🌰 (1 per joc acabat, igual amb 1, 2 o 3 ★; +2 amb el repte del dia; 5 glans = 1 cromo), àlbum, repte del dia amb ratxa,
     esquirol guia, progrés per color (localStorage `quebiroc-colors-*`).
-  - NIVELLS (Fàcil 🌱 / Mitjà 🌿 / Difícil 🌳): pantalla «Tria el teu ritme» abans del 3-2-1, última tria marcada en verd
-    (`quebiroc-colors-nivell`), rècord per nivell, mateix premi. Fàcil = per a un avi amb pocs reflexos; Difícil = adult llest.
+  - NIVELLS (Fàcil 🌱 / Mitjà 🌿 / Difícil 🌳): pantalla «Tria el teu ritme» (sense subtítols) abans del 3-2-1; per defecte Fàcil,
+    l'última tria queda marcada en verd i val per a TOTS els jocs (`quebiroc-colors-nivell`), rècord per nivell, mateix premi. Fàcil = per a un avi amb pocs reflexos; Difícil = adult llest.
     PILOT només a «De quin color és?» (60 s·3 resp·sense penalització / 40 s·4 / 30 s·6). Falta estendre-ho als altres 15 jocs.
 - Gràfics: els farà ella amb Gemini. Claude és la base de la feina.
 - Altres temes (Números, Animals de la granja) tenen una versió més antiga. A la granja els dibuixos són icones del mòbil

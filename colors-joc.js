@@ -78,7 +78,7 @@
   const store = { get: k => ls.get('best-' + k, null), set: (k, v) => ls.set('best-' + k, v) };
   // Nivells: Fàcil / Mitjà / Difícil. Es recorda l'última tria; cada nivell té el seu rècord; el premi (glans, missió) és el mateix.
   const LVN = ['Fàcil', 'Mitjà', 'Difícil'], LVI = ['🌱', '🌿', '🌳'];
-  const lvNow = () => ls.get('nivell', 1);
+  const lvNow = () => ls.get('nivell', 0);   // per defecte Fàcil; l'última tria val per a tots els jocs
   const recKey = (g, lv) => g.levels ? `${g.id}-${lv}` : g.id;
   // little celebrations
   const burst = el => { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -343,8 +343,8 @@
   function pickLevel(i, daily) {
     const g = GAMES[i]; let sel = lvNow();
     document.body.style.setProperty('--gc', g.c); document.body.style.setProperty('--gt', g.t || '#fff');
-    $('lname').textContent = g.name; $('album').hidden = true;
-    const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv${k === sel ? ' on' : ''}" data-l="${k}" aria-pressed="${k === sel}"><b>${LVI[k]}</b><span><strong>${LVN[k]}</strong><small>${L.d}</small></span><i>${k === sel ? '✓' : ''}</i></button>`).join(''); };
+    $('album').hidden = true;
+    const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv${k === sel ? ' on' : ''}" data-l="${k}" aria-pressed="${k === sel}"><b>${LVI[k]}</b><span><strong>${LVN[k]}</strong></span><i>${k === sel ? '✓' : ''}</i></button>`).join(''); };
     paint();
     $('lvls').onclick = e => { const b = e.target.closest('.lv'); if (b) { sel = +b.dataset.l; paint(); } };
     $('lgo').onclick = () => { ls.set('nivell', sel); $('lvl').hidden = true; start(i, daily, sel); };
