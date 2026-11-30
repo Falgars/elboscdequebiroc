@@ -42,6 +42,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gh .back{background:rgba(0,0,0,.2);color:inherit}
 .gt strong{display:block;font-size:17px;line-height:1.1;margin-bottom:6px}
 .bar{height:14px;border-radius:999px;background:rgba(0,0,0,.18);overflow:hidden}
+.brow{display:flex;align-items:center;gap:10px}.brow .bar{flex:1}
+.tsec{flex:none;min-width:2.2ch;font-size:26px;font-weight:800;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.gh.low .tsec{color:#fff;animation:pop .5s}
 .bar i{display:block;height:100%;width:100%;border-radius:999px;background:#fff;transform-origin:left;transition:background .2s}
 .low .bar i{background:#ff3b3b;animation:blink .5s steps(2) infinite}
 @keyframes blink{50%{opacity:.45}}
@@ -300,8 +303,8 @@ h3.cat::after{content:"";flex:1;height:2px;background:#ead9c4;border-radius:2px}
 <section class="screen" id="game" hidden>
   <header class="gh" id="gh">
     <button class="back" id="quit" type="button" aria-label="Surt del joc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="gt"><strong id="gname"></strong><div class="bar"><i id="tbar"></i></div></div>
-    <div class="score"><b id="score">0</b><small id="slabel">punts</small></div>
+    <div class="gt"><strong id="gname"></strong><div class="brow"><div class="bar"><i id="tbar"></i></div><b class="tsec" id="tsec" hidden></b></div></div>
+    <div class="score" id="gscore"><b id="score">0</b><small id="slabel">punts</small></div>
   </header>
   <div class="arena" id="arena"></div>
 </section>
