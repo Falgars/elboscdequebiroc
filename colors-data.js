@@ -1,7 +1,7 @@
 // Els 16 colors del Bosc de Quebiroc: paraula, color i dibuix (una taca de pintura)
 const COLORS = [
-  {w:'vermell', c:'#e63946'}, {w:'blau cel', c:'#6ec6ff'}, {w:'blau marí', c:'#1b2f6b'}, {w:'groc', c:'#ffd60a'},
-  {w:'verd clar', c:'#8fdc6a'}, {w:'verd fosc', c:'#1e6b3a'}, {w:'taronja', c:'#ff8c1a'}, {w:'rosa', c:'#ff7eb6'},
+  {w:'vermell', c:'#e63946'}, {w:'blau cel', c:'#6ec6ff'}, {w:'blau marí', c:'#2e4a8a'}, {w:'groc', c:'#ffd60a'},
+  {w:'verd clar', c:'#8fdc6a'}, {w:'verd fosc', c:'#1e6b3a'}, {w:'taronja', c:'#ff8c1a'}, {w:'rosa', c:'#ffb0bf'},
   {w:'lila', c:'#c39bea'}, {w:'morat', c:'#6a2c91'}, {w:'marró', c:'#8b5a2b'}, {w:'granat', c:'#a5172f'},
   {w:'negre', c:'#1b1b1b'}, {w:'blanc', c:'#ffffff'}, {w:'gris', c:'#8d99ae'}, {w:'turquesa', c:'#2ed3c6'},
   {w:'daurat', c:'#e8b41e', g:['#fffbe2', '#ffe27a', '#f2bb1c', '#c2860a', '#7a4a02', '#b9800e']}, {w:'platejat', c:'#c0c4cc', g:['#ffffff', '#c0c4cc', '#7d8590']}, {w:'beix', c:'#e9d8b6'}, {w:'fúcsia', c:'#e0218a'}

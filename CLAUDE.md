@@ -30,7 +30,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
   - Estrella de «fet»: cada parada d'Aprèn i cada joc té una ★ grisa a la cantonada que s'encén en acabar (bé o malament)
     i es queda encesa (`quebiroc-colors-sender`, `quebiroc-colors-fets`). Les 3 estrelles petites dels jocs porten «Rècord».
   - Tot es guarda al mòbil (localStorage): l'endemà continua igual; es perd si canvia de mòbil o esborra dades.
-  - 20 colors i esferes: `colors-data.js`. Daurat i platejat: boles de METALL amb reflex de mirall i espurnes (`METAL` a colors-data.js), perquè no es confonguin amb groc i gris. Els anells no li van agradar. Als jocs MAI surten juntes rosa-fúcsia, gris-platejat, taronja-daurat
+  - 20 colors i esferes: `colors-data.js`. Daurat i platejat: boles de METALL amb reflex de mirall i espurnes (`METAL` a colors-data.js), perquè no es confonguin amb groc i gris. Els anells no li van agradar. Rosa = rosa pastel càlid (#ffb0bf); blau marí més pàl·lid (#2e4a8a). Als jocs MAI surten juntes rosa-fúcsia, gris-platejat, taronja-daurat
     (`CLASH` a `colors-joc.js`); excepció inevitable: «Tots els colors» Difícil, que mostra els 20.
     Al nivell FÀCIL tampoc surten junts colors de la mateixa família (`FAM`): com a màxim 8 colors compatibles.
   - Aprèn (`colors-apren.html`) és «El sender dels colors» (camí amb 4 parades; ✓ quan s'acaba l'activitat, localStorage `quebiroc-colors-sender`): 1 El cofre de paraules (`colors-llista.html`, ordre alfabètic),
