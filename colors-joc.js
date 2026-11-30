@@ -389,8 +389,9 @@
     $('rearn').textContent = earned ? `+${earned} ★${st.daily ? ' (amb el repte del dia)' : ''}` : 'Torna-hi per guanyar estrelles!';
     const ns = $('rsticker'); ns.hidden = after === before;
     if (after > before) { const [e, n] = STICKERS[after - 1]; ns.innerHTML = `<b>${e}</b>Cromo nou: ${n}!`; }
-    $('rgtxt').textContent = [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s];
-    if (s === 3 || rec || after > before) setTimeout(confetti, 600);
+    const misOk = typeof MISSIO !== 'undefined' && MISSIO.mark('joc');
+    $('rgtxt').textContent = misOk ? 'Missió del dia feta! El roure s\u2019ha despertat una mica 🌳' : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s];
+    if (s === 3 || rec || after > before || misOk) setTimeout(confetti, 600);
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
   const direct = GAMES.findIndex(g => '#' + g.id === location.hash);
