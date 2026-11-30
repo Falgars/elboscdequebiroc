@@ -44,7 +44,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar{height:14px;border-radius:999px;background:rgba(0,0,0,.18);overflow:hidden}
 .brow{display:flex;align-items:center;gap:10px}.brow .bar{flex:1}
 .tsec{flex:none;min-width:2.2ch;font-size:26px;font-weight:800;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
-.gh.low .tsec{color:#fff;animation:pop .5s}
+/* últims 5 segons: números vermells sobre blanc perquè es llegeixin bé */
+.gh.low .tsec{color:#e63946;background:#fff;border-radius:10px;padding:3px 8px;animation:tic 1s ease-in-out infinite}
+@keyframes tic{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}}
 .bar i{display:block;height:100%;width:100%;border-radius:999px;background:#fff;transform-origin:left;transition:background .2s}
 .low .bar i{background:#ff3b3b;animation:blink .5s steps(2) infinite}
 @keyframes blink{50%{opacity:.45}}
