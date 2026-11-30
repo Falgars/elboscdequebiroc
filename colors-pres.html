@@ -41,6 +41,13 @@ button{font:inherit;cursor:pointer}
 @keyframes rin{from{opacity:0;transform:translateX(-20px)}}
 body.auto .bar button{display:none}
 body.auto .slide{padding-bottom:60px}
+body.pensa .word{visibility:hidden}
+body.pensa .word.show{visibility:visible;animation:zoomword .9s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes zoomword{0%{transform:scale(3.2);opacity:0}45%{opacity:1}100%{transform:scale(1);opacity:1}}
+.thinkbox{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:none;flex-direction:column;align-items:center;gap:8px;font:700 26px Quicksand,sans-serif;color:#2a1a0e}
+.thinkbox.on{display:flex}
+.thinkbox i{display:block;width:180px;height:10px;border-radius:999px;background:rgba(0,0,0,.1);overflow:hidden}
+.thinkbox i span{display:block;height:100%;background:#8a63ff;border-radius:999px;transform-origin:left}
 .back{position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));left:10px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center}
 .speed{position:fixed;z-index:13;top:max(12px,env(safe-area-inset-top));right:10px;display:none;gap:5px}
 body.auto .speed{display:flex}
@@ -65,6 +72,7 @@ body.auto.paused .paused-tag{display:block}
 </style>
 </head>
 <body>
+<script>if (new URLSearchParams(location.search).get('mode') === 'pensa') document.body.classList.add('pensa');</script>
 <a class="back" href="colors-apren.html" aria-label="Torna a la carpeta Aprèn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="speed" role="group" aria-label="Velocitat"><button type="button" data-gap="1900" aria-pressed="false">Lent</button><button type="button" data-gap="900" aria-pressed="false">Mitjà</button><button type="button" data-gap="400" aria-pressed="true">Ràpid</button></div>
 <div class="cd" id="cd" aria-live="assertive"><b id="cdn">3</b></div>
@@ -75,12 +83,13 @@ body.auto.paused .paused-tag{display:block}
   <button type="button" id="hear">Escolta</button>
   <button type="button" id="next" aria-label="Següent">▶</button>
 </nav>
+<div class="thinkbox" id="thinkbox" aria-live="polite"><b>Com es diu?</b><i><span id="thinkbar"></span></i></div>
 <span class="paused-tag">En pausa · toca per continuar</span>
 <button class="pill" id="pill" type="button" aria-live="polite"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span><span id="pill-t"></span></button>
 <script src="colors-data.js"></script>
 <script>
 {
-  const mode = new URLSearchParams(location.search).get('mode') === 'repeteix' ? 'repeteix' : 'mira';
+  const mq = new URLSearchParams(location.search).get('mode'), mode = mq === 'repeteix' ? 'repeteix' : mq === 'pensa' ? 'pensa' : 'mira';
   const $ = id => document.getElementById(id);
   const deck = $('deck');
   deck.innerHTML = COLORS.map((k, i) => `<section class="slide" style="--c:${k.c}" aria-label="${k.w}"><button class="big" type="button" data-i="${i}" aria-label="Escolta ${k.w}">${blob(i)}</button><p class="word">${k.w}</p></section>`).join('');
@@ -98,10 +107,23 @@ body.auto.paused .paused-tag{display:block}
 
   // ---------- Mira i escolta: passes by itself ----------
   const autoNext = () => { clearTimeout(autoT); if (!auto || paused) return;
-    autoT = setTimeout(() => { if (!auto || paused) return; if (cur < COLORS.length - 1) go(cur + 1); else { auto = false; document.body.classList.remove('auto', 'paused'); show('Molt bé! Has vist tots els colors', 'ok'); setTimeout(hide, 3000); } }, gap); };
+    autoT = setTimeout(() => { if (!auto || paused) return; if (cur < COLORS.length - 1) go(cur + 1); else { auto = false; document.body.classList.remove('auto', 'paused'); show(mode === 'pensa' ? 'Molt bé! Has dit tots els colors' : 'Molt bé! Has vist tots els colors', 'ok'); setTimeout(hide, 3000); } }, gap); };
   // three speeds: Lent, Mitjà, Ràpid (Ràpid by default)
   document.querySelector('.speed').addEventListener('click', e => { const b = e.target.closest('button'); e.stopPropagation(); if (!b) return;
     gap = +b.dataset.gap; document.querySelectorAll('.speed button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+
+  // ---------- Digues-ho tu: time to think, then the name appears ----------
+  const THINK = {1900: 6000, 900: 4000, 400: 2500};
+  let thinkT = 0, thinkTok = 0;
+  const think = i => {
+    const my = ++thinkTok; clearTimeout(thinkT); clearTimeout(autoT);
+    deck.querySelectorAll('.word.show').forEach(w => w.classList.remove('show'));
+    const T = THINK[gap] || 2500, bar = $('thinkbar'); $('thinkbox').classList.add('on');
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)'; void bar.offsetWidth; bar.style.transition = `transform ${T}ms linear`; bar.style.transform = 'scaleX(0)';
+    thinkT = setTimeout(() => { if (my !== thinkTok || paused) return; $('thinkbox').classList.remove('on');
+      const w = deck.children[i].querySelector('.word'); w.classList.remove('show'); void w.offsetWidth; w.classList.add('show');
+      say(i, () => { if (my === thinkTok) autoNext(); }); }, T);
+  };
 
   // ---------- Repeteix: say the colour to move on ----------
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -129,17 +151,17 @@ body.auto.paused .paused-tag{display:block}
   pill.addEventListener('click', () => { if (talk && !listening) { tries = 0; say(cur, listen); } });
 
   const after = () => talk ? listen : auto ? autoNext : null;
-  function onSlide(i) { if (i === cur) return; cur = i; mark(); stopListen(); clearTimeout(autoT); tries = 0; if (started) say(cur, after()); }
+  function onSlide(i) { if (i === cur) return; cur = i; mark(); stopListen(); clearTimeout(autoT); tries = 0; if (started) { if (mode === 'pensa' && auto) think(cur); else say(cur, after()); } }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6) onSlide([...deck.children].indexOf(e.target)); }), {root: deck, threshold: [.6]});
   [...deck.children].forEach(s => io.observe(s));
   deck.addEventListener('click', e => {
-    if (auto) { paused = !paused; document.body.classList.toggle('paused', paused); if (!paused) say(cur, autoNext); else clearTimeout(autoT); return; }
+    if (auto) { paused = !paused; document.body.classList.toggle('paused', paused); if (!paused) { if (mode === 'pensa') think(cur); else say(cur, autoNext); } else { clearTimeout(autoT); clearTimeout(thinkT); thinkTok++; $('thinkbox').classList.remove('on'); } return; }
     const b = e.target.closest('.big'); if (b) { stopListen(); say(+b.dataset.i, after()); }
   });
   $('restart').addEventListener('click', e => {
     e.stopPropagation(); stopListen(); clearTimeout(autoT); hide(); tries = 0;
     deck.querySelectorAll('.slide.done').forEach(x => x.classList.remove('done'));
-    if (mode === 'mira') { auto = true; paused = false; document.body.classList.add('auto'); document.body.classList.remove('paused'); }
+    if (mode !== 'repeteix') { auto = true; paused = false; document.body.classList.add('auto'); document.body.classList.remove('paused'); }
     else talk = !!SR;
     go(0, true);
   });
@@ -161,6 +183,7 @@ body.auto.paused .paused-tag{display:block}
   countdown(() => {
     started = true;
     if (mode === 'mira') { auto = true; document.body.classList.add('auto'); say(0, autoNext); }
+    else if (mode === 'pensa') { auto = true; document.body.classList.add('auto'); think(0); }
     else { talk = !!SR; if (!SR) show('Toca ▶ per passar', 'ko'); say(0, talk ? listen : null); }
   });
 }
