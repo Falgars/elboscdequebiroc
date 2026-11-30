@@ -76,6 +76,10 @@
   const arena = $('arena');
   let G = null, st = null, raf = 0, last = 0;
   const store = { get: k => ls.get('best-' + k, null), set: (k, v) => ls.set('best-' + k, v) };
+  // Nivells: Fàcil / Mitjà / Difícil. Es recorda l'última tria; cada nivell té el seu rècord; el premi (glans, missió) és el mateix.
+  const LVN = ['Fàcil', 'Mitjà', 'Difícil'], LVI = ['🌱', '🌿', '🌳'];
+  const lvNow = () => ls.get('nivell', 1);
+  const recKey = (g, lv) => g.levels ? `${g.id}-${lv}` : g.id;
   // little celebrations
   const burst = el => { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     for (let k = 0; k < 12; k++) { const s = document.createElement('i'), a = k / 12 * 6.28; s.className = 'burst'; s.style.left = x + 'px'; s.style.top = y + 'px';
@@ -101,8 +105,9 @@
 
 
   const GAMES = [
-    { id:'quin', name:'Quin color és?', desc:'Mira la taca i toca el nom del color.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'30 s · +3 s cada 5 encerts', ico:0,
-      next() { const n = st.n = nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts">${near(n, 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
+    { id:'quin', name:'Quin color és?', desc:'Mira la taca i toca el nom del color.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'3 nivells · +3 s cada 5 encerts', ico:0,
+      levels: [{time:60, opts:3, penalty:0, d:'60 segons · 3 respostes · sense penalització'}, {time:40, opts:4, penalty:2, d:'40 segons · 4 respostes'}, {time:30, opts:6, penalty:3, d:'30 segons · 6 respostes'}],
+      next() { const n = st.n = nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
     { id:'busca', name:'Busca el color', desc:'Llegeix el nom i toca la taca d\u2019aquell color.', c:'#2fbf71', time:30, bonus:3, penalty:3, tag:'30 s · +3 s cada 5 encerts', ico:3,
       next() { const n = st.n = nextN(); arena.innerHTML = `<div class="word${W[n].length > 7 ? ' wsmall' : ''}">${W[n]}</div><div class="opts">${near(n, 4).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`; },
@@ -321,9 +326,9 @@
     const CATS = ['Contrarellotge', 'Paraules', 'Memòria', 'Arcade', 'Ciència dels colors', 'Per a dos'];
     const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
     let d0 = 0;
-    $('cards').innerHTML = CATS.map(c => `<h3 class="cat">${c}</h3>` + GAMES.map((g, i) => [g, i]).filter(([g]) => catOf(g) === c).map(([g, i]) => { const b = store.get(g.id), s = b === null ? 0 : starsFor(g, b);
+    $('cards').innerHTML = CATS.map(c => `<h3 class="cat">${c}</h3>` + GAMES.map((g, i) => [g, i]).filter(([g]) => catOf(g) === c).map(([g, i]) => { const b = store.get(recKey(g, lvNow())), s = b === null ? 0 : starsFor(g, b);
       const fet = ls.get('fets', []).includes(g.id);
-      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s">${blob(g.ico)}<b class="fet${fet ? ' on' : ''}" aria-hidden="true">★</b><span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em>${g.duel ? '' : `<i class="best">Rècord ${'★'.repeat(s)}${'☆'.repeat(3 - s)}</i>`}</span></button>`; }).join('')).join('');
+      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s">${blob(g.ico)}<b class="fet${fet ? ' on' : ''}" aria-hidden="true">★</b><span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em>${g.duel ? '' : `<i class="best">Rècord${g.levels ? ` (${LVN[lvNow()]})` : ''} ${'★'.repeat(s)}${'☆'.repeat(3 - s)}</i>`}</span></button>`; }).join('')).join('');
   }
   function album() {
     const have = owned(), stars = glans();
@@ -335,8 +340,19 @@
   $('daily').addEventListener('click', () => start(dailyGame(), true));
   $('cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) start(+c.dataset.i); });
   hud();
-  function start(i, daily = false) {
-    G = GAMES[i]; cancelAnimationFrame(raf); $('album').hidden = true;
+  function pickLevel(i, daily) {
+    const g = GAMES[i]; let sel = lvNow();
+    document.body.style.setProperty('--gc', g.c); document.body.style.setProperty('--gt', g.t || '#fff');
+    $('lname').textContent = g.name; $('album').hidden = true;
+    const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv${k === sel ? ' on' : ''}" data-l="${k}" aria-pressed="${k === sel}"><b>${LVI[k]}</b><span><strong>${LVN[k]}</strong><small>${L.d}</small></span><i>${k === sel ? '✓' : ''}</i></button>`).join(''); };
+    paint();
+    $('lvls').onclick = e => { const b = e.target.closest('.lv'); if (b) { sel = +b.dataset.l; paint(); } };
+    $('lgo').onclick = () => { ls.set('nivell', sel); $('lvl').hidden = true; start(i, daily, sel); };
+    $('lvl').hidden = false;
+  }
+  function start(i, daily = false, lv) {
+    if (GAMES[i].levels && lv === undefined) return pickLevel(i, daily);
+    G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; cancelAnimationFrame(raf); $('album').hidden = true;
     document.body.style.setProperty('--gc', G.c); document.body.style.setProperty('--gt', G.t || '#fff');
     $('menu').hidden = true; $('game').hidden = false; $('res').hidden = true;
     $('gname').textContent = G.name; $('slabel').textContent = 'punts'; setScore(0);
@@ -382,14 +398,14 @@
       setTimeout(confetti, 500); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
     $('rstars').hidden = false;
-    const v = G.lower ? G.value() : st.score, best = store.get(G.id);
+    const v = G.lower ? G.value() : st.score, RK = recKey(G, G.lv), best = store.get(RK);
     const rec = best === null ? v > 0 || G.lower : (G.lower ? v < best : v > best);
-    if (rec) store.set(G.id, v);
+    if (rec) store.set(RK, v);
     sEnd(); vib([60, 40, 60]);
     $('rt').textContent = rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Bona feina, has arribat fins aquí!' : G.lower ? 'Ho has aconseguit!' : 'Molt bé, has arribat al final!';
     $('rs').textContent = G.lower ? v.toFixed(1) : v;
     $('ru').textContent = G.lower ? 'segons' : G.Q ? `encerts de ${G.Q}` : G.unit ? (v === 1 ? 'ronda' : G.unit) : v === 1 ? 'punt' : 'punts';
-    const lastV = ls.get('last-' + G.id, null); ls.set('last-' + G.id, v);
+    const lastV = ls.get('last-' + RK, null); ls.set('last-' + RK, v);
     const better = lastV !== null && !rec && (G.lower ? v < lastV : v > lastV);
     $('rb').textContent = better ? `Has millorat ${G.lower ? (lastV - v).toFixed(1) + ' s' : v - lastV} des de l’última vegada!` : best === null || rec ? (rec && best !== null ? `Abans: ${G.lower ? best.toFixed(1) + ' s' : best}` : '') : `El teu rècord: ${G.lower ? best.toFixed(1) + ' s' : best}`;
     // stars, daily challenge and stickers
@@ -407,9 +423,10 @@
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
   const direct = GAMES.findIndex(g => '#' + g.id === location.hash);
-  const toMenu = () => { if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; hud(); scrollTo(0, 0); };
+  $('lback').addEventListener('click', () => { $('lvl').hidden = true; $('menu').hidden = false; });
+  const toMenu = () => { $('lvl').hidden = true; if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; hud(); scrollTo(0, 0); };
   arena.addEventListener('click', e => { const m = e.target.closest('.mcard'); if (m && st && !st.end && G && G.flip) { G.flip(m); return; } const b = e.target.closest('.opt'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
-  $('again').addEventListener('click', () => start(GAMES.indexOf(G)));
+  $('again').addEventListener('click', () => start(G.idx, false, G.lv));
   $('tomenu').addEventListener('click', toMenu);
   $('quit').addEventListener('click', toMenu);
   if (direct >= 0) { $('menu').hidden = true; $('tomenu').textContent = 'Altres jocs'; start(direct); }

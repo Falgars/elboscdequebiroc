@@ -100,6 +100,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .box .unit{margin:0;font-weight:700;color:#7a6656}
 .box .best{margin:12px 0 0;font-weight:700}
 .acts{display:grid;gap:10px;margin-top:20px}
+.lname{margin:2px 0 14px;font-weight:700;opacity:.75}
+.lvls{display:grid;gap:10px;text-align:left}
+.lv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:18px;border:3px solid #e3d9cd;background:#fff;color:var(--ink);font:inherit;box-shadow:0 3px 0 #e3d9cd}
+.lv b{font-size:30px;line-height:1}
+.lv span{flex:1}
+.lv strong{display:block;font-size:21px;line-height:1.15}
+.lv small{display:block;font-size:14px;line-height:1.3;opacity:.8}
+.lv i{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid #d5ccc0;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff}
+.lv.on{border-color:#2f9e55;background:#e7f6ea;box-shadow:0 3px 0 #2f9e55}
+.lv.on i{background:#2f9e55;border-color:#2f9e55}
+.lv:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .acts button{min-height:56px;border:0;border-radius:999px;background:var(--gc);color:var(--gt,#fff);font-size:20px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.15)}
 .acts .ghost{background:#f1e6da;color:var(--ink);box-shadow:none}
 .blob{display:block}
@@ -287,6 +298,14 @@ h3.cat::after{content:"";flex:1;height:2px;background:#ead9c4;border-radius:2px}
     <div class="grid" id="agrid"></div>
     <p class="next" id="anext"></p>
     <div class="acts"><button type="button" id="aclose">Tanca</button></div>
+  </div>
+</div>
+<div class="over" id="lvl" hidden>
+  <div class="box">
+    <h2>Tria el teu ritme</h2>
+    <p class="lname" id="lname"></p>
+    <div class="lvls" id="lvls" role="group" aria-label="Nivell de dificultat"></div>
+    <div class="acts"><button type="button" id="lgo">Som-hi!</button><button type="button" class="ghost" id="lback">Tria un altre joc</button></div>
   </div>
 </div>
 <div class="over" id="count" hidden><b id="countn">3</b></div>
