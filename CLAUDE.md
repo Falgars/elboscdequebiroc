@@ -30,7 +30,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
   - Estrella de «fet»: cada parada d'Aprèn i cada joc té una ★ grisa a la cantonada que s'encén en acabar (bé o malament)
     i es queda encesa (`quebiroc-colors-sender`, `quebiroc-colors-fets`). Les 3 estrelles petites dels jocs porten «Rècord».
   - Tot es guarda al mòbil (localStorage): l'endemà continua igual; es perd si canvia de mòbil o esborra dades.
-  - 20 colors i esferes: `colors-data.js`.
+  - 20 colors i esferes: `colors-data.js`. Als jocs MAI surten juntes rosa-fúcsia, gris-platejat, taronja-daurat
+    (`CLASH` a `colors-joc.js`); excepció inevitable: «Tots els colors», que mostra els 20.
   - Aprèn (`colors-apren.html`) és «El sender dels colors» (camí amb 4 parades; ✓ quan s'acaba l'activitat, localStorage `quebiroc-colors-sender`): 1 El cofre de paraules (`colors-llista.html`, ordre alfabètic),
     2 Mira i escolta, 3 Ara tu! (micròfon), 4 Com es diu? → `colors-pres.html?mode=mira|repeteix|pensa`
     (velocitats Lent/Mitjà/Ràpid, compte enrere, botó Torna a l'inici).
