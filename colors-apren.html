@@ -16,17 +16,42 @@ header{background:var(--c);color:#fff;padding:max(14px,env(safe-area-inset-top))
 .back:focus-visible{outline:3px solid #fff;outline-offset:2px}
 h1{margin:0;font:700 clamp(32px,8vw,44px)/1.1 Quicksand,sans-serif}
 header p{grid-column:2;margin:0;opacity:.92}
-main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
-.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:38px 18px;isolation:isolate}
-.folder{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;aspect-ratio:5/4;padding:16px;border-radius:4px 20px 20px 20px;
-  background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 82%,#fff),var(--fc) 60%);color:#fff;text-decoration:none;box-shadow:0 6px 0 var(--ft);transition:transform .15s}
-.folder::before{content:"";position:absolute;z-index:-1;left:0;top:-16px;width:46%;height:30px;background:var(--ft);border-radius:14px 14px 0 0}
-.folder:hover{transform:translateY(-3px)}
-.folder:active{transform:translateY(2px)}
-.folder:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.folder b{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font:700 24px Quicksand,sans-serif;margin-bottom:auto}
-.folder strong{font:700 clamp(21px,5vw,26px)/1.1 Quicksand,sans-serif}
-.folder small{font-size:14px;opacity:.92}
+main{padding:26px 16px max(32px,env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+.intro{text-align:center;margin:0 0 6px}
+.intro strong{display:block;font:700 22px/1.2 Quicksand,sans-serif;color:var(--t)}
+.intro span{font-size:15px;opacity:.85}
+.trail{position:relative;padding:18px 0 8px}
+.trail svg.path{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.mark{position:relative;z-index:1;display:flex;align-items:center;gap:10px;width:max-content;margin:0 auto;padding:7px 16px;border-radius:999px;
+  background:#fff;border:2px solid #cfe5d4;font:700 15px Quicksand,sans-serif;color:var(--t)}
+.stop{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin:34px 0;text-decoration:none;color:inherit}
+.stop.r{flex-direction:row-reverse;text-align:right}
+.disc{position:relative;flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:40px;
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--fc) 70%,#fff),var(--fc) 70%);box-shadow:0 6px 0 var(--ft),0 0 0 6px #fff;transition:transform .15s}
+.disc i{position:absolute;top:-6px;left:-6px;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--ft);display:grid;place-items:center;
+  font:700 17px Quicksand,sans-serif;font-style:normal;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.stop.r .disc i{left:auto;right:-6px}
+.disc .ok{position:absolute;bottom:-4px;right:-4px;width:30px;height:30px;border-radius:50%;background:#f2c14e;color:#5a3d00;display:none;place-items:center;font:700 17px sans-serif;box-shadow:0 0 0 3px #fff}
+.stop.r .disc .ok{right:auto;left:-4px}
+.stop.done .disc .ok{display:grid}
+.txt{flex:1;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 #d5e8da}
+.txt strong{display:block;font:700 clamp(19px,5vw,22px)/1.15 Quicksand,sans-serif;color:var(--ft)}
+.txt small{display:block;font-size:15px;line-height:1.35;margin-top:3px}
+.here{display:none;margin-top:6px;font:700 13px Quicksand,sans-serif;color:#9a5b00;background:#fff3d1;border-radius:999px;padding:2px 10px;width:max-content}
+.stop.r .here{margin-left:auto}
+.stop.next .here{display:block}
+.stop.next .disc{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.stop:hover .disc{transform:translateY(-3px)}
+.stop:active .disc{transform:translateY(2px)}
+.stop:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:20px}
+.goal{position:relative;z-index:1;display:block;margin:30px 0 0;padding:18px 16px;border-radius:22px;text-align:center;text-decoration:none;color:#fff;
+  background:linear-gradient(160deg,#ffa24d,#ff8a2b 60%);box-shadow:0 6px 0 #d9680f}
+.goal b{display:block;font-size:34px;line-height:1}
+.goal strong{display:block;font:700 22px/1.2 Quicksand,sans-serif;margin-top:6px}
+.goal small{font-size:15px;opacity:.95}
+.goal:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.stop.next .disc{animation:none}}
 </style>
 </head>
 <body>
@@ -36,13 +61,42 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
   <p>Els colors, en català.</p>
 </header>
 <main>
-  <div class="folders">
-    <a class="folder" href="colors-llista.html" style="--fc:#3a9a7a;--ft:#22735a"><b>1</b><strong>El cofre de paraules</strong></a>
-    <a class="folder" href="colors-pres.html?mode=mira" style="--fc:#4fae68;--ft:#2b7a42"><b>2</b><strong>Mira i escolta</strong></a>
-    <a class="folder" href="colors-pres.html?mode=repeteix" style="--fc:#2f8a4c;--ft:#1f6334"><b>3</b><strong>Ara tu!</strong></a>
-    <a class="folder" href="colors-pres.html?mode=pensa" style="--fc:#1f7a5a;--ft:#145a40"><b>4</b><strong>Com es diu?</strong></a>
+  <p class="intro"><strong>El sender dels colors</strong><span>Quatre parades. Fes-les en ordre!</span></p>
+  <div class="trail" id="trail">
+    <svg class="path" aria-hidden="true"><path id="pathBg" fill="none" stroke="#d9c49a" stroke-width="22" stroke-linecap="round"/><path id="pathFg" fill="none" stroke="#fff8e6" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
+    <div class="mark" data-dot>🥾 Comença el camí</div>
+    <a class="stop" href="colors-llista.html" style="--fc:#3a9a7a;--ft:#22735a"><span class="disc" data-dot><i>1</i>🗝️<span class="ok">✓</span></span><span class="txt"><strong>El cofre de paraules</strong><small>Obre el cofre i descobreix els 20 colors.</small><span class="here">🐿️ Ets aquí</span></span></a>
+    <a class="stop r" href="colors-pres.html?mode=mira" style="--fc:#4fae68;--ft:#2b7a42"><span class="disc" data-dot><i>2</i>👀<span class="ok">✓</span></span><span class="txt"><strong>Mira i escolta</strong><small>Mira cada color i escolta com es diu.</small><span class="here">🐿️ Ets aquí</span></span></a>
+    <a class="stop" href="colors-pres.html?mode=repeteix" style="--fc:#2f8a4c;--ft:#1f6334"><span class="disc" data-dot><i>3</i>🎤<span class="ok">✓</span></span><span class="txt"><strong>Ara tu!</strong><small>Digues cada color en veu alta.</small><span class="here">🐿️ Ets aquí</span></span></a>
+    <a class="stop r" href="colors-pres.html?mode=pensa" style="--fc:#1f7a5a;--ft:#145a40"><span class="disc" data-dot><i>4</i>💭<span class="ok">✓</span></span><span class="txt"><strong>Com es diu?</strong><small>Pensa el nom abans que el sentis.</small><span class="here">🐿️ Ets aquí</span></span></a>
+    <a class="goal" href="colors-joc.html" data-dot><b>⭐</b><strong>Al final del sender: els Jocs!</strong><small>Posa't a prova i guanya estrelles.</small></a>
   </div>
 </main>
+<script>
+(() => {
+  const KEY = 'quebiroc-colors-sender', stops = [...document.querySelectorAll('.stop')];
+  let seen = []; try { seen = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+  const paint = () => {
+    stops.forEach((a, i) => a.classList.toggle('done', seen.includes(i)));
+    const n = stops.findIndex((a, i) => !seen.includes(i));
+    stops.forEach((a, i) => a.classList.toggle('next', i === n));
+  };
+  stops.forEach((a, i) => a.addEventListener('click', () => {
+    if (!seen.includes(i)) { seen.push(i); try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch {} }
+  }));
+  paint();
+  const trail = document.getElementById('trail');
+  const draw = () => {
+    const box = trail.getBoundingClientRect();
+    const pts = [...trail.querySelectorAll('[data-dot]')].map(el => { const r = el.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; });
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let k = 1; k < pts.length; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], my = (y0 + y1) / 2; d += ` C${x0},${my} ${x1},${my} ${x1},${y1}`; }
+    document.getElementById('pathBg').setAttribute('d', d); document.getElementById('pathFg').setAttribute('d', d);
+  };
+  draw(); addEventListener('resize', draw); document.fonts && document.fonts.ready.then(draw);
+  addEventListener('pageshow', () => { try { seen = JSON.parse(localStorage.getItem(KEY)) || []; } catch {} paint(); });
+})();
+</script>
 <script src="tabbar.js"></script>
 </body>
 </html>
