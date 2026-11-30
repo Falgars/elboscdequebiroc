@@ -107,7 +107,7 @@
   const GAMES = [
     { id:'quin', name:'De quin color és?', desc:'Mira la taca i toca el nom del color.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'3 nivells · +3 s cada 5 encerts', ico:0,
       levels: [{time:60, opts:3, penalty:0, d:'60 segons · 3 respostes · sense penalització'}, {time:40, opts:4, penalty:2, d:'40 segons · 4 respostes'}, {time:30, opts:6, penalty:3, d:'30 segons · 6 respostes'}],
-      next() { const n = st.n = nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
+      next() { const n = st.n = nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts${G.lv === 0 ? ' big1' : ''}">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
     { id:'busca', name:'Busca el color', desc:'Llegeix el nom i toca la taca d\u2019aquell color.', c:'#2fbf71', time:30, bonus:3, penalty:3, tag:'30 s · +3 s cada 5 encerts', ico:3,
       next() { const n = st.n = nextN(); arena.innerHTML = `<div class="word${W[n].length > 7 ? ' wsmall' : ''}">${W[n]}</div><div class="opts">${near(n, 4).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`; },
