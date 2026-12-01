@@ -443,7 +443,8 @@
     st = {score: 0, streak: 0, lock: true, end: false, daily};
     tone([1], 'sine', .01, .001);           // unlock audio on the tap
     let k = 3; const cn = $('countn'); $('count').hidden = false;
-    { const cr = $('countrec'), rb = G.id === 'tots' && G.lv < 2 ? store.get(recKey(G, G.lv)) : null; cr.hidden = rb === null; if (rb !== null) cr.textContent = `🏆 El teu rècord: ${dec(rb)}`; }   // Tots els colors Fàcil: el rècord es mira durant el 3-2-1
+    { const cr = $('countrec'), rb = G.id === 'tots' && G.lv < 2 ? store.get(recKey(G, G.lv)) : null; cr.hidden = rb === null; if (rb !== null) cr.textContent = `🏆 El teu rècord: ${dec(rb)}`;
+      if (G.id === 'tots' && G.lv === 2) { cr.hidden = false; cr.textContent = `Tens ${G.time} segons`; } }   // Difícil: avís del temps durant el 3-2-1   // Tots els colors Fàcil: el rècord es mira durant el 3-2-1
     const step = () => {
       if (G === null) return;
       cn.className = ''; void cn.offsetWidth;
