@@ -425,7 +425,7 @@
     if (G.duel) {
       sEnd(); vib([60, 40, 60]);
       $('rt').textContent = st.winner ? 'Guanya el jugador de baix!' : 'Guanya el jugador de dalt!'; $('rs').textContent = `${st.pts[0]} – ${st.pts[1]}`; $('ru').textContent = 'dalt – baix'; $('rb').textContent = '';
-      $('rstars').hidden = true; $('rearn').textContent = '+1 🌰 per a cadascú · Torna-hi per fer la revenja!'; giveGla(1); $('rgtxt').textContent = 'Quin duel més emocionant!';
+      $('rstars').hidden = true; $('rearn').hidden = false; $('rearn').textContent = '+1 🌰 per a cadascú · Torna-hi per fer la revenja!'; giveGla(1); $('rgtxt').textContent = 'Quin duel més emocionant!';
       if (typeof MISSIO !== 'undefined' && MISSIO.mark('joc')) $('rgtxt').textContent = 'Quin duel! I missió feta: el roure s\u2019ha despertat una mica 🌳';
       setTimeout(confetti, 500); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
@@ -449,7 +449,7 @@
       const sk = ls.get('streak', {n: 0, last: ''}); ls.set('streak', {n: sk.last === yesterday() ? sk.n + 1 : sk.last === dayKey() ? sk.n : 1, last: dayKey()});
     }
     ls.set('stars', ls.get('stars', 0) + s); const got = earned ? giveGla(earned) : ($('rsticker').hidden = true, false);
-    const rs = $('rstars'); rs.className = 'stars'; [...rs.children].forEach((x, k) => x.classList.toggle('on', k < s)); void rs.offsetWidth; rs.classList.add('go'); if (G.unit === 'colors') rs.hidden = true;   // «Tots els colors» Difícil: sense estrelles a la pantalla final
+    const rs = $('rstars'); rs.className = 'stars'; [...rs.children].forEach((x, k) => x.classList.toggle('on', k < s)); void rs.offsetWidth; rs.classList.add('go'); if (G.unit === 'colors') rs.hidden = true; $('rearn').hidden = G.unit === 'colors';   // tampoc el «+1 🌰»   // «Tots els colors» Difícil: sense estrelles a la pantalla final
     $('rearn').textContent = earned ? `+${earned} 🌰${st.daily && earned > 1 ? ' (amb el repte del dia)' : ''}` : 'Respon almenys una vegada i guanyaràs una gla!';
     const misOk = s >= 1 && typeof MISSIO !== 'undefined' && MISSIO.mark('joc'), misNear = s < 1 && typeof MISSIO !== 'undefined' && !MISSIO.joc();
     $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : (G.unit === 'colors' ? (v >= st.total ? `Increïble! Ets un crac dels colors!` : rec ? `Increïble! Has superat el teu rècord!` : v === 0 ? `Cada partida aprens una mica més.` : `Bona feina! Cada partida t’ajuda a aprendre.`) : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s]);
