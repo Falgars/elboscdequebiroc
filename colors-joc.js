@@ -70,28 +70,50 @@
   } catch {} };
   const sGood = () => tone([660, 880], 'triangle', .18, .16, .07);
   const sBad = () => tone([200, 150], 'sawtooth', .22, .1, .1);
-  // Música de celebració (uns 8 s, com la pluja daurada): fanfara + melodia alegre + campanetes. Feta amb el navegador, sense fitxers ni drets.
+  // Música de celebració (uns 8 s, com la pluja daurada): redoble, trompetes, timbals i platerets, a ritme de festa. Feta amb el navegador, sense fitxers ni drets.
   let fanfare = null;
   const stopFanfare = () => { if (!fanfare) return; try { const t = ac.currentTime; fanfare.gain.cancelScheduledValues(t); fanfare.gain.setValueAtTime(fanfare.gain.value, t); fanfare.gain.linearRampToValueAtTime(0, t + .25); const f = fanfare; setTimeout(() => { try { f.disconnect(); } catch {} }, 400); } catch {} fanfare = null; };
   const playFanfare = () => { try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
-    stopFanfare(); const M = ac.createGain(); M.gain.value = .9; M.connect(ac.destination); fanfare = M;
-    const t0 = ac.currentTime + .1, B = .3;   // una pulsació = 0,3 s (200 per minut)
-    const note = (f, at, len, type = 'triangle', vol = .14) => { const o = ac.createOscillator(), g = ac.createGain(), t = t0 + at * B;
-      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + len * B); o.connect(g).connect(M); o.start(t); o.stop(t + len * B + .05); };
-    const N = {C4: 261.6, E4: 329.6, G4: 392, A4: 440, B4: 493.9, C5: 523.3, D5: 587.3, E5: 659.3, F5: 698.5, G5: 784, A5: 880, C6: 1046.5, C3: 130.8, F3: 174.6, G3: 196, A3: 220};
-    // 1) fanfara que puja
-    [['C5', 0, .9], ['E5', .5, .9], ['G5', 1, .9], ['C6', 1.5, 2.5]].forEach(([n, a, l]) => { note(N[n], a, l, 'square', .07); note(N[n], a, l, 'triangle', .12); });
-    // 2) melodia alegre (do major), amb baix
-    const mel = [['E5', 4, 1], ['G5', 5, 1], ['A5', 6, 1], ['G5', 7, 1], ['E5', 8, 1], ['C5', 9, 1], ['D5', 10, 2],
-                 ['F5', 12, 1], ['A5', 13, 1], ['G5', 14, 1], ['E5', 15, 1], ['D5', 16, 1], ['E5', 17, 1], ['C5', 18, 2]];
-    mel.forEach(([n, a, l]) => note(N[n], a, l + .3, 'triangle', .13));
-    [['C3', 4], ['G3', 6], ['A3', 8], ['G3', 10], ['F3', 12], ['C3', 14], ['G3', 16], ['C3', 18]].forEach(([n, a]) => note(N[n], a, 2, 'sine', .16));
-    // 3) campanetes que brillen per sobre
-    for (let k = 0; k < 9; k++) note([N.C6, 1318.5, 1568][k % 3], 4.5 + k * 1.7, .8, 'sine', .05);
-    // 4) acord final que s'apaga a poc a poc
-    ['C4', 'E4', 'G4', 'C5', 'E5', 'G5', 'C6'].forEach((n, k) => note(N[n], 20 + k * .08, 7, 'triangle', .08));
-    const end = t0 + 26.5 * B; M.gain.setValueAtTime(.9, end - 1.2); M.gain.linearRampToValueAtTime(0, end);
+    stopFanfare(); const M = ac.createGain(); M.gain.value = .85; M.connect(ac.destination); fanfare = M;
+    const t0 = ac.currentTime + .1, B = .2;   // una pulsació = 0,2 s (300 per minut): ritme de festa
+    const T = at => t0 + at * B;
+    const noise = (() => { const n = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return n; })();
+    const hit = (at, len, vol, ftype, freq) => { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), t = T(at);
+      s.buffer = noise; f.type = ftype; f.frequency.value = freq; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+      s.connect(f).connect(g).connect(M); s.start(t); s.stop(t + len + .05); };
+    const snare = (at, vol = .22) => hit(at, .12, vol, 'bandpass', 1800);
+    const hat = at => hit(at, .04, .06, 'highpass', 8000);
+    const crash = at => hit(at, 1.6, .2, 'highpass', 5000);
+    const kick = at => { const o = ac.createOscillator(), g = ac.createGain(), t = T(at); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + .15);
+      g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(g).connect(M); o.start(t); o.stop(t + .25); };
+    // trompeta: dues dents de serra una mica desafinades, amb filtre que s'obre (so de metall)
+    const brass = (f, at, len, vol = .07) => { const t = T(at), e = t + len * B, g = ac.createGain(), fl = ac.createBiquadFilter();
+      fl.type = 'lowpass'; fl.frequency.setValueAtTime(600, t); fl.frequency.linearRampToValueAtTime(3200, t + .06); fl.frequency.linearRampToValueAtTime(1800, e);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.setValueAtTime(vol * .8, Math.max(t + .04, e - .06)); g.gain.linearRampToValueAtTime(0, e);
+      [-5, 5].forEach(dt => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = dt; o.connect(fl); o.start(t); o.stop(e + .05); });
+      fl.connect(g).connect(M); };
+    const tri = (f, at, len, vol) => { const o = ac.createOscillator(), g = ac.createGain(), t = T(at); o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len * B); o.connect(g).connect(M); o.start(t); o.stop(t + len * B + .05); };
+    const N = {C3: 130.8, D3: 146.8, F3: 174.6, G3: 196, A3: 220, C4: 261.6, E4: 329.6, G4: 392, C5: 523.3, D5: 587.3, E5: 659.3, F5: 698.5, G5: 784, A5: 880, B5: 987.8, C6: 1046.5, D6: 1174.7, E6: 1318.5};
+    // 1) redoble de tambor que creix
+    for (let k = 0; k < 16; k++) snare(k * .25, .05 + k * .014);
+    // 2) toc de trompetes: ta-ta-ta-taaaa!
+    crash(4); kick(4);
+    [['G4', 4, .3], ['G4', 4.33, .3], ['G4', 4.67, .3], ['C5', 5, 1.4], ['E5', 6.5, .45], ['G5', 7, .9], ['C6', 8, 1.8]].forEach(([n, a, l]) => { brass(N[n], a, l); brass(N[n] / 2, a, l, .04); });
+    crash(8); kick(8); snare(8);
+    // 3) melodia de festa amb trompetes, baix i bateria
+    const mel = [['E5', 10, .5], ['G5', 10.5, .5], ['C6', 11, 1], ['B5', 12, .5], ['A5', 12.5, .5], ['G5', 13, 1], ['A5', 14, .5], ['G5', 14.5, .5], ['E5', 15, .5], ['C5', 15.5, .5], ['D5', 16, 2],
+                 ['E5', 18, .5], ['G5', 18.5, .5], ['C6', 19, 1], ['D6', 20, .5], ['C6', 20.5, .5], ['A5', 21, 1], ['G5', 22, .5], ['E5', 22.5, .5], ['D5', 23, .5], ['E5', 23.5, .5], ['C5', 24, 1],
+                 ['G5', 25, .5], ['G5', 25.5, .5], ['C6', 26, .5], ['C6', 26.5, .5], ['D6', 27, .5], ['E6', 27.5, .5]];
+    mel.forEach(([n, a, l]) => brass(N[n], a, l * .92));
+    const bass = ['C3', 'C3', 'G3', 'G3', 'C3', 'C3', 'G3', 'G3', 'C3', 'C3', 'F3', 'F3', 'C3', 'C3', 'C3', 'G3', 'C3', 'G3'];
+    bass.forEach((n, k) => { tri(N[n], 10 + k, .8, .22); kick(10 + k); hat(10.5 + k); if (k % 2) snare(10 + k, .16); });
+    crash(18); snare(26.5, .12); snare(27, .16); snare(27.25, .18); snare(27.5, .2); snare(27.75, .22);
+    // 4) acord final gran, amb plateret, que s'apaga a poc a poc
+    crash(28); kick(28); snare(28);
+    ['C4', 'E4', 'G4', 'C5', 'E5', 'G5', 'C6'].forEach(n => brass(N[n], 28, 10, .045));
+    const end = t0 + 40 * B; M.gain.setValueAtTime(.85, end - 1.4); M.gain.linearRampToValueAtTime(0, end);
     setTimeout(() => { if (fanfare === M) { try { M.disconnect(); } catch {} fanfare = null; } }, (end - ac.currentTime) * 1000 + 300);
   } catch {} };
   const sTick = () => tone([1200], 'square', .05, .05);
