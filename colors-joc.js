@@ -173,7 +173,7 @@
       start() { const set = this.k >= N ? [...Array(N).keys()] : this.k === 9 ? pickEasy9() : pickApart(this.k); st.total = set.length; st.left16 = shuffle([...set]); st.pen = 0; $('slabel').textContent = 'segons';
         if (!this.lower) { $('gscore').hidden = true; $('tsec').hidden = false; $('tsec').textContent = this.time; }   // Difícil: els segons al costat de la barra, sense el requadre de punts
         arena.innerHTML = `<p class="bigname" id="nx"></p><div class="grid16">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
-        st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (!this.lower) { $('slabel').textContent = 'colors';
+        st.n = st.left16.pop(); $('nx').textContent = W[st.n]; say(W[st.n]); if (!this.lower) {   // la veu diu el color quan surt escrit $('slabel').textContent = 'colors';
           // Difícil: botó per tornar a començar, a baix de tot
           arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a començar</button>');
           $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; }
@@ -183,7 +183,7 @@
           if (G.lv === 0) { // Fàcil: tot ben gran i botó per tornar a començar
             arena.querySelector('.grid16').classList.add('easy'); $('nx').classList.add('easy');
             arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a començar</button>'); $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; } } },   // la primera vegada, res
-      tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); say(W[st.n]); st.tried = true; if (!this.lower) { st.score++; setScore(st.score); } if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (this.lower) $('tbar').style.transform = `scaleX(${st.left16.length / st.total})`; }
+      tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); st.tried = true; if (!this.lower) { st.score++; setScore(st.score); } if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; say(W[st.n]); if (this.lower) $('tbar').style.transform = `scaleX(${st.left16.length / st.total})`; }
         else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.tried = true; if (this.pen) { if (this.lower) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d', true); } else addTime(-this.pen); } } },
       frame() { if (!this.lower) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },   // segons que queden, de 30 cap a 0
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
