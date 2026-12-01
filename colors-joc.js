@@ -436,7 +436,7 @@
     if (rec) store.set(RK, v);
     sEnd(); vib([60, 40, 60]);
     // «Tots els colors» Difícil (compte enrere): si els troba tots, «Ho has aconseguit!»; si s'acaba el temps, frase d'ànim amb el que ha fet
-    $('rt').textContent = G.unit === 'colors' ? (v >= st.total ? `Ho has aconseguit! Els ${st.total} colors!` : v === 0 ? 'Ànims! A la propera en trobaràs més.' : `Molt bé! ${v} ${v === 1 ? 'color' : 'colors'} en ${G.time} segons.`) : rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Bona feina, has arribat fins aquí!' : G.lower ? 'Ho has aconseguit!' : 'Molt bé, has arribat al final!';
+    $('rt').textContent = G.unit === 'colors' ? (v >= st.total ? `Ho has aconseguit! Els ${st.total} colors!` : v < 5 ? 'Ànims! A la propera en trobaràs més.' : `Molt bé! ${v} ${v === 1 ? 'color' : 'colors'} en ${G.time} segons.`) : rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Bona feina, has arribat fins aquí!' : G.lower ? 'Ho has aconseguit!' : 'Molt bé, has arribat al final!';
     $('rs').textContent = G.lower ? dec(v) : v;
     $('ru').textContent = G.lower ? 'segons' : G.Q ? `encerts de ${G.Q}` : G.unit ? (v === 1 ? 'ronda' : G.unit) : v === 1 ? 'punt' : 'punts';
     const lastV = ls.get('last-' + RK, null); ls.set('last-' + RK, v);
@@ -449,10 +449,10 @@
       const sk = ls.get('streak', {n: 0, last: ''}); ls.set('streak', {n: sk.last === yesterday() ? sk.n + 1 : sk.last === dayKey() ? sk.n : 1, last: dayKey()});
     }
     ls.set('stars', ls.get('stars', 0) + s); const got = earned ? giveGla(earned) : ($('rsticker').hidden = true, false);
-    const rs = $('rstars'); rs.className = 'stars'; [...rs.children].forEach((x, k) => x.classList.toggle('on', k < s)); void rs.offsetWidth; rs.classList.add('go'); if (G.unit === 'colors') rs.hidden = true; $('rearn').hidden = G.unit === 'colors';   // tampoc el «+1 🌰»   // «Tots els colors» Difícil: sense estrelles a la pantalla final
+    const rs = $('rstars'); rs.className = 'stars'; [...rs.children].forEach((x, k) => x.classList.toggle('on', k < s)); void rs.offsetWidth; rs.classList.add('go'); if (G.unit === 'colors') rs.hidden = true; if (G.unit === 'colors' && v < 5) { $('rs').hidden = $('ru').hidden = $('rb').hidden = true; } else { $('rs').hidden = $('ru').hidden = $('rb').hidden = false; }   // menys de 5: cap número $('rearn').hidden = G.unit === 'colors';   // tampoc el «+1 🌰»   // «Tots els colors» Difícil: sense estrelles a la pantalla final
     $('rearn').textContent = earned ? `+${earned} 🌰${st.daily && earned > 1 ? ' (amb el repte del dia)' : ''}` : 'Respon almenys una vegada i guanyaràs una gla!';
     const misOk = s >= 1 && typeof MISSIO !== 'undefined' && MISSIO.mark('joc'), misNear = s < 1 && typeof MISSIO !== 'undefined' && !MISSIO.joc();
-    $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : (G.unit === 'colors' ? (v >= st.total ? `Els coneixes tots. Molt ben fet.` : v === 0 ? `Cada partida aprens una mica més.` : `Bona feina! Cada partida t’ajuda a aprendre.`) : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s]);
+    $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : (G.unit === 'colors' ? (v >= st.total ? `Els coneixes tots. Molt ben fet.` : v < 5 ? `Cada partida aprens una mica més.` : `Bona feina! Cada partida t’ajuda a aprendre.`) : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s]);
     if (s === 3 || rec || got || misOk) setTimeout(confetti, 600);
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
