@@ -94,11 +94,13 @@
       s.style.background = ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#8a63ff', '#ff6fa3'][k % 6]; s.style.setProperty('--x', Math.cos(a) * 70 + 'px'); s.style.setProperty('--y', Math.sin(a) * 70 + 'px');
       document.body.appendChild(s); setTimeout(() => s.remove(), 650); }
     const p = document.createElement('b'); p.className = 'plus'; p.textContent = '+1'; p.style.left = x - 12 + 'px'; p.style.top = y - 30 + 'px'; document.body.appendChild(p); setTimeout(() => p.remove(), 850); };
-  const confetti = () => { const c = $('confetti'), g = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
-    const ps = [...Array(150)].map(() => ({x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6.28, s: 6 + Math.random() * 6, c: ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#8a63ff', '#ff6fa3'][Math.floor(Math.random() * 6)]}));
+  // gold: pluja de confeti daurat, més abundant i més llarga (Tots els colors Difícil amb els 20)
+  const confetti = (gold = false) => { const c = $('confetti'), g = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    const GOLD = ['#fff3b0', '#f7cf45', '#e8b41e', '#d99a0e', '#c98508', '#ffe680'];
+    const ps = [...Array(gold ? 420 : 150)].map(() => ({x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6.28, s: 6 + Math.random() * 6, c: gold ? GOLD[Math.floor(Math.random() * GOLD.length)] : ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#8a63ff', '#ff6fa3'][Math.floor(Math.random() * 6)]}));
     const t0 = performance.now(); const tick = now => { g.clearRect(0, 0, c.width, c.height);
       ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .05; p.r += .1; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); });
-      if (now - t0 < 3000) requestAnimationFrame(tick); else g.clearRect(0, 0, c.width, c.height); };
+      if (now - t0 < (gold ? 5500 : 3000)) requestAnimationFrame(tick); else g.clearRect(0, 0, c.width, c.height); };
     requestAnimationFrame(tick); };
   const flash = (txt, col) => { const f = $('flash'); f.textContent = txt; f.style.setProperty('--fc', col); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
   const addTime = s => { if (!G.time) return; st.left = Math.min(G.time, st.left + s); flash((s > 0 ? '+' : '−') + Math.abs(s) + ' s', s > 0 ? '#2fbf71' : '#ff5d5d'); };
@@ -449,13 +451,13 @@
       const sk = ls.get('streak', {n: 0, last: ''}); ls.set('streak', {n: sk.last === yesterday() ? sk.n + 1 : sk.last === dayKey() ? sk.n : 1, last: dayKey()});
     }
     ls.set('stars', ls.get('stars', 0) + s); const got = earned ? giveGla(earned) : ($('rsticker').hidden = true, false);
-    const rs = $('rstars'); rs.className = 'stars'; [...rs.children].forEach((x, k) => x.classList.toggle('on', k < s)); void rs.offsetWidth; rs.classList.add('go'); if (G.unit === 'colors') rs.hidden = true; if (G.unit === 'colors' && v < 5) { $('rs').hidden = $('ru').hidden = $('rb').hidden = true; } else { $('rs').hidden = $('rb').hidden = false; $('ru').hidden = G.unit === 'colors'; } $('rearn').hidden = G.unit === 'colors';   // «Tots els colors» Difícil: sense estrelles ni «+1 🌰»; menys de 5 colors: cap número
+    const rs = $('rstars'); rs.className = 'stars'; [...rs.children].forEach((x, k) => x.classList.toggle('on', k < s)); void rs.offsetWidth; rs.classList.add('go'); if (G.unit === 'colors') rs.hidden = true; if (G.unit === 'colors' && v <= 5) { $('rs').hidden = $('ru').hidden = $('rb').hidden = true; } else { $('rs').hidden = $('rb').hidden = false; $('ru').hidden = G.unit === 'colors'; } $('rearn').hidden = G.unit === 'colors';   // «Tots els colors» Difícil: sense estrelles ni «+1 🌰»; menys de 5 colors: cap número
     $('rearn').textContent = earned ? `+${earned} 🌰${st.daily && earned > 1 ? ' (amb el repte del dia)' : ''}` : 'Respon almenys una vegada i guanyaràs una gla!';
     const misOk = s >= 1 && typeof MISSIO !== 'undefined' && MISSIO.mark('joc'), misNear = s < 1 && typeof MISSIO !== 'undefined' && !MISSIO.joc();
     { const rg = document.querySelector('.rguide'); rg.classList.toggle('big', G.unit === 'colors'); if (G.unit === 'colors') $('rs').before(rg); else $('rb').before(rg); }
     $('rt').hidden = G.unit === 'colors';   // Tots els colors Difícil: frase de l'esquirol més gran
-    $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : (G.unit === 'colors' ? (v >= st.total ? `Ho has aconseguit!` : v < 5 ? `Ànims! Estàs millorant!` : `Molt bé!`) : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s]);
-    if (G.unit === 'colors' ? v >= st.total : (s === 3 || rec || got || misOk)) setTimeout(confetti, 600);   // Tots els colors Difícil: confeti només si els troba tots
+    $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : (G.unit === 'colors' ? (v >= st.total ? `Fantàstic! Ho has aconseguit!` : v <= 5 ? `Ànims! Estàs millorant!` : v <= 13 ? `Bé!` : `Molt bé!`) : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s]);
+    if (G.unit === 'colors' ? v >= st.total : (s === 3 || rec || got || misOk)) setTimeout(() => confetti(G.unit === 'colors'), 600);   // Tots els colors Difícil: confeti només si els troba tots
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
   const direct = GAMES.findIndex(g => '#' + g.id === location.hash);
