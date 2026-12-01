@@ -442,14 +442,16 @@
     arena.className = 'arena'; arena.innerHTML = ''; arena.style.touchAction = ''; arena.onpointerdown = arena.onpointermove = null;
     st = {score: 0, streak: 0, lock: true, end: false, daily};
     tone([1], 'sine', .01, .001);           // unlock audio on the tap
-    let k = 3; const cn = $('countn'); $('count').hidden = false;
+    // Tots els colors: compte enrere segons el ritme (Fàcil 5-4-3-2-1, Mitjà 4-3-2-1, Difícil 3-2-1), un número per segon com un rellotge de veritat
+    const TC = G.id === 'tots' && G.lv !== undefined, gap = TC ? 1000 : 650;
+    let k = TC ? 5 - G.lv : 3; const cn = $('countn'); $('count').hidden = false;
     { const cr = $('countrec'), rb = G.id === 'tots' && G.lv < 2 ? store.get(recKey(G, G.lv)) : null; cr.hidden = rb === null; if (rb !== null) cr.textContent = `🏆 El teu rècord: ${dec(rb)}`;
-      if (G.id === 'tots' && G.lv === 2) { cr.hidden = false; cr.textContent = `Tens ${G.time} segons`; } }   // Difícil: avís del temps durant el 3-2-1   // Tots els colors Fàcil: el rècord es mira durant el 3-2-1
+      if (G.id === 'tots' && G.lv === 2) { cr.hidden = false; cr.textContent = `Tens ${G.time} segons`; } }   // Fàcil i Mitjà: el rècord; Difícil: avís del temps
     const step = () => {
       if (G === null) return;
       cn.className = ''; void cn.offsetWidth;
-      if (k > 0) { cn.textContent = k; sTick(); k--; setTimeout(step, 650); }
-      else { cn.textContent = 'Som-hi!'; cn.className = 'go'; $('countrec').hidden = true; sGo(); setTimeout(() => { $('count').hidden = true; go(); }, 550); }
+      if (k > 0) { cn.textContent = k; sTick(); k--; setTimeout(step, gap); }
+      else { cn.textContent = 'Som-hi!'; cn.className = 'go'; $('countrec').hidden = true; sGo(); setTimeout(() => { $('count').hidden = true; go(); }, TC ? 700 : 550); }
     };
     step();
   }
