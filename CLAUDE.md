@@ -28,7 +28,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
     ella farà la imatge amb Gemini (li he suggerit ~10 parts). Premi global: un paisatge per apartat (Vocabulari, Gramàtica…),
     cada tema il·lumina una zona (Colors = el roure).
   - Estrella de «fet»: cada parada d'Aprèn i cada joc té una ★ grisa a la cantonada que s'encén en acabar (bé o malament)
-    i es queda encesa (`quebiroc-colors-sender`, `quebiroc-colors-fets`). Les 3 estrelles petites dels jocs porten «Rècord».
+    i es queda encesa (`quebiroc-colors-sender`, `quebiroc-colors-fets`). DECIDIT: ESTRELLA = FET, a tot arreu igual (daurada amb lluentor).
+    El rècord de cada joc és només un número («🏆 Rècord: 12» / «18,4 s»); les 3 estrelles petites s'han tret. Pendent: pantalla final (encara 1-3 ★).
   - Tot es guarda al mòbil (localStorage): l'endemà continua igual; es perd si canvia de mòbil o esborra dades.
   - 20 colors i esferes: `colors-data.js`. Daurat i platejat: boles de METALL amb reflex de mirall i espurnes (`METAL` a colors-data.js), perquè no es confonguin amb groc i gris. Els anells no li van agradar. Rosa = rosa pastel càlid (#ffb0bf); blau marí més pàl·lid (#2e4a8a); lila pastel pàl·lid (#d5c0f2). Als jocs MAI surten juntes rosa-fúcsia, gris-platejat, taronja-daurat
     (`CLASH` a `colors-joc.js`); excepció inevitable: «Tots els colors» Difícil, que mostra els 20.

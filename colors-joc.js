@@ -358,7 +358,7 @@
     let d0 = 0;
     $('cards').innerHTML = CATS.map(c => `<h3 class="cat">${c}</h3>` + GAMES.map((g, i) => [g, i]).filter(([g]) => catOf(g) === c).map(([g, i]) => { const b = store.get(recKey(g, lvNow())), gl = g.levels ? Object.assign(Object.create(g), g.levels[lvNow()]) : g, s = b === null ? 0 : starsFor(gl, b);
       const fet = ls.get('fets', []).includes(g.id);
-      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s">${blob(g.ico)}<b class="fet${fet ? ' on' : ''}" aria-hidden="true">★</b><span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em>${g.duel ? '' : `<i class="best">Rècord${g.levels ? ` (${LVN[lvNow()]})` : ''} ${'★'.repeat(s)}${'☆'.repeat(3 - s)}</i>`}</span></button>`; }).join('')).join('');
+      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s">${blob(g.ico)}<b class="fet${fet ? ' on' : ''}" aria-hidden="true">★</b><span><strong>${g.name}</strong><span>${g.desc}</span><em>${g.tag}</em>${g.duel || b === null ? '' : `<i class="best">🏆 Rècord: ${gl.lower ? dec(b) + ' s' : b}</i>`}</span></button>`; }).join('')).join('');
   }
   function album() {
     const have = owned(), stars = glans();
