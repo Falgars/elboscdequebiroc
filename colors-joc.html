@@ -173,6 +173,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- fun layer: stars, stickers, streak, mascot, confetti ---------- */
 .hud{display:grid;gap:14px;padding:18px 16px 0;max-width:640px;width:100%;margin:0 auto}
 .guide{display:flex;align-items:flex-end;gap:10px}
+.guide>span{flex:none}.guide .bubbletxt{flex:1;min-width:0;margin:0}   /* l'esquirol no es tapa amb els missatges llargs */
 .guide svg{flex:none;width:76px;height:76px;animation:bob 2.4s ease-in-out infinite}
 .bubbletxt{position:relative;background:#fff;border-radius:18px;padding:10px 14px;font-weight:700;font-size:16px;line-height:1.3;box-shadow:0 4px 0 rgba(0,0,0,.08);animation:rise .5s both}
 .bubbletxt::before{content:"";position:absolute;left:-8px;bottom:14px;border:8px solid transparent;border-right-color:#fff;border-left:0}
@@ -308,7 +309,7 @@ h3.cat::after{content:"";flex:1;height:2px;background:#ead9c4;border-radius:2px}
   <header class="mh">
     <a class="back" href="vocabulari.html#colors" aria-label="Torna a Colors"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <h1>Jocs dels colors</h1>
-    <p>Corre, que el temps vola!</p>
+    <p>Aprèn jugant, al teu ritme</p>
   </header>
   <div class="hud">
     <div class="guide"><span id="guide1"></span><p class="bubbletxt" id="gtxt">Hola! Juguem amb els colors?</p></div>
