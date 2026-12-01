@@ -94,14 +94,23 @@
       s.style.background = ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#8a63ff', '#ff6fa3'][k % 6]; s.style.setProperty('--x', Math.cos(a) * 70 + 'px'); s.style.setProperty('--y', Math.sin(a) * 70 + 'px');
       document.body.appendChild(s); setTimeout(() => s.remove(), 650); }
     const p = document.createElement('b'); p.className = 'plus'; p.textContent = '+1'; p.style.left = x - 12 + 'px'; p.style.top = y - 30 + 'px'; document.body.appendChild(p); setTimeout(() => p.remove(), 850); };
-  // gold: pluja de confeti daurat, més abundant i més llarga (Tots els colors Difícil amb els 20)
-  const confetti = (gold = false) => { const c = $('confetti'), g = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
-    const GOLD = ['#fff3b0', '#f7cf45', '#e8b41e', '#d99a0e', '#c98508', '#ffe680'];
-    const ps = [...Array(gold ? 420 : 150)].map(() => ({x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6.28, s: 6 + Math.random() * 6, c: gold ? GOLD[Math.floor(Math.random() * GOLD.length)] : ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#8a63ff', '#ff6fa3'][Math.floor(Math.random() * 6)]}));
-    const t0 = performance.now(); const tick = now => { g.clearRect(0, 0, c.width, c.height);
-      ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .05; p.r += .1; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); });
-      if (now - t0 < (gold ? 5500 : 3000)) requestAnimationFrame(tick); else g.clearRect(0, 0, c.width, c.height); };
-    requestAnimationFrame(tick); };
+  // gold: pluja de confeti daurat que dura uns 11 s i es queda amuntegat a terra (Tots els colors Difícil amb els 20)
+  let confRaf = 0;
+  const clearConfetti = () => { cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); };
+  const confetti = (gold = false) => { cancelAnimationFrame(confRaf); const c = $('confetti'), g = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    const GOLD = ['#fff3b0', '#f7cf45', '#e8b41e', '#d99a0e', '#c98508', '#ffe680'], FUN = ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#e2557a', '#8b5cf6'];
+    const DUR = gold ? 11000 : 3000;
+    const ps = [...Array(gold ? 520 : 150)].map(() => ({x: Math.random() * c.width, y: gold ? -20 : -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6.28,
+      s: 6 + Math.random() * 6, c: gold ? GOLD[Math.floor(Math.random() * GOLD.length)] : FUN[Math.floor(Math.random() * FUN.length)],
+      d: gold ? Math.random() * (DUR - 2500) : 0, floor: c.height - 3 - Math.random() * 16, land: false}));
+    const t0 = performance.now();
+    const tick = now => { g.clearRect(0, 0, c.width, c.height); const t = now - t0;
+      ps.forEach(p => { if (t < p.d) return;
+        if (!p.land) { p.x += p.vx; p.y += p.vy; p.vy = Math.min(p.vy + .05, gold ? 4.5 : 9); p.r += .1;
+          if (gold && p.y >= p.floor) { p.y = p.floor; p.land = true; p.r = (Math.random() - .5) * .6; } }   // a terra: es queda quiet
+        g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); });
+      if (t < DUR) confRaf = requestAnimationFrame(tick); else if (!gold) g.clearRect(0, 0, c.width, c.height); };   // el daurat es queda a terra fins que surts
+    confRaf = requestAnimationFrame(tick); };
   const flash = (txt, col) => { const f = $('flash'); f.textContent = txt; f.style.setProperty('--fc', col); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
   const addTime = s => { if (!G.time) return; st.left = Math.min(G.time, st.left + s); flash((s > 0 ? '+' : '−') + Math.abs(s) + ' s', s > 0 ? '#2fbf71' : '#ff5d5d'); };
   const setScore = v => { $('score').textContent = v; };
@@ -385,6 +394,7 @@
     $('lvl').hidden = false;
   }
   function start(i, daily = false, lv) {
+    clearConfetti();
     if (GAMES[i].levels && lv === undefined) return pickLevel(i, daily);
     G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; cancelAnimationFrame(raf); $('album').hidden = true; $('gscore').hidden = false; $('tsec').hidden = true;
     document.body.style.setProperty('--gc', G.c); document.body.style.setProperty('--gt', G.t || '#fff');
@@ -463,7 +473,7 @@
   const direct = GAMES.findIndex(g => '#' + g.id === location.hash);
   // Tocar fora del requadre de «Tria el teu ritme» torna a la llista de jocs (sense botó extra)
   $('lvl').addEventListener('click', e => { if (e.target === $('lvl')) { $('lvl').hidden = true; $('menu').hidden = false; } });
-  const toMenu = () => { $('lvl').hidden = true; if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; hud(); scrollTo(0, 0); };
+  const toMenu = () => { clearConfetti(); $('lvl').hidden = true; if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; hud(); scrollTo(0, 0); };
   arena.addEventListener('click', e => { const m = e.target.closest('.mcard'); if (m && st && !st.end && G && G.flip) { G.flip(m); return; } const b = e.target.closest('.opt'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
   $('again').addEventListener('click', () => start(G.idx, false, G.lv));
   $('tomenu').addEventListener('click', toMenu);
