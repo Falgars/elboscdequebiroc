@@ -425,7 +425,7 @@
     if (G.duel) {
       sEnd(); vib([60, 40, 60]);
       $('rt').textContent = st.winner ? 'Guanya el jugador de baix!' : 'Guanya el jugador de dalt!'; $('rs').textContent = `${st.pts[0]} – ${st.pts[1]}`; $('ru').textContent = 'dalt – baix'; $('rb').textContent = '';
-      document.querySelector('.rguide').classList.remove('big'); $('rt').hidden = false; $('rstars').hidden = true; $('rearn').hidden = false; $('rearn').textContent = '+1 🌰 per a cadascú · Torna-hi per fer la revenja!'; giveGla(1); $('rgtxt').textContent = 'Quin duel més emocionant!';
+      document.querySelector('.rguide').classList.remove('big'); $('rb').before(document.querySelector('.rguide')); $('rt').hidden = false; $('rstars').hidden = true; $('rearn').hidden = false; $('rearn').textContent = '+1 🌰 per a cadascú · Torna-hi per fer la revenja!'; giveGla(1); $('rgtxt').textContent = 'Quin duel més emocionant!';
       if (typeof MISSIO !== 'undefined' && MISSIO.mark('joc')) $('rgtxt').textContent = 'Quin duel! I missió feta: el roure s\u2019ha despertat una mica 🌳';
       setTimeout(confetti, 500); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
@@ -452,7 +452,7 @@
     const rs = $('rstars'); rs.className = 'stars'; [...rs.children].forEach((x, k) => x.classList.toggle('on', k < s)); void rs.offsetWidth; rs.classList.add('go'); if (G.unit === 'colors') rs.hidden = true; if (G.unit === 'colors' && v < 5) { $('rs').hidden = $('ru').hidden = $('rb').hidden = true; } else { $('rs').hidden = $('rb').hidden = false; $('ru').hidden = G.unit === 'colors'; } $('rearn').hidden = G.unit === 'colors';   // «Tots els colors» Difícil: sense estrelles ni «+1 🌰»; menys de 5 colors: cap número
     $('rearn').textContent = earned ? `+${earned} 🌰${st.daily && earned > 1 ? ' (amb el repte del dia)' : ''}` : 'Respon almenys una vegada i guanyaràs una gla!';
     const misOk = s >= 1 && typeof MISSIO !== 'undefined' && MISSIO.mark('joc'), misNear = s < 1 && typeof MISSIO !== 'undefined' && !MISSIO.joc();
-    document.querySelector('.rguide').classList.toggle('big', G.unit === 'colors');
+    { const rg = document.querySelector('.rguide'); rg.classList.toggle('big', G.unit === 'colors'); if (G.unit === 'colors') $('rs').before(rg); else $('rb').before(rg); }
     $('rt').hidden = G.unit === 'colors';   // Tots els colors Difícil: frase de l'esquirol més gran
     $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : (G.unit === 'colors' ? (v >= st.total ? `Ho has aconseguit!` : v < 5 ? `Ànims! Estàs millorant!` : `Molt bé!`) : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s]);
     if (G.unit === 'colors' ? v >= st.total : (s === 3 || rec || got || misOk)) setTimeout(confetti, 600);   // Tots els colors Difícil: confeti només si els troba tots
