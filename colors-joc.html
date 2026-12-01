@@ -187,8 +187,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .daily:active{transform:translateY(3px)}
 .cards .card{animation:rise .5s both;animation-delay:var(--d,0s)}
 .card{position:relative}
-.card .fet{position:absolute;top:-9px;right:-9px;z-index:2;width:34px;height:34px;border-radius:50%;background:#fff;color:#c4cbc6;display:grid;place-items:center;font:700 21px/1 sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.15)}
-.card .fet.on{background:linear-gradient(145deg,#fff3b0 0%,#f7cf45 40%,#d99a0e 75%,#a86f00 100%);color:#fff;text-shadow:0 1px 1px rgba(120,70,0,.6);box-shadow:0 0 0 3px #fff,0 0 12px rgba(242,193,78,.9)}
+.card .fet{position:absolute;top:-16px;right:-14px;z-index:2;width:50px;height:50px;background:none;border-radius:0;box-shadow:none;display:block;filter:drop-shadow(0 2px 1px rgba(0,0,0,.22))}
+.card .fet svg{width:100%;height:100%;display:block}
+.card .fet.on{filter:drop-shadow(0 0 5px rgba(255,214,80,.95)) drop-shadow(0 2px 1px rgba(0,0,0,.3))}
 .card .best{display:inline-block;margin-left:6px;font-style:normal;font-size:13px;letter-spacing:1px}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .stars{display:flex;justify-content:center;gap:8px;margin:12px 0 0}
