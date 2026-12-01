@@ -70,6 +70,30 @@
   } catch {} };
   const sGood = () => tone([660, 880], 'triangle', .18, .16, .07);
   const sBad = () => tone([200, 150], 'sawtooth', .22, .1, .1);
+  // Música de celebració (uns 8 s, com la pluja daurada): fanfara + melodia alegre + campanetes. Feta amb el navegador, sense fitxers ni drets.
+  let fanfare = null;
+  const stopFanfare = () => { if (!fanfare) return; try { const t = ac.currentTime; fanfare.gain.cancelScheduledValues(t); fanfare.gain.setValueAtTime(fanfare.gain.value, t); fanfare.gain.linearRampToValueAtTime(0, t + .25); const f = fanfare; setTimeout(() => { try { f.disconnect(); } catch {} }, 400); } catch {} fanfare = null; };
+  const playFanfare = () => { try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    stopFanfare(); const M = ac.createGain(); M.gain.value = .9; M.connect(ac.destination); fanfare = M;
+    const t0 = ac.currentTime + .1, B = .3;   // una pulsació = 0,3 s (200 per minut)
+    const note = (f, at, len, type = 'triangle', vol = .14) => { const o = ac.createOscillator(), g = ac.createGain(), t = t0 + at * B;
+      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + len * B); o.connect(g).connect(M); o.start(t); o.stop(t + len * B + .05); };
+    const N = {C4: 261.6, E4: 329.6, G4: 392, A4: 440, B4: 493.9, C5: 523.3, D5: 587.3, E5: 659.3, F5: 698.5, G5: 784, A5: 880, C6: 1046.5, C3: 130.8, F3: 174.6, G3: 196, A3: 220};
+    // 1) fanfara que puja
+    [['C5', 0, .9], ['E5', .5, .9], ['G5', 1, .9], ['C6', 1.5, 2.5]].forEach(([n, a, l]) => { note(N[n], a, l, 'square', .07); note(N[n], a, l, 'triangle', .12); });
+    // 2) melodia alegre (do major), amb baix
+    const mel = [['E5', 4, 1], ['G5', 5, 1], ['A5', 6, 1], ['G5', 7, 1], ['E5', 8, 1], ['C5', 9, 1], ['D5', 10, 2],
+                 ['F5', 12, 1], ['A5', 13, 1], ['G5', 14, 1], ['E5', 15, 1], ['D5', 16, 1], ['E5', 17, 1], ['C5', 18, 2]];
+    mel.forEach(([n, a, l]) => note(N[n], a, l + .3, 'triangle', .13));
+    [['C3', 4], ['G3', 6], ['A3', 8], ['G3', 10], ['F3', 12], ['C3', 14], ['G3', 16], ['C3', 18]].forEach(([n, a]) => note(N[n], a, 2, 'sine', .16));
+    // 3) campanetes que brillen per sobre
+    for (let k = 0; k < 9; k++) note([N.C6, 1318.5, 1568][k % 3], 4.5 + k * 1.7, .8, 'sine', .05);
+    // 4) acord final que s'apaga a poc a poc
+    ['C4', 'E4', 'G4', 'C5', 'E5', 'G5', 'C6'].forEach((n, k) => note(N[n], 20 + k * .08, 7, 'triangle', .08));
+    const end = t0 + 26.5 * B; M.gain.setValueAtTime(.9, end - 1.2); M.gain.linearRampToValueAtTime(0, end);
+    setTimeout(() => { if (fanfare === M) { try { M.disconnect(); } catch {} fanfare = null; } }, (end - ac.currentTime) * 1000 + 300);
+  } catch {} };
   const sTick = () => tone([1200], 'square', .05, .05);
   const sGo = () => tone([523, 659, 784, 1047], 'triangle', .3, .16, .1);
   const sEnd = () => tone([784, 659, 523, 392], 'triangle', .35, .14, .13);
@@ -96,12 +120,12 @@
     const p = document.createElement('b'); p.className = 'plus'; p.textContent = '+1'; p.style.left = x - 12 + 'px'; p.style.top = y - 30 + 'px'; document.body.appendChild(p); setTimeout(() => p.remove(), 850); };
   // gold: pluja de confeti daurat que dura uns 11 s i es queda amuntegat a terra (Tots els colors Difícil amb els 20)
   let confRaf = 0;
-  const clearConfetti = () => { cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); c.classList.remove('inbox'); document.body.appendChild(c); };
+  const clearConfetti = () => { stopFanfare(); cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); c.classList.remove('inbox'); document.body.appendChild(c); };
   const confetti = (gold = false) => { cancelAnimationFrame(confRaf); const c = $('confetti'), g = c.getContext('2d');
-    if (gold) { const box = document.querySelector('#res .box'); box.appendChild(c); c.classList.add('inbox'); c.width = box.clientWidth; c.height = box.clientHeight; }   // daurat: dins del requadre
+    if (gold) { playFanfare(); const box = document.querySelector('#res .box'); box.appendChild(c); c.classList.add('inbox'); c.width = box.clientWidth; c.height = box.clientHeight; }   // daurat: dins del requadre
     else { document.body.appendChild(c); c.classList.remove('inbox'); c.width = innerWidth; c.height = innerHeight; }
     const GOLD = ['#fff3b0', '#f7cf45', '#e8b41e', '#d99a0e', '#c98508', '#ffe680'], FUN = ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#e2557a', '#8b5cf6'];
-    const DUR = gold ? 11000 : 3000;
+    const DUR = gold ? 8000 : 3000;
     const ps = [...Array(gold ? 520 : 150)].map(() => ({x: Math.random() * c.width, y: gold ? -20 : -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6.28,
       s: 6 + Math.random() * 6, c: gold ? GOLD[Math.floor(Math.random() * GOLD.length)] : FUN[Math.floor(Math.random() * FUN.length)],
       d: gold ? Math.random() * (DUR - 2500) : 0, floor: c.height - 3 - Math.random() * 16, land: false}));
