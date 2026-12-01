@@ -2,7 +2,7 @@
 const COLORS = [
   {w:'vermell', c:'#e63946'}, {w:'blau cel', c:'#6ec6ff'}, {w:'blau marí', c:'#2e4a8a'}, {w:'groc', c:'#ffd60a'},
   {w:'verd clar', c:'#8fdc6a'}, {w:'verd fosc', c:'#1e6b3a'}, {w:'taronja', c:'#ff8c1a'}, {w:'rosa', c:'#ffb0bf'},
-  {w:'lila', c:'#d5c0f2'}, {w:'morat', c:'#6a2c91'}, {w:'marró', c:'#8b5a2b'}, {w:'granat', c:'#a5172f'},
+  {w:'lila', c:'#d5c0f2'}, {w:'violeta', c:'#7b35b8'}, {w:'marró', c:'#8b5a2b'}, {w:'granat', c:'#a5172f'},
   {w:'negre', c:'#1b1b1b'}, {w:'blanc', c:'#ffffff'}, {w:'gris', c:'#8d99ae'}, {w:'turquesa', c:'#2ed3c6'},
   {w:'daurat', c:'#e8b41e', g:['#fffbe2', '#ffe27a', '#f2bb1c', '#c2860a', '#7a4a02', '#b9800e']}, {w:'platejat', c:'#c0c4cc', g:['#ffffff', '#c0c4cc', '#7d8590']}, {w:'beix', c:'#e9d8b6'}, {w:'fúcsia', c:'#e0218a'}
 ];
@@ -10,7 +10,7 @@ const COLORS = [
 const COLOR_SAY = [
   ['vermell', 'bermell', 'vermel', 'bermel'], ['cel', 'sel'], ['mari', 'marina', 'mary'], ['groc', 'grog', 'groch', 'groq'],
   ['clar', 'clara', 'klar'], ['fosc', 'fosca', 'fos', 'fosk'], ['taronja', 'taronga', 'tarongia'], ['rosa', 'rossa'],
-  ['lila', 'lilla', 'lilas'], ['morat', 'murat', 'morada', 'morad'], ['marro', 'maro', 'marron', 'marrom'], ['granat', 'granate', 'granada', 'granad'],
+  ['lila', 'lilla', 'lilas'], ['violeta', 'violetta', 'bioleta', 'violet', 'violetes'], ['marro', 'maro', 'marron', 'marrom'], ['granat', 'granate', 'granada', 'granad'],
   ['negre', 'negra', 'negro'], ['blanc', 'blanca', 'blan', 'blank', 'blanco'], ['gris', 'griz', 'grisa'], ['turquesa', 'turquessa', 'turkesa'],
   ['daurat', 'dorat', 'daurada', 'dourat'], ['platejat', 'platejada', 'plateat', 'platejad'], ['beix', 'beig', 'beige', 'beish', 'bech'], ['fucsia', 'fuksia', 'fuxia', 'fusia', 'fucsi']
 ];
