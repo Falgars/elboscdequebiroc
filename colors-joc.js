@@ -480,7 +480,7 @@
     const rec = best === null ? v > 0 || G.lower : (G.lower ? v < best : v > best);
     if (rec) store.set(RK, v);
     sEnd(); vib([60, 40, 60]);
-    const TM = G.id === 'tots' && G.lv === 1;   // «Tots els colors» Mitjà: final com el Difícil (esquirol que parla, temps en gros, sense estrelles ni glans)
+    const TM = G.id === 'tots' && G.lv < 2;   // «Tots els colors» Fàcil i Mitjà: final com el Difícil (esquirol a dalt que parla, temps ben gran sense «segons», sense estrelles ni glans). Pluja daurada i so: la primera vegada sempre; després, només si millora el seu rècord
     // «Tots els colors» Difícil (compte enrere): si els troba tots, «Ho has aconseguit!»; si s'acaba el temps, frase d'ànim amb el que ha fet
     $('rt').textContent = G.unit === 'colors' ? (v >= st.total ? 'Ho has aconseguit!' : v < 5 ? 'Ànims!' : 'Molt bé!') : rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Bona feina, has arribat fins aquí!' : G.lower ? 'Ho has aconseguit!' : 'Molt bé, has arribat al final!';
     $('rs').textContent = G.lower ? dec(v) : v;
@@ -496,13 +496,15 @@
     }
     ls.set('stars', ls.get('stars', 0) + s); const got = earned ? giveGla(earned) : ($('rsticker').hidden = true, false);
     const rs = $('rstars'); rs.className = 'stars'; [...rs.children].forEach((x, k) => x.classList.toggle('on', k < s)); void rs.offsetWidth; rs.classList.add('go'); if (G.unit === 'colors') rs.hidden = true; if (G.unit === 'colors' && v <= 5) { $('rs').hidden = $('ru').hidden = $('rb').hidden = true; } else { $('rs').hidden = false; $('rb').hidden = G.unit === 'colors'; $('ru').hidden = G.unit === 'colors'; } $('rearn').hidden = G.unit === 'colors'; if (G.unit === 'colors') $('rsticker').hidden = true;
-    if (TM) { rs.hidden = true; $('rearn').hidden = true; $('rsticker').hidden = true; $('rb').hidden = true; $('rs').hidden = false; $('ru').hidden = false; }   // «Tots els colors» Difícil: sense estrelles ni «+1 🌰»; menys de 5 colors: cap número
+    if (TM) { rs.hidden = true; $('rearn').hidden = true; $('rsticker').hidden = true; $('rb').hidden = true; $('rs').hidden = false; $('ru').hidden = true; }
+    $('rs').classList.toggle('huge', TM);
+    if (TM && rec && best !== null) { $('rb').hidden = false; $('rb').textContent = `Rècord anterior: ${dec(best)}`; }   // nou rècord: en petit, el d'abans   // «Tots els colors» Difícil: sense estrelles ni «+1 🌰»; menys de 5 colors: cap número
     $('rearn').textContent = earned ? `+${earned} 🌰${st.daily && earned > 1 ? ' (amb el repte del dia)' : ''}` : 'Respon almenys una vegada i guanyaràs una gla!';
     const misOk = s >= 1 && typeof MISSIO !== 'undefined' && MISSIO.mark('joc'), misNear = s < 1 && typeof MISSIO !== 'undefined' && !MISSIO.joc();
     { const rg = document.querySelector('.rguide'); rg.classList.toggle('big', G.unit === 'colors' || TM); if (G.unit === 'colors' || TM) $('rs').before(rg); else $('rb').before(rg); }
     $('rt').hidden = G.unit === 'colors' || TM;   // Tots els colors Difícil: frase de l'esquirol més gran
-    $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : (TM ? (rec && best !== null ? 'Has millorat! Nou rècord' : `Molt bé! Has trobat els ${st.total} colors`) : G.unit === 'colors' ? (v >= st.total ? `Fantàstic! Ho has aconseguit!` : v <= 5 ? `Ànims! Estàs millorant!` : v <= 13 ? `Bé!` : `Molt bé!`) : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s]);
-    if (TM) {} else if (G.unit === 'colors' ? v >= st.total : (s === 3 || rec || got || misOk)) setTimeout(() => confetti(G.unit === 'colors'), 600);   // Tots els colors Difícil: confeti només si els troba tots
+    $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : (TM ? (!rec ? 'Molt bé!' : best !== null ? 'Fantàstic! Nou rècord!' : 'Fantàstic! Molt bé!') : G.unit === 'colors' ? (v >= st.total ? `Fantàstic! Ho has aconseguit!` : v <= 5 ? `Ànims! Estàs millorant!` : v <= 13 ? `Bé!` : `Molt bé!`) : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s]);
+    if (TM) { if (rec) setTimeout(() => confetti(true), 600); } else if (G.unit === 'colors' ? v >= st.total : (s === 3 || rec || got || misOk)) setTimeout(() => confetti(G.unit === 'colors'), 600);   // Tots els colors Difícil: confeti només si els troba tots
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
   const direct = GAMES.findIndex(g => '#' + g.id === location.hash);
