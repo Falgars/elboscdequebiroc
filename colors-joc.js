@@ -351,7 +351,7 @@
     $('prog').innerHTML = `Colors que ja domines: ${m} de ${N}<div class="pb"><i style="width:${m / N * 100}%"></i></div>`;
     const d = $('daily'); d.classList.toggle('done', done); d.style.setProperty('--gc', dg.c);
     d.innerHTML = `<span class="ic">${done ? '✓' : '🎯'}</span><span><strong>Repte del dia</strong><span>${dg.name}${done ? ' · fet!' : ''}</span></span>`;
-    const msgs = done ? ['Repte fet! Vols superar el teu rècord?'] : m === N ? ['Ja domines tots els colors. Molt ben fet!'] : ['Hola! Juguem amb els colors?', 'Avui et proposo un joc: el repte del dia.'];
+    const msgs = m === N ? ['Ja domines tots els colors. Molt ben fet!'] : ['Hola! Juguem amb els colors?', 'Tria un joc i el teu ritme.'];   // el repte del dia, retirat (ella ho va decidir)
     $('gtxt').textContent = msgs[Math.floor(Math.random() * msgs.length)];
     { let sd = []; try { sd = JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || []; } catch {}
       if (!sd.includes(0) || !sd.includes(1)) $('gtxt').textContent = 'Abans de jugar, et recomano fer els exercicis 1 i 2 d\'Aprendre.'; }   // consell (no obliga): primer, el cofre i Mira i escolta
