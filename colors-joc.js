@@ -434,7 +434,8 @@
     const rec = best === null ? v > 0 || G.lower : (G.lower ? v < best : v > best);
     if (rec) store.set(RK, v);
     sEnd(); vib([60, 40, 60]);
-    $('rt').textContent = rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Bona feina, has arribat fins aquí!' : G.lower ? 'Ho has aconseguit!' : 'Molt bé, has arribat al final!';
+    // «Tots els colors» Difícil (compte enrere): si els troba tots, «Ho has aconseguit!»; si s'acaba el temps, frase d'ànim amb el que ha fet
+    $('rt').textContent = G.unit === 'colors' ? (v >= st.total ? `Ho has aconseguit! Els ${st.total} colors!` : `Molt bé! ${v} ${v === 1 ? 'color' : 'colors'} en ${G.time} segons.`) : rec ? 'Rècord nou!' : G.id === 'bombolles' && st.lives <= 0 ? 'Bona feina, has arribat fins aquí!' : G.lower ? 'Ho has aconseguit!' : 'Molt bé, has arribat al final!';
     $('rs').textContent = G.lower ? dec(v) : v;
     $('ru').textContent = G.lower ? 'segons' : G.Q ? `encerts de ${G.Q}` : G.unit ? (v === 1 ? 'ronda' : G.unit) : v === 1 ? 'punt' : 'punts';
     const lastV = ls.get('last-' + RK, null); ls.set('last-' + RK, v);
