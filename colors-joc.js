@@ -126,7 +126,7 @@
         arena.innerHTML = `<p class="bigname" id="nx"></p><div class="grid16">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
         st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (!this.lower) { $('slabel').textContent = 'colors';
           // Difícil: botó per tornar a començar, a baix de tot
-          arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a jugar</button>');
+          arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a començar</button>');
           $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; }
         else { // Fàcil i Mitjà: el rècord d'aquest nivell, a baix de tot
           const rb = store.get(recKey(G, G.lv)); arena.querySelector('.grid16').classList.add('wbtn');
@@ -236,7 +236,7 @@
       round() {
         st.wait = true; st.lock = true; $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
         const six = sixApart(); st.six = six; st.n = six[rnd(6)];
-        arena.innerHTML = `<div class="riddle compact"><small>Ronda ${st.q + 1} de ${this.Q}</small>${this.lv === 2 && st.q === this.Q - 1 ? (rb => ` <small class="rec">🏆 ${rb === null ? 'Encara no tens rècord' : `Últim rècord: ${rb} de ${this.Q}`}</small>`)(store.get(recKey(G, G.lv))) : ''}<p>Mira bé aquests colors!</p></div><div class="grid6 big ask">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts fopts${oc(this.opts, true)}" id="fopts">${'<button class="opt" type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">·</button>'.repeat(this.opts)}</div><button class="restart small" id="rst" type="button">↻ Torna a jugar</button>`;   // espai reservat: res es mou quan surten les respostes
+        arena.innerHTML = `<div class="riddle compact"><small>Ronda ${st.q + 1} de ${this.Q}</small>${this.lv === 2 && st.q === this.Q - 1 ? (rb => ` <small class="rec">🏆 ${rb === null ? 'Encara no tens rècord' : `Últim rècord: ${rb} de ${this.Q}`}</small>`)(store.get(recKey(G, G.lv))) : ''}<p>Mira bé aquests colors!</p></div><div class="grid6 big ask">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts fopts${oc(this.opts, true)}" id="fopts">${'<button class="opt" type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">·</button>'.repeat(this.opts)}</div><button class="restart small" id="rst" type="button">↻ Torna a començar</button>`;   // espai reservat: res es mou quan surten les respostes
         $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); };
         const me = st; setTimeout(() => { if (st.end || st !== me) return;
           const c = arena.querySelector(`.cell[data-v="${st.n}"]`); c.classList.add('gone'); c.innerHTML = '<b>?</b>'; arena.querySelector('.riddle p').textContent = 'Quin color ha desaparegut?';
