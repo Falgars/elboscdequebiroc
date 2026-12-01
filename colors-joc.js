@@ -96,8 +96,10 @@
     const p = document.createElement('b'); p.className = 'plus'; p.textContent = '+1'; p.style.left = x - 12 + 'px'; p.style.top = y - 30 + 'px'; document.body.appendChild(p); setTimeout(() => p.remove(), 850); };
   // gold: pluja de confeti daurat que dura uns 11 s i es queda amuntegat a terra (Tots els colors Difícil amb els 20)
   let confRaf = 0;
-  const clearConfetti = () => { cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); };
-  const confetti = (gold = false) => { cancelAnimationFrame(confRaf); const c = $('confetti'), g = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const clearConfetti = () => { cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); c.classList.remove('inbox'); document.body.appendChild(c); };
+  const confetti = (gold = false) => { cancelAnimationFrame(confRaf); const c = $('confetti'), g = c.getContext('2d');
+    if (gold) { const box = document.querySelector('#res .box'); box.appendChild(c); c.classList.add('inbox'); c.width = box.clientWidth; c.height = box.clientHeight; }   // daurat: dins del requadre
+    else { document.body.appendChild(c); c.classList.remove('inbox'); c.width = innerWidth; c.height = innerHeight; }
     const GOLD = ['#fff3b0', '#f7cf45', '#e8b41e', '#d99a0e', '#c98508', '#ffe680'], FUN = ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#e2557a', '#8b5cf6'];
     const DUR = gold ? 11000 : 3000;
     const ps = [...Array(gold ? 520 : 150)].map(() => ({x: Math.random() * c.width, y: gold ? -20 : -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6.28,
