@@ -103,6 +103,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .flash{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:30;font:700 44px Quicksand,sans-serif;color:#fff;background:var(--fc,#2fbf71);border-radius:999px;padding:6px 26px;pointer-events:none;opacity:0}
 .flash.on{animation:flash .8s ease-out}
 @keyframes flash{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
+.flash.soft{left:auto;right:12px;top:70px;transform:none;font-size:18px;padding:3px 12px;background:#fff;color:#d94848;border:2px solid #ffb3b3}   /* «+1 s» discret, sota el temps */
+.flash.soft.on{animation:flashs 1s ease-out}
+@keyframes flashs{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(4px)}}
 
 /* overlays */
 .over{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(20,12,4,.55);padding:20px}
