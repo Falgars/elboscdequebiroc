@@ -449,7 +449,7 @@
       if (G === null) return;
       cn.className = ''; void cn.offsetWidth;
       if (k > 0) { cn.textContent = k; sTick(); k--; setTimeout(step, 650); }
-      else { cn.textContent = 'Som-hi!'; cn.className = 'go'; sGo(); setTimeout(() => { $('count').hidden = true; go(); }, 550); }
+      else { cn.textContent = 'Som-hi!'; cn.className = 'go'; $('countrec').hidden = true; sGo(); setTimeout(() => { $('count').hidden = true; go(); }, 550); }
     };
     step();
   }
