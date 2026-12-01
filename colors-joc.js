@@ -320,31 +320,6 @@
           if (st.pos === st.seq.length) { st.score = st.seq.length; setScore(st.score); burst(b); sGood(); st.wait = true; $('sm').textContent = 'Molt bé!'; T(() => { if (!st.end) this.more(); }, 900); } }
         else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = `Era el ${W[st.seq[st.pos]]}!`; T(() => this.light(st.seq[st.pos]), 300); T(finish, 1500); } },
       value() { return st.score; } },
-    { id:'pluja', cat:'Arcade', name:'Pluja de colors', desc:'Arrossega la cistella i recull només el color que et demanen!', c:'#1d3557', time:45, tag:'', ico:1,
-      levels: [{vides:5, spd:.55}, {vides:3, spd:.8}, {vides:3, spd:1.1}],
-      start() { st.lives = this.vides; st.drops = []; st.spawn = 0; arena.className = 'arena bub'; arena.style.touchAction = 'none'; st.bx = arena.clientWidth / 2;
-        arena.innerHTML = `<div class="target">Recull el <b id="tg"></b><span class="lives" id="lv"></span></div><div class="basket" id="basket" aria-hidden="true"></div>`;
-        const mv = e => { const r = arena.getBoundingClientRect(); st.bx = Math.max(50, Math.min(r.width - 50, e.clientX - r.left)); };
-        arena.onpointerdown = mv; arena.onpointermove = mv;
-        this.newTarget(); this.lives(); },
-      newTarget() { st.n = nextN(); $('tg').textContent = W[st.n]; },
-      lives() { $('lv').textContent = '♥'.repeat(st.lives) + '♡'.repeat(Math.max(0, this.vides - st.lives)); },
-      frame(dt) {
-        const H = arena.clientHeight, Wd = arena.clientWidth, size = Math.min(72, Wd / 5.5), by = H - 80, bk = $('basket');
-        bk.style.transform = `translate(${st.bx - 55}px,${by}px)`;
-        st.spawn -= dt;
-        if (st.spawn <= 0) { st.spawn = Math.max(.45, 1 - st.score * .03) / this.spd; let n = st.n; if (Math.random() >= .4) { do n = rnd(N); while (n === st.n || clash(n, st.n)); }
-          const el = document.createElement('span'); el.className = 'drop'; el.style.setProperty('--s', size + 'px'); el.innerHTML = blob(n); arena.appendChild(el);
-          st.drops.push({el, n, x: rnd(Math.max(1, Wd - size)), y: -size, v: (110 + st.score * 8 + rnd(60)) * this.spd}); }
-        for (const d of st.drops) {
-          if (d.gone) continue; d.y += d.v * dt; d.el.style.transform = `translate(${d.x}px,${d.y}px)`;
-          if (d.y + size > by + 8 && d.y < by + 40 && Math.abs(d.x + size / 2 - st.bx) < 58) { d.gone = true; d.el.remove();
-            if (d.n === st.n) { good(bk, d.n); this.newTarget(); }
-            else { flash('Ai!', '#ff5d5d'); markKo(st.n); st.lives--; this.lives(); sBad(); vib(120); if (st.lives <= 0) return finish(); } }
-          else if (d.y > H) { d.gone = true; d.el.remove(); }
-        }
-        st.drops = st.drops.filter(d => !d.gone);
-      } },
     { id:'barreja', cat:'Ciència dels colors', name:'Barreja de colors', desc:'Com a la paleta d’un pintor: quin color surt si barreges aquests dos?', c:'#9b5de5', time:45, bonus:3, penalty:3, tag:'+3 s cada 5 encerts', ico:9,
       levels: [{time:60, opts:3, penalty:0}, {time:45, opts:4, penalty:2}, {time:35, opts:6, penalty:3}],
       // [colour A, colour B, result, colours too close to the result to offer]
