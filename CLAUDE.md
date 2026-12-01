@@ -42,7 +42,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
   - Jocs (`colors-joc.html` + `colors-joc.js`): 16 jocs per categories. Estrelles (1-3) NOMÉS animen dins de cada joc;
     premi global = glans 🌰 (1 per joc acabat, igual amb 1, 2 o 3 ★; +2 amb el repte del dia; 5 glans = 1 cromo), àlbum, repte del dia amb ratxa,
     esquirol guia, progrés per color (localStorage `quebiroc-colors-*`).
-  - NIVELLS (Fàcil 🌱 / Mitjà 🌿 / Difícil 🌳): pantalla «Tria el teu ritme» (sense subtítols) abans del 3-2-1; per defecte Fàcil,
+  - LLISTA DE JOCS: caselles NOMÉS amb el títol + bola + estrella de fet (sense descripció, ni etiquetes, ni rècord; ella ho va decidir: la instrucció anirà dins del joc, dita per la veu). Sense temes: jocs barrejats, ordenats per `NUM` (colors-joc.js), el Duel sempre l'últim. Número fix dins la bola preparat però AMAGAT (`SHOWNUM = false`) fins que ella decideixi quins jocs treu (en vol treure alguns; NO n'esborris cap sense que ho digui). Jo li vaig suggerir quedar-se'n 8: De quin color és?, Tots els colors, Endevinalles, Lletres boges, Memory, Quin color ha desaparegut?, Bombolles, Duel.
+  - NIVELLS: es diuen TRANQUIL 🌱 / MITJÀ 🌿 / RÀPID 🌳 (abans Fàcil/Mitjà/Difícil; a dins, lv 0/1/2; al sender d'Aprèn, també Tranquil/Mitjà/Ràpid). Pantalla «Tria el teu ritme» (sense subtítols) abans del 3-2-1; per defecte Fàcil,
     l'última tria queda marcada en verd i val per a TOTS els jocs (`quebiroc-colors-nivell`), rècord per nivell, mateix premi. Fàcil = per a un avi amb pocs reflexos; Difícil = adult llest.
     ELS 16 JOCS tenen nivells (`levels:` a cada joc de `colors-joc.js`; el nivell sobreescriu propietats del joc). Fàcil: més temps,
     3 respostes (paraules una sota l'altra i grans, classe `big1`), sense penalització; Bombolles/Pluja més lentes i 5 vides;

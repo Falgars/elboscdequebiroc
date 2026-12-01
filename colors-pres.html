@@ -74,7 +74,7 @@ body.auto.paused .paused-tag{display:block}
 <body>
 <script>if (new URLSearchParams(location.search).get('mode') === 'pensa') document.body.classList.add('pensa');</script>
 <a class="back" href="colors-apren.html" aria-label="Torna a la carpeta Aprèn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<div class="speed" role="group" aria-label="Velocitat"><button type="button" data-gap="1900" aria-pressed="false">Lent</button><button type="button" data-gap="900" aria-pressed="false">Mitjà</button><button type="button" data-gap="400" aria-pressed="true">Ràpid</button></div>
+<div class="speed" role="group" aria-label="Velocitat"><button type="button" data-gap="1900" aria-pressed="false">Tranquil</button><button type="button" data-gap="900" aria-pressed="false">Mitjà</button><button type="button" data-gap="400" aria-pressed="true">Ràpid</button></div>
 <div class="cd" id="cd" aria-live="assertive"><b id="cdn">3</b></div>
 <main class="deck" id="deck" aria-label="Els colors"></main>
 <button type="button" class="restart" id="restart"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Torna a l’inici</button>
@@ -110,7 +110,7 @@ body.auto.paused .paused-tag{display:block}
   // ---------- Mira i escolta: passes by itself ----------
   const autoNext = () => { clearTimeout(autoT); if (!auto || paused) return;
     autoT = setTimeout(() => { if (!auto || paused) return; if (cur < COLORS.length - 1) go(cur + 1); else { auto = false; document.body.classList.remove('auto', 'paused'); senderDone(mode === 'pensa' ? 3 : 1); const mis = MISSIO.mark('apren'); show(mode === 'pensa' ? 'Molt bé! Has dit tots els colors' : 'Molt bé! Has vist tots els colors', 'ok'); setTimeout(() => { if (mis) { show('Missió feta! El roure s\u2019ha despertat una mica 🌳', 'ok'); setTimeout(hide, 4000); } else hide(); }, 3000); } }, gap); };
-  // three speeds: Lent, Mitjà, Ràpid (Ràpid by default)
+  // three speeds: Tranquil, Mitjà, Ràpid (Ràpid by default)
   document.querySelector('.speed').addEventListener('click', e => { const b = e.target.closest('button'); e.stopPropagation(); if (!b) return;
     gap = +b.dataset.gap; document.querySelectorAll('.speed button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 
