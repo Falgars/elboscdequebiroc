@@ -12,6 +12,9 @@
   const clash = (a, b) => CLASH.some(([x, y]) => (a === x && b === y) || (a === y && b === x)) || (typeof G !== 'undefined' && G && G.lv === 0 && FAM.some(f => f.includes(a) && f.includes(b)));
   const apart = (list, k) => { const out = []; for (const v of list) { if (out.length >= k) break; if (!out.includes(v) && !out.some(o => clash(o, v))) out.push(v); } return out; };
   // tria k colors que no xoquin; si l'atzar s'encalla, torna-ho a provar
+  // Fàcil amb 9 boles: amb la norma de famílies només en caben 8, així que el 9è color fa parella amb un de la seva família, però una parella clara/fosca que es distingeix bé
+  const EASY = [[1, 2], [4, 5], [8, 9], [13, 14]];
+  const pickEasy9 = () => { for (let t = 0; t < 400; t++) { const set = pickApart(8); const c = shuffle([...Array(N).keys()]).find(v => !set.includes(v) && !CLASH.some(([x, y]) => set.some(o => (o === x && v === y) || (o === y && v === x))) && (o => o.length === 1 && EASY.some(([x, y]) => (x === v && y === o[0]) || (y === v && x === o[0])))(set.filter(o => FAM.some(f => f.includes(o) && f.includes(v))))); if (c !== undefined) return [...set, c]; } return pickApart(9); };
   const pickApart = k => { let best = []; for (let t = 0; t < 300 && best.length < k; t++) { const a = apart(shuffle([...Array(N).keys()]), k); if (a.length > best.length) best = a; } return best; };
   const sixApart = () => pickApart(6);
   const near = (n, k) => {
@@ -166,8 +169,8 @@
       next() { const n = st.n = nextN(); arena.innerHTML = `<div class="word${W[n].length > 7 ? ' wsmall' : ''}">${W[n]}</div><div class="opts${oc(this.opts)}">${near(n, this.opts).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
     { id:'tots', name:'Tots els colors', desc:'Troba els ' + N + ' colors, un darrere l\u2019altre, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'3 nivells', ico:1,
-      levels: [{k:8, pen:0}, {k:16, pen:1}, {k:N, pen:2, time:30, lower:false, unit:'colors', stars:[8, 14, 20], rk:'tots-2c'}],   // Difícil: compte enrere de 30 s
-      start() { const set = this.k >= N ? [...Array(N).keys()] : pickApart(this.k); st.total = set.length; st.left16 = shuffle([...set]); st.pen = 0; $('slabel').textContent = 'segons';
+      levels: [{k:9, pen:0, rk:'tots-0-9'}, {k:16, pen:1}, {k:N, pen:2, time:30, lower:false, unit:'colors', stars:[8, 14, 20], rk:'tots-2c'}],   // Difícil: compte enrere de 30 s
+      start() { const set = this.k >= N ? [...Array(N).keys()] : this.k === 9 ? pickEasy9() : pickApart(this.k); st.total = set.length; st.left16 = shuffle([...set]); st.pen = 0; $('slabel').textContent = 'segons';
         if (!this.lower) { $('gscore').hidden = true; $('tsec').hidden = false; $('tsec').textContent = this.time; }   // Difícil: els segons al costat de la barra, sense el requadre de punts
         arena.innerHTML = `<p class="bigname" id="nx"></p><div class="grid16">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
         st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (!this.lower) { $('slabel').textContent = 'colors';
