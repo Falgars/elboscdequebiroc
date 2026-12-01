@@ -176,7 +176,7 @@
           $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; }
         else { // Fàcil i Mitjà: el rècord d'aquest nivell, a baix de tot
           const rb = store.get(recKey(G, G.lv)); arena.querySelector('.grid16').classList.add('wbtn');
-          if (rb !== null) arena.insertAdjacentHTML('beforeend', `<div class="restart lastrec">🏆 Últim rècord: ${dec(rb)} s</div>`); } },   // la primera vegada, res
+          if (rb !== null && G.lv !== 0) arena.insertAdjacentHTML('beforeend', `<div class="restart lastrec">🏆 Últim rècord: ${dec(rb)} s</div>`); } },   // Fàcil: el rècord surt al 3-2-1, no durant el joc   // la primera vegada, res
       tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); say(W[st.n]); st.tried = true; if (!this.lower) { st.score++; setScore(st.score); } if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; if (this.lower) $('tbar').style.transform = `scaleX(${st.left16.length / st.total})`; }
         else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.tried = true; if (this.pen) { if (this.lower) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d', true); } else addTime(-this.pen); } } },
       frame() { if (!this.lower) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },   // segons que queden, de 30 cap a 0
@@ -438,6 +438,7 @@
     st = {score: 0, streak: 0, lock: true, end: false, daily};
     tone([1], 'sine', .01, .001);           // unlock audio on the tap
     let k = 3; const cn = $('countn'); $('count').hidden = false;
+    { const cr = $('countrec'), rb = G.id === 'tots' && G.lv === 0 ? store.get(recKey(G, 0)) : null; cr.hidden = rb === null; if (rb !== null) cr.textContent = `🏆 El teu rècord: ${dec(rb)}`; }   // Tots els colors Fàcil: el rècord es mira durant el 3-2-1
     const step = () => {
       if (G === null) return;
       cn.className = ''; void cn.offsetWidth;

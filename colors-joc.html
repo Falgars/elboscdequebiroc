@@ -111,6 +111,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .over{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(20,12,4,.55);padding:20px}
 #count b{font:700 clamp(120px,40vw,200px)/1 Quicksand,sans-serif;color:#fff;text-shadow:0 10px 0 rgba(0,0,0,.25);animation:pop .5s}
 #count b.go{font-size:clamp(60px,18vw,96px)}
+#count{align-content:center;gap:22px}#countrec{margin:0;padding:10px 22px;border-radius:999px;background:#fff;color:#2a1a0e;font:700 22px Quicksand,sans-serif}   /* Tots els colors Fàcil: el rècord, durant el 3-2-1 */
 .box{width:min(400px,100%);background:#fff;border-radius:28px;padding:26px 22px 22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.2)}
 .box h2{margin:0;font:700 30px/1.1 Quicksand,sans-serif;color:var(--gc)}
 .box .big{margin:10px 0 2px;font:700 64px/1 Quicksand,sans-serif;font-variant-numeric:tabular-nums}
@@ -342,7 +343,7 @@ h3.cat::after{content:"";flex:1;height:2px;background:#ead9c4;border-radius:2px}
     <div class="acts"><button type="button" id="lgo">Som-hi!</button></div>
   </div>
 </div>
-<div class="over" id="count" hidden><b id="countn">3</b></div>
+<div class="over" id="count" hidden><b id="countn">3</b><p id="countrec" hidden></p></div>
 <div class="over" id="res" hidden>
   <div class="box">
     <h2 id="rt">Temps!</h2>
