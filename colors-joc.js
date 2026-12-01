@@ -453,7 +453,7 @@
     $('rearn').textContent = earned ? `+${earned} 🌰${st.daily && earned > 1 ? ' (amb el repte del dia)' : ''}` : 'Respon almenys una vegada i guanyaràs una gla!';
     const misOk = s >= 1 && typeof MISSIO !== 'undefined' && MISSIO.mark('joc'), misNear = s < 1 && typeof MISSIO !== 'undefined' && !MISSIO.joc();
     document.querySelector('.rguide').classList.toggle('big', G.unit === 'colors');   // Tots els colors Difícil: frase de l'esquirol més gran
-    $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : (G.unit === 'colors' ? (v >= st.total ? `Els coneixes tots. Molt ben fet.` : v < 5 ? `Cada partida aprens una mica més.` : `Bona feina! Cada partida t’ajuda a aprendre.`) : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s]);
+    $('rgtxt').textContent = misOk ? 'Missió feta! El roure s\u2019ha despertat una mica 🌳' : misNear ? 'Respon almenys una vegada i guanyaràs 1 ★ i la missió.' : (G.unit === 'colors' ? (v >= st.total ? `Els coneixes tots. Molt ben fet.` : v < 5 ? `Cada partida aprens una mica més.` : '') : [`Ànims! Cada partida aprens una mica més.`, `Bona feina! Torna-hi i en guanyaràs més.`, `Molt bé! Una mica més i tens les tres estrelles!`, `Increïble! Ets un crac dels colors!`][s]);
     if (G.unit === 'colors' ? v >= st.total : (s === 3 || rec || got || misOk)) setTimeout(confetti, 600);   // Tots els colors Difícil: confeti només si els troba tots
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
