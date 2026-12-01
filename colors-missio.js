@@ -1,18 +1,16 @@
-// La missió de Colors (1 parada del sender + 1 joc) i el roure que es desperta.
-// Cada missió feta il·lumina un tros del roure i en comença una de nova (sense límit diari). Dibuix provisional: es canviarà per la imatge de Gemini.
+// La missió de Colors = les 4 glans de les carpetes (ella ho va decidir l'1-12-2026):
+// Aprendre gla 1 i gla 2 = exercicis 1 (El cofre de paraules) i 2 (Mira i escolta) del sender; Jugar 2 glans = 2 jocs diferents acabats, els que vulguin.
+// Cada gla desperta un tros del roure; amb les 4, el roure sencer (i l'esquirol). Res no es tanca: és una guia, no una obligació. Dibuix provisional (Gemini).
 const MISSIO = (() => {
   const K = 'quebiroc-colors-', N = 5;
   const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(K + k)); return v === null ? d : v; } catch { return d; } };
   const set = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch {} };
-  const today = () => { const m = get('missio', {}); return {apren: !!m.apren, joc: !!m.joc}; };
-  const lit = () => Math.min(N, get('roure', 0));
-  // Marca una part feta ('apren' o 'joc'). Torna true si amb això s'acaba de completar la missió.
-  const mark = part => {
-    const m = today(); if (m[part]) return false;
-    m[part] = true;
-    if (m.apren && m.joc) { set('missio', {apren: false, joc: false}); if (lit() < N) { set('roure', lit() + 1); set('roure-nou', true); } return true; }
-    set('missio', m); return false;
-  };
+  const stars = () => { const sd = get('sender', []), f = get('fets', []); return [sd.includes(0), sd.includes(1), f.length >= 1, f.length >= 2]; };
+  const count = () => stars().filter(Boolean).length;
+  const lit = () => { const n = count(); return n >= 4 ? N : n; };   // trossos del roure encesos: 1 per estrella; amb les 4, també l'esquirol
+  // Es crida en acabar un exercici o un joc. Torna 'done' si s'acaba de completar la missió, 'star' si hi ha una estrella nova, o false.
+  const mark = () => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); return n >= 4 ? 'done' : 'star'; };
+  const msg = r => r === 'done' ? '🌳 Missió de Colors completada! El roure és ple de vida.' : '🌰 Nova gla! El roure s’ha despertat una mica.';
   const PARTS = ['Les arrels', 'El tronc', 'La capçada', 'Les glans', 'L’esquirol'];
   const svg = () => `<svg viewBox="0 0 300 230" role="img" aria-label="El roure de Colors">
     <g class="rp" data-p="0"><ellipse cx="150" cy="208" rx="128" ry="18" fill="#7fbf5a"/><path d="M150 190c-20 8-38 18-58 18M150 190c18 9 40 16 62 16M150 192c-4 10-6 14-16 20M150 192c8 8 14 14 26 18" stroke="#7a4b24" stroke-width="7" fill="none" stroke-linecap="round"/></g>
@@ -32,6 +30,7 @@ const MISSIO = (() => {
 .rcard{background:linear-gradient(#e9f3ff,#f7fbf2);border-radius:18px;padding:14px 16px 10px;border:2px solid #cfe5d4;text-align:center}
 .rcard h2{margin:0;font:700 20px/1.2 Quicksand,sans-serif;color:#2b7a42}
 .rcard p{margin:2px 0 0;font-size:15px}
+.rcard .rmis{margin:6px 0 2px;font-weight:700;color:#7a4a00}
 .rcard svg{display:block;width:100%;max-width:330px;margin:4px auto 0}
 .rp{filter:grayscale(1) brightness(1.3) contrast(.6);transition:filter 1.2s,opacity 1.2s}
 .rp.on{filter:none}
@@ -43,17 +42,12 @@ const MISSIO = (() => {
   // Pinta la targeta de la missió i el roure dins de l'element donat.
   const render = el => {
     if (!document.getElementById('mis-css')) { const s = document.createElement('style'); s.id = 'mis-css'; s.textContent = CSS; document.head.appendChild(s); }
-    const m = today(), n = lit(), fresh = get('roure-nou', false);
-    const msg = n >= N ? '🌳 Has despertat tot el roure! Ets un gran explorador dels colors.' : fresh ? '✓ Missió feta! El roure s’ha despertat una mica. Comença’n una altra!' : 'Fes les dues coses i el roure es despertarà una mica més.';
+    const st = stars(), c = count(), n = lit(), fresh = get('roure-nou', false);
     el.innerHTML = `<section class="mis">
-      <div class="mcard"><h2>🎯 La teva missió</h2>
-        <a class="mrow${m.apren ? ' ok' : ''}" href="colors-apren.html"><b>${m.apren ? '✓' : ''}</b>Acaba una parada del sender<small>Aprèn ›</small></a>
-        <a class="mrow${m.joc ? ' ok' : ''}" href="colors-joc.html"><b>${m.joc ? '✓' : ''}</b>Acaba un joc<small>Jocs ›</small></a>
-        <p class="mdone">${msg}</p></div>
-      <div class="rcard"><h2>El roure de Colors</h2><p>${n >= N ? 'El roure és ple de vida!' : n ? `Ja s’ha despertat: ${PARTS.slice(0, n).join(', ').toLowerCase()}.` : 'El roure dorm. Desperta’l amb la teva missió!'}</p>
-        ${svg()}<div class="rsteps">${PARTS.map((_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}</div><p>${n} de ${N}</p></div></section>`;
-    el.querySelectorAll('.rp').forEach(g => { const p = +g.dataset.p; if (p < n) { if (fresh && p === n - 1) { g.classList.add('new'); setTimeout(() => g.classList.add('on'), 50); } else g.classList.add('on'); } });
-    if (fresh) set('roure-nou', false);
+      <div class="rcard"><h2>El roure de Colors</h2><p class="rmis">${c >= 4 ? 'Missió completada! Pots continuar jugant i aprenent tant com vulguis.' : c ? `${c} de 4 glans. Cada gla desperta un tros del roure.` : 'Recull les 4 glans i desperta el roure.'}</p>${n > 0 && n < N ? `<p>Ja s’ha despertat: ${PARTS.slice(0, n).join(', ').toLowerCase()}.</p>` : ''}
+        ${svg()}<div class="rsteps">${PARTS.map((_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}</div></div></section>`;
+    const seen = get('roure-vist', 0); el.querySelectorAll('.rp').forEach(g => { const p = +g.dataset.p; if (p < n) { if (fresh && p >= seen) { g.classList.add('new'); setTimeout(() => g.classList.add('on'), 50); } else g.classList.add('on'); } });
+    if (fresh) set('roure-nou', false); set('roure-vist', n);
   };
-  return {mark, render, lit, N, joc: () => today().joc};
+  return {mark, msg, render, lit, stars, count, N};
 })();

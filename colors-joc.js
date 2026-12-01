@@ -168,10 +168,6 @@
       levels: [{time:60, opts:3, penalty:0}, {time:40, opts:4, penalty:2}, {time:30, opts:6, penalty:3}],
       next() { const n = st.n = nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts${oc(G.opts, true)}">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
-    { id:'busca', sayFirst:true, name:'Busca el color', desc:'Llegeix el nom i toca la taca d\u2019aquell color.', c:'#2fbf71', time:30, bonus:3, penalty:3, tag:'', ico:3,
-      levels: [{time:60, opts:3, penalty:0}, {time:40, opts:4, penalty:2}, {time:30, opts:6, penalty:3}],
-      next() { const n = st.n = nextN(); say(W[n]); arena.innerHTML = `<div class="word${W[n].length > 7 ? ' wsmall' : ''}">${W[n]}</div><div class="opts${oc(this.opts)}">${near(n, this.opts).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`; },
-      tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
     { id:'tots', name:'Tots els colors', desc:'Troba els ' + N + ' colors, un darrere l\u2019altre, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'', ico:1,
       levels: [{k:9, pen:0, rk:'tots-0-9'}, {k:16, pen:1}, {k:N, pen:2, time:30, lower:false, unit:'colors', stars:[8, 14, 20], rk:'tots-2c'}],   // Difícil: compte enrere de 30 s
       start() { const set = this.k >= N ? [...Array(N).keys()] : this.k === 9 ? pickEasy9() : pickApart(this.k); st.total = set.length; st.left16 = shuffle([...set]); st.pen = 0; $('slabel').textContent = 'segons';
@@ -405,9 +401,11 @@
     $('nStars').textContent = stars + ' 🌰'; $('nStreak').textContent = streak + ' 🔥'; $('nAlbum').textContent = owned() + '/' + STICKERS.length;
     $('prog').innerHTML = `Colors que ja domines: ${m} de ${N}<div class="pb"><i style="width:${m / N * 100}%"></i></div>`;
     const d = $('daily'); d.classList.toggle('done', done); d.style.setProperty('--gc', dg.c);
-    d.innerHTML = `<span class="ic">${done ? '✓' : '🎯'}</span><span><strong>Repte del dia</strong><span>${dg.name}${done ? ' · fet!' : ' · +2 🌰 extra'}</span></span><em>${streak} 🔥</em>`;
-    const msgs = streak > 1 ? [`Portes ${streak} dies seguits! No perdis la ratxa!`] : done ? ['Repte fet! Vols superar el teu rècord?'] : m === N ? ['Ja domines tots els colors. Molt ben fet!'] : ['Hola! Juguem amb els colors?', 'Cada 5 estrelles, un cromo nou!', 'Fes el repte del dia i comença una ratxa!'];
+    d.innerHTML = `<span class="ic">${done ? '✓' : '🎯'}</span><span><strong>Repte del dia</strong><span>${dg.name}${done ? ' · fet!' : ''}</span></span>`;
+    const msgs = done ? ['Repte fet! Vols superar el teu rècord?'] : m === N ? ['Ja domines tots els colors. Molt ben fet!'] : ['Hola! Juguem amb els colors?', 'Avui et proposo un joc: el repte del dia.'];
     $('gtxt').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+    { let sd = []; try { sd = JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || []; } catch {}
+      if (!sd.includes(0) || !sd.includes(1)) $('gtxt').textContent = 'Abans de jugar, et recomano fer els exercicis 1 i 2 d\'Aprendre.'; }   // consell (no obliga): primer, el cofre i Mira i escolta
     const CATS = ['Contrarellotge', 'Paraules', 'Memòria', 'Arcade', 'Ciència dels colors', 'Per a dos'];
     const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
     let d0 = 0;
@@ -489,7 +487,7 @@
       { const rg = document.querySelector('.rguide'); rg.classList.add('big'); $('rs').before(rg); }
       $('rgtxt').textContent = st.winner ? 'Guanya el jugador de baix!' : 'Guanya el jugador de dalt!';
       $('rs').textContent = `${st.pts[0]} – ${st.pts[1]}`; $('rs').classList.remove('huge'); $('rs').hidden = false; $('ru').textContent = 'dalt – baix'; $('ru').hidden = false;
-      giveGla(1); const mo = typeof MISSIO !== 'undefined' && MISSIO.mark('joc'); $('rearn').hidden = !mo; $('rearn').textContent = '🌳 Missió feta: el roure ha crescut una mica';
+      giveGla(1); const mo = typeof MISSIO !== 'undefined' && MISSIO.mark('joc'); $('rearn').hidden = !mo; if (mo) $('rearn').textContent = MISSIO.msg(mo);
       setTimeout(() => confetti(true), 600); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
     if (!$('tsec').hidden && st.left <= 0) $('tsec').textContent = '0';
@@ -522,7 +520,7 @@
       $('rs').hidden = zero; $('ru').hidden = zero || !G.Q;
       $('rb').hidden = !(rec && best !== null); if (best !== null) $('rb').textContent = `Rècord anterior: ${fmt(best)}${G.Q ? ' de ' + G.Q : ''}`; }
     $('rgtxt').textContent = txt;
-    $('rearn').hidden = !misOk; $('rearn').textContent = '🌳 Missió feta: el roure ha crescut una mica';   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
+    $('rearn').hidden = !misOk; if (misOk) $('rearn').textContent = MISSIO.msg(misOk);   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
     if (party) setTimeout(() => confetti(true), 600);   // pluja daurada dins del requadre + so de celebració
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
