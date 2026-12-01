@@ -203,7 +203,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .newsticker b{display:block;font-size:52px;line-height:1.1;animation:bob 1.6s ease-in-out infinite}
 .rguide{display:flex;gap:10px;align-items:center;text-align:left;margin-top:12px;font-weight:700;font-size:15px}
 .rguide svg{flex:none;width:52px;height:52px}
-.rguide.big{margin-top:14px;flex-direction:column;text-align:center;gap:2px}.rguide.big #guide2{flex:none}.rguide.big #rgtxt{font:700 30px/1.15 Quicksand,sans-serif;color:var(--gc)}   /* com el títol «Ànims!» */.rguide.big svg{width:64px;height:64px}
+.rguide.big{margin-top:14px;flex-direction:column;text-align:center;gap:2px}.rguide.big #guide2{flex:none}.rguide.big #rgtxt{position:relative;margin-top:8px;padding:14px 20px;border-radius:22px;background:color-mix(in srgb,var(--gc) 13%,#fff);font:700 28px/1.2 Quicksand,sans-serif;color:var(--gc)}
+.rguide.big #rgtxt::before{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);border:12px solid transparent;border-top:0;border-bottom-color:color-mix(in srgb,var(--gc) 13%,#fff)}   /* bombolla de diàleg de l'esquirol */.rguide.big svg{width:64px;height:64px}
 .box{animation:boxin .45s cubic-bezier(.3,1.4,.5,1)}
 @keyframes boxin{from{transform:scale(.8);opacity:0}}
 .album{max-height:86vh;overflow-y:auto}
