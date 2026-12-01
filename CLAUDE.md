@@ -38,6 +38,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
   - 20 colors i esferes: `colors-data.js`. Daurat i platejat: boles de METALL amb reflex de mirall i espurnes (`METAL` a colors-data.js), perquè no es confonguin amb groc i gris. Els anells no li van agradar. Rosa = rosa pastel càlid (#ffb0bf); blau marí més pàl·lid (#2e4a8a); lila pastel pàl·lid (#d5c0f2); «morat» canviat per «violeta» (#7b35b8), ho va decidir ella. Als jocs MAI surten juntes rosa-fúcsia, gris-platejat, taronja-daurat
     (`CLASH` a `colors-joc.js`); excepció inevitable: «Tots els colors» Difícil, que mostra els 20.
     Al nivell FÀCIL tampoc surten junts colors de la mateixa família (`FAM`): com a màxim 8 colors compatibles.
+  - SENDER (1-12-2026): subtítol «Quatre parades, pas a pas.»; la parada 1 té un COFRE dibuixat (ella ho va demanar) en lloc de la clau; les parades 1 i 2 porten la seva GLA de la missió (grisa → encesa, `.gm`); estrelles de fet més petites i a la vora; el final diu «Al final del sender: a jugar!» (🎲) i porta als jocs.
   - Aprèn (`colors-apren.html`) és «El sender dels colors» (camí amb 4 parades; ✓ quan s'acaba l'activitat, localStorage `quebiroc-colors-sender`): 1 El cofre de paraules (`colors-llista.html`, ordre alfabètic),
     2 Mira i escolta, 3 Ara tu! (micròfon), 4 Com es diu? → `colors-pres.html?mode=mira|repeteix|pensa`
     (velocitats Lent/Mitjà/Ràpid, compte enrere, botó Torna a l'inici).
