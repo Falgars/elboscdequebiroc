@@ -349,13 +349,16 @@
   function hud() {
     const stars = glans(), streak = streakNow(), m = mastered(), dg = GAMES[dailyGame()], done = ls.get('daily', '') === dayKey();
     $('nStars').textContent = stars + ' 🌰'; $('nStreak').textContent = streak + ' 🔥'; $('nAlbum').textContent = owned() + '/' + STICKERS.length;
-    $('prog').innerHTML = `Colors que ja domines: ${m} de ${N}<div class="pb"><i style="width:${m / N * 100}%"></i></div>`;
+    $('prog').hidden = true;   // barra «Colors que ja domines» treta (2-12-2026)
     const d = $('daily'); d.classList.toggle('done', done); d.style.setProperty('--gc', dg.c);
     d.innerHTML = `<span class="ic">${done ? '✓' : '🎯'}</span><span><strong>Repte del dia</strong><span>${dg.name}${done ? ' · fet!' : ''}</span></span>`;
     const msgs = m === N ? ['Ja domines tots els colors. Molt ben fet!'] : ['Hola! Juguem amb els colors?', 'Tria un joc i el teu ritme.'];   // el repte del dia, retirat (ella ho va decidir)
     $('gtxt').textContent = msgs[Math.floor(Math.random() * msgs.length)];
     { let sd = []; try { sd = JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || []; } catch {}
-      if (!sd.includes(0) || !sd.includes(1)) $('gtxt').textContent = 'Abans de jugar, et recomano fer els exercicis 1 i 2 d\'Aprendre.'; }   // consell (no obliga): primer, el cofre i Mira i escolta
+      // sense frases (2-12-2026, ella): si falten els exercicis 1 i 2, l'esquirol ensenya les dues glans i una fletxa cap a Aprendre; si no, no diu res
+      const need = !sd.includes(0) || !sd.includes(1);
+      document.querySelector('.guide').hidden = !need;
+      if (need) $('gtxt').innerHTML = `<a class="gnext" href="colors-apren.html" aria-label="Primer, Aprendre 1 i 2">${[0, 1].map(k => `<span class="gg${sd.includes(k) ? ' on' : ''}">${sd.includes(k) ? STAR_ON : STAR_OFF}<b>${k + 1}</b></span>`).join('')}<span class="garr">➜</span><strong>Aprendre</strong></a>`; }   // consell (no obliga): primer, el cofre i Mira i escolta
     const CATS = ['Contrarellotge', 'Paraules', 'Memòria', 'Arcade', 'Ciència dels colors', 'Per a dos'];
     const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
     let d0 = 0;
