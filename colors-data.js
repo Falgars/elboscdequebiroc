@@ -22,7 +22,7 @@ const shade = (hex, t) => {
   const c = [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v + (to - v) * k));
   return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
 };
-// Daurat i platejat: bola de METALL amb reflex de mirall (com una bola de Nadal) i espurnes,
+// Daurat i platejat: bola de METALL amb reflex de mirall (com una bola de metall polit) i espurnes,
 // perquè es distingeixin bé del groc i del gris
 const METAL = {16: ['#fff6c2', '#f7cf45', '#e0a514', '#7a4a00', '#c98a0b', '#ffe07a'], 17: ['#ffffff', '#e6eaf0', '#b8c0cc', '#3f4752', '#8d97a5', '#f4f6f9']};
 const metal = (m, cls, id) => {
