@@ -1,7 +1,7 @@
 {
   "name": "Quebiroc",
   "short_name": "Quebiroc",
-  "description": "Entre pins, alzines i cuques de llum, hi ha un camí que només es veu al capvespre.",
+  "description": "Recursos per aprendre català",
   "lang": "ca",
   "start_url": "./",
   "scope": "./",
