@@ -64,10 +64,11 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .words.nums button i{width:44px;height:44px;font-size:22px;border-radius:12px}
 [hidden]{display:none!important}
 .topic{position:relative}
-.tstar{position:absolute;top:8px;right:8px;width:34px;height:34px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}.tstar svg{width:100%;height:100%;display:block}
+.tstar{position:absolute;z-index:2;top:-20px;right:-12px;width:64px;height:64px;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}.tstar svg{width:100%;height:100%;display:block}
 .tstar:not(.on){opacity:.75}.tstar.on{filter:drop-shadow(0 0 8px rgba(255,214,90,.95))}.tstar.pop{animation:tpop 1s ease-out}
 @keyframes tpop{0%{transform:scale(.4)}55%{transform:scale(1.7)}100%{transform:scale(1)}}
-.folder{position:relative}.folder .tstar{top:8px;right:10px}
+.folder{position:relative}.folder .tstar{top:-20px;right:-12px}
+.topic,.folder{overflow:visible!important}.topic strong{padding-right:30px}#topics{padding-top:14px;row-gap:18px}
 .cel-glow .fgla{animation:gglow .9s ease-in-out infinite alternate}@keyframes gglow{to{filter:drop-shadow(0 0 12px rgba(255,214,90,1)) brightness(1.15)}}
 
 </style>
