@@ -183,9 +183,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
       $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#d65cd6');
       $('numfolders').hidden = true; $('colfolders').hidden = false;
       $('words').className = 'words cols';
-      let okc = []; try { okc = JSON.parse(localStorage.getItem('quebiroc-colors-ok')) || []; } catch {}
-      const dom = COLORS.filter((_, j) => (okc[j] || 0) >= 3).length;
-      $('words').innerHTML = `<li class="progli">Colors que ja domines: ${dom} de ${COLORS.length}<span class="pb"><i style="width:${dom / COLORS.length * 100}%"></i></span></li>`;
+      $('words').innerHTML = '';   // barra «Colors que ja domines» treta (2-12-2026, ella): era un tercer comptador
       $('hint').hidden = true; $('colmissio').hidden = false; MISSIO.render($('colmissio')); renderStars();
       scrollTo(0, 0); return;
     }

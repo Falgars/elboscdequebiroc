@@ -1,6 +1,6 @@
 // La missió de Colors = les 4 glans de les carpetes (ella ho va decidir l'1-12-2026):
 // Aprendre gla 1 i gla 2 = exercicis 1 (El cofre de paraules) i 2 (Mira i escolta) del sender; Jugar 2 glans = 2 jocs diferents acabats, els que vulguin.
-// Cada gla desperta un tros del roure; amb les 4, el roure sencer (i l'esquirol). Res no es tanca: és una guia, no una obligació. Dibuix provisional (Gemini).
+// Cada gla omple un quart de l'estrella de Colors (abans, el roure; tret el 2-12-2026). Res no es tanca: és una guia, no una obligació. Dibuix provisional (Gemini).
 const MISSIO = (() => {
   const K = 'quebiroc-colors-', N = 5;
   const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(K + k)); return v === null ? d : v; } catch { return d; } };
@@ -17,7 +17,7 @@ const MISSIO = (() => {
     if (re) { b.style.position = 'static'; b.style.transform = 'none'; b.style.display = 'block'; b.style.margin = '10px auto 4px'; b.style.fontSize = '17px'; re.after(b); }
     else document.body.appendChild(b); };
   const mark = () => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); if (n >= 4) setTimeout(offer, 1200); return n >= 4 ? 'done' : 'star'; };
-  const msg = r => r === 'done' ? '⭐ Missió de Colors completada! Has guanyat una estrella.' : '🌰 Nova gla! El roure s’ha despertat una mica.';
+  const msg = r => r === 'done' ? '⭐ Missió de Colors completada! Has guanyat una estrella.' : '🌰 Nova gla! L’estrella de Colors s’encén una mica més.';
   const PARTS = ['Les arrels', 'El tronc', 'La capçada', 'Les glans', 'L’esquirol'];
   const svg = () => `<svg viewBox="0 0 300 230" role="img" aria-label="El roure de Colors">
     <g class="rp" data-p="0"><ellipse cx="150" cy="208" rx="128" ry="18" fill="#7fbf5a"/><path d="M150 190c-20 8-38 18-58 18M150 190c18 9 40 16 62 16M150 192c-4 10-6 14-16 20M150 192c8 8 14 14 26 18" stroke="#7a4b24" stroke-width="7" fill="none" stroke-linecap="round"/></g>
@@ -50,10 +50,15 @@ const MISSIO = (() => {
   const render = el => {
     if (!document.getElementById('mis-css')) { const s = document.createElement('style'); s.id = 'mis-css'; s.textContent = CSS; document.head.appendChild(s); }
     const st = stars(), c = count(), n = lit(), fresh = get('roure-nou', false);
-    el.innerHTML = `<section class="mis">
-      <div class="rcard"><h2>El roure de Colors</h2><p class="rmis">${c >= 4 ? 'Missió completada! Pots continuar jugant i aprenent tant com vulguis.' : c ? `${c} de 4 glans. Cada gla desperta un tros del roure.` : 'Recull les 4 glans i desperta el roure.'}</p>${n > 0 && n < N ? `<p>Ja s’ha despertat: ${PARTS.slice(0, n).join(', ').toLowerCase()}.</p>` : ''}
-        ${svg()}<div class="rsteps">${PARTS.map((_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('')}</div></div></section>`;
-    const seen = get('roure-vist', 0); el.querySelectorAll('.rp').forEach(g => { const p = +g.dataset.p; if (p < n) { if (fresh && p >= seen) { g.classList.add('new'); setTimeout(() => g.classList.add('on'), 50); } else g.classList.add('on'); } });
+    // 2-12-2026 (ella): fora el roure, confonia (dos premis per a una sola cosa). Ara: l'estrella del tema, que s'omple de baix a dalt amb cada gla.
+    const E = typeof ESTRELLA !== 'undefined' ? ESTRELLA : {on: '⭐', off: '☆'}, pc = 100 - c * 25;
+    el.innerHTML = `<section class="mis"><div class="rcard"><h2>L’estrella de Colors</h2>
+      <div class="mstar${fresh ? ' grow' : ''}"><span class="off">${E.off}</span><span class="on" style="clip-path:inset(${fresh && c < 4 ? 100 - (c - 1) * 25 : pc}% 0 0 0)">${E.on}</span></div>
+      <p class="rmis">${c >= 4 ? 'Has encès l’estrella de Colors! Pots continuar jugant i aprenent tant com vulguis.' : c ? `${c} de 4 glans. Amb cada gla, l’estrella s’encén una mica més.` : 'Recull les 4 glans i encén l’estrella de Colors.'}</p>
+      ${c >= 4 ? '<a class="mcel" href="paisatge.html">⭐ Mira-la a «Les teves estrelles»</a>' : ''}</div></section>`;
+    if (fresh && c < 4) setTimeout(() => { const o = el.querySelector('.mstar .on'); if (o) o.style.clipPath = `inset(${pc}% 0 0 0)`; }, 400);
+    if (!document.getElementById('mstar-css')) { const z = document.createElement('style'); z.id = 'mstar-css'; z.textContent = `.mstar{position:relative;width:150px;height:150px;margin:10px auto 6px}.mstar span{position:absolute;inset:0}.mstar svg{width:100%;height:100%;display:block}
+      .mstar .on{transition:clip-path 1.4s ease-out;filter:drop-shadow(0 0 10px rgba(255,214,90,.7))}.mcel{display:inline-block;margin:6px 0 2px;padding:11px 18px;border-radius:999px;background:linear-gradient(#ffd96b,#f2b330);color:#5a3500;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #b97d10}.mis .rcard{text-align:center}`; document.head.appendChild(z); }
     if (fresh) set('roure-nou', false); set('roure-vist', n);
   };
   return {mark, msg, render, lit, stars, count, offer, N};
