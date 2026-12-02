@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Bosc de Quebiroc</title>
+<meta name="theme-color" content="#12352a">
+<meta name="description" content="Entre pins, alzines i cuques de llum, hi ha un camí que només es veu al capvespre.">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quebiroc">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: storybook, warm, a little mysterious — an invitation into a forest
+   IDEA: the page behaves like the opening spread of an illustrated forest tale
+   PICTURE: layered night-to-dusk forest scene with fireflies and a lit path
+   COLOUR and TYPE: deep forest green field, fern support, firefly-gold accent; Quicksand
+   LAYOUT: full-bleed scene with the name over it, then cards of corners, a ruled log, footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f1e6,#0b1a14);
+  --ink:light-dark(#14261e,#e8efe6);
+  --soft:light-dark(#4a5c52,#a9bcb0);
+  --forest:#12352a;--forest2:#1d4a3a;--fern:#4f8a5b;--gold:#f2c14e;
+  --card:light-dark(#ffffff,#122a20);--line:light-dark(#d9d3bf,#24443a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Quicksand,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Quicksand,system-ui,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* nav */
+nav{position:absolute;inset:0 0 auto;z-index:3;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding:18px max(5vw,16px);color:#f4f1e6}
+nav .brand{font-family:Quicksand,sans-serif;font-weight:700;font-size:19px;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;opacity:.85;padding:10px 2px;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{position:relative;background:var(--forest);color:#f4f1e6;min-height:min(92vh,760px);min-height:min(100svh,760px);display:grid;align-items:end;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to bottom,rgba(11,34,25,0),rgba(11,34,25,.85) 60%,#0b2219);z-index:1}
+.hero .copy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(40px,8vh,90px);max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(44px,8vw,96px);max-width:11ch}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:18px 0 26px;color:#dbe6d8}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#14261e;font-weight:700;text-decoration:none}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fly{fill:var(--gold);animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fly{animation:none;opacity:.8}html{scroll-behavior:auto}}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.intro h2{font-size:clamp(32px,4vw,48px)}
+.intro p{margin:0 0 14px;color:var(--soft);max-width:62ch}
+
+/* corners */
+.racons{background:var(--forest2);color:#eef3ea}
+.racons h2{font-size:clamp(32px,4vw,48px);margin-bottom:8px}
+.racons .lede{color:#c6d6c8;margin:0 0 32px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card svg{width:56px;height:56px}
+.card h3{font-size:24px}
+.card div{display:grid;gap:8px}
+.card p{margin:0;color:#c6d6c8}
+.note{font-size:13px;color:#9fb5a5;margin-top:22px}
+
+/* log */
+.log h2{font-size:clamp(32px,4vw,48px);margin-bottom:24px}
+.log ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.log time{font-weight:700;white-space:nowrap;color:var(--fern)}
+.log span{color:var(--soft)}
+
+footer{background:var(--forest);color:#c6d6c8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer strong{font-family:Quicksand,sans-serif;font-weight:700;font-size:20px;color:#f4f1e6}
+
+.jocs h2{font-size:clamp(32px,4vw,48px);margin-bottom:8px}
+.jocs .lede{color:var(--soft);margin:0 0 24px}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.joc{display:flex;gap:16px;align-items:center;padding:18px;border-radius:20px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.15);transition:transform .15s}
+.joc:hover{transform:translateY(-2px)}
+.joc:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.joc b{flex:none;width:72px;height:72px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font:700 26px Quicksand,sans-serif}
+.joc span{display:grid;gap:2px}
+.joc strong{font:700 22px Quicksand,sans-serif}
+
+/* folders */
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:34px 18px;margin-top:34px;isolation:isolate;max-width:640px}
+.folder{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;aspect-ratio:5/4;padding:18px;border-radius:4px 20px 20px 20px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 60%);color:#fff;text-decoration:none;box-shadow:0 6px 0 var(--t);transition:transform .15s}
+.folder::before{content:"";position:absolute;z-index:-1;left:0;top:-16px;width:46%;height:30px;background:var(--t);border-radius:14px 14px 0 0}
+.folder:hover{transform:translateY(-3px)}
+.folder:active{transform:translateY(2px)}
+.folder:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.folder strong{font:700 clamp(26px,6vw,34px)/1.05 Quicksand,sans-serif}
+.folder small{font-size:14px;opacity:.92}
+
+/* install popup */
+.install{position:fixed;z-index:10;left:50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));
+  transform:translate(-50%,calc(100% + 40px));transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  background:#0f2c22;color:#eef3ea;border:1px solid rgba(242,193,78,.35);border-radius:20px;padding:16px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:center}
+.install.show{transform:translate(-50%,0)}
+.install img{width:56px;height:56px;border-radius:14px;grid-row:span 2}
+.install h3{font-size:19px}
+.install p{margin:0;font-size:14px;color:#c6d6c8}
+.install .acts{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.install button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;border:0}
+.install .later{background:transparent;color:#c6d6c8}
+.install .later:hover{color:#fff}
+.install .go{background:var(--gold);color:#14261e}
+.install button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.install .ios{display:none}
+.install.is-ios .ios{display:inline}.install.is-ios .go{display:none}
+.share{display:inline-block;vertical-align:-3px;width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.install{transition:none}}
+
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bottom)),760px)}
+@media(max-width:380px){nav ul{gap:0 9px!important;font-size:13px!important}nav .brand{font-size:17px}}
+@media(max-width:600px){
+  nav{padding:max(14px,env(safe-area-inset-top)) 18px 0;flex-wrap:nowrap}
+  nav ul{gap:0 12px;font-size:14px}
+  nav ul a{padding:12px 2px}
+  .hero svg{height:74%}
+  .hero::after{height:50%}
+  .hero .copy{padding:0 20px max(36px,env(safe-area-inset-bottom))}
+  .hero h1{font-size:clamp(40px,12vw,56px)}
+  .hero p{font-size:17px;margin:14px 0 22px}
+  .btn{width:100%;justify-content:center;min-height:52px}
+  .band{padding:44px 20px}
+  .card{padding:18px;flex-direction:row;align-items:flex-start;gap:14px}
+  .card svg{flex:none;width:44px;height:44px}
+  .card div{display:grid;gap:4px}
+  .card h3{font-size:21px}
+  .log li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="inici">
+  <nav aria-label="Principal">
+    <a class="brand" href="#inici">Quebiroc</a>
+    <ul>
+      <li><a href="#el-bosc">El bosc</a></li>
+      <li><a href="#racons">Racons</a></li>
+      <li><a href="vocabulari.html#numeros">Jocs</a></li>
+      <li><a href="#bitacola">Bitàcola</a></li>
+    </ul>
+  </nav>
+
+  <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0c241c"/><stop offset=".55" stop-color="#1d4a3a"/><stop offset="1" stop-color="#3f6b4c"/>
+      </linearGradient>
+      <radialGradient id="moon" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff6d6"/><stop offset=".6" stop-color="#f2c14e" stop-opacity=".5"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="path" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f2c14e" stop-opacity=".05"/><stop offset="1" stop-color="#f2c14e" stop-opacity=".45"/>
+      </linearGradient>
+      <g id="pine"><path d="M0-200 L38-110 L22-110 L58-40 L36-40 L76 30 L-76 30 L-36-40 L-58-40 L-22-110 L-38-110Z"/><rect x="-8" y="30" width="16" height="34"/></g>
+      <g id="oak"><circle cx="0" cy="-90" r="70"/><circle cx="-50" cy="-50" r="52"/><circle cx="52" cy="-48" r="56"/><rect x="-10" y="-30" width="20" height="90"/></g>
+    </defs>
+    <rect width="1440" height="800" fill="url(#sky)"/>
+    <circle cx="840" cy="200" r="170" fill="url(#moon)"/>
+    <circle cx="840" cy="200" r="46" fill="#fff3cf"/>
+    <!-- far ridge -->
+    <path d="M0 470 Q200 400 380 450 T760 430 T1120 410 T1440 440 V800 H0Z" fill="#2c5a45"/>
+    <g fill="#24503d">
+      <use href="#pine" transform="translate(90 480) scale(.7)"/><use href="#pine" transform="translate(220 460) scale(.8)"/>
+      <use href="#pine" transform="translate(470 470) scale(.65)"/><use href="#pine" transform="translate(860 450) scale(.75)"/>
+      <use href="#pine" transform="translate(1240 440) scale(.8)"/><use href="#pine" transform="translate(1380 460) scale(.7)"/>
+    </g>
+    <!-- mid forest -->
+    <path d="M0 560 Q300 520 620 560 T1440 540 V800 H0Z" fill="#1a4434"/>
+    <g fill="#163a2d">
+      <use href="#oak" transform="translate(160 580) scale(1.1)"/><use href="#pine" transform="translate(330 590) scale(1.2)"/>
+      <use href="#oak" transform="translate(1000 570) scale(1.2)"/><use href="#pine" transform="translate(1180 590) scale(1.3)"/>
+      <use href="#pine" transform="translate(1330 600) scale(1.1)"/>
+    </g>
+    <!-- lit path -->
+    <path d="M640 800 C680 700 760 650 720 590 C700 560 740 545 760 540 L790 540 C780 560 760 580 790 610 C850 680 820 740 860 800Z" fill="url(#path)"/>
+    <!-- near trees -->
+    <g fill="#0d271e">
+      <use href="#pine" transform="translate(40 760) scale(1.9)"/><use href="#oak" transform="translate(470 780) scale(1.5)"/>
+      <use href="#pine" transform="translate(1410 770) scale(2)"/>
+    </g>
+    <path d="M0 740 Q360 700 720 740 T1440 730 V800 H0Z" fill="#0b2219"/>
+    <!-- fireflies -->
+    <g>
+      <circle class="fly" cx="600" cy="520" r="4"/><circle class="fly" cx="880" cy="600" r="3" style="animation-delay:1.2s"/>
+      <circle class="fly" cx="980" cy="480" r="3.5" style="animation-delay:2.1s"/><circle class="fly" cx="420" cy="620" r="3" style="animation-delay:.6s"/>
+      <circle class="fly" cx="760" cy="460" r="2.5" style="animation-delay:3s"/><circle class="fly" cx="1150" cy="640" r="4" style="animation-delay:1.7s"/>
+      <circle class="fly" cx="300" cy="500" r="2.5" style="animation-delay:2.6s"/>
+    </g>
+  </svg>
+
+  <div class="copy">
+    <h1>El Bosc de Quebiroc</h1>
+    <p>Entre pins, alzines i cuques de llum, hi ha un camí que només es veu al capvespre. Benvinguts al bosc.</p>
+    <a class="btn" href="paisatge.html">Entra al bosc</a>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="el-bosc">
+    <div class="wrap intro">
+      <h2>Un bosc per descobrir a poc a poc</h2>
+      <div>
+        <p>Quebiroc és un lloc per perdre's i tornar-se a trobar: senders que serpentegen sota les capçades, clarianes on el sol entra a raigs i racons on el temps sembla que s'atura.</p>
+        <p>Aquesta web és el primer esbós. Anirà creixent amb històries, mapes i tot allò que el bosc ens vulgui explicar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band racons" id="racons">
+    <div class="wrap">
+      <h2>Racons del bosc</h2>
+      <p class="lede">Alguns dels llocs que trobaràs si segueixes el camí de les cuques de llum.</p>
+      <div class="grid" id="grid"></div>
+      <p class="note">Contingut d'exemple: textos provisionals mentre definim què serà Quebiroc.</p>
+    </div>
+  </section>
+
+  <section class="band log" id="bitacola">
+    <div class="wrap">
+      <h2>Quadern de bitàcola</h2>
+      <ol id="log"></ol>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <strong>El Bosc de Quebiroc</strong>
+    <span>Fet amb cura al Montseny · <a href="https://github.com/Falgars/elboscdequebiroc">Codi a GitHub</a></span>
+  </div>
+</footer>
+
+<aside class="install" id="install" role="dialog" aria-labelledby="install-t" aria-hidden="true">
+  <img src="icons/icon-192.png" alt="">
+  <h3 id="install-t">Porta el bosc a la butxaca</h3>
+  <p>
+    <span class="std">Instal·la Quebiroc com una app i obre-la des de la pantalla d'inici.</span>
+    <span class="ios">Toca <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Comparteix"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> i després «Afegeix a la pantalla d'inici».</span>
+  </p>
+  <div class="acts">
+    <button class="later" id="install-later" type="button">Ara no</button>
+    <button class="go" id="install-go" type="button">Instal·la</button>
+  </div>
+</aside>
+
+<script>
+{
+  const icons = {
+    clariana: '<svg viewBox="0 0 56 56"><circle cx="28" cy="20" r="10" fill="#f2c14e"/><path d="M4 46 Q28 30 52 46Z" fill="#4f8a5b"/></svg>',
+    font: '<svg viewBox="0 0 56 56"><path d="M28 8 C18 24 14 30 14 36 a14 14 0 0 0 28 0 C42 30 38 24 28 8Z" fill="#7fb7c9"/><circle cx="23" cy="34" r="3" fill="#e8f4f8"/></svg>',
+    roure: '<svg viewBox="0 0 56 56"><circle cx="28" cy="22" r="16" fill="#4f8a5b"/><rect x="25" y="34" width="6" height="16" fill="#8a6a46"/></svg>',
+    cova: '<svg viewBox="0 0 56 56"><path d="M4 50 Q8 12 28 10 Q48 12 52 50Z" fill="#6b6f63"/><path d="M18 50 Q20 30 28 28 Q36 30 38 50Z" fill="#14261e"/><circle cx="28" cy="40" r="2.5" fill="#f2c14e"/></svg>'
+  };
+  const racons = [
+    {i:'clariana', t:'La Clariana', d:'Un prat obert on la llum del matí arriba primer. Bon lloc per aturar-se i esmorzar.'},
+    {i:'font', t:'La Font Amagada', d:'Aigua fresca que brolla entre molsa. Diuen que qui en beu sempre torna.'},
+    {i:'roure', t:"El Roure Vell", d:"L'arbre més antic del bosc, amb un tronc que tres persones no poden abraçar."},
+    {i:'cova', t:'La Cova de les Cuques', d:'Quan es fa fosc, centenars de llumetes surten d\'aquí i il·luminen el camí.'}
+  ];
+  document.getElementById('grid').innerHTML = racons.map(r =>
+    `<article class="card">${icons[r.i]}<div><h3>${r.t}</h3><p>${r.d}</p></div></article>`).join('');
+
+  const log = [
+    {d:'29 nov 2026', t:'Les carpetes Aprèn i Jocs ara són dins de Vocabulari › Números.'},
+    {d:'29 nov 2026', t:'Barra de seccions a baix, vocabulari de 30 temes i 5 jocs contrarellotge dels números.'},
+    {d:'29 nov 2026', t:'Dues carpetes: Aprèn, amb les presentacions dels números, i Jocs, amb el memory.'},
+    {d:'28 nov 2026', t:'Arriben els primers jocs: els números i el memory.'},
+    {d:'28 nov 2026', t:"El bosc es pot instal·lar com una app al mòbil."},
+    {d:'28 nov 2026', t:'Primera llavor: es planta la web del bosc.'}
+  ];
+  document.getElementById('log').innerHTML = log.map(e =>
+    `<li><time>${e.d}</time><span>${e.t}</span></li>`).join('');
+
+  // --- PWA: service worker + install popup ---
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+
+  const box = document.getElementById('install');
+  const KEY = 'quebiroc-install-dismissed';
+  const store = {
+    get(){ try { return Number(localStorage.getItem(KEY)) || 0; } catch { return 0; } },
+    set(){ try { localStorage.setItem(KEY, String(Date.now())); } catch {} }
+  };
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const snoozed = Date.now() - store.get() < 14 * 864e5; // 14 dies
+  let deferred = null;
+
+  const show = () => { if (standalone || snoozed) return; box.classList.add('show'); box.setAttribute('aria-hidden','false'); };
+  const hide = () => { box.classList.remove('show'); box.setAttribute('aria-hidden','true'); };
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferred = e;
+    setTimeout(show, 2500);
+  });
+
+  document.getElementById('install-go').addEventListener('click', async () => {
+    hide();
+    if (!deferred) return;
+    deferred.prompt();
+    try { const { outcome } = await deferred.userChoice; if (outcome === 'dismissed') store.set(); } catch {}
+    deferred = null;
+  });
+  document.getElementById('install-later').addEventListener('click', () => { hide(); store.set(); });
+  window.addEventListener('appinstalled', hide);
+
+  // iOS Safari has no install event: show manual instructions instead
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (ua.includes('Mac') && navigator.maxTouchPoints > 1);
+  const safari = /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua);
+  if (ios && safari) { box.classList.add('is-ios'); setTimeout(show, 2500); }
+
+  // Preview hook: the phone-frame preview can force the popup open for review
+  window.addEventListener('message', e => {
+    if (e.data === 'quebiroc:show-install') { box.classList.add('show'); box.setAttribute('aria-hidden','false'); }
+  });
+}
+</script>
+<script src="tabbar.js"></script>
+</body>
+</html>
