@@ -30,5 +30,16 @@ const ESP = (() => {
     if (!raf) raf = requestAnimationFrame(loop); };
   const centre = el => { const r = el.getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return {fly, burst, centre, calm};
+  // Premi d'una parada del sender (2-12-2026, ella): la gla apareix de petit a gran al mig, amb espurnes, i vola cap a la fletxa de tornar; després es va a href
+  const prize = (svg, href) => { const g = document.createElement('div'); g.innerHTML = svg;
+    g.style.cssText = 'position:fixed;z-index:9000;left:50%;top:45%;width:150px;height:150px;margin:-75px 0 0 -75px;pointer-events:none;filter:drop-shadow(0 0 22px rgba(255,214,90,1))';
+    g.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
+    g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1100, easing: 'ease-out', fill: 'forwards'});
+    setTimeout(() => burst(centre(g), {n: 30, r: 110}), 800);
+    setTimeout(() => { const bk = document.querySelector('.back'), b0 = bk ? centre(bk) : {x: 30, y: 30}, back = {x: b0.x, y: Math.max(b0.y, 34)}, c = centre(g);
+      g.animate([{transform: 'translate(0,0) scale(1)'}, {transform: `translate(${(back.x - c.x) * .3}px,${(back.y - c.y) * .3 - 40}px) scale(1.1)`, offset: .3},
+        {transform: `translate(${back.x - c.x}px,${back.y - c.y}px) scale(.2)`, opacity: .3}], {duration: 1200, easing: 'ease-in', fill: 'forwards'});
+      fly(c, back, {n: 14, ms: 1200});
+      setTimeout(() => { location.href = href; }, 1350); }, 2200); };
+  return {fly, burst, centre, calm, prize};
 })();
