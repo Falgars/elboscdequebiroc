@@ -30,4 +30,11 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
     `<a href="${href}" style="--tc:${col}"${id === here ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>${label}</a>`).join('');
   document.body.appendChild(nav);
   document.body.classList.add('has-tabbar');
+  // CASETA per tornar a l'inici (2-12-2026, ella): a dalt a la dreta de les pantalles de dins (no a la portada ni durant una activitat)
+  if (!/(^|\/)(index\.html)?$/.test(location.pathname)) {
+    const h = document.createElement('a'); h.className = 'homebtn'; h.href = 'index.html'; h.setAttribute('aria-label', 'Inici');
+    h.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+    document.body.appendChild(h);
+    const hs = document.createElement('style'); hs.textContent = '.homebtn{position:absolute;z-index:20;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;background:#fff;color:#1f6a36;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homebtn svg{width:26px;height:26px}';
+    document.head.appendChild(hs); }
 }
