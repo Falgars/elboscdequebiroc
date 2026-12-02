@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El teu cel · El Bosc de Quebiroc</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: càlid i tranquil, per a adults que aprenen català
+   IDEA: un àlbum de cromos que és el cel del capvespre
+   PICTURE: el paisatge sencer, amb 90 estrelles per encendre
+   COLOUR and TYPE: blau nit, rosa i taronja de posta, daurat de premi; Quicksand
+   LAYOUT: una sola pantalla de mòbil */
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1c2a55;font-family:Quicksand,system-ui,sans-serif;color:#24323a;overflow-x:clip}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{background:#2a7a5e;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px}
+header b{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center;font-size:22px}
+header h1{margin:0;font-size:26px}
+.scene{position:relative;flex:1;min-height:620px;overflow:hidden;background:linear-gradient(#1c2a55 0%,#3b3f7a 40%,#a8627e 64%,#f2a65e 74%,#f7c77f 80%)}
+.sky{position:absolute;left:0;right:0;top:0;height:500px}
+.st{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st::after{content:"";position:absolute;inset:-10px}
+.st svg{width:100%;height:100%;display:block;pointer-events:none}
+.st.off{opacity:.45}.st.on{filter:drop-shadow(0 0 10px rgba(255,214,90,.95))}
+.st.new{animation:neix 1.6s ease-out both}
+@keyframes neix{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.5);opacity:1}100%{transform:scale(1)}}
+.bub{position:absolute;z-index:5;transform:translate(-50%,8px);background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 0 rgba(0,0,0,.25);text-align:center;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.bub b{display:block;font-size:15px;color:#24323a}.bub small{display:block;font-size:13px;font-weight:700;color:#7a6a5a}
+.bub.gold b{color:#7a4a00}
+.bub.hide{opacity:0}
+.moon{position:absolute;width:46px;height:46px;border-radius:50%;background:#fff3c9;box-shadow:0 0 0 14px rgba(255,246,216,.15),0 0 40px rgba(255,246,216,.5)}
+.land{position:absolute;left:0;right:0;bottom:0;height:300px}
+.foot{position:absolute;left:14px;right:14px;top:12px;bottom:auto;z-index:2;background:rgba(255,255,255,.94);border-radius:18px;padding:12px 16px;font-weight:700;font-size:17px;text-align:center}
+.foot small{display:block;font-weight:600;font-size:14px;color:#5b6b73;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.st.new{animation:none}}
+</style></head><body data-tab="pres">
+<div class="app">
+<header><h1>El teu cel</h1></header>
+<div class="scene" id="scene">
+ <div class="moon" style="right:34px;top:277px"></div>
+ <div id="stars"></div>
+ <svg class="land" viewBox="0 0 390 300" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 90 Q80 40 170 80 T390 70 V300 H0z" fill="#3f6f5a"/>
+  <path d="M0 140 Q110 100 220 130 T390 120 V300 H0z" fill="#4f8f5f"/>
+  <path d="M230 300 C250 240 300 220 390 205 V300z" fill="#5aa0c8" opacity=".9"/>
+  <g fill="#8a8f94"><ellipse cx="300" cy="262" rx="12" ry="6"/><ellipse cx="335" cy="245" rx="9" ry="5"/><ellipse cx="275" cy="285" rx="10" ry="5"/></g>
+  <rect x="78" y="70" width="14" height="70" rx="5" fill="#6b4a2b"/><circle cx="85" cy="60" r="38" fill="#2f6f3f"/><circle cx="60" cy="78" r="24" fill="#2f6f3f"/><circle cx="110" cy="78" r="24" fill="#2f6f3f"/>
+  <g><circle cx="150" cy="170" r="5" fill="#e8322b"/><circle cx="170" cy="185" r="5" fill="#ffd23f"/><circle cx="190" cy="168" r="5" fill="#ff8fb1"/><circle cx="135" cy="195" r="5" fill="#e8322b"/></g>
+ </svg>
+ <div class="foot" id="foot"></div>
+</div>
+</div>
+<script src="colors-missio.js"></script>
+<script>
+{
+const ON=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 9.0L61.2 37.6L91.8 39.4L68.1 58.9L75.9 88.6L50.0 72.0L24.1 88.6L31.9 58.9L8.2 39.4L38.8 37.6Z" fill="none" stroke="#7a4a00" stroke-width="13" stroke-linejoin="round"/><path d="M50.0 9.0L61.2 37.6L91.8 39.4L68.1 58.9L75.9 88.6L50.0 72.0L24.1 88.6L31.9 58.9L8.2 39.4L38.8 37.6Z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M50 53L50.0 9.0L61.2 37.6Z" fill="#ffd84a"/><path d="M50 53L61.2 37.6L91.8 39.4Z" fill="#ffe680"/><path d="M50 53L91.8 39.4L68.1 58.9Z" fill="#ffd84a"/><path d="M50 53L68.1 58.9L75.9 88.6Z" fill="#d9970c"/><path d="M50 53L75.9 88.6L50.0 72.0Z" fill="#c98508"/><path d="M50 53L50.0 72.0L24.1 88.6Z" fill="#d9970c"/><path d="M50 53L24.1 88.6L31.9 58.9Z" fill="#c98508"/><path d="M50 53L31.9 58.9L8.2 39.4Z" fill="#d9970c"/><path d="M50 53L8.2 39.4L38.8 37.6Z" fill="#ffd84a"/><path d="M50 53L38.8 37.6L50.0 9.0Z" fill="#ffe680"/><path d="M82 14l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#fff"/></svg>`, OFF=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 9.0L61.2 37.6L91.8 39.4L68.1 58.9L75.9 88.6L50.0 72.0L24.1 88.6L31.9 58.9L8.2 39.4L38.8 37.6Z" fill="none" stroke="#9aa39d" stroke-width="13" stroke-linejoin="round"/><path d="M50.0 9.0L61.2 37.6L91.8 39.4L68.1 58.9L75.9 88.6L50.0 72.0L24.1 88.6L31.9 58.9L8.2 39.4L38.8 37.6Z" fill="#dfe3e0" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M50.0 9.0L61.2 37.6L91.8 39.4L68.1 58.9L75.9 88.6L50.0 72.0L24.1 88.6L31.9 58.9L8.2 39.4L38.8 37.6Z" fill="#dfe3e0"/></svg>`;
+const S=[{"s": "Vocabulari", "n": "Colors", "x": 86, "y": 200, "z": 22, "on": true}, {"s": "Vocabulari", "n": "Animals de la granja", "x": 36, "y": 253, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Animals salvatges", "x": 108, "y": 68, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Insectes i bestioles", "x": 25, "y": 385, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Animals del mar", "x": 19, "y": 462, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Ocells", "x": 69, "y": 222, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Formes", "x": 75, "y": 310, "z": 20, "on": false}, {"s": "Vocabulari", "n": "El cos", "x": 132, "y": 468, "z": 14, "on": false}, {"s": "Vocabulari", "n": "La família", "x": 98, "y": 166, "z": 18, "on": false}, {"s": "Vocabulari", "n": "La roba", "x": 48, "y": 57, "z": 14, "on": false}, {"s": "Vocabulari", "n": "El menjar", "x": 39, "y": 430, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Fruites", "x": 24, "y": 174, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Verdures", "x": 39, "y": 146, "z": 16, "on": false}, {"s": "Vocabulari", "n": "La casa", "x": 39, "y": 201, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Mobles i objectes", "x": 85, "y": 191, "z": 20, "on": false}, {"s": "Vocabulari", "n": "A la cuina", "x": 127, "y": 241, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Joguines i jocs", "x": 116, "y": 107, "z": 14, "on": false}, {"s": "Vocabulari", "n": "El temps", "x": 36, "y": 354, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Estacions i dies", "x": 97, "y": 140, "z": 20, "on": false}, {"s": "Vocabulari", "n": "La natura", "x": 80, "y": 404, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Arbres, plantes i flors", "x": 21, "y": 104, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Transports", "x": 82, "y": 84, "z": 18, "on": false}, {"s": "Vocabulari", "n": "La ciutat", "x": 18, "y": 34, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Esports", "x": 89, "y": 240, "z": 20, "on": false}, {"s": "Vocabulari", "n": "La música", "x": 78, "y": 353, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Emocions", "x": 101, "y": 338, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Tema 27", "x": 122, "y": 182, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Tema 28", "x": 107, "y": 409, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Tema 29", "x": 131, "y": 417, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Tema 30", "x": 103, "y": 39, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 1", "x": 193, "y": 128, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 2", "x": 195, "y": 299, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 3", "x": 165, "y": 31, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 4", "x": 217, "y": 116, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 5", "x": 244, "y": 319, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 6", "x": 243, "y": 171, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 7", "x": 158, "y": 217, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 8", "x": 195, "y": 398, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 9", "x": 194, "y": 166, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 10", "x": 220, "y": 279, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 11", "x": 231, "y": 34, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 12", "x": 211, "y": 224, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 13", "x": 176, "y": 336, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 14", "x": 209, "y": 362, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 15", "x": 180, "y": 279, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 16", "x": 160, "y": 426, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 17", "x": 253, "y": 264, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 18", "x": 177, "y": 63, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 19", "x": 230, "y": 88, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 20", "x": 218, "y": 446, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 21", "x": 250, "y": 64, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 22", "x": 184, "y": 451, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 23", "x": 165, "y": 114, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 24", "x": 187, "y": 193, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 25", "x": 199, "y": 97, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 26", "x": 247, "y": 123, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 27", "x": 236, "y": 213, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 28", "x": 136, "y": 337, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 29", "x": 197, "y": 33, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 30", "x": 243, "y": 417, "z": 18, "on": false}, {"s": "Gramàtica", "n": "Tema 1", "x": 349, "y": 366, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 2", "x": 343, "y": 57, "z": 18, "on": false}, {"s": "Gramàtica", "n": "Tema 3", "x": 313, "y": 31, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 4", "x": 304, "y": 470, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 5", "x": 261, "y": 299, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 6", "x": 288, "y": 428, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 7", "x": 375, "y": 309, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 8", "x": 314, "y": 101, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 9", "x": 308, "y": 260, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 10", "x": 301, "y": 153, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 11", "x": 263, "y": 96, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 12", "x": 264, "y": 465, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 13", "x": 320, "y": 442, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 14", "x": 337, "y": 228, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 15", "x": 347, "y": 110, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 16", "x": 374, "y": 433, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 17", "x": 299, "y": 357, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 18", "x": 367, "y": 216, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 19", "x": 339, "y": 159, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 20", "x": 268, "y": 161, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 21", "x": 272, "y": 341, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 22", "x": 295, "y": 203, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 23", "x": 364, "y": 136, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 24", "x": 287, "y": 124, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 25", "x": 353, "y": 396, "z": 18, "on": false}, {"s": "Gramàtica", "n": "Tema 26", "x": 372, "y": 52, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 27", "x": 279, "y": 54, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 28", "x": 323, "y": 389, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 29", "x": 259, "y": 236, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 30", "x": 258, "y": 391, "z": 20, "on": false}];
+const box=document.getElementById('stars'), scene=document.getElementById('scene');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+S.forEach(t=>{t.y=Math.round(96+(t.y-26)*.78)});   // el cel comença sota el requadre del compte
+// l'estrella de Colors s'encén quan la missió de Colors (les 4 glans) està completa
+let vist=[]; try{vist=JSON.parse(localStorage.getItem('quebiroc-cel-vist'))||[]}catch{}
+S[0].on = typeof MISSIO!=='undefined' && MISSIO.count()>=4;
+const n=S.filter(s=>s.on).length;
+document.getElementById('foot').innerHTML = `${n} de ${S.length} estrelles<small>${n?'Toca una estrella per veure què és.':'Cada tema acabat encén una estrella. Toca-les per veure què són.'}</small>`;
+box.innerHTML=S.map((s,i)=>`<button class="st ${s.on?'on':'off'}" data-i="${i}" aria-label="${esc(s.s+' · '+s.n)}" style="left:${s.x-s.z/2}px;top:${s.y-s.z/2}px;width:${s.z}px;height:${s.z}px">${s.on?ON:OFF}</button>`).join('');
+let bub=null, tm=0;
+const show=(i,ms)=>{const s=S[i]; if(bub)bub.remove(); clearTimeout(tm);
+  bub=document.createElement('div'); bub.className='bub'+(s.on?' gold':'');
+  bub.innerHTML=`<b>${esc(s.on?'⭐ '+s.n:s.s+' · '+s.n)}</b><small>${s.on?esc(s.s):'Encara per descobrir'}</small>`;
+  bub.style.left=Math.min(Math.max(s.x,70),320)+'px'; bub.style.top=(s.y+s.z/2)+'px'; scene.appendChild(bub);
+  tm=setTimeout(()=>{bub&&bub.classList.add('hide')},ms)};
+box.addEventListener('click',e=>{const b=e.target.closest('.st'); if(b){e.stopPropagation(); show(+b.dataset.i,3000)}});
+scene.addEventListener('click',()=>{if(bub)bub.classList.add('hide')});
+// una estrella encesa nova: s'encén davant teu i diu el seu nom 5 segons; després, només si la toques
+const nova=S.findIndex(s=>s.on && !vist.includes(s.s+'·'+s.n));
+if(nova>=0){const b=box.querySelector(`[data-i="${nova}"]`); b.classList.add('new'); setTimeout(()=>show(nova,5000),900);
+  vist.push(S[nova].s+'·'+S[nova].n); try{localStorage.setItem('quebiroc-cel-vist',JSON.stringify(vist))}catch{}}
+}
+</script>
+<script src="tabbar.js"></script></body></html>

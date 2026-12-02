@@ -10,7 +10,7 @@ const MISSIO = (() => {
   const lit = () => { const n = count(); return n >= 4 ? N : n; };   // trossos del roure encesos: 1 per estrella; amb les 4, també l'esquirol
   // Es crida en acabar un exercici o un joc. Torna 'done' si s'acaba de completar la missió, 'star' si hi ha una estrella nova, o false.
   const mark = () => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); return n >= 4 ? 'done' : 'star'; };
-  const msg = r => r === 'done' ? '🌳 Missió de Colors completada! El roure és ple de vida.' : '🌰 Nova gla! El roure s’ha despertat una mica.';
+  const msg = r => r === 'done' ? '⭐ Missió de Colors completada! Has guanyat una estrella: mira-la al teu cel.' : '🌰 Nova gla! El roure s’ha despertat una mica.';
   const PARTS = ['Les arrels', 'El tronc', 'La capçada', 'Les glans', 'L’esquirol'];
   const svg = () => `<svg viewBox="0 0 300 230" role="img" aria-label="El roure de Colors">
     <g class="rp" data-p="0"><ellipse cx="150" cy="208" rx="128" ry="18" fill="#7fbf5a"/><path d="M150 190c-20 8-38 18-58 18M150 190c18 9 40 16 62 16M150 192c-4 10-6 14-16 20M150 192c8 8 14 14 26 18" stroke="#7a4b24" stroke-width="7" fill="none" stroke-linecap="round"/></g>

@@ -1,7 +1,7 @@
-// Barra de seccions fixa a baix (Presentació, Vocabulari, Comunicació, Gramàtica, Professional)
+// Barra de seccions fixa a baix (El teu cel = el paisatge, Vocabulari, Comunicació, Gramàtica, Professional)
 {
   const tabs = [
-    ['pres', '#ff7a45', 'presentacio.html', 'Presentació', `<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M10.5 8v4.5l4-2.25z" fill="currentColor"/>`],
+    ['pres', '#f2a12e', 'paisatge.html', 'El teu cel', `<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>`],
     ['voc', '#f4b400', 'vocabulari.html', 'Vocabulari', `<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>`],
     ['com', '#2fbf71', 'comunicacio.html', 'Comunicació', `<path d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 8h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2v3l-4-3h-4"/>`],
     ['gram', '#1fa9d6', 'gramatica.html', 'Gramàtica', `<path d="M3 6h9M3 11h6M3 16h4"/><path d="M12 19l.8-3.2 6-6 2.4 2.4-6 6z"/>`],
