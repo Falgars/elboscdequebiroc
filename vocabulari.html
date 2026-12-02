@@ -157,6 +157,15 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   try { pick(); speechSynthesis.onvoiceschanged = () => { pick(); render(); }; } catch {}
   const say = w => { if (!voice) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.voice = voice; u.lang = voice.lang; u.rate = .85; speechSynthesis.speak(u); } catch {} };
 
+  // Aprendre complet (glans 1 i 2; ella, 2-12-2026): la primera vegada que es veu, la carpeta brilla i les dues glans fan espurnes (sense anar al cel)
+  function aprenFesta() {
+    let sd = []; try { sd = JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || []; } catch {}
+    if (!sd.includes(0) || !sd.includes(1) || localStorage.getItem('quebiroc-colors-apren-festa') || new URLSearchParams(location.search).get('cel')) return;
+    try { localStorage.setItem('quebiroc-colors-apren-festa', '1'); } catch {}
+    const f = document.querySelector('#colfolders .folder'), gs = [...f.querySelectorAll('.fgla')];
+    setTimeout(() => { f.animate([{transform: 'scale(1)', filter: 'brightness(1)'}, {transform: 'scale(1.04)', filter: 'brightness(1.15) drop-shadow(0 0 16px rgba(255,214,90,.9))'}, {transform: 'scale(1)', filter: 'brightness(1)'}], {duration: 1400, easing: 'ease-in-out'});
+      gs.forEach((g, k) => setTimeout(() => { g.animate([{transform: 'scale(1)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}], {duration: 700}); ESP.burst(ESP.centre(g), {n: 26, r: 80}); }, 250 + k * 350)); }, 500);
+  }
   function render() {
     document.body.classList.toggle('colview', location.hash === '#colors');   // Colors sense franja de dalt (ella, 2-12-2026): el nom ja és a «L'estel de Colors»
     if (location.hash === '#numeros') {
@@ -188,7 +197,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
       $('words').className = 'words cols';
       $('words').innerHTML = '';   // barra «Colors que ja domines» treta (2-12-2026, ella): era un tercer comptador
       $('hint').hidden = true; $('colmissio').hidden = false; MISSIO.render($('colmissio')); renderStars(); if (MISSIO.celPending() && !new URLSearchParams(location.search).get('cel')) MISSIO.offer();
-      scrollTo(0, 0); return;
+      scrollTo(0, 0); aprenFesta(); return;
     }
     $('words').className = 'words'; $('numfolders').hidden = true; $('colfolders').hidden = true;
     const m = /^#tema-(\d+)$/.exec(location.hash), i = m ? Number(m[1]) - 1 : -1;
