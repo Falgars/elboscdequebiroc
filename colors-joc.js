@@ -135,12 +135,12 @@
   // gold: pluja de confeti daurat que dura uns 11 s i es queda amuntegat a terra (Tots els colors Difícil amb els 20)
   let confRaf = 0;
   // Gla nova en un joc (2-12-2026, ella): sense frase; la gla apareix de petit a gran al mig, amb espurnes, i es posa al requadre final
-const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = !mo; if (!mo) return;
-  re.innerHTML = `<span class="pgla" style="visibility:hidden">${STAR_ON}</span>`;
+const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = false; const big = !!mo;   // a TOTS els finals (ella): gla de l'estel (mo) gran; si no, gla de «fet» més petita
+  re.innerHTML = `<span class="pgla${big ? '' : ' small'}" style="visibility:hidden">${STAR_ON}</span>`;
   const me = st; setTimeout(() => { if (st !== me || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return;
-    const g = document.createElement('div'); g.className = 'gfly'; g.innerHTML = STAR_ON; document.body.appendChild(g);
+    const g = document.createElement('div'); g.className = 'gfly' + (big ? '' : ' small'); g.innerHTML = STAR_ON; document.body.appendChild(g);
     g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1000, easing: 'ease-out', fill: 'forwards'});
-    if (typeof ESP !== 'undefined') setTimeout(() => ESP.burst(ESP.centre(g), {n: 30, r: 110}), 700);
+    if (typeof ESP !== 'undefined') setTimeout(() => ESP.burst(ESP.centre(g), big ? {n: 30, r: 110} : {n: 16, r: 70}), 700);
     setTimeout(() => { const a = g.getBoundingClientRect(), b = tgt.getBoundingClientRect(), k = b.height / a.height;
       g.animate([{transform: 'translate(0,0) scale(1)'}, {transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px,${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(${k})`}], {duration: 800, easing: 'ease-in-out', fill: 'forwards'})
         .onfinish = () => { g.remove(); tgt.style.visibility = 'visible'; tgt.animate([{transform: 'scale(1)'}, {transform: 'scale(1.3)'}, {transform: 'scale(1)'}], {duration: 450}); if (typeof ESP !== 'undefined') ESP.burst(ESP.centre(tgt), {n: 16, r: 50}); }; }, 1900); }, 900); };

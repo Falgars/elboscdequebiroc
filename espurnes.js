@@ -48,5 +48,12 @@ const ESP = (() => {
         {transform: `translate(${back.x - c.x}px,${back.y - c.y}px) scale(.15)`, opacity: .3}], {duration: 1300, easing: 'ease-in', fill: 'forwards'});
       fly(c, back, {n: 28, ms: 1300});
       setTimeout(() => { location.href = href; }, 1450); }, 3000); };
-  return {fly, burst, centre, calm, prize};
+  // Gla de «fet» (2-12-2026, ella): més petita que la de l'estel; apareix amb espurnes i es queda a la pantalla (tocar-la la treu). No viatja.
+  const done = (svg, size = 120) => { const g = document.createElement('div'); g.className = 'espgla'; g.innerHTML = svg;
+    g.style.cssText = `position:fixed;z-index:9000;left:50%;top:42%;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;filter:drop-shadow(0 0 16px rgba(255,214,90,.9));cursor:pointer`;
+    g.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
+    g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1000, easing: 'ease-out', fill: 'forwards'});
+    setTimeout(() => burst(centre(g), {n: 30, r: 100}), 650);
+    g.addEventListener('click', () => g.remove()); return g; };
+  return {fly, burst, centre, calm, prize, done};
 })();
