@@ -52,8 +52,8 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:18px 0 26px;color:#dbe6d8}
 .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;font-size:20px;border-radius:999px;background:var(--gold);color:#14261e;font-weight:700;text-decoration:none}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.fly{fill:var(--gold);animation:glow 4s ease-in-out infinite}
-@keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
+.fly{fill:#fff2a0;filter:drop-shadow(0 0 6px #ffe066) drop-shadow(0 0 14px rgba(255,214,90,.8));animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.fly{animation:none;opacity:.8}html{scroll-behavior:auto}}
 
 /* intro */
@@ -134,7 +134,7 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
   nav ul a{padding:12px 2px}
   .hero svg{height:74%}
   .hero::after{height:50%}
-  .hero .copy{padding:0 20px max(36px,env(safe-area-inset-bottom))}
+  .hero .copy{padding:0 20px max(12px,env(safe-area-inset-bottom))}
   .hero h1{font-size:clamp(40px,12vw,56px)}
   .hero p{font-size:17px;margin:14px 0 22px}
   .btn{width:100%;justify-content:center;min-height:52px}
@@ -233,15 +233,15 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
     <path d="M0 740 Q360 700 720 740 T1440 730 V800 H0Z" fill="#0b2219"/>
     <!-- fireflies -->
     <g>
-      <circle class="fly" cx="600" cy="520" r="4"/><circle class="fly" cx="880" cy="600" r="3" style="animation-delay:1.2s"/>
-      <circle class="fly" cx="980" cy="480" r="3.5" style="animation-delay:2.1s"/><circle class="fly" cx="420" cy="620" r="3" style="animation-delay:.6s"/>
-      <circle class="fly" cx="760" cy="460" r="2.5" style="animation-delay:3s"/><circle class="fly" cx="1150" cy="640" r="4" style="animation-delay:1.7s"/>
-      <circle class="fly" cx="300" cy="500" r="2.5" style="animation-delay:2.6s"/>
+      <circle class="fly" cx="600" cy="520" r="6.4"/><circle class="fly" cx="880" cy="600" r="4.8" style="animation-delay:1.2s"/>
+      <circle class="fly" cx="980" cy="480" r="5.6" style="animation-delay:2.1s"/><circle class="fly" cx="420" cy="620" r="4.8" style="animation-delay:.6s"/>
+      <circle class="fly" cx="760" cy="460" r="4.0" style="animation-delay:3s"/><circle class="fly" cx="1150" cy="640" r="6.4" style="animation-delay:1.7s"/>
+      <circle class="fly" cx="300" cy="500" r="4.0" style="animation-delay:2.6s"/>
     </g>
   </svg>
 
   <div class="copy">
-    <h1>Quebiroc</h1>
+    <h1>El bosc de Quebiroc</h1>
     <p class="tagline">Recursos per aprendre català</p>
     <p>Entre pins, alzines i cuques de llum, hi ha un camí que només es veu al capvespre. Benvinguts al bosc.</p>
     <a class="btn" href="paisatge.html">Entra al bosc</a>
