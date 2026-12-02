@@ -13,7 +13,7 @@ const MISSIO = (() => {
   const offer = () => { if (document.getElementById('celbtn')) return; const b = document.createElement('a'); b.id = 'celbtn'; b.href = 'vocabulari.html?cel=colors#colors';
     b.textContent = '⭐ Mira com s’encén el teu estel';
     b.style.cssText = 'position:fixed;z-index:9000;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));max-width:calc(100% - 28px);padding:14px 22px;border-radius:999px;background:linear-gradient(#ffd96b,#f2b330);color:#5a3500;font:800 18px/1.2 Quicksand,system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:0 5px 0 #b97d10,0 0 24px rgba(255,214,90,.8)';
-    const re = document.getElementById('rearn');   // al final d'un joc: dins del requadre, sota el missatge de la missió
+    const re = document.getElementById('rearn') || document.querySelector('#colmissio .mglans');   // al final d'un joc, o dins la targeta de l'estel de Colors   // al final d'un joc: dins del requadre, sota el missatge de la missió
     if (re) { b.style.position = 'static'; b.style.transform = 'none'; b.style.display = 'block'; b.style.margin = '10px auto 4px'; b.style.fontSize = '17px'; re.after(b); }
     else document.body.appendChild(b); };
   const mark = (src, o = {}) => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); if (n >= 4 && !o.quiet) setTimeout(offer, 1200); return n >= 4 ? 'done' : 'star'; };
@@ -56,12 +56,14 @@ const MISSIO = (() => {
     const G1 = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#5c3615"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d99a3a" stroke="#9c6420" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.35"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#7a4a1f" stroke="#5c3615" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#5c3615" stroke-width="1.2" opacity=".7"/></svg>', G0 = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#9a9a9a"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d4d4d4" stroke="#b3b3b3" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.5"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#a8a8a8" stroke="#909090" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#909090" stroke-width="1.2" opacity=".7"/></svg>', sts = stars();
     const starHtml = `<span class="off">${E.off}</span><span class="on" style="clip-path:inset(${fresh && c < 4 ? 100 - (c - 1) * 25 : pc}% 0 0 0)">${E.on}</span>`;
     el.innerHTML = `<section class="mis"><div class="rcard"><h2>L’estel de Colors</h2>
-      ${c >= 4 ? `<a class="mstar lit" href="paisatge.html" aria-label="L’estel de Colors, encès: mira’l al cel">${starHtml}</a>` : `<div class="mstar${fresh ? ' grow' : ''}" role="img" aria-label="${c} de 4 glans">${starHtml}</div>`}
+      ${c >= 4 ? `<a class="mstar lit" href="${get('ceremonia', false) ? 'paisatge.html' : 'vocabulari.html?cel=colors#colors'}" aria-label="L’estel de Colors, encès: mira’l al cel">${starHtml}</a>` : `<div class="mstar${fresh ? ' grow' : ''}" role="img" aria-label="${c} de 4 glans">${starHtml}</div>`}
       <div class="mglans" aria-hidden="true">${sts.map(o => `<i class="${o ? 'on' : ''}">${o ? G1 : G0}</i>`).join('')}</div></div></section>`;
     if (fresh && c < 4) setTimeout(() => { const o = el.querySelector('.mstar .on'); if (o) o.style.clipPath = `inset(${pc}% 0 0 0)`; }, 400);
     if (!document.getElementById('mstar-css')) { const z = document.createElement('style'); z.id = 'mstar-css'; z.textContent = `.mstar{position:relative;width:150px;height:150px;margin:10px auto 6px}.mstar span{position:absolute;inset:0}.mstar svg{width:100%;height:100%;display:block}
       .mstar .on{transition:clip-path 1.4s ease-out;filter:drop-shadow(0 0 10px rgba(255,214,90,.7))}.mglans{display:flex;justify-content:center;gap:14px;margin:2px 0 6px}.mglans i{width:34px;height:40px}.mglans i svg{width:100%;height:100%;display:block}.mglans i:not(.on){opacity:.6}.mstar.lit{display:block;animation:litg 2.4s ease-in-out infinite}@keyframes litg{50%{transform:scale(1.06)}}.mcel{display:inline-block;margin:6px 0 2px;padding:11px 18px;border-radius:999px;background:linear-gradient(#ffd96b,#f2b330);color:#5a3500;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #b97d10}.mis .rcard{text-align:center}`; document.head.appendChild(z); }
     if (fresh) set('roure-nou', false); set('roure-vist', n);
   };
-  return {mark, msg, render, lit, stars, count, offer, N};
+  // XARXA DE SEGURETAT (2-12-2026): si l'estel ja és guanyat però la cerimònia no s'ha vist mai, el botó surt a la pantalla de Colors
+  const celSeen = () => set('ceremonia', true), celPending = () => count() >= 4 && !get('ceremonia', false);
+  return {mark, msg, render, lit, stars, count, offer, celSeen, celPending, N};
 })();

@@ -459,7 +459,7 @@
       const sk = ls.get('streak', {n: 0, last: ''}); ls.set('streak', {n: sk.last === yesterday() ? sk.n + 1 : sk.last === dayKey() ? sk.n : 1, last: dayKey()});
     }
     ls.set('stars', ls.get('stars', 0) + s); if (earned) giveGla(earned);
-    const misOk = s >= 1 && typeof MISSIO !== 'undefined' && MISSIO.mark('joc');
+    const misOk = typeof MISSIO !== 'undefined' && MISSIO.mark('joc');   // 2-12-2026: el joc acabat ja compta com a «fet» (abans, amb 0 punts el joc s'apuntava però la gla no avisava ni sortia el botó de l'estel)
     // MODEL DE PANTALLA FINAL (igual a tots els jocs): sense títol, ni estrelles, ni glans; l'esquirol a dalt al mig diu la frase; a sota, el número ben gran
     $('rt').hidden = true; $('rstars').hidden = true; $('rsticker').hidden = true;
     { const rg = document.querySelector('.rguide'); rg.classList.add('big'); $('rs').before(rg); }
