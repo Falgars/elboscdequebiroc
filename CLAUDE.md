@@ -83,4 +83,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 4. Gravar la seva veu dient els 20 colors (ara el so depèn de la veu del mòbil).
 5. Formes: decidir la llista científica (figures planes + cossos geomètrics).
 6. PROFESSIONAL (2-12-2026, només idea, «un tema molt bèstia»): català molt adult per a la feina (metges, restaurants…). Proposat: començar per oficis amb català bàsic (hostaleria, cures, neteja, construcció, comerç), una carpeta per ofici amb paraules + 10 frases clau + situacions; els professionals amb carrera (nivell alt) són un altre món. No decidit.
-7. Proposat: pas de llengua a Colors amb concordança («el cotxe vermell / la casa vermella»).
+7. CONCORDANÇA («el cotxe vermell / la casa vermella»): ella la vol a GRAMÀTICA, no a Colors (2-12-2026).
