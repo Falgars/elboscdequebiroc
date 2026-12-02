@@ -105,8 +105,16 @@ main{padding:26px 16px max(32px,env(safe-area-inset-bottom));max-width:560px;mar
   };
   draw(); addEventListener('resize', draw); document.fonts && document.fonts.ready.then(draw);
   addEventListener('pageshow', () => { try { seen = JSON.parse(localStorage.getItem(KEY)) || []; } catch {} paint(); });
+  // arriba la gla del cofre: la de la parada 1 s'encén amb un esclat (i, si era l'última, surt el botó de l'estel)
+  const q = new URLSearchParams(location.search);
+  if (q.get('gla') === '1') { history.replaceState(null, '', 'colors-apren.html'); const ok = stops[0].querySelector('.ok');
+    ok.animate([{transform: 'translateY(-50%) scale(.2)'}, {transform: 'translateY(-50%) scale(1.6)', offset: .6}, {transform: 'translateY(-50%) scale(1)'}], {duration: 900, easing: 'ease-out'});
+    setTimeout(() => ESP.burst(ESP.centre(ok), {n: 26, r: 80}), 350);
+    if (q.get('cel') === '1') setTimeout(() => MISSIO.offer(), 1300); }
 })();
 </script>
+<script src="colors-missio.js"></script>
+<script src="espurnes.js"></script>
 <script src="tabbar.js"></script>
 </body>
 </html>

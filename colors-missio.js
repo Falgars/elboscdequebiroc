@@ -16,7 +16,7 @@ const MISSIO = (() => {
     const re = document.getElementById('rearn');   // al final d'un joc: dins del requadre, sota el missatge de la missió
     if (re) { b.style.position = 'static'; b.style.transform = 'none'; b.style.display = 'block'; b.style.margin = '10px auto 4px'; b.style.fontSize = '17px'; re.after(b); }
     else document.body.appendChild(b); };
-  const mark = () => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); if (n >= 4) setTimeout(offer, 1200); return n >= 4 ? 'done' : 'star'; };
+  const mark = (src, o = {}) => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); if (n >= 4 && !o.quiet) setTimeout(offer, 1200); return n >= 4 ? 'done' : 'star'; };
   const msg = r => r === 'done' ? '⭐ Has encès l’estel de Colors!' : '🌰 Nova gla! L’estel de Colors s’encén una mica més.';
   const PARTS = ['Les arrels', 'El tronc', 'La capçada', 'Les glans', 'L’esquirol'];
   const svg = () => `<svg viewBox="0 0 300 230" role="img" aria-label="El roure de Colors">
