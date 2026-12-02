@@ -31,7 +31,7 @@ const ESP = (() => {
   const centre = el => { const r = el.getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Premi d'una parada del sender (2-12-2026, ella): la gla apareix de petit a gran al mig, amb espurnes, i vola cap a la fletxa de tornar; després es va a href
-  const prize = (svg, href) => { const g = document.createElement('div'); g.innerHTML = svg;
+  const prize = (svg, href, target) => { const g = document.createElement('div'); g.innerHTML = svg;
     // més imponent (2-12-2026, ella): neix molt petita, creix a poc a poc fins a ben gran, amb resplendor i moltes espurnes
     g.style.cssText = 'position:fixed;z-index:9000;left:50%;top:44%;width:200px;height:200px;margin:-100px 0 0 -100px;pointer-events:none';
     g.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
@@ -43,11 +43,12 @@ const ESP = (() => {
     setTimeout(() => burst(c0(), {n: 40, r: 120}), 500);
     setTimeout(() => burst(c0(), {n: 70, r: 190, ms: 1200}), 1250);
     setTimeout(() => burst(c0(), {n: 50, r: 150, ms: 1000}), 1900);
-    setTimeout(() => { const bk = document.querySelector('.back'), b0 = bk ? centre(bk) : {x: 30, y: 30}, back = {x: b0.x, y: Math.max(b0.y, 34)}, c = centre(g);
+    setTimeout(() => { const bk = (target && document.querySelector(target)) || document.querySelector('.back'), b0 = bk ? centre(bk) : {x: 30, y: 30}, back = {x: b0.x, y: Math.max(b0.y, 34)}, c = centre(g);
       g.animate([{transform: 'translate(0,0) scale(1.1)'}, {transform: `translate(${(back.x - c.x) * .3}px,${(back.y - c.y) * .3 - 50}px) scale(1.2)`, offset: .3},
         {transform: `translate(${back.x - c.x}px,${back.y - c.y}px) scale(.15)`, opacity: .3}], {duration: 1300, easing: 'ease-in', fill: 'forwards'});
       fly(c, back, {n: 28, ms: 1300});
-      setTimeout(() => { location.href = href; }, 1450); }, 3000); };
+      setTimeout(() => { if (bk && target) { bk.animate([{transform: 'translateY(0)'}, {transform: 'translateY(-14px) scale(1.15)'}, {transform: 'translateY(0)'}], {duration: 500}); burst(centre(bk), {n: 22, r: 60}); } }, 1250);
+      setTimeout(() => { location.href = href; }, target ? 2000 : 1450); }, 3000); };
   // Gla de «fet» (2-12-2026, ella): més petita que la de l'estel; apareix amb espurnes i es queda a la pantalla (tocar-la la treu). No viatja.
   const done = (svg, size = 120) => { const g = document.createElement('div'); g.className = 'espgla'; g.innerHTML = svg;
     g.style.cssText = `position:fixed;z-index:9000;left:50%;top:42%;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;filter:drop-shadow(0 0 16px rgba(255,214,90,.9));cursor:pointer`;

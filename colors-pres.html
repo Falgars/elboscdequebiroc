@@ -49,6 +49,7 @@ body.pensa .word.show{visibility:visible;animation:zoomword .9s cubic-bezier(.2,
 .thinkbox i{display:block;width:180px;height:10px;border-radius:999px;background:rgba(0,0,0,.1);overflow:hidden}
 .thinkbox i span{display:block;height:100%;background:#8a63ff;border-radius:999px;transform-origin:left}
 .back{position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));left:10px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.25);display:grid;place-items:center}
+.topsq{display:none;position:fixed;z-index:13;top:max(8px,env(safe-area-inset-top));left:62px;width:48px;height:52px}.topsq svg{width:100%;height:100%;display:block}body.m-mira .topsq{display:block}
 .speed{position:fixed;z-index:13;top:max(12px,env(safe-area-inset-top));right:10px;display:none;gap:5px}
 body.auto .speed{display:flex}
 .speed button{font-weight:800;font-size:17px;min-height:48px;padding:0 12px;border-radius:999px;border:0;background:rgba(0,0,0,.08);color:rgba(42,26,14,.7)}
@@ -72,8 +73,9 @@ body.auto.paused .paused-tag{display:block}
 </style>
 </head>
 <body>
-<script>if (new URLSearchParams(location.search).get('mode') === 'pensa') document.body.classList.add('pensa');</script>
+<script>if (new URLSearchParams(location.search).get('mode') === 'pensa') document.body.classList.add('pensa'); if (new URLSearchParams(location.search).get('mode') === 'mira') document.body.classList.add('m-mira');</script>
 <a class="back" href="colors-apren.html" aria-label="Torna a la carpeta Aprendre"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<span class="topsq" id="topsq" aria-hidden="true"><svg class="tsq" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 86C6 82 4 52 18 38c10-10 26-6 26 8 0 8-8 10-12 6" fill="#c8642a"/><path d="M30 86C10 80 10 56 20 46" fill="none" stroke="#e8935a" stroke-width="4" stroke-linecap="round"/><ellipse cx="58" cy="70" rx="20" ry="22" fill="#d9773a"/><ellipse cx="64" cy="73" rx="10" ry="15" fill="#f6e2c0"/><circle cx="64" cy="40" r="17" fill="#d9773a"/><path d="M52 28l2-14 8 12zM68 26l6-13 4 14z" fill="#b85a24"/><circle cx="70" cy="38" r="3.4" fill="#1a0e06"/><circle cx="71" cy="37" r="1.1" fill="#fff"/><circle cx="80" cy="44" r="2.4" fill="#3a1a08"/><ellipse cx="73" cy="64" rx="6" ry="7" fill="#8a5a2a"/><ellipse cx="73" cy="58" rx="7" ry="3" fill="#5a3416"/></svg></span>
 <div class="speed" role="group" aria-label="Velocitat"><button type="button" data-gap="1900" aria-pressed="false">Tranquil</button><button type="button" data-gap="900" aria-pressed="false">Mitjà</button><button type="button" data-gap="400" aria-pressed="true">Ràpid</button></div>
 <div class="cd" id="cd" aria-live="assertive"><b id="cdn">3</b></div>
 <main class="deck" id="deck" aria-label="Els colors"></main>
@@ -113,7 +115,7 @@ body.auto.paused .paused-tag{display:block}
 
   // ---------- Mira i escolta: passes by itself ----------
   const autoNext = () => { clearTimeout(autoT); if (!auto || paused) return;
-    autoT = setTimeout(() => { if (!auto || paused) return; if (cur < COLORS.length - 1) go(cur + 1); else { auto = false; document.body.classList.remove('auto', 'paused'); senderDone(mode === 'pensa' ? 3 : 1); if (mode === 'mira') { const mis = MISSIO.mark('apren', {quiet: true}); hide(); ESP.prize(GLA2, 'colors-apren.html?gla=2' + (mis === 'done' ? '&cel=1' : '')); return; } MISSIO.mark('apren', {quiet: true}); hide(); ESP.done(GLAF); } }, gap); };
+    autoT = setTimeout(() => { if (!auto || paused) return; if (cur < COLORS.length - 1) go(cur + 1); else { auto = false; document.body.classList.remove('auto', 'paused'); senderDone(mode === 'pensa' ? 3 : 1); if (mode === 'mira') { const mis = MISSIO.mark('apren', {quiet: true}); hide(); ESP.prize(GLA2, 'colors-apren.html?gla=2' + (mis === 'done' ? '&cel=1' : ''), '#topsq'); return; } MISSIO.mark('apren', {quiet: true}); hide(); ESP.done(GLAF); } }, gap); };
   // three speeds: Tranquil, Mitjà, Ràpid (Ràpid by default)
   document.querySelector('.speed').addEventListener('click', e => { const b = e.target.closest('button'); e.stopPropagation(); if (!b) return;
     gap = +b.dataset.gap; document.querySelectorAll('.speed button').forEach(x => x.setAttribute('aria-pressed', x === b)); });

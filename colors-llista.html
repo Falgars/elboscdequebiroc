@@ -81,11 +81,12 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
     g.firstChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
     g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1100, easing: 'ease-out', fill: 'forwards'});
     setTimeout(() => ESP.burst(ESP.centre(g), {n: 30, r: 110}), 800);
-    setTimeout(() => { const b0 = ESP.centre(document.querySelector('.back')), back = {x: b0.x, y: Math.max(b0.y, 34)}, c = ESP.centre(g);   // si has baixat, cap a dalt a l'esquerra
+    setTimeout(() => { const ch = document.querySelector('.goal .gch'), b0 = ESP.centre(ch || document.querySelector('.back')), back = {x: b0.x, y: Math.max(b0.y, 34)}, c = ESP.centre(g);   // la gla torna al cofre (ella, 2-12-2026)   // si has baixat, cap a dalt a l'esquerra
       g.animate([{transform: 'translate(0,0) scale(1)'}, {transform: `translate(${(back.x - c.x) * .3}px,${(back.y - c.y) * .3 - 40}px) scale(1.1)`, offset: .3},
         {transform: `translate(${back.x - c.x}px,${back.y - c.y}px) scale(.2)`, opacity: .3}], {duration: 1200, easing: 'ease-in', fill: 'forwards'});
       ESP.fly(c, back, {n: 14, ms: 1200});
-      setTimeout(() => { location.href = 'colors-apren.html?gla=1' + (missio === 'done' ? '&cel=1' : ''); }, 1350); }, 2200); };
+      setTimeout(() => { if (ch) { ch.animate([{transform: 'translateY(0)'}, {transform: 'translateY(-10px) scale(1.2)'}, {transform: 'translateY(0)'}], {duration: 500}); ESP.burst(ESP.centre(ch), {n: 22, r: 60}); } }, 1200);
+      setTimeout(() => { location.href = 'colors-apren.html?gla=1' + (missio === 'done' ? '&cel=1' : ''); }, 1900); }, 2200); };
   list.addEventListener('click', e => { const b = e.target.closest('.col'); if (!b) return;
     const i = +b.dataset.i; if (!heard.includes(i)) { heard.push(i); const full = heard.length >= COLORS.length; try { localStorage.setItem('quebiroc-colors-cofre', JSON.stringify(full ? [] : heard)); } catch {} if (full) { senderDone(0); missio = MISSIO.mark('apren', {quiet: true}); prize(); } count(); ticks(); } b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); setTimeout(() => b.classList.remove('say'), 400); sayCa(COLORS[+b.dataset.i].w); });
   // la primera vegada, una mà toca la primera bola (en lloc de la frase «Toca un color per sentir-lo»)
