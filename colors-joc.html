@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes blink{50%{opacity:.45}}
 .score{min-width:64px;text-align:center;background:rgba(0,0,0,.16);border-radius:16px;padding:4px 10px}
 .score b{display:block;font-size:26px;line-height:1.05;font-variant-numeric:tabular-nums}
-.score small{display:block;font-size:11px;font-weight:700;opacity:.9}
+.score small{display:block;font-size:15px;font-weight:800;opacity:1}
 .arena{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.5vh,24px);padding:14px 16px max(16px,env(safe-area-inset-bottom));overflow:hidden}
 .pic{display:block;border-radius:22px}
 .q .pic{width:min(62vw,36vh,300px);height:min(62vw,36vh,300px);box-shadow:0 8px 0 rgba(0,0,0,.12)}
@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lv b{font-size:30px;line-height:1}
 .lv span{flex:1}
 .lv strong{display:block;font-size:21px;line-height:1.15}
-.lv small{display:block;font-size:14px;line-height:1.3;opacity:.8}
+.lv small{display:block;font-size:16px;line-height:1.3;opacity:.9}
 .lv i{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid #d5ccc0;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff}
 .lv.on{border-color:#2f9e55;background:#e7f6ea;box-shadow:0 3px 0 #2f9e55}
 .lv.on i{background:#2f9e55;border-color:#2f9e55}
@@ -138,13 +138,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opt.picopt .blob{width:100%;height:auto;aspect-ratio:1;max-height:19vh;max-width:19vh}
 .opt.long{font-size:clamp(19px,5.4vw,24px)}
 .riddle{width:100%;max-width:460px;background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 5px 0 rgba(0,0,0,.1);text-align:center;animation:rise .4s both}
-.riddle small{display:inline-block;font-weight:700;font-size:13px;color:#fff;background:var(--gc);border-radius:999px;padding:3px 12px}
+.riddle small{display:inline-block;font-weight:800;font-size:17px;color:#fff;background:var(--gc);border-radius:999px;padding:3px 12px}
 .riddle small.rec{background:#f2c14e;color:#3d2a00;margin-left:4px}
-.riddle p{margin:10px 0 0;font:700 clamp(19px,5.4vw,24px)/1.3 Quicksand,sans-serif}
+.riddle p{margin:10px 0 0;font:700 clamp(21px,6vw,26px)/1.3 Quicksand,sans-serif}
 .opts.six{grid-template-columns:repeat(3,minmax(0,1fr))}
 .opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid6.simon.s3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:440px}
-.simon.s3 .sbtn small{font-size:14px}
+.simon.s3 .sbtn small{font-size:17px}
 .mgrid.m4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 /* Nivell Fàcil: respostes una sota l'altra, més grans */
 .opts.big1{grid-template-columns:1fr;max-width:420px;gap:14px}
@@ -175,7 +175,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .guide{display:flex;align-items:flex-end;gap:10px}
 .guide>span{flex:none}.guide .bubbletxt{flex:1;min-width:0;margin:0}   /* l'esquirol no es tapa amb els missatges llargs */
 .gnext{display:flex;align-items:center;gap:8px;text-decoration:none;color:#2b7a42}.gnext .gg{position:relative;width:50px;height:50px;flex:none}.gnext .gg svg{width:100%;height:100%;animation:none}
-.gnext .gg b{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;background:#fff;color:#2b7a42;display:grid;place-items:center;font:800 14px/1 Quicksand,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.gnext .gg b{position:absolute;top:-8px;left:-8px;width:28px;height:28px;border-radius:50%;background:#fff;color:#1f6a36;display:grid;place-items:center;font:800 18px/1 Quicksand,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .gnext .garr{font-size:26px;font-weight:800;animation:nudge 1.2s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(6px)}}.gnext strong{font:800 19px Quicksand,sans-serif}
 .guide[hidden]{display:none}
 .guide svg{flex:none;width:76px;height:76px;animation:bob 2.4s ease-in-out infinite}
@@ -274,7 +274,7 @@ h3.cat::after{content:"";flex:1;height:2px;background:#ead9c4;border-radius:2px}
 .grid6.simon{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:min(440px,52vh)}
 .simon .sbtn{min-height:0;aspect-ratio:1;padding:6px;display:grid;place-items:center;align-content:center;font-size:16px;gap:2px;transition:transform .15s}
 .simon .sbtn .blob{width:86%;height:auto;aspect-ratio:1}
-.simon .sbtn small{font-size:16px;line-height:1.1}
+.simon .sbtn small{font-size:19px;line-height:1.1}
 .simon .sbtn.lit{transform:scale(1.12);box-shadow:0 0 0 5px #fff,0 0 28px 10px rgba(255,230,120,.9)}
 .basket{position:absolute;left:0;top:0;width:110px;height:56px;z-index:2;border-radius:6px 6px 40px 40px;background:repeating-linear-gradient(90deg,#c88a4a 0 10px,#a96c32 10px 20px);box-shadow:inset 0 6px 0 #e0a868,0 6px 0 rgba(0,0,0,.15)}
 .basket::before{content:"";position:absolute;left:10px;right:10px;top:-30px;height:40px;border:5px solid #a96c32;border-bottom:0;border-radius:40px 40px 0 0}
@@ -306,6 +306,7 @@ h3.cat::after{content:"";flex:1;height:2px;background:#ead9c4;border-radius:2px}
 .dpts{position:absolute;right:16px;top:10px;font:700 30px Quicksand,sans-serif;color:var(--gc)}
 @keyframes blink{50%{border-color:transparent}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#ru{font-size:20px;color:#5e4c3c}#rb{display:block;margin:12px 0 0;font-size:19px!important;letter-spacing:0;color:#5e4c3c}#rearn{font-size:18px}
 </style>
 </head>
 <body>
