@@ -13,6 +13,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## Com treballem
 - PRINCIPI: l'app ha de ser positiva i donar autonomia i autoconfiança. L'esforç sempre té premi (compta l'actitud de voler-ho fer bé);
   la competició és només amb un mateix (rècords, «Has millorat…»). Mai rànquings contra altres ni missatges que desanimin.
+- CAP ELEMENT QUE SEMBLI RELIGIÓS (creus, mitges llunes, estrelles de David, etc.): els alumnes vénen de tot arreu. Ex.: el cofre tenia franges que feien creu i es van treure (2-12-2026).
 - TO: són ADULTS. Missatges sincers, càlids i sobris; mai elogis exagerats ni infantils («Increïble!», «Ets un crac!») per coses senzilles:
   que no sembli que ens en riem. Frases tipus «Molt ben fet», «Bona feina! Cada partida t’ajuda a aprendre».
 - Abans de publicar, ensenya captures a mida de mòbil (390 px). Publica només quan digui «Publica».
