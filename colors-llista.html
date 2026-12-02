@@ -75,7 +75,17 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
   count();
   // Cofre obert (2-12-2026, ella): cap frase. Apareix una gla de petit a gran i vola cap a la pantalla anterior (el sender), on s'encén la de la parada 1.
   const GLA = "<svg viewBox=\"0 0 60 60\" aria-hidden=\"true\"><circle cx=\"30\" cy=\"30\" r=\"27\" fill=\"#fff3d1\" stroke=\"#d99a3a\" stroke-width=\"4\"/><g transform=\"translate(13.5 9) scale(.82)\"><rect x=\"18.5\" y=\"2\" width=\"3\" height=\"8\" rx=\"1.5\" fill=\"#5c3615\"/><path d=\"M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z\" fill=\"#d99a3a\" stroke=\"#9c6420\" stroke-width=\"1.5\"/><ellipse cx=\"14\" cy=\"29\" rx=\"2.6\" ry=\"6\" fill=\"#fff\" opacity=\"0.35\"/><path d=\"M4 22c0-9 7-13 16-13s16 4 16 13z\" fill=\"#7a4a1f\" stroke=\"#5c3615\" stroke-width=\"1.5\"/><path d=\"M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6\" stroke=\"#5c3615\" stroke-width=\"1.2\" opacity=\".7\"/></g></svg>";
-  const prize = () => { goal.style.display = 'none'; ESP.prize(GLA, 'colors-apren.html?gla=1' + (missio === 'done' ? '&cel=1' : '')); };
+  const prize = () => { goal.hidden = true;
+    const g = document.createElement('div'); g.innerHTML = GLA;
+    g.style.cssText = 'position:fixed;z-index:9000;left:50%;top:45%;width:150px;height:150px;margin:-75px 0 0 -75px;pointer-events:none;filter:drop-shadow(0 0 22px rgba(255,214,90,1))';
+    g.firstChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
+    g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1100, easing: 'ease-out', fill: 'forwards'});
+    setTimeout(() => ESP.burst(ESP.centre(g), {n: 30, r: 110}), 800);
+    setTimeout(() => { const b0 = ESP.centre(document.querySelector('.back')), back = {x: b0.x, y: Math.max(b0.y, 34)}, c = ESP.centre(g);   // si has baixat, cap a dalt a l'esquerra
+      g.animate([{transform: 'translate(0,0) scale(1)'}, {transform: `translate(${(back.x - c.x) * .3}px,${(back.y - c.y) * .3 - 40}px) scale(1.1)`, offset: .3},
+        {transform: `translate(${back.x - c.x}px,${back.y - c.y}px) scale(.2)`, opacity: .3}], {duration: 1200, easing: 'ease-in', fill: 'forwards'});
+      ESP.fly(c, back, {n: 14, ms: 1200});
+      setTimeout(() => { location.href = 'colors-apren.html?gla=1' + (missio === 'done' ? '&cel=1' : ''); }, 1350); }, 2200); };
   list.addEventListener('click', e => { const b = e.target.closest('.col'); if (!b) return;
     const i = +b.dataset.i; if (!heard.includes(i)) { heard.push(i); const full = heard.length >= COLORS.length; try { localStorage.setItem('quebiroc-colors-cofre', JSON.stringify(full ? [] : heard)); } catch {} if (full) { senderDone(0); missio = MISSIO.mark('apren', {quiet: true}); prize(); } count(); ticks(); } b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); setTimeout(() => b.classList.remove('say'), 400); sayCa(COLORS[+b.dataset.i].w); });
   // la primera vegada, una mà toca la primera bola (en lloc de la frase «Toca un color per sentir-lo»)
