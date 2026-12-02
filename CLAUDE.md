@@ -21,6 +21,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Abans de publicar, ensenya captures a mida de mòbil (390 px). Publica només quan digui «Publica».
 - Ara ens centrem NOMÉS en Colors, que serà el model per a la resta de temes. No toquis cap altre tema sense que t'ho demani.
 - REGISTRE D'HORES (ella, 2-12-2026): al final de cada sessió de feina, executa `python3 eines/hores.py` (reescriu `registre-hores.md` a partir dels canvis de git) i guarda-ho amb el canvi. Si et pregunta quantes hores porta, llegeix-lo. NO li diguis les hores si no te les demana (ella, 2-12-2026).
+- «ACLARIM-HO» (ella, 3-12-2026): quan una petició seva sigui breu o ambigua, NO endevinis: escriu «Aclarim-ho:» i 2-3 interpretacions curtes (a, b, c) perquè només hagi de triar. Pensa també en el «MOTLLE»: Colors és el model exportable a tots els temes de Vocabulari (ella).
 - Vol crítiques constructives, no afalacs. Les aportacions són benvingudes.
 - Objectiu: que enganxi, dinàmica, estructurada i clara. Títols clars i motivadors que evoquin l'aventura, el bosc, els arbres, les estrelles.
 - Cada joc ha de tenir un nom únic a tota la web. Criteri científic (p. ex. a Formes).
