@@ -158,6 +158,10 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   const say = w => { if (!voice) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.voice = voice; u.lang = voice.lang; u.rate = .85; speechSynthesis.speak(u); } catch {} };
 
   // Aprendre complet (glans 1 i 2; ella, 2-12-2026): la primera vegada que es veu, la carpeta brilla i les dues glans fan espurnes (sense anar al cel)
+  // arriba una gla d'un joc (3a o 4a): s'encén a la carpeta Jugar amb espurnes
+  function jocGla() { const q = new URLSearchParams(location.search), n = +q.get('gla'); if (n !== 3 && n !== 4) return;
+    history.replaceState(null, '', 'vocabulari.html#colors'); const g = document.querySelectorAll('#colfolders .fgla')[n - 1]; if (!g) return;
+    setTimeout(() => { g.animate([{transform: 'scale(.2)'}, {transform: 'scale(1.6)', offset: .6}, {transform: 'scale(1)'}], {duration: 900, easing: 'ease-out'}); ESP.burst(ESP.centre(g), {n: 30, r: 90}); }, 350); }
   function aprenFesta() {
     let sd = []; try { sd = JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || []; } catch {}
     if (!sd.includes(0) || !sd.includes(1) || localStorage.getItem('quebiroc-colors-apren-festa') || new URLSearchParams(location.search).get('cel')) return;
@@ -197,7 +201,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
       $('words').className = 'words cols';
       $('words').innerHTML = '';   // barra «Colors que ja domines» treta (2-12-2026, ella): era un tercer comptador
       $('hint').hidden = true; $('colmissio').hidden = false; MISSIO.render($('colmissio')); renderStars(); if (MISSIO.celPending() && !new URLSearchParams(location.search).get('cel')) MISSIO.offer();
-      scrollTo(0, 0); aprenFesta(); return;
+      scrollTo(0, 0); jocGla(); aprenFesta(); return;
     }
     $('words').className = 'words'; $('numfolders').hidden = true; $('colfolders').hidden = true;
     const m = /^#tema-(\d+)$/.exec(location.hash), i = m ? Number(m[1]) - 1 : -1;

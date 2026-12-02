@@ -135,7 +135,9 @@
   // gold: pluja de confeti daurat que dura uns 11 s i es queda amuntegat a terra (Tots els colors Difícil amb els 20)
   let confRaf = 0;
   // Gla nova en un joc (2-12-2026, ella): sense frase; la gla apareix de petit a gran al mig, amb espurnes, i es posa al requadre final
-const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = false; const big = !!mo;   // a TOTS els finals (ella): gla de l'estel (mo) gran; si no, gla de «fet» més petita
+const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = false; const big = !!mo;
+  // gla de l'estel (3a o 4a; ella, 2-12-2026): també VIATJA, com les d'Aprendre: apareix gran, vola a la fletxa i es va a Colors, on s'encén a la carpeta Jugar
+  if (big && typeof ESP !== 'undefined') { re.hidden = true; const me = st, n = MISSIO.count(); setTimeout(() => { if (st === me && !$('res').hidden) ESP.prize(STAR_ON, 'vocabulari.html?gla=' + n + '#colors', '#quit'); }, 1200); return; }   // a TOTS els finals (ella): gla de l'estel (mo) gran; si no, gla de «fet» més petita
   re.innerHTML = `<span class="pgla${big ? '' : ' small'}" style="visibility:hidden">${STAR_ON}</span>`;
   const me = st; setTimeout(() => { if (st !== me || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return;
     const g = document.createElement('div'); g.className = 'gfly' + (big ? '' : ' small'); g.innerHTML = STAR_ON; document.body.appendChild(g);
@@ -451,7 +453,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       { const rg = document.querySelector('.rguide'); rg.classList.add('big'); $('rs').before(rg); }
       $('rgtxt').textContent = st.winner ? 'Guanya el jugador de baix!' : 'Guanya el jugador de dalt!';
       $('rs').textContent = `${st.pts[0]} – ${st.pts[1]}`; $('rs').classList.remove('huge'); $('rs').hidden = false; $('ru').textContent = 'dalt – baix'; $('ru').hidden = false;
-      giveGla(1); const mo = typeof MISSIO !== 'undefined' && MISSIO.mark('joc'); glaPrize(mo);
+      giveGla(1); const mo = typeof MISSIO !== 'undefined' && MISSIO.mark('joc', {quiet: true}); glaPrize(mo);
       setTimeout(() => confetti(true), 600); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
     if (!$('tsec').hidden && st.left <= 0) $('tsec').textContent = '0';
@@ -469,7 +471,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       const sk = ls.get('streak', {n: 0, last: ''}); ls.set('streak', {n: sk.last === yesterday() ? sk.n + 1 : sk.last === dayKey() ? sk.n : 1, last: dayKey()});
     }
     ls.set('stars', ls.get('stars', 0) + s); if (earned) giveGla(earned);
-    const misOk = typeof MISSIO !== 'undefined' && MISSIO.mark('joc');   // 2-12-2026: el joc acabat ja compta com a «fet» (abans, amb 0 punts el joc s'apuntava però la gla no avisava ni sortia el botó de l'estel)
+    const misOk = typeof MISSIO !== 'undefined' && MISSIO.mark('joc', {quiet: true});   // 2-12-2026: el joc acabat ja compta com a «fet» (abans, amb 0 punts el joc s'apuntava però la gla no avisava ni sortia el botó de l'estel)
     // MODEL DE PANTALLA FINAL (igual a tots els jocs): sense títol, ni estrelles, ni glans; l'esquirol a dalt al mig diu la frase; a sota, el número ben gran
     $('rt').hidden = true; $('rstars').hidden = true; $('rsticker').hidden = true;
     { const rg = document.querySelector('.rguide'); rg.classList.add('big'); $('rs').before(rg); }
