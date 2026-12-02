@@ -17,7 +17,7 @@ for a, b in ses:
 for x in t:
     k = d.datetime.fromtimestamp(x, tz).date(); h, n = dies[k]; dies[k] = (h, n + 1)
 DS = ['dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte', 'diumenge']
-fmt = lambda h: f"{int(h)} h {round((h - int(h)) * 60):02d} min"
+fmt = lambda h: (lambda m: f"{m // 60} h {m % 60:02d} min")(round(h * 60))
 rows = '\n'.join(f"| {DS[k.weekday()]} {k.day}-{k.month}-{k.year} | {fmt(h)} | {n} |" for k, (h, n) in dies.items())
 tot = sum(h for h, _ in dies.values())
 pathlib.Path('registre-hores.md').write_text(f"""# Registre d'hores · Quebiroc
