@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>El teu cel · El Bosc de Quebiroc</title>
+<title>Les teves estrelles · El Bosc de Quebiroc</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ header h1{margin:0;font-size:26px}
 @media (prefers-reduced-motion:reduce){.st.new{animation:none}}
 </style></head><body data-tab="pres">
 <div class="app">
-<header><h1>El teu cel</h1></header>
+<header><h1>Les teves estrelles</h1></header>
 <div class="scene" id="scene">
  <div class="moon" style="right:34px;top:277px"></div>
  <div id="stars"></div>
@@ -62,7 +62,7 @@ S.forEach(t=>{t.y=Math.round(96+(t.y-26)*.78)});   // el cel comença sota el re
 let vist=[]; try{vist=JSON.parse(localStorage.getItem('quebiroc-cel-vist'))||[]}catch{}
 S[0].on = typeof MISSIO!=='undefined' && MISSIO.count()>=4;
 const n=S.filter(s=>s.on).length;
-document.getElementById('foot').innerHTML = `${n} de ${S.length} estrelles<small>${n?'Toca una estrella per veure què és.':'Cada tema acabat encén una estrella. Toca-les per veure què són.'}</small>`;
+document.getElementById('foot').innerHTML = `${n} de ${S.length} estrelles<small>${n?'Toca una estrella per veure què és.':'Cada tema acabat n’encén una.'}</small>`;
 box.innerHTML=S.map((s,i)=>`<button class="st ${s.on?'on':'off'}" data-i="${i}" aria-label="${esc(s.s+' · '+s.n)}" style="left:${s.x-s.z/2}px;top:${s.y-s.z/2}px;width:${s.z}px;height:${s.z}px">${s.on?ON:OFF}</button>`).join('');
 let bub=null, tm=0;
 const show=(i,ms)=>{const s=S[i]; if(bub)bub.remove(); clearTimeout(tm);
