@@ -11,13 +11,13 @@ const MISSIO = (() => {
   // Es crida en acabar un exercici o un joc. Torna 'done' si s'acaba de completar la missió, 'star' si hi ha una estrella nova, o false.
   // Quan es completa la missió, surt un botó daurat que porta a la cerimònia (les glans pugen fins a l'estrella); no s'obre sol
   const offer = () => { if (document.getElementById('celbtn')) return; const b = document.createElement('a'); b.id = 'celbtn'; b.href = 'vocabulari.html?cel=colors#colors';
-    b.textContent = '⭐ Mira com s’encén la teva estrella';
+    b.textContent = '⭐ Mira com s’encén el teu estel';
     b.style.cssText = 'position:fixed;z-index:9000;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));max-width:calc(100% - 28px);padding:14px 22px;border-radius:999px;background:linear-gradient(#ffd96b,#f2b330);color:#5a3500;font:800 18px/1.2 Quicksand,system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:0 5px 0 #b97d10,0 0 24px rgba(255,214,90,.8)';
     const re = document.getElementById('rearn');   // al final d'un joc: dins del requadre, sota el missatge de la missió
     if (re) { b.style.position = 'static'; b.style.transform = 'none'; b.style.display = 'block'; b.style.margin = '10px auto 4px'; b.style.fontSize = '17px'; re.after(b); }
     else document.body.appendChild(b); };
   const mark = () => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); if (n >= 4) setTimeout(offer, 1200); return n >= 4 ? 'done' : 'star'; };
-  const msg = r => r === 'done' ? '⭐ Has encès l’estrella de Colors!' : '🌰 Nova gla! L’estrella de Colors s’encén una mica més.';
+  const msg = r => r === 'done' ? '⭐ Has encès l’estel de Colors!' : '🌰 Nova gla! L’estel de Colors s’encén una mica més.';
   const PARTS = ['Les arrels', 'El tronc', 'La capçada', 'Les glans', 'L’esquirol'];
   const svg = () => `<svg viewBox="0 0 300 230" role="img" aria-label="El roure de Colors">
     <g class="rp" data-p="0"><ellipse cx="150" cy="208" rx="128" ry="18" fill="#7fbf5a"/><path d="M150 190c-20 8-38 18-58 18M150 190c18 9 40 16 62 16M150 192c-4 10-6 14-16 20M150 192c8 8 14 14 26 18" stroke="#7a4b24" stroke-width="7" fill="none" stroke-linecap="round"/></g>
@@ -52,10 +52,10 @@ const MISSIO = (() => {
     const st = stars(), c = count(), n = lit(), fresh = get('roure-nou', false);
     // 2-12-2026 (ella): fora el roure, confonia (dos premis per a una sola cosa). Ara: l'estrella del tema, que s'omple de baix a dalt amb cada gla.
     const E = typeof ESTRELLA !== 'undefined' ? ESTRELLA : {on: '⭐', off: '☆'}, pc = 100 - c * 25;
-    el.innerHTML = `<section class="mis"><div class="rcard"><h2>L’estrella de Colors</h2>
+    el.innerHTML = `<section class="mis"><div class="rcard"><h2>L’estel de Colors</h2>
       <div class="mstar${fresh ? ' grow' : ''}"><span class="off">${E.off}</span><span class="on" style="clip-path:inset(${fresh && c < 4 ? 100 - (c - 1) * 25 : pc}% 0 0 0)">${E.on}</span></div>
-      <p class="rmis">${c >= 4 ? 'Has encès l’estrella de Colors! Pots continuar jugant i aprenent tant com vulguis.' : c ? `${c} de 4 glans. Amb cada gla, l’estrella s’encén una mica més.` : 'Recull les 4 glans i encén l’estrella de Colors.'}</p>
-      ${c >= 4 ? '<a class="mcel" href="paisatge.html">⭐ Mira-la a «Les teves estrelles»</a>' : ''}</div></section>`;
+      <p class="rmis">${c >= 4 ? 'Has encès l’estel de Colors! Pots continuar jugant i aprenent tant com vulguis.' : c ? `${c} de 4 glans. Amb cada gla, l’estel s’encén una mica més.` : 'Recull les 4 glans i encén l’estel de Colors.'}</p>
+      ${c >= 4 ? '<a class="mcel" href="paisatge.html">⭐ Mira’l a «Els teus estels»</a>' : ''}</div></section>`;
     if (fresh && c < 4) setTimeout(() => { const o = el.querySelector('.mstar .on'); if (o) o.style.clipPath = `inset(${pc}% 0 0 0)`; }, 400);
     if (!document.getElementById('mstar-css')) { const z = document.createElement('style'); z.id = 'mstar-css'; z.textContent = `.mstar{position:relative;width:150px;height:150px;margin:10px auto 6px}.mstar span{position:absolute;inset:0}.mstar svg{width:100%;height:100%;display:block}
       .mstar .on{transition:clip-path 1.4s ease-out;filter:drop-shadow(0 0 10px rgba(255,214,90,.7))}.mcel{display:inline-block;margin:6px 0 2px;padding:11px 18px;border-radius:999px;background:linear-gradient(#ffd96b,#f2b330);color:#5a3500;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #b97d10}.mis .rcard{text-align:center}`; document.head.appendChild(z); }

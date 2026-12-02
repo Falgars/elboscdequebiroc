@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Les teves estrelles · El Bosc de Quebiroc</title>
+<title>Els teus estels · El Bosc de Quebiroc</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ header h1{margin:0;font-size:26px}
 .moon{cursor:pointer}
 </style></head><body data-tab="pres">
 <div class="app">
-<header><h1>Les teves estrelles</h1></header>
+<header><h1>Els teus estels</h1></header>
 <div class="scene" id="scene">
  <div class="moon" id="moon" style="right:34px;top:277px"></div>
  <div id="stars"></div>
@@ -70,7 +70,7 @@ const CI=S.findIndex(t=>t.n==='Colors'), CEL=new URLSearchParams(location.search
 const colorsOk = typeof MISSIO!=='undefined' && MISSIO.count()>=4;
 S[CI].on = colorsOk && !CEL;   // en la cerimònia s'encén davant teu
 const n=S.filter(s=>s.on).length;
-document.getElementById('foot').innerHTML = `${n} de ${S.length} estrelles<small>${n?'Toca una estrella per veure què és.':'Cada tema acabat n’encén una.'}</small>`;
+document.getElementById('foot').innerHTML = `${n} de ${S.length} estels<small>${n?'Toca un estel per veure què és.':'Cada tema acabat n’encén un.'}</small>`;
 box.innerHTML=S.map((s,i)=>`<button class="st ${s.on?'on':'off'}" data-i="${i}" aria-label="${esc(s.s+' · '+s.n)}" style="left:${s.x-s.z/2}px;top:${s.y-s.z/2}px;width:${s.z}px;height:${s.z}px">${s.on?ON:OFF}</button>`).join('');
 let bub=null, tm=0;
 const show=(i,ms)=>{const s=S[i]; if(bub)bub.remove(); clearTimeout(tm);
@@ -85,7 +85,7 @@ if(CEL && colorsOk){ history.replaceState(null,'','paisatge.html'); vist=vist.fi
     const from = tab ? ESP.centre(tab) : {x:40,y:innerHeight-40};
     await ESP.fly(from, ESP.centre(b), {n:26, ms:1500});
     S[CI].on=true; b.className='st on new'; b.innerHTML=ON; ESP.burst(ESP.centre(b));
-    document.getElementById('foot').innerHTML = `${S.filter(t=>t.on).length} de ${S.length} estrelles<small>Toca una estrella per veure què és.</small>`;
+    document.getElementById('foot').innerHTML = `${S.filter(t=>t.on).length} de ${S.length} estels<small>Toca un estel per veure què és.</small>`;
     setTimeout(()=>show(CI,5000),700);
     vist.push('Vocabulari·Colors'); try{localStorage.setItem('quebiroc-cel-vist',JSON.stringify(vist))}catch{} }, 400);
 } else {
@@ -100,7 +100,7 @@ if(nova>=0){const b=box.querySelector(`[data-i="${nova}"]`); b.classList.add('ne
 (()=>{ let n=0, t=0; const m=document.getElementById('moon'); if(!m) return; m.style.pointerEvents='auto';
   m.addEventListener('click', e=>{ e.stopPropagation(); clearTimeout(t); t=setTimeout(()=>n=0,1500); if(++n<5) return; n=0;
     const d=document.createElement('div'); d.id='reset';
-    d.innerHTML='<div class="rb"><b>Vols esborrar tot el teu progrés?</b>Glans, estrelles i rècords de tota la web, en aquest mòbil. No es pot desfer.<button id="rsi" type="button">Sí, esborra-ho</button><button id="rno" type="button">No</button></div>';
+    d.innerHTML='<div class="rb"><b>Vols esborrar tot el teu progrés?</b>Glans, estels i rècords de tota la web, en aquest mòbil. No es pot desfer.<button id="rsi" type="button">Sí, esborra-ho</button><button id="rno" type="button">No</button></div>';
     document.body.appendChild(d);
     d.querySelector('#rno').onclick=()=>d.remove();
     d.querySelector('#rsi').onclick=()=>{ try{ Object.keys(localStorage).filter(k=>(k.startsWith('quebiroc-')&&k!=='quebiroc-install-dismissed')||k.startsWith('memory-')).forEach(k=>localStorage.removeItem(k)); }catch{}
