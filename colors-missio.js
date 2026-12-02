@@ -9,8 +9,15 @@ const MISSIO = (() => {
   const count = () => stars().filter(Boolean).length;
   const lit = () => { const n = count(); return n >= 4 ? N : n; };   // trossos del roure encesos: 1 per estrella; amb les 4, també l'esquirol
   // Es crida en acabar un exercici o un joc. Torna 'done' si s'acaba de completar la missió, 'star' si hi ha una estrella nova, o false.
-  const mark = () => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); return n >= 4 ? 'done' : 'star'; };
-  const msg = r => r === 'done' ? '⭐ Missió de Colors completada! Has guanyat una estrella: mira-la a «Les teves estrelles».' : '🌰 Nova gla! El roure s’ha despertat una mica.';
+  // Quan es completa la missió, surt un botó daurat que porta a la cerimònia (les glans pugen fins a l'estrella); no s'obre sol
+  const offer = () => { if (document.getElementById('celbtn')) return; const b = document.createElement('a'); b.id = 'celbtn'; b.href = 'vocabulari.html?cel=colors#colors';
+    b.textContent = '⭐ Mira com s’encén la teva estrella';
+    b.style.cssText = 'position:fixed;z-index:9000;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));max-width:calc(100% - 28px);padding:14px 22px;border-radius:999px;background:linear-gradient(#ffd96b,#f2b330);color:#5a3500;font:800 18px/1.2 Quicksand,system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:0 5px 0 #b97d10,0 0 24px rgba(255,214,90,.8)';
+    const re = document.getElementById('rearn');   // al final d'un joc: dins del requadre, sota el missatge de la missió
+    if (re) { b.style.position = 'static'; b.style.transform = 'none'; b.style.display = 'block'; b.style.margin = '10px auto 4px'; b.style.fontSize = '17px'; re.after(b); }
+    else document.body.appendChild(b); };
+  const mark = () => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); if (n >= 4) setTimeout(offer, 1200); return n >= 4 ? 'done' : 'star'; };
+  const msg = r => r === 'done' ? '⭐ Missió de Colors completada! Has guanyat una estrella.' : '🌰 Nova gla! El roure s’ha despertat una mica.';
   const PARTS = ['Les arrels', 'El tronc', 'La capçada', 'Les glans', 'L’esquirol'];
   const svg = () => `<svg viewBox="0 0 300 230" role="img" aria-label="El roure de Colors">
     <g class="rp" data-p="0"><ellipse cx="150" cy="208" rx="128" ry="18" fill="#7fbf5a"/><path d="M150 190c-20 8-38 18-58 18M150 190c18 9 40 16 62 16M150 192c-4 10-6 14-16 20M150 192c8 8 14 14 26 18" stroke="#7a4b24" stroke-width="7" fill="none" stroke-linecap="round"/></g>
@@ -49,5 +56,5 @@ const MISSIO = (() => {
     const seen = get('roure-vist', 0); el.querySelectorAll('.rp').forEach(g => { const p = +g.dataset.p; if (p < n) { if (fresh && p >= seen) { g.classList.add('new'); setTimeout(() => g.classList.add('on'), 50); } else g.classList.add('on'); } });
     if (fresh) set('roure-nou', false); set('roure-vist', n);
   };
-  return {mark, msg, render, lit, stars, count, N};
+  return {mark, msg, render, lit, stars, count, offer, N};
 })();

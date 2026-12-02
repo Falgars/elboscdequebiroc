@@ -63,6 +63,13 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .words.cols button i{width:36px;height:36px;border:2px solid rgba(0,0,0,.15);border-radius:50%}
 .words.nums button i{width:44px;height:44px;font-size:22px;border-radius:12px}
 [hidden]{display:none!important}
+.topic{position:relative}
+.tstar{position:absolute;top:8px;right:8px;width:34px;height:34px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}.tstar svg{width:100%;height:100%;display:block}
+.tstar:not(.on){opacity:.75}.tstar.on{filter:drop-shadow(0 0 8px rgba(255,214,90,.95))}.tstar.pop{animation:tpop 1s ease-out}
+@keyframes tpop{0%{transform:scale(.4)}55%{transform:scale(1.7)}100%{transform:scale(1)}}
+.folder{position:relative}.folder .tstar{top:8px;right:10px}
+.cel-glow .fgla{animation:gglow .9s ease-in-out infinite alternate}@keyframes gglow{to{filter:drop-shadow(0 0 12px rgba(255,214,90,1)) brightness(1.15)}}
+
 </style>
 </head>
 <body data-tab="voc">
@@ -95,6 +102,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 <script src="colors-data.js"></script>
 <script src="granja-data.js"></script>
 <script src="colors-missio.js"></script>
+<script src="espurnes.js"></script>
 <script>
 {
   const topics = [
@@ -134,7 +142,13 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   $('topics').innerHTML = topics.map(([t], i) =>
-    `<button class="topic" type="button" data-i="${i}" style="--t:${cols[i % cols.length]}"><strong>${esc(t)}</strong></button>`).join('');
+    `<button class="topic" type="button" data-i="${i}" style="--t:${cols[i % cols.length]}"><span class="tstar" data-t="${esc(t)}" aria-hidden="true">${ESTRELLA.off}</span><strong>${esc(t)}</strong></button>`).join('');
+  // estrella de cada tema (estrella = aconseguit: s'encén quan es completa la missió del tema; de moment només Colors en té)
+  document.querySelector('#folders .folder[href="#numeros"]').insertAdjacentHTML('beforeend', `<span class="tstar" aria-hidden="true">${ESTRELLA.off}</span>`);
+  const CEL = new URLSearchParams(location.search).get('cel') === 'colors';   // cerimònia: les 4 glans pugen fins a l'estrella
+  const colorsStar = () => document.querySelector('.tstar[data-t="Colors"]');
+  const paintStars = () => { const st = colorsStar(); if (st && !CEL && MISSIO.count() >= 4) { st.innerHTML = ESTRELLA.on; st.classList.add('on'); } };
+  paintStars();
 
   let voice = null;
   const pick = () => { try { voice = speechSynthesis.getVoices().find(v => /^ca(-|_|$)/i.test(v.lang)) || null; } catch { voice = null; } };
@@ -198,7 +212,31 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   const renderStars = () => { const s = MISSIO.stars();   // les 4 glans = la missió de Colors
     $('starsA').innerHTML = gla(s[0], 1) + gla(s[1], 2);
     $('starsJ').innerHTML = gla(s[2]) + gla(s[3]); };
-  addEventListener('hashchange', render); addEventListener('pageshow', e => { if (e.persisted) render(); });
+  addEventListener('hashchange', render);
+  // CERIMÒNIA (ella la va dissenyar): Colors → les 4 glans brillen i en surten espurnes → la llista de temes: l'estrella de Colors s'encén → espurnes daurades cap a «Estrelles» → el paisatge
+  if (CEL) { const wait = ms => new Promise(f => setTimeout(f, ms)); const fi = () => { location.href = 'paisatge.html?cel=colors'; };
+    addEventListener('click', fi, {once: true, capture: true});   // tocar = saltar al final
+    (async () => {
+      if (location.hash !== '#colors') { location.hash = 'colors'; await wait(300); }
+      $('colfolders').classList.add('cel-glow'); await wait(700);
+      const back = ESP.centre($('back'));
+      // les glans mateixes s'enlairen i volen cap a la pantalla anterior, deixant un rastre d'espurnes
+      await Promise.all([...document.querySelectorAll('#colfolders .fgla')].map((g, k) => wait(k * 160).then(() => {
+        const r = g.getBoundingClientRect(), c = g.cloneNode(true), dx = back.x - (r.left + r.width / 2), dy = back.y - (r.top + r.height / 2);
+        c.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:9998;pointer-events:none;filter:drop-shadow(0 0 12px rgba(255,214,90,1))`;
+        document.body.appendChild(c); g.style.visibility = 'hidden';
+        c.animate([{transform: 'translate(0,0) scale(1)'}, {transform: `translate(${dx * .35}px,${dy * .2 - 50}px) scale(1.25) rotate(-12deg)`, offset: .35},
+          {transform: `translate(${dx}px,${dy}px) scale(.25) rotate(20deg)`, opacity: .2}], {duration: 1300, easing: 'ease-in', fill: 'forwards'});
+        ESP.fly(ESP.centre(g), back, {n: 8, ms: 1300, spread: 30});
+        return wait(1350).then(() => c.remove()); })));
+      ESP.burst(back, {n: 18, r: 50});
+      history.replaceState(null, '', 'vocabulari.html?cel=colors'); render(); scrollTo(0, 0);
+      const st = colorsStar(); st.scrollIntoView({block: 'center'}); await wait(350);
+      await ESP.fly({x: innerWidth / 2, y: -10}, ESP.centre(st), {n: 22, ms: 1100});
+      st.innerHTML = ESTRELLA.on; st.classList.add('on', 'pop'); ESP.burst(ESP.centre(st)); await wait(900);
+      const tab = document.querySelector('.tabbar a'); await ESP.fly(ESP.centre(st), tab ? ESP.centre(tab) : {x: 40, y: innerHeight - 40}, {n: 22, ms: 1100});
+      fi();
+    })(); } addEventListener('pageshow', e => { if (e.persisted) render(); });
   render();
 }
 </script>
