@@ -134,7 +134,17 @@
     const p = document.createElement('b'); p.className = 'plus'; p.textContent = '+1'; p.style.left = x - 12 + 'px'; p.style.top = y - 30 + 'px'; document.body.appendChild(p); setTimeout(() => p.remove(), 850); };
   // gold: pluja de confeti daurat que dura uns 11 s i es queda amuntegat a terra (Tots els colors Difícil amb els 20)
   let confRaf = 0;
-  const clearConfetti = () => { document.getElementById('celbtn')?.remove(); stopFanfare(); cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); c.classList.remove('inbox'); document.body.appendChild(c); };
+  // Gla nova en un joc (2-12-2026, ella): sense frase; la gla apareix de petit a gran al mig, amb espurnes, i es posa al requadre final
+const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = !mo; if (!mo) return;
+  re.innerHTML = `<span class="pgla" style="visibility:hidden">${STAR_ON}</span>`;
+  const me = st; setTimeout(() => { if (st !== me || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return;
+    const g = document.createElement('div'); g.className = 'gfly'; g.innerHTML = STAR_ON; document.body.appendChild(g);
+    g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1000, easing: 'ease-out', fill: 'forwards'});
+    if (typeof ESP !== 'undefined') setTimeout(() => ESP.burst(ESP.centre(g), {n: 30, r: 110}), 700);
+    setTimeout(() => { const a = g.getBoundingClientRect(), b = tgt.getBoundingClientRect(), k = b.height / a.height;
+      g.animate([{transform: 'translate(0,0) scale(1)'}, {transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px,${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(${k})`}], {duration: 800, easing: 'ease-in-out', fill: 'forwards'})
+        .onfinish = () => { g.remove(); tgt.style.visibility = 'visible'; tgt.animate([{transform: 'scale(1)'}, {transform: 'scale(1.3)'}, {transform: 'scale(1)'}], {duration: 450}); if (typeof ESP !== 'undefined') ESP.burst(ESP.centre(tgt), {n: 16, r: 50}); }; }, 1900); }, 900); };
+const clearConfetti = () => { document.getElementById('celbtn')?.remove(); document.querySelectorAll('.gfly').forEach(e => e.remove()); stopFanfare(); cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); c.classList.remove('inbox'); document.body.appendChild(c); };
   const confetti = (gold = false) => { cancelAnimationFrame(confRaf); const c = $('confetti'), g = c.getContext('2d');
     if (gold) { playFanfare(); const box = document.querySelector('#res .box'); box.appendChild(c); c.classList.add('inbox'); c.width = box.clientWidth; c.height = box.clientHeight; }   // daurat: dins del requadre
     else { document.body.appendChild(c); c.classList.remove('inbox'); c.width = innerWidth; c.height = innerHeight; }
@@ -441,7 +451,7 @@
       { const rg = document.querySelector('.rguide'); rg.classList.add('big'); $('rs').before(rg); }
       $('rgtxt').textContent = st.winner ? 'Guanya el jugador de baix!' : 'Guanya el jugador de dalt!';
       $('rs').textContent = `${st.pts[0]} – ${st.pts[1]}`; $('rs').classList.remove('huge'); $('rs').hidden = false; $('ru').textContent = 'dalt – baix'; $('ru').hidden = false;
-      giveGla(1); const mo = typeof MISSIO !== 'undefined' && MISSIO.mark('joc'); $('rearn').hidden = !mo; if (mo) $('rearn').textContent = MISSIO.msg(mo);
+      giveGla(1); const mo = typeof MISSIO !== 'undefined' && MISSIO.mark('joc'); glaPrize(mo);
       setTimeout(() => confetti(true), 600); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
     if (!$('tsec').hidden && st.left <= 0) $('tsec').textContent = '0';
@@ -474,7 +484,7 @@
       $('rs').hidden = zero; $('ru').hidden = zero || !G.Q;
       $('rb').hidden = !(rec && best !== null); if (best !== null) $('rb').textContent = `Rècord anterior: ${fmt(best)}${G.Q ? ' de ' + G.Q : ''}`; }
     $('rgtxt').textContent = txt;
-    $('rearn').hidden = !misOk; if (misOk) $('rearn').textContent = MISSIO.msg(misOk);   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
+    glaPrize(misOk);   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
     if (party) setTimeout(() => confetti(true), 600);   // pluja daurada dins del requadre + so de celebració
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
