@@ -35,7 +35,7 @@ const MISSIO = (() => {
 .mrow small{margin-left:auto;font-size:14px;color:#2b7a42;white-space:nowrap}
 .mdone{margin:10px 0 0;font-weight:700;color:#7a4a00;background:#fff3d1;border-radius:12px;padding:8px 12px}
 .rcard{background:linear-gradient(#e9f3ff,#f7fbf2);border-radius:18px;padding:14px 16px 10px;border:2px solid #cfe5d4;text-align:center}
-.rcard h2{margin:0;font:700 20px/1.2 Quicksand,sans-serif;color:#2b7a42}
+.rcard h2{margin:0;font:800 28px/1.2 Quicksand,sans-serif;color:#1f6a36}
 .rcard p{margin:2px 0 0;font-size:15px}
 .rcard .rmis{margin:6px 0 2px;font-weight:700;color:#7a4a00}
 .rcard svg{display:block;width:100%;max-width:330px;margin:4px auto 0}
@@ -59,8 +59,8 @@ const MISSIO = (() => {
       ${c >= 4 ? `<a class="mstar lit" href="${get('ceremonia', false) ? 'paisatge.html' : 'vocabulari.html?cel=colors#colors'}" aria-label="L’estel de Colors, encès: mira’l al cel">${starHtml}</a>` : `<div class="mstar${fresh ? ' grow' : ''}" role="img" aria-label="${c} de 4 glans">${starHtml}</div>`}
       <div class="mglans" aria-hidden="true">${sts.map(o => `<i class="${o ? 'on' : ''}">${o ? G1 : G0}</i>`).join('')}</div></div></section>`;
     if (fresh && c < 4) setTimeout(() => { const o = el.querySelector('.mstar .on'); if (o) o.style.clipPath = `inset(${pc}% 0 0 0)`; }, 400);
-    if (!document.getElementById('mstar-css')) { const z = document.createElement('style'); z.id = 'mstar-css'; z.textContent = `.mstar{position:relative;width:150px;height:150px;margin:10px auto 6px}.mstar span{position:absolute;inset:0}.mstar svg{width:100%;height:100%;display:block}
-      .mstar .on{transition:clip-path 1.4s ease-out;filter:drop-shadow(0 0 10px rgba(255,214,90,.7))}.mglans{display:flex;justify-content:center;gap:14px;margin:2px 0 6px}.mglans i{width:34px;height:40px}.mglans i svg{width:100%;height:100%;display:block}.mglans i:not(.on){opacity:.6}.mstar.lit{display:block;animation:litg 2.4s ease-in-out infinite}@keyframes litg{50%{transform:scale(1.06)}}.mcel{display:inline-block;margin:6px 0 2px;padding:11px 18px;border-radius:999px;background:linear-gradient(#ffd96b,#f2b330);color:#5a3500;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #b97d10}.mis .rcard{text-align:center}`; document.head.appendChild(z); }
+    if (!document.getElementById('mstar-css')) { const z = document.createElement('style'); z.id = 'mstar-css'; z.textContent = `.mstar{position:relative;width:min(230px,62vw);height:min(230px,62vw);margin:10px auto 8px}.mstar span{position:absolute;inset:0}.mstar svg{width:100%;height:100%;display:block}
+      .mstar .on{transition:clip-path 1.4s ease-out;filter:drop-shadow(0 0 10px rgba(255,214,90,.7))}.mglans{display:flex;justify-content:center;gap:16px;margin:4px 0 8px}.mglans i{width:52px;height:62px}.mglans i svg{width:100%;height:100%;display:block}.mglans i:not(.on){opacity:.85;filter:grayscale(1)}.mstar.lit{display:block;animation:litg 2.4s ease-in-out infinite}@keyframes litg{50%{transform:scale(1.06)}}.mcel{display:inline-block;margin:6px 0 2px;padding:11px 18px;border-radius:999px;background:linear-gradient(#ffd96b,#f2b330);color:#5a3500;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #b97d10}.mis .rcard{text-align:center}`; document.head.appendChild(z); }
     if (fresh) set('roure-nou', false); set('roure-vist', n);
   };
   // XARXA DE SEGURETAT (2-12-2026): si l'estel ja és guanyat però la cerimònia no s'ha vist mai, el botó surt a la pantalla de Colors
