@@ -37,3 +37,50 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
     const hs = document.createElement('style'); hs.textContent = '.homebtn{position:absolute;z-index:20;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;background:#fff;color:#1f6a36;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homebtn svg{width:26px;height:26px}';
     document.head.appendChild(hs); }
 }
+
+// INTERROGANT «?» (3-12-2026, ella): a Vocabulari, Comunicació i Gramàtica, a l'esquerra de la caseta.
+// Obre una explicació de l'apartat. PROVISIONAL: mostra la diapositiva de l'apartat de la guia de la portada (index.html), fins que ella decideixi el contingut.
+{
+  const SEC = {voc: 0, com: 1, gram: 2}[document.body.dataset.tab];
+  if (SEC !== undefined && document.querySelector('.homebtn')) {
+    const q = document.createElement('button'); q.type = 'button'; q.className = 'qbtn'; q.setAttribute('aria-label', 'Com funciona'); q.textContent = '?';
+    document.body.appendChild(q);
+    const st = document.createElement('style'); st.textContent = `
+.qbtn{position:absolute;z-index:20;top:max(12px,env(safe-area-inset-top));right:72px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1f6a36;font:800 28px/1 Quicksand,system-ui,sans-serif;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;padding:0}
+body:has(.qbtn):not(.colview) header{grid-template-columns:44px minmax(0,1fr);padding-top:max(13px,env(safe-area-inset-top))}
+body:has(.qbtn):not(.colview) header h1{grid-column:1/-1;margin-top:10px}
+body:has(.qbtn):not(.colview) header p{grid-column:1/-1}
+body.colview .qbtn{display:none}
+.qg{position:fixed;inset:0;z-index:100000;background:#0e2a21;color:#f6efdc;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
+.qg[hidden]{display:none}
+.qg .gx{align-self:flex-end;margin-right:16px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+.qg .sl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center}
+.qg .sl p{margin:0;font:700 26px/1.3 Quicksand,sans-serif}
+.qg .sl h3{margin:-6px 0 0;font:700 28px Quicksand,sans-serif;color:#f2c14e}
+.qg .ch{width:150px;height:150px;animation:qbob 2.4s ease-in-out infinite}.qg .ch svg,.qg .tk svg,.qg .es svg{width:100%;height:100%;display:block}
+@keyframes qbob{50%{transform:translateY(-6px)}}
+.qg .art{display:flex;align-items:center;justify-content:center;gap:14px;height:110px}
+.qg .tk{width:70px;height:78px;animation:qtk 3s ease-in-out infinite}
+@keyframes qtk{0%,20%{transform:scale(0);opacity:0}35%{transform:scale(1.25);opacity:1}45%,100%{transform:scale(1)}}
+.qg .ar{font-size:30px;font-weight:800}.qg .es{position:relative;width:92px;height:92px}.qg .es>span{position:absolute;inset:0}
+.qg .es .on{animation:qes 3s ease-in-out infinite}@keyframes qes{0%,50%{opacity:0}65%,100%{opacity:1;filter:drop-shadow(0 0 10px rgba(255,214,90,.9))}}
+@media (prefers-reduced-motion:reduce){.qg *{animation:none!important}}`;
+    document.head.appendChild(st);
+    let G = null;
+    const say = t => { try { const v = speechSynthesis.getVoices().find(v => /^ca/i.test(v.lang)); if (!v) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'ca-ES'; u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} };
+    q.addEventListener('click', async () => {
+      if (!G) {
+        try {
+          const html = await (await fetch('index.html')).text();
+          const s = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('#slides .sl.sec')[SEC];
+          if (!s) return;
+          G = document.createElement('div'); G.className = 'qg'; G.setAttribute('role', 'dialog'); G.setAttribute('aria-label', 'Com funciona');
+          G.innerHTML = '<button class="gx" type="button" aria-label="Tanca">✕</button>' + s.outerHTML;
+          G.querySelector('.gx').addEventListener('click', () => { G.hidden = true; try { speechSynthesis.cancel(); } catch {} });
+          document.body.appendChild(G);
+        } catch { return; }
+      }
+      G.hidden = false; say(G.querySelector('p').textContent);
+    });
+  }
+}

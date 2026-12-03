@@ -88,6 +88,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - SENDER ADAPTAT (3-12-2026, v162, ella): el botó «Jugar» s'ha de veure sense moure la pantalla a tots els mòbils: separació de parades amb `clamp(...100svh...)`, dibuixos 76 px si l'alçada ≤720, «🎲 Jugar» en una línia (28 px), franja de dalt més baixa.
 - SENDER v163 (3-12-2026, ella): el camí omple l'alçada de la pantalla (main flex + `space-between`; sense espai buit a baix als mòbils llargs); lletres de les parades més grans (`clamp(22px,6.3vw,28px)`); BAFARADES ajustades a la paraula (`.txt{flex:0 1 auto}`, opció a); a ≤380 px d'ample, dibuixos 84 px.
+- INTERROGANT «?» (3-12-2026, v164, ella): a Vocabulari, Comunicació i Gramàtica, botó blanc «?» a l'ESQUERRA de la caseta (`.qbtn`, a tabbar.js; no a la vista de Colors). Com que no hi cabia el títol, a aquestes 3 pàgines el títol baixa a sota dels botons. Obre una explicació de l'apartat: PROVISIONAL, la diapositiva de l'apartat de la guia de la portada (la llegeix d'index.html). Contingut definitiu: encara no decidit (ella).
 
 ## Pendent / idees
 1. Fet: sender i roure de Colors. Falta el paisatge sencer de Vocabulari quan hi hagi més temes.
