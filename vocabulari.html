@@ -261,17 +261,22 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
     addEventListener('click', fi, {once: true, capture: true});   // tocar = saltar al final
     (async () => {
       if (location.hash !== '#colors') { location.hash = 'colors'; await wait(300); }
-      $('colfolders').classList.add('cel-glow'); await wait(700);
+      // DES DE L'ESTEL (3-12-2026, ella): l'estel encès de la dreta brilla, s'enlaira i vola en arc girant cap a la fletxa (la pantalla anterior)
+      await wait(400); for (let i = 0; i < 30 && !document.querySelector('#colmissio:not([hidden]) .mstar'); i++) await wait(50);   // espera que Colors estigui dibuixat
+      const ms = document.querySelector('#colmissio:not([hidden]) .mstar'); if (ms) { ms.scrollIntoView({block: 'center'}); await wait(250); }
       const back = ESP.centre($('back'));
-      // les glans mateixes s'enlairen i volen cap a la pantalla anterior, deixant un rastre d'espurnes
-      await Promise.all([...document.querySelectorAll('#colfolders .fgla')].map((g, k) => wait(k * 160).then(() => {
-        const r = g.getBoundingClientRect(), c = g.cloneNode(true), dx = back.x - (r.left + r.width / 2), dy = back.y - (r.top + r.height / 2);
-        c.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:9998;pointer-events:none;filter:drop-shadow(0 0 12px rgba(255,214,90,1))`;
-        document.body.appendChild(c); g.style.visibility = 'hidden';
-        c.animate([{transform: 'translate(0,0) scale(1)'}, {transform: `translate(${dx * .35}px,${dy * .2 - 50}px) scale(1.25) rotate(-12deg)`, offset: .35},
-          {transform: `translate(${dx}px,${dy}px) scale(.25) rotate(20deg)`, opacity: .2}], {duration: 1300, easing: 'ease-in', fill: 'forwards'});
-        ESP.fly(ESP.centre(g), back, {n: 8, ms: 1300, spread: 30});
-        return wait(1350).then(() => c.remove()); })));
+      if (ms) { ms.animate([{transform: 'scale(1)', filter: 'brightness(1)'}, {transform: 'scale(1.18)', filter: 'brightness(1.3) drop-shadow(0 0 22px rgba(255,214,90,1))'}, {transform: 'scale(1)', filter: 'brightness(1)'}], {duration: 900, easing: 'ease-in-out'});
+        ESP.burst(ESP.centre(ms), {n: 40, r: 110}); await wait(950);
+        const r = ms.getBoundingClientRect(), a = {x: r.left + r.width / 2, y: r.top + r.height / 2}, c = document.createElement('div');
+        c.innerHTML = ESTRELLA.on; c.style.cssText = `position:fixed;left:${a.x - 60}px;top:${a.y - 60}px;width:120px;height:120px;z-index:9998;pointer-events:none;filter:drop-shadow(0 0 16px rgba(255,214,90,1))`;
+        c.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(c); ms.style.visibility = 'hidden';
+        const N = 36, D = 1700, k = {x: Math.min(innerWidth - 30, a.x + 40), y: Math.max(30, Math.min(a.y, back.y) - 60)}, fr = [];
+        for (let i = 0; i <= N; i++) { const t = i / N, e = t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, u = 1 - e;
+          const x = u * u * a.x + 2 * u * e * k.x + e * e * back.x, y = u * u * a.y + 2 * u * e * k.y + e * e * back.y;
+          fr.push({transform: `translate(${x - a.x}px,${y - a.y}px) rotate(${-360 * e}deg) scale(${1 - .75 * e})`, opacity: t > .92 ? (1 - t) / .08 : 1}); }
+        c.animate(fr, {duration: D, easing: 'linear', fill: 'forwards'});
+        const t0 = performance.now(), tr = setInterval(() => { if (performance.now() - t0 > D - 120) return clearInterval(tr); ESP.burst(ESP.centre(c), {n: 5, r: 26, ms: 650}); }, 70);
+        await wait(D); c.remove(); $('back').animate([{transform: 'scale(1)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}], {duration: 450}); }
       ESP.burst(back, {n: 18, r: 50});
       history.replaceState(null, '', 'vocabulari.html?cel=colors'); render(); scrollTo(0, 0);
       const st = colorsStar(); st.scrollIntoView({block: 'center'}); await wait(350);
