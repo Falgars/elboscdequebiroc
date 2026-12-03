@@ -110,6 +110,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - CERIMÒNIA SENSE BOTÓ (3-12-2026, v177, ella): FORA el botó «⭐ Mira com s’encén el teu estel» (`MISSIO.offer()` ja no fa res). Amb la 4a gla, quan arriba a Colors i l'estel s'omple, el viatge SEGUEIX SOL: `goCel()` → `vocabulari.html?cel=colors#colors` (cerimònia) → `paisatge.html?cel=colors`, amb fosa entre pantalles. Si es torna a Colors amb l'estel guanyat i sense cerimònia vista, també hi va sol. Glans dels jocs: el lloc és 3 o 4 segons la carpeta Jugar (abans agafava el total i podia anar a Aprendre); l'arc fa la volta pel costat contrari i no surt de la pantalla.
 
+- CERIMÒNIA DES DE L'ESTEL (3-12-2026, v178, ella): a Colors, el viatge ja no surt de les 4 glans sinó de l'ESTEL de la targeta (dreta): brilla, esclat, vola en arc girant fins a la fletxa (que fa un saltet); les glans es queden. La cerimònia espera que Colors estigui dibuixat (abans de vegades se saltava la pantalla).
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
