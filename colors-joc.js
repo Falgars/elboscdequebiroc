@@ -121,7 +121,7 @@
   const STAR_ON = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#5c3615"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d99a3a" stroke="#9c6420" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.35"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#7a4a1f" stroke="#5c3615" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#5c3615" stroke-width="1.2" opacity=".7"/></svg>', STAR_OFF = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#9a9a9a"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d4d4d4" stroke="#b3b3b3" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.5"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#a8a8a8" stroke="#909090" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#909090" stroke-width="1.2" opacity=".7"/></svg>';
   // Número fix de cada joc, dins la bola de la casella (perquè el puguin recordar i la mestra pugui dir «feu el 5»). Un joc nou rep el següent (17, 18…); no es canvien mai
   const SHOWNUM = true;   // el número fix de cada joc, dins la bola (de l'1 al 10)
-  const NUM = {quin: 1, lletres: 2, memory: 3, tots: 4, endevinalles: 5, bombolles: 6, parelles: 7, falta: 8, simon: 9, duel: 10, intrus: 13, serie: 14};   // 11 Jeroglífics, 12 Què tenen en comú? i 15 Del clar al fosc ESBORRATS (ella, 3-12-2026); els números no es reaprofiten   // màxim 15 jocs per tema (ella, 3-12-2026; abans 10); el Duel, sempre l'últim
+  const NUM = {quin: 1, lletres: 2, memory: 3, tots: 4, bombolles: 6, parelles: 7, falta: 8, simon: 9, duel: 10, intrus: 13, serie: 14};   // 5 Endevinalles, 11 Jeroglífics, 12 Què tenen en comú? i 15 Del clar al fosc ESBORRATS (ella, 3-12-2026); els números no es reaprofiten   // màxim 15 jocs per tema (ella, 3-12-2026; abans 10); el Duel, sempre l'últim
   const LVN = ['Tranquil', 'Mitjà', 'Ràpid'], LVI = ['🌱', '🌿', '🌳'];
   const lvNow = () => ls.get('nivell', 0);   // per defecte Fàcil; l'última tria val per a tots els jocs
   const dec = x => x.toFixed(1).replace('.', ',');   // decimals amb coma, com en català
@@ -249,28 +249,6 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         if (b.gone || st.end) return; b.gone = true; b.el.classList.add('pop'); T(() => b.el.remove(), 260);
         if (b.n === st.n) { good(null, b.n); this.newTarget(); } else { flash('Ai!', '#ff5d5d'); this.hurt(); }
       } },
-    { id:'endevinalles', how:'Escolta l\u2019endevinalla i toca el color.', name:'Endevinalles', desc:'Llegeix l\u2019endevinalla i toca el color. 15 segons cada una!', c:'#2a9d8f', time:0, count:true, tag:'5 endevinalles', ico:15, Q:5, T:15,
-      levels: [{T:30, opts:3}, {T:20, opts:4}, {T:12, opts:6}],
-      start() { st.q = 0; st.order = shuffle([...Array(N).keys()]).slice(0, this.Q); $('slabel').textContent = 'encerts'; this.ask(); },
-      ask() {
-        const n = st.n = st.order[st.q]; st.qleft = this.T; st.wait = false; st.lock = false; $('gh').classList.remove('low');
-        arena.innerHTML = `<div class="riddle"><small>Endevinalla ${st.q + 1} de ${this.Q}</small><p>${RIDDLES[n]}</p></div><div class="opts${oc(this.opts)}">${near(n, this.opts).map(v => `<button class="opt picopt" type="button" data-v="${v}" aria-label="${W[v]}">${blob(v)}</button>`).join('')}</div>`; say(RIDDLES[n]);
-      },
-      reveal() { const ok = arena.querySelector(`.opt[data-v="${st.n}"]`); if (ok) ok.classList.add('good'); },
-      after(ms) { st.wait = true; st.lock = true; T(() => { if (st.end) return; st.q++; if (st.q >= this.Q) finish(); else this.ask(); }, ms); },
-      frame(dt) {
-        if (st.wait) return;
-        const before = Math.ceil(st.qleft); st.qleft -= dt;
-        if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
-        $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 5);
-        if (st.qleft <= 0) { markKo(st.n); sBad(); flash('Temps!', '#ff5d5d'); this.reveal(); $('gh').classList.remove('low'); this.after(1500); }
-      },
-      tap(b) {
-        if (st.wait) return;
-        if (+b.dataset.v === st.n) { good(b, st.n); this.after(900); }
-        else { bad(b); this.reveal(); this.after(1500); }
-      },
-      value() { return st.score; } },
     { id:'memory', how:'Gira les cartes i troba les parelles: el color i el seu nom.', name:'Memory dels colors', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'cronòmetre', ico:7,
       levels: [{pairs:4}, {pairs:6}, {pairs:8}],
       start() { st.pen = 0; st.found = 0; st.first = null; $('slabel').textContent = 'segons';

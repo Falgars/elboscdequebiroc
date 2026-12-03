@@ -130,6 +130,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - ESBORRAT (3-12-2026, v186, ella): 12 Què tenen en comú?. Queden 12 jocs; dels nous per pensar, 13 L'intrús i 14 La sèrie. El número 12 no es reaprofita.
 
+- ESBORRAT (3-12-2026, v187, ella): 5 Endevinalles. Queden 11 jocs. El número 5 no es reaprofita (les endevinalles poden anar al repte diari).
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
