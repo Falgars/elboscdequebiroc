@@ -121,7 +121,7 @@
   const STAR_ON = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#5c3615"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d99a3a" stroke="#9c6420" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.35"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#7a4a1f" stroke="#5c3615" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#5c3615" stroke-width="1.2" opacity=".7"/></svg>', STAR_OFF = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#9a9a9a"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d4d4d4" stroke="#b3b3b3" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.5"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#a8a8a8" stroke="#909090" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#909090" stroke-width="1.2" opacity=".7"/></svg>';
   // Número fix de cada joc, dins la bola de la casella (perquè el puguin recordar i la mestra pugui dir «feu el 5»). Un joc nou rep el següent (17, 18…); no es canvien mai
   const SHOWNUM = true;   // el número fix de cada joc, dins la bola (de l'1 al 10)
-  const NUM = {quin: 1, lletres: 2, memory: 3, tots: 4, endevinalles: 5, bombolles: 6, parelles: 7, falta: 8, simon: 9, duel: 10};   // màxim 10 jocs per tema (ella ho vol així); el Duel, sempre l'últim
+  const NUM = {quin: 1, lletres: 2, memory: 3, tots: 4, endevinalles: 5, bombolles: 6, parelles: 7, falta: 8, simon: 9, duel: 10, jerog: 11, comu: 12, intrus: 13, serie: 14, clar: 15};   // màxim 15 jocs per tema (ella, 3-12-2026; abans 10); el Duel, sempre l'últim
   const LVN = ['Tranquil', 'Mitjà', 'Ràpid'], LVI = ['🌱', '🌿', '🌳'];
   const lvNow = () => ls.get('nivell', 0);   // per defecte Fàcil; l'última tria val per a tots els jocs
   const dec = x => x.toFixed(1).replace('.', ',');   // decimals amb coma, com en català
@@ -176,6 +176,30 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
   const T = (fn, ms) => { const me = st; return setTimeout(() => { if (st === me) fn(); }, ms); };   // temporitzador d'aquesta partida: si es torna a començar, el vell no fa res
 
 
+  // ===== 5 JOCS PER PENSAR (3-12-2026, ella: «jocs que facin pensar, un d'ells jeroglífic»; màxim de jocs pujat a 15) =====
+  const ci = w => W.indexOf(w);
+  const PENSA = {vermell: ['🍓', '🍅', '🚒'], groc: ['🍋', '🌻', '🐥'], taronja: ['🍊', '🥕', '🏀'], blanc: ['🥛', '☁️', '🦢'],
+    negre: ['🎱', '🕷️', '🐜'], marró: ['🐻', '🪵', '🥔'], rosa: ['🐷', '🦩', '🌸'], gris: ['🐘', '🐭', '🪨']};
+  const PK = Object.keys(PENSA);
+  // jeroglífics: dibuix + lletres = nom del color (dau + rat = daurat)
+  const JEROG = [['daurat', ['🎲', '+', '🐀']], ['platejat', ['🍽️', '+', 'EJAT']], ['violeta', ['🎻', '−', 'Í', '+', 'ETA']], ['gris', ['🦗', '−', 'LL', '+', 'S']],
+    ['granat', ['🐸', '−', 'OTA', '+', 'AT']], ['marró', ['🌊', '+', 'RÓ']], ['taronja', ['🍊']], ['rosa', ['🌹']]];
+  const lum = h => { const v = parseInt(h.slice(1), 16), c = [v >> 16 & 255, v >> 8 & 255, v & 255].map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const btn = (inner, ok, cls = 'opt') => `<button class="${cls}" type="button"${ok ? ' data-ok="1"' : ''}>${inner}</button>`;
+  // motlle de joc per rondes (com Endevinalles): 5 rondes, temps per ronda segons el ritme
+  const quiz = o => Object.assign({time: 0, count: true, Q: 5,
+    start() { st.q = 0; st.order = this.pick(); $('slabel').textContent = 'encerts'; this.ask(); },
+    ask() { const it = st.order[st.q]; st.it = it; st.n = this.color(it); st.qleft = this.T; st.wait = false; st.lock = false; $('gh').classList.remove('low');
+      arena.innerHTML = `<div class="riddle compact"><small>${st.q + 1} de ${this.Q}</small>${this.prompt(it)}</div><div class="opts${this.ocls ? this.ocls() : ''}">${this.options(it)}</div>`; },
+    reveal() { const ok = arena.querySelector('[data-ok]'); if (ok) ok.classList.add('good'); },
+    after(ms) { st.wait = true; st.lock = true; const me = st; T(() => { if (st.end || st !== me) return; st.q++; if (st.q >= this.Q) finish(); else this.ask(); }, ms); },
+    frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt;
+      if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
+      $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 5);
+      if (st.qleft <= 0) { markKo(st.n); sBad(); flash('Temps!', '#ff5d5d'); this.reveal(); $('gh').classList.remove('low'); this.after(1500); } },
+    tap(b) { if (st.wait) return; if (b.dataset.ok) { good(b, st.n); this.after(900); } else { bad(b); this.reveal(); this.after(1500); } },
+    value() { return st.score; }}, o);
+  const wordOpts = (a, k, pool) => shuffle([a, ...shuffle(pool.filter(x => x !== a)).slice(0, k - 1)]);
   const GAMES = [
     { id:'quin', how:'Mira el color i toca el seu nom.', name:'De quin color és?', desc:'Mira la taca i toca el nom del color.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'+3 s cada 5 encerts', ico:0,
       levels: [{time:60, opts:3, penalty:0}, {time:40, opts:4, penalty:2}, {time:30, opts:6, penalty:3}],
@@ -328,6 +352,49 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
           if (st.pos === st.seq.length) { st.score = st.seq.length; setScore(st.score); burst(b); sGood(); st.wait = true; $('sm').textContent = 'Molt bé!'; T(() => { if (!st.end) this.more(); }, 900); } }
         else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = `Era el ${W[st.seq[st.pos]]}!`; T(() => this.light(st.seq[st.pos]), 300); T(finish, 1500); } },
       value() { return st.score; } },
+    quiz({ id:'jerog', cat:'Pensar', how:'Ajunta el dibuix i les lletres. Quin color surt?', name:'Jeroglífics', desc:'Dibuixos i lletres que formen el nom d’un color.', c:'#6d597a', ico:16,
+      levels: [{T:45, opts:3}, {T:30, opts:4}, {T:20, opts:6}],
+      pick() { return shuffle([...JEROG]).slice(0, this.Q); }, color(it) { return ci(it[0]); },
+      prompt(it) { return `<div class="rebus">${it[1].map(x => /^[A-ZÀ-ÚÍÓ]+$/.test(x) ? `<b class="rl">${x}</b>` : x === '+' || x === '−' ? `<i class="rop">${x}</i>` : `<span class="rem">${x}</span>`).join('')}</div>`; },
+      ocls() { return oc(this.opts, true); },
+      options(it) { const a = ci(it[0]); return wordOpts(a, this.opts, [...Array(N).keys()]).map(v => btn(W[v], v === a, 'opt' + wcls(W[v]))).join(''); } }),
+    quiz({ id:'comu', cat:'Pensar', how:'Què tenen en comú? Toca el seu color.', name:'Què tenen en comú?', desc:'Tres coses del mateix color: quin és?', c:'#bc4749', ico:0,
+      levels: [{T:40, opts:3}, {T:30, opts:4}, {T:20, opts:6}],
+      pick() { return shuffle([...PK]).slice(0, this.Q); }, color(it) { return ci(it); },
+      prompt(it) { return `<div class="rebus three">${shuffle([...PENSA[it]]).map(x => `<span class="rem">${x}</span>`).join('')}</div>`; },
+      ocls() { return oc(this.opts); },
+      options(it) { const a = ci(it); return wordOpts(a, this.opts, PK.map(ci)).map(v => btn(blob(v), v === a, 'opt picopt')).join(''); } }),
+    quiz({ id:'intrus', cat:'Pensar', how:'Tres són del mateix color. Toca el que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
+      levels: [{T:40}, {T:30}, {T:20}],
+      pick() { return shuffle([...PK]).slice(0, this.Q).map(k => { const o = shuffle(PK.filter(x => x !== k))[0]; return {k, odd: PENSA[o][rnd(3)], set: PENSA[k]}; }); },
+      color(it) { return ci(it.k); },
+      prompt() { return ''; },
+      ocls() { return ' emo'; },
+      options(it) { return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(`<span class="rem">${x}</span>`, ok, 'opt emo')).join(''); } }),
+    quiz({ id:'serie', cat:'Pensar', how:'Mira la sèrie. Quin color ve ara?', name:'La sèrie', desc:'Descobreix l’ordre dels colors i digues quin ve després.', c:'#1d3557', ico:1,
+      levels: [{T:40, opts:3, pat:['AB']}, {T:30, opts:4, pat:['ABC', 'AAB']}, {T:20, opts:4, pat:['ABC', 'AAB', 'ABB', 'ABCB']}],
+      pick() { const pool = ['vermell', 'groc', 'blau cel', 'verd clar', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci);
+        return [...Array(this.Q)].map(() => { const p = this.pat[rnd(this.pat.length)], cs = shuffle([...pool]).slice(0, 3), map = {A: cs[0], B: cs[1], C: cs[2]}, len = p.length * 2 + 1;
+          const seq = [...Array(len)].map((_, i) => map[p[i % p.length]]); return {seq: seq.slice(0, -1), a: seq[seq.length - 1], cs}; }); },
+      color(it) { return it.a; },
+      prompt(it) { return `<div class="serie">${it.seq.map(v => `<span class="sb">${blob(v)}</span>`).join('')}<span class="sq">?</span></div>`; },
+      ocls() { return oc(this.opts); },
+      options(it) { const pool = ['vermell', 'groc', 'blau cel', 'verd clar', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => !it.cs.includes(x));
+        const set = shuffle([...new Set([it.a, ...shuffle(it.cs.filter(x => x !== it.a)), ...shuffle(pool)])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); } }),
+    quiz({ id:'clar', cat:'Pensar', how:'Toca els colors en ordre: del més clar al més fosc.', name:'Del clar al fosc', desc:'Ordena els colors del més clar al més fosc.', c:'#495057', ico:14,
+      levels: [{T:40, k:3}, {T:35, k:4}, {T:30, k:5}],
+      pick() { const pool = [...Array(N).keys()].filter(v => !COLORS[v].g);
+        return [...Array(this.Q)].map(() => { let set; do { set = shuffle([...pool]).slice(0, this.k).sort((x, y) => lum(COLORS[y].c) - lum(COLORS[x].c)); }
+          while (set.some((v, i) => i && lum(COLORS[set[i - 1]].c) - lum(COLORS[v].c) < .08)); return set; }); },
+      color(it) { return it[0]; },
+      prompt() { return `<div class="grad"><span>clar</span><span>fosc</span></div>`; },
+      ocls() { return this.k === 3 ? ' three' : this.k >= 5 ? ' six' : ''; },
+      options(it) { st.pos = 0; return shuffle([...it]).map(v => `<button class="opt picopt" type="button" data-v="${v}">${blob(v)}<b class="ord"></b></button>`).join(''); },
+      reveal() { st.it.forEach((v, i) => { const b = arena.querySelector(`[data-v="${v}"]`); if (b) { b.querySelector('.ord').textContent = i + 1; b.classList.add('shown'); } }); },
+      tap(b) { if (st.wait || b.classList.contains('good')) return; const v = +b.dataset.v;
+        if (v === st.it[st.pos]) { st.pos++; b.querySelector('.ord').textContent = st.pos; b.classList.add('good'); say(COLORS[v].w);
+          if (st.pos >= st.it.length) { st.n = v; good(null, null); this.after(900); } else sGood(); }
+        else { bad(b); this.reveal(); this.after(1800); } } }),
     { id:'duel', cat:'Per a dos', duel:true, how:'Dues persones. Qui toca primer el color bo, guanya el punt.', name:'Duel', desc:'Dos jugadors, un mòbil. Qui toca primer el color bo guanya el punt. El primer a 5 guanya!', c:'#ef476f', time:0, count:true, tag:'2 jugadors · el primer a 5', ico:19,
       levels: [{opts:3, espera:700}, {opts:4, espera:1200}, {opts:4, espera:2000}],
       start() { st.pts = [0, 0]; arena.className = 'arena duel'; $('slabel').textContent = 'dalt – baix'; $('tbar').style.transform = 'scaleX(0)'; this.round(); },
@@ -374,7 +441,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     const CATS = ['Contrarellotge', 'Paraules', 'Memòria', 'Arcade', 'Ciència dels colors', 'Per a dos'];
     const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
     let d0 = 0;
-    $('cards').innerHTML = GAMES.map((g, i) => [g, i]).sort((x, y) => NUM[x[0].id] - NUM[y[0].id]).map(([g, i]) => {   // sense temes: barrejats, per número; el Duel, al final const b = store.get(recKey(g, lvNow())), gl = g.levels ? Object.assign(Object.create(g), g.levels[lvNow()]) : g, s = b === null ? 0 : starsFor(gl, b);
+    $('cards').innerHTML = GAMES.map((g, i) => [g, i]).sort((x, y) => (x[0].id === 'duel' ? 99 : NUM[x[0].id]) - (y[0].id === 'duel' ? 99 : NUM[y[0].id])).map(([g, i]) => {   // sense temes: barrejats, per número; el Duel, al final const b = store.get(recKey(g, lvNow())), gl = g.levels ? Object.assign(Object.create(g), g.levels[lvNow()]) : g, s = b === null ? 0 : starsFor(gl, b);
       const fet = ls.get('fets', []).includes(g.id);
       return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s"><span class="ball">${blob(g.ico)}${SHOWNUM ? `<b class="num">${NUM[g.id]}</b>` : ''}</span><b class="fet${fet ? ' on' : ''}">${fet ? STAR_ON : STAR_OFF}</b><span><strong>${g.name}</strong></span></button>`; }).join('');
   }
