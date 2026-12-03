@@ -54,7 +54,8 @@ body.colview .qbtn{display:none}
 .qg{position:fixed;inset:0;z-index:100000;background:#0e2a21;color:#f6efdc;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
 .qg[hidden]{display:none}
 .qg .gx{align-self:flex-end;margin-right:16px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
-.qg .sl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center}
+.qg .qsl{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.qg .qsl::-webkit-scrollbar{display:none}
+.qg .sl{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center}
 .qg .sl p{margin:0;font:700 26px/1.3 Quicksand,sans-serif}
 .qg .sl h3{margin:-6px 0 0;font:700 28px Quicksand,sans-serif;color:#f2c14e}
 .qg .ch{width:150px;height:150px;animation:qbob 2.4s ease-in-out infinite}.qg .ch svg,.qg .tk svg,.qg .es svg{width:100%;height:100%;display:block}
@@ -64,8 +65,28 @@ body.colview .qbtn{display:none}
 @keyframes qtk{0%,20%{transform:scale(0);opacity:0}35%{transform:scale(1.25);opacity:1}45%,100%{transform:scale(1)}}
 .qg .ar{font-size:30px;font-weight:800}.qg .es{position:relative;width:92px;height:92px}.qg .es>span{position:absolute;inset:0}
 .qg .es .on{animation:qes 3s ease-in-out infinite}@keyframes qes{0%,50%{opacity:0}65%,100%{opacity:1;filter:drop-shadow(0 0 10px rgba(255,214,90,.9))}}
+.qdots{display:flex;justify-content:center;gap:12px;margin:8px 0 10px}.qdots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}.qdots i.on{background:#f2c14e}
 @media (prefers-reduced-motion:reduce){.qg *{animation:none!important}}`;
     document.head.appendChild(st);
+    // VOCABULARI, diapositiva 2 (3-12-2026, ella): la MATEIXA pantalla de Colors (tot encès) + 2 fletxes:
+    // les 2 glans d'Aprendre ➜ les 2 primeres de baix; les 2 de Jugar ➜ les 2 últimes. COLDEMO() és a vocabulari.html.
+    const VOC2 = () => window.COLDEMO ? `<section class="sl v2"><div class="vbox"><div class="vdemo">${window.COLDEMO()}<svg class="varr" aria-hidden="true"></svg></div></div><p>Dues glans d’Aprendre i dues de Jugar encenen l’estel.</p></section>` : '';
+    const arrows = () => { const d = G && G.querySelector('.vdemo'); if (!d || d._done) return; const box = G.querySelector('.vbox');
+      d.style.transform = ''; const W = d.offsetWidth, H = d.offsetHeight; if (!W) return;
+      const sc = Math.min(1, (box.clientWidth - 16) / W, box.clientHeight / H); d.style.transform = `scale(${sc})`; d.parentNode.style.height = H * sc + 'px';
+      const R = d.getBoundingClientRect(), P = e => { const r = e.getBoundingClientRect(); return {x: (r.left - R.left) / sc, y: (r.top - R.top) / sc, w: r.width / sc, h: r.height / sc}; };
+      const fg = [...d.querySelectorAll('.folder .fgla')].map(P), mg = [...d.querySelectorAll('.mway .mglans i')].map(P); if (fg.length < 4 || mg.length < 4) return;
+      const path = (from, to, lane, col) => { const y1 = from.y + from.h / 2, y2 = to.y + to.h / 2, x1 = from.x - 2, x2 = to.x - 4, r = 10;
+        const dd = `M${x1} ${y1}H${lane + r}Q${lane} ${y1} ${lane} ${y1 + r}V${y2 - r}Q${lane} ${y2} ${lane + r} ${y2}H${x2}`;
+        return `<path d="${dd}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="vline" d="${dd}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#vh${col.slice(1)})"/>`; };
+      const mk = c => `<marker id="vh${c.slice(1)}" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}" stroke="#fff" stroke-width="1.2"/></marker>`;
+      const sv = d.querySelector('.varr'); sv.setAttribute('viewBox', `0 0 ${W} ${H}`); sv.setAttribute('width', W); sv.setAttribute('height', H);
+      sv.innerHTML = `<defs>${mk('#d96a10')}${mk('#2b7a42')}</defs>` + path(fg[2], mg[2], 30, '#d96a10') + path(fg[0], mg[0], 10, '#2b7a42');
+      d._done = true; };
+    const vst = document.createElement('style'); vst.textContent = `.qg .v2{gap:14px;padding:0 10px}.v2 .vbox{width:100%;flex:1;min-height:0;max-height:calc(100% - 110px);display:flex;justify-content:center;align-items:flex-start}
+.v2 .vdemo{position:relative;width:390px;flex:none;padding:16px 14px 16px 54px;background:#ecf7f6;border-radius:22px;transform-origin:top center;color:#17302a;text-align:left}
+.v2 .vdemo .folders{display:grid;gap:20px;margin:6px 0 18px}.v2 .vdemo .mis{margin:0}.v2 .varr{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.v2 .vline{stroke-dasharray:900;animation:vdraw 1.6s ease-out .4s backwards}@keyframes vdraw{from{stroke-dashoffset:900}}`; document.head.appendChild(vst);
     let G = null;
     const say = t => { try { const v = speechSynthesis.getVoices().find(v => /^ca/i.test(v.lang)); if (!v) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'ca-ES'; u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} };
     q.addEventListener('click', async () => {
@@ -75,12 +96,19 @@ body.colview .qbtn{display:none}
           const s = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('#slides .sl.sec')[SEC];
           if (!s) return;
           G = document.createElement('div'); G.className = 'qg'; G.setAttribute('role', 'dialog'); G.setAttribute('aria-label', 'Com funciona');
-          G.innerHTML = '<button class="gx" type="button" aria-label="Tanca">✕</button>' + s.outerHTML;
+          const extra = SEC === 0 ? [VOC2()] : [];
+          G.innerHTML = '<button class="gx" type="button" aria-label="Tanca">✕</button><div class="qsl">' + s.outerHTML + extra.join('') + '</div>' +
+            (extra.length ? '<div class="qdots">' + '<i></i>'.repeat(extra.length + 1) + '</div>' : '');
+          const sl = G.querySelector('.qsl'), dots = [...G.querySelectorAll('.qdots i')];
+          let cur = -1; const onS = () => { const k = Math.round(sl.scrollLeft / sl.clientWidth); if (k === cur) return; cur = k; dots.forEach((d, i) => d.classList.toggle('on', i === k)); say(sl.children[k].querySelector('p').textContent); if (k === 1) arrows(); };
+          sl.addEventListener('scroll', () => { clearTimeout(sl._t); sl._t = setTimeout(onS, 120); });
+          dots.forEach((d, i) => d.addEventListener('click', () => sl.scrollTo({left: i * sl.clientWidth, behavior: 'smooth'})));
+          G._reset = () => { sl.scrollLeft = 0; cur = -1; if (dots.length) onS(); else say(sl.querySelector('p').textContent); };
           G.querySelector('.gx').addEventListener('click', () => { G.hidden = true; try { speechSynthesis.cancel(); } catch {} });
           document.body.appendChild(G);
         } catch { return; }
       }
-      G.hidden = false; say(G.querySelector('p').textContent);
+      G.hidden = false; G._reset();
     });
   }
 }

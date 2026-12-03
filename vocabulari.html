@@ -226,6 +226,11 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   const renderStars = () => { const s = MISSIO.stars();   // les 4 glans = la missió de Colors
     $('starsA').innerHTML = gla(s[0], 1) + gla(s[1], 2);
     $('starsJ').innerHTML = gla(s[2]) + gla(s[3]); };
+  // Per a l'interrogant de Vocabulari (3-12-2026, ella): la pantalla de Colors amb tot encès, per explicar el camí
+  window.COLDEMO = () => { const fo = $('colfolders').cloneNode(true); fo.removeAttribute('id'); fo.hidden = false; fo.querySelectorAll('[id]').forEach(e => { const k = e.id; e.removeAttribute('id'); e.dataset.k = k; });
+    fo.querySelector('[data-k=starsA]').innerHTML = gla(true, 1) + gla(true, 2); fo.querySelector('[data-k=starsJ]').innerHTML = gla(true) + gla(true);
+    fo.querySelectorAll('a').forEach(a => { a.removeAttribute('href'); a.setAttribute('tabindex', '-1'); });
+    const m = document.createElement('div'); MISSIO.render(m, true); return fo.outerHTML + m.innerHTML; };
   addEventListener('hashchange', render);
   // CERIMÒNIA (ella la va dissenyar): Colors → les 4 glans brillen i en surten espurnes → la llista de temes: l'estrella de Colors s'encén → espurnes daurades cap a «Estrelles» → el paisatge
   if (CEL) MISSIO.celSeen();
