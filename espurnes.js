@@ -46,7 +46,7 @@ const ESP = (() => {
     // VIATGE AMB GRÀCIA (3-12-2026, ella; de moment, el cofre): la gla fa un arc suau girant a poc a poc i frenant, el cofre obre la tapa,
     // la gla hi cau, la tapa es tanca amb un rebot, i la pantalla s'esvaeix abans de canviar (opt.arc, opt.lid, opt.fade)
     if (opt.arc) { setTimeout(() => { const bk = document.querySelector(target), b0 = centre(bk), c = centre(g), N = 40, D = 2100;
-      const R = c.x < innerWidth / 2 ? 1 : -1, p1 = {x: c.x + R * 150, y: c.y - 20}, p2 = {x: b0.x + R * 110, y: Math.max(10, b0.y - 150)};
+      const R = b0.x < c.x - 20 ? 1 : b0.x > c.x + 20 ? -1 : (c.x < innerWidth / 2 ? 1 : -1), cl = x => Math.min(innerWidth - 24, Math.max(24, x)), p1 = {x: cl(c.x + R * 150), y: c.y - 20}, p2 = {x: cl(b0.x + R * 110), y: Math.max(10, b0.y - 150)};   // l'arc fa la volta pel costat contrari a on va, i no surt mai de la pantalla
       const fr = []; for (let i = 0; i <= N; i++) { const t = i / N, e = t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, u = 1 - e;
         const x = u ** 3 * c.x + 3 * u * u * e * p1.x + 3 * u * e * e * p2.x + e ** 3 * b0.x, y = u ** 3 * c.y + 3 * u * u * e * p1.y + 3 * u * e * e * p2.y + e ** 3 * (b0.y - 4);
         fr.push({transform: `translate(${x - c.x}px,${y - c.y}px) rotate(${R * 360 * e}deg) scale(${1.1 - .9 * e})`, opacity: t > .93 ? (1 - t) / .07 : 1}); }

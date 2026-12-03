@@ -10,7 +10,8 @@ const MISSIO = (() => {
   const lit = () => { const n = count(); return n >= 4 ? N : n; };   // trossos del roure encesos: 1 per estrella; amb les 4, també l'esquirol
   // Es crida en acabar un exercici o un joc. Torna 'done' si s'acaba de completar la missió, 'star' si hi ha una estrella nova, o false.
   // Quan es completa la missió, surt un botó daurat que porta a la cerimònia (les glans pugen fins a l'estrella); no s'obre sol
-  const offer = () => { if (document.getElementById('celbtn')) return; const b = document.createElement('a'); b.id = 'celbtn'; b.href = 'vocabulari.html?cel=colors#colors';
+  const offer = () => { return;   // BOTÓ «Mira com s’encén el teu estel» TRET (3-12-2026, ella): la cerimònia segueix sola, sense demanar res
+    if (document.getElementById('celbtn')) return; const b = document.createElement('a'); b.id = 'celbtn'; b.href = 'vocabulari.html?cel=colors#colors';
     b.textContent = '⭐ Mira com s’encén el teu estel';
     b.style.cssText = 'position:fixed;z-index:9000;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));max-width:calc(100% - 28px);padding:14px 22px;border-radius:999px;background:linear-gradient(#ffd96b,#f2b330);color:#5a3500;font:800 18px/1.2 Quicksand,system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:0 5px 0 #b97d10,0 0 24px rgba(255,214,90,.8)';
     const re = document.getElementById('rearn') || document.querySelector('#colmissio .mglans');   // al final d'un joc, o dins la targeta de l'estel de Colors   // al final d'un joc: dins del requadre, sota el missatge de la missió

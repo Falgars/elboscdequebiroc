@@ -43,7 +43,9 @@ header h1{white-space:nowrap}@media(max-width:380px){header{gap:8px;padding:14px
 #reset .rb b{display:block;font-size:20px;margin-bottom:8px}#reset button{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:999px;font:800 18px Quicksand,system-ui,sans-serif}
 #rsi{background:#d9534f;color:#fff}#rno{background:#eee6d8;color:#3a2b10}
 .moon{cursor:pointer}
-</style></head><body data-tab="pres">
+</style><script>if (/[?&]cel=/.test(location.search)) document.documentElement.classList.add('fadein');</script>
+<style>html.fadein body{animation:fadein .55s ease-out both}@keyframes fadein{from{opacity:0}}</style>
+</head><body data-tab="pres">
 <div class="app">
 <header><h1>Els teus estels</h1><span class="hcnt" id="hcnt" aria-label="Estels encesos">0/90</span></header>
 <div class="scene" id="scene">
