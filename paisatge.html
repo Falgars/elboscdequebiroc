@@ -16,6 +16,8 @@ body{margin:0;background:#1c2a55;font-family:Quicksand,system-ui,sans-serif;colo
 header{background:#2a7a5e;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px}
 header b{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center;font-size:22px}
 header h1{margin:0;font-size:26px}
+.hcnt{margin-right:66px;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.22);color:#ffd84a;font:700 24px/1.2 Quicksand,system-ui,sans-serif;white-space:nowrap}
+header h1{white-space:nowrap}@media(max-width:380px){header{gap:8px;padding:14px 12px}header h1{font-size:23px}.hcnt{font-size:20px;padding:3px 9px;margin-right:58px}}
 .scene{position:relative;flex:1;min-height:620px;overflow:hidden;background:linear-gradient(#1c2a55 0%,#3b3f7a 40%,#a8627e 64%,#f2a65e 74%,#f7c77f 80%)}
 .sky{position:absolute;left:0;right:0;top:0;height:500px}
 .st{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -40,7 +42,7 @@ header h1{margin:0;font-size:26px}
 .moon{cursor:pointer}
 </style></head><body data-tab="pres">
 <div class="app">
-<header><h1>Els teus estels</h1></header>
+<header><h1>Els teus estels</h1><span class="hcnt" id="hcnt" aria-label="Estels encesos">0/90</span></header>
 <div class="scene" id="scene">
  <div class="moon" id="moon" style="right:34px;top:277px"></div>
  <div id="stars"></div>
@@ -70,6 +72,7 @@ const CI=S.findIndex(t=>t.n==='Colors'), CEL=new URLSearchParams(location.search
 const colorsOk = typeof MISSIO!=='undefined' && MISSIO.count()>=4;
 S[CI].on = colorsOk && !CEL;   // en la cerimònia s'encén davant teu
 const n=S.filter(s=>s.on).length;
+document.getElementById('hcnt').textContent = `${n}/${S.length}`;
 document.getElementById('foot').innerHTML = `${n} de ${S.length} estels<small>${n?'Toca un estel per veure què és.':'Cada tema acabat n’encén un.'}</small>`;
 box.innerHTML=S.map((s,i)=>`<button class="st ${s.on?'on':'off'}" data-i="${i}" aria-label="${esc(s.s+' · '+s.n)}" style="left:${s.x-s.z/2}px;top:${s.y-s.z/2}px;width:${s.z}px;height:${s.z}px">${s.on?ON:OFF}</button>`).join('');
 let bub=null, tm=0;
@@ -85,6 +88,7 @@ if(CEL && colorsOk){ history.replaceState(null,'','paisatge.html'); vist=vist.fi
     const from = tab ? ESP.centre(tab) : {x:40,y:innerHeight-40};
     await ESP.fly(from, ESP.centre(b), {n:26, ms:1500});
     S[CI].on=true; b.className='st on new'; b.innerHTML=ON; ESP.burst(ESP.centre(b));
+    document.getElementById('hcnt').textContent = `${S.filter(t=>t.on).length}/${S.length}`;
     document.getElementById('foot').innerHTML = `${S.filter(t=>t.on).length} de ${S.length} estels<small>Toca un estel per veure què és.</small>`;
     setTimeout(()=>show(CI,5000),700);
     vist.push('Vocabulari·Colors'); try{localStorage.setItem('quebiroc-cel-vist',JSON.stringify(vist))}catch{} }, 400);
