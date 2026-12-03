@@ -52,7 +52,7 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
   <h1>El cofre de paraules</h1>
 </header>
 <main>
-  <div class="goal" id="goal" role="img" aria-label="0 de 20"><svg class="gch" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 24h52v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#a0612b" stroke="#5c3615" stroke-width="2.5"/><path d="M6 24c0-12 8-20 26-20s26 8 26 20z" fill="#b8742f" stroke="#5c3615" stroke-width="2.5"/><path d="M8 46v4a4 4 0 0 0 4 4h6M56 46v4a4 4 0 0 1-4 4h-6" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 24h52" stroke="#f2c14e" stroke-width="5"/><rect x="26" y="20" width="12" height="16" rx="3" fill="#f2c14e" stroke="#8a5a12" stroke-width="2"/><circle cx="32" cy="27" r="2.4" fill="#5c3615"/><path d="M32 28v5" stroke="#5c3615" stroke-width="2"/></svg><span class="dots" id="dots"></span></div>
+  <div class="goal" id="goal" role="img" aria-label="0 de 20"><svg class="gch" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 24h52v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#a0612b" stroke="#5c3615" stroke-width="2.5"/><g class="lid"><path d="M6 24c0-12 8-20 26-20s26 8 26 20z" fill="#b8742f" stroke="#5c3615" stroke-width="2.5"/></g><path d="M8 46v4a4 4 0 0 0 4 4h6M56 46v4a4 4 0 0 1-4 4h-6" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 24h52" stroke="#f2c14e" stroke-width="5"/><rect x="26" y="20" width="12" height="16" rx="3" fill="#f2c14e" stroke="#8a5a12" stroke-width="2"/><circle cx="32" cy="27" r="2.4" fill="#5c3615"/><path d="M32 28v5" stroke="#5c3615" stroke-width="2"/></svg><span class="dots" id="dots"></span></div>
   <div class="list" id="list"></div>
 </main>
 <script src="colors-data.js"></script>
@@ -79,7 +79,7 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
   // GLA DEL COFRE (3-12-2026, ella, opció c): la mateixa gla gran i imponent de Mira i escolta (ESP.prize); la pàgina puja a dalt
   // perquè es vegi el cofre, i la gla hi entra (abans la franja s'amagava i la gla anava a parar a la cantonada).
   const prize = () => { try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch { window.scrollTo(0, 0); }
-    ESP.prize(GLA, 'colors-apren.html?gla=1' + (missio === 'done' ? '&cel=1' : ''), '.goal .gch'); };
+    ESP.prize(GLA, 'colors-apren.html?gla=1' + (missio === 'done' ? '&cel=1' : ''), '.goal .gch', {arc: true, lid: '.goal .gch .lid', fade: true}); };
   list.addEventListener('click', e => { const b = e.target.closest('.col'); if (!b) return;
     const i = +b.dataset.i; if (!heard.includes(i)) { heard.push(i); const full = heard.length >= COLORS.length; try { localStorage.setItem('quebiroc-colors-cofre', JSON.stringify(full ? [] : heard)); } catch {} if (full) { senderDone(0); missio = MISSIO.mark('apren', {quiet: true}); prize(); } count(); ticks(); } b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); setTimeout(() => b.classList.remove('say'), 400); sayCa(COLORS[+b.dataset.i].w); });
   // la primera vegada, una mà toca la primera bola (en lloc de la frase «Toca un color per sentir-lo»)

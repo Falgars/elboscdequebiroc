@@ -84,6 +84,8 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 .txt{padding:12px 16px;flex:0 1 auto}
 @media (max-width:380px){.disc.nodisc .sq{width:84px;height:84px}.disc.nodisc,.disc{width:84px}}
 </style>
+<script>if (/[?&]gla=/.test(location.search)) document.documentElement.classList.add('fadein');</script>
+<style>html.fadein body{animation:fadein .55s ease-out both}@keyframes fadein{from{opacity:0}}</style>
 </head>
 <body>
 <header>
@@ -124,8 +126,8 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
   const q = new URLSearchParams(location.search);
   const gq = +q.get('gla');
   if (gq === 1 || gq === 2) { history.replaceState(null, '', 'colors-apren.html'); const ok = stops[gq - 1].querySelector('.ok');
-    ok.animate([{transform: 'translateY(-50%) scale(.2)'}, {transform: 'translateY(-50%) scale(1.6)', offset: .6}, {transform: 'translateY(-50%) scale(1)'}], {duration: 900, easing: 'ease-out'});
-    setTimeout(() => ESP.burst(ESP.centre(ok), {n: 26, r: 80}), 350);
+    setTimeout(() => ok.animate([{transform: 'translateY(-50%) scale(.2)'}, {transform: 'translateY(-50%) scale(1.6)', offset: .6}, {transform: 'translateY(-50%) scale(1)'}], {duration: 900, easing: 'ease-out'}), 350);
+    setTimeout(() => ESP.burst(ESP.centre(ok), {n: 26, r: 80}), 700);
     if (q.get('cel') === '1') setTimeout(() => MISSIO.offer(), 1300); }
 })();
 </script>
