@@ -86,6 +86,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Altres temes (Números, Animals de la granja) tenen una versió més antiga. A la granja els dibuixos són icones del mòbil
   i no li agraden: farà imatges amb IA (Gemini) i les enviarà.
 
+- SENDER ADAPTAT (3-12-2026, v162, ella): el botó «Jugar» s'ha de veure sense moure la pantalla a tots els mòbils: separació de parades amb `clamp(...100svh...)`, dibuixos 76 px si l'alçada ≤720, «🎲 Jugar» en una línia (28 px), franja de dalt més baixa.
+
 ## Pendent / idees
 1. Fet: sender i roure de Colors. Falta el paisatge sencer de Vocabulari quan hi hagi més temes.
 2. Noms del bosc: La missió del dia, Foc de camp (ratxa), El quadern del bosc (àlbum).
