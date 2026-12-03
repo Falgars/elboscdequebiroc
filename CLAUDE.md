@@ -114,6 +114,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - GLA DELS JOCS CAP A L'ESQUIROL (3-12-2026, v179, ella, opció a): als jocs, la gla 3/4 vola en arc cap a l'esquirol del requadre final (`'#guide2 svg'`), que fa un saltet amb espurnes; després fosa → Colors, on entra per la fletxa. Així cada gla va al seu dibuix: cofre → cofre, Mira i escolta → esquirol, jocs → esquirol.
 
+- VIATGE NOMÉS AMB GLA NOVA (3-12-2026, v180, ella): REGLA: el viatge (entre pantalles) només quan s'aconsegueix una GLA NOVA de l'estel (`MISSIO.mark` torna 'star'/'done'). Si no (repassar el cofre o Mira i escolta, o un joc sense gla nova): NOMÉS una gla amb espurnes a la mateixa pantalla (`ESP.done(GLAF)`; als jocs, la gla petita de «fet» al requadre). Pendent de reflexionar (ella, per temes): simplificar el viatge a partir del 3r estel (proposta c: glans curtes, estel amb cerimònia breu).
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
