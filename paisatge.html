@@ -33,6 +33,7 @@ header h1{white-space:nowrap}@media(max-width:380px){header{gap:8px;padding:14px
 .moon{position:absolute;width:46px;height:46px;border-radius:50%;background:#fff3c9;box-shadow:0 0 0 14px rgba(255,246,216,.15),0 0 40px rgba(255,246,216,.5)}
 .land{position:absolute;left:0;right:0;bottom:0;height:300px}
 .foot{position:absolute;left:14px;right:14px;top:12px;bottom:auto;z-index:2;background:rgba(255,255,255,.94);border-radius:18px;padding:12px 16px;font-weight:800;font-size:19px;text-align:center}
+.foot[hidden]{display:none}
 .foot small{display:block;font-weight:700;font-size:16px;color:#3e4d55;margin-top:2px}
 @media (prefers-reduced-motion:reduce){.st.new{animation:none}}
 #reset{position:fixed;inset:0;z-index:9500;background:rgba(10,15,40,.6);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -73,7 +74,9 @@ const colorsOk = typeof MISSIO!=='undefined' && MISSIO.count()>=4;
 S[CI].on = colorsOk && !CEL;   // en la cerimònia s'encén davant teu
 const n=S.filter(s=>s.on).length;
 document.getElementById('hcnt').textContent = `${n}/${S.length}`;
-document.getElementById('foot').innerHTML = `${n} de ${S.length} estels<small>${n?'Toca un estel per veure què és.':'Cada tema acabat n’encén un.'}</small>`;
+// FRASE DEL CEL (3-12-2026, ella): només les 2 primeres visites; el número ja és a dalt (N/90)
+{ let v=0; try{ v=(+localStorage.getItem('quebiroc-cel-visites')||0)+1; localStorage.setItem('quebiroc-cel-visites',v) }catch{}
+  const f=document.getElementById('foot'); if(v>0 && v<=2) f.textContent='Cada tema acabat il·lumina un estel.'; else f.hidden=true; }
 box.innerHTML=S.map((s,i)=>`<button class="st ${s.on?'on':'off'}" data-i="${i}" aria-label="${esc(s.s+' · '+s.n)}" style="left:${s.x-s.z/2}px;top:${s.y-s.z/2}px;width:${s.z}px;height:${s.z}px">${s.on?ON:OFF}</button>`).join('');
 let bub=null, tm=0;
 const show=(i,ms)=>{const s=S[i]; if(bub)bub.remove(); clearTimeout(tm);
@@ -89,7 +92,6 @@ if(CEL && colorsOk){ history.replaceState(null,'','paisatge.html'); vist=vist.fi
     await ESP.fly(from, ESP.centre(b), {n:26, ms:1500});
     S[CI].on=true; b.className='st on new'; b.innerHTML=ON; ESP.burst(ESP.centre(b));
     document.getElementById('hcnt').textContent = `${S.filter(t=>t.on).length}/${S.length}`;
-    document.getElementById('foot').innerHTML = `${S.filter(t=>t.on).length} de ${S.length} estels<small>Toca un estel per veure què és.</small>`;
     setTimeout(()=>show(CI,5000),700);
     vist.push('Vocabulari·Colors'); try{localStorage.setItem('quebiroc-cel-vist',JSON.stringify(vist))}catch{} }, 400);
 } else {
