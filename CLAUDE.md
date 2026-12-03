@@ -102,6 +102,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - FLETXA D'ENRERE (3-12-2026, v172, ella): REGLA: les pantalles PRINCIPALS (Vocabulari sense tema, Comunicació, Gramàtica, Estels) NO tenen fletxa (la caseta ja porta a la portada; `body.toplevel` a tabbar.js, el títol puja a la ratlla de «?» i caseta); TOTES les pantalles de DINS la tenen sempre (iPhone amb l'app instal·lada no té botó d'enrere).
 
+- VIATGE DE LA GLA AMB GRÀCIA (3-12-2026, v173, ella, opció c): `ESP.prize(svg, href, target, {arc, lid, fade})` a espurnes.js. NOMÉS el COFRE de moment: arc suau (bézier) amb una volta sencera, rastre d'espurnes i frenada; el cofre obre la tapa (`.gch .lid`, gir des de la frontissa 6,24), la gla hi entra, la tapa es tanca amb rebot, saltet + espurnes; la pantalla s'esvaeix i el sender entra suau (`html.fadein` si hi ha `?gla=`), després pop de la gla de la parada. Proposat: fer el mateix a Mira i escolta (cap a l'esquirol).
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
