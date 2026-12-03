@@ -87,6 +87,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
   i no li agraden: farà imatges amb IA (Gemini) i les enviarà.
 
 - SENDER ADAPTAT (3-12-2026, v162, ella): el botó «Jugar» s'ha de veure sense moure la pantalla a tots els mòbils: separació de parades amb `clamp(...100svh...)`, dibuixos 76 px si l'alçada ≤720, «🎲 Jugar» en una línia (28 px), franja de dalt més baixa.
+- SENDER v163 (3-12-2026, ella): el camí omple l'alçada de la pantalla (main flex + `space-between`; sense espai buit a baix als mòbils llargs); lletres de les parades més grans (`clamp(22px,6.3vw,28px)`); BAFARADES ajustades a la paraula (`.txt{flex:0 1 auto}`, opció a); a ≤380 px d'ample, dibuixos 84 px.
 
 ## Pendent / idees
 1. Fet: sender i roure de Colors. Falta el paisatge sencer de Vocabulari quan hi hagi més temes.
