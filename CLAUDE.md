@@ -132,6 +132,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - ESBORRAT (3-12-2026, v187, ella): 5 Endevinalles. Queden 11 jocs. El número 5 no es reaprofita (les endevinalles poden anar al repte diari).
 
+- SOPA DE LLETRES + JOCS RENUMERATS (3-12-2026, v188, ella): nou joc 11 «Sopa de lletres» (`id:'sopa'`): tocar la 1a i l'última lletra; Tranquil 6x6, 3 colors, només horitzontal; Mitjà 7x7, 4, + vertical; Ràpid 8x8, 5, + diagonal; llista de colors (bola + nom) a sota, es ratllen en trobar-los; temps 150/120/100 s. ELLA VA DEMANAR RENUMERAR: ara els números van SEGUITS (1 De quin color és?, 2 Lletres boges, 3 Memory, 4 Tots els colors, 5 Bombolles, 6 Parelles ràpides, 7 Quin color ha desaparegut?, 8 Simon, 9 L'intrús, 10 La sèrie, 11 Sopa de lletres, 12 Duel). Substitueix la regla de «no reaprofitar números». Els clics de l'arena també van als botons `.sl`.
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).

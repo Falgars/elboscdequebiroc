@@ -121,7 +121,7 @@
   const STAR_ON = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#5c3615"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d99a3a" stroke="#9c6420" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.35"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#7a4a1f" stroke="#5c3615" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#5c3615" stroke-width="1.2" opacity=".7"/></svg>', STAR_OFF = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#9a9a9a"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d4d4d4" stroke="#b3b3b3" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.5"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#a8a8a8" stroke="#909090" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#909090" stroke-width="1.2" opacity=".7"/></svg>';
   // Número fix de cada joc, dins la bola de la casella (perquè el puguin recordar i la mestra pugui dir «feu el 5»). Un joc nou rep el següent (17, 18…); no es canvien mai
   const SHOWNUM = true;   // el número fix de cada joc, dins la bola (de l'1 al 10)
-  const NUM = {quin: 1, lletres: 2, memory: 3, tots: 4, bombolles: 6, parelles: 7, falta: 8, simon: 9, duel: 10, intrus: 13, serie: 14};   // 5 Endevinalles, 11 Jeroglífics, 12 Què tenen en comú? i 15 Del clar al fosc ESBORRATS (ella, 3-12-2026); els números no es reaprofiten   // màxim 15 jocs per tema (ella, 3-12-2026; abans 10); el Duel, sempre l'últim
+  const NUM = {quin: 1, lletres: 2, memory: 3, tots: 4, bombolles: 5, parelles: 6, falta: 7, simon: 8, intrus: 9, serie: 10, sopa: 11, duel: 12};   // RENUMERATS seguits (ella, 3-12-2026); el Duel, sempre l'últim
   const LVN = ['Tranquil', 'Mitjà', 'Ràpid'], LVI = ['🌱', '🌿', '🌳'];
   const lvNow = () => ls.get('nivell', 0);   // per defecte Fàcil; l'última tria val per a tots els jocs
   const dec = x => x.toFixed(1).replace('.', ',');   // decimals amb coma, com en català
@@ -343,6 +343,33 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       ocls() { return oc(this.opts); },
       options(it) { const pool = ['vermell', 'groc', 'blau cel', 'verd clar', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => !it.cs.includes(x));
         const set = shuffle([...new Set([it.a, ...shuffle(it.cs.filter(x => x !== it.a)), ...shuffle(pool)])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); } }),
+    { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Toca la primera lletra i després l’última.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
+      levels: [{n:6, Q:3, T:150, dirs:[[0,1]]}, {n:7, Q:4, T:120, dirs:[[0,1],[1,0]]}, {n:8, Q:5, T:100, dirs:[[0,1],[1,0],[1,1]]}],
+      // SOPA DE LLETRES (3-12-2026, ella): tocar la 1a i l'última lletra (més fàcil que arrossegar per a gent gran); Tranquil només en horitzontal
+      start() { $('slabel').textContent = 'colors'; const n = this.n, words = shuffle([...Array(N).keys()].filter(v => !/\s/.test(W[v]) && W[v].length <= n)).slice(0, this.Q);
+        let g, placed; for (let tries = 0; tries < 200; tries++) { g = [...Array(n * n)].fill(''); placed = [];
+          const ok = words.every(v => { const w = W[v].toUpperCase(); for (let k = 0; k < 120; k++) { const [dr, dc] = this.dirs[rnd(this.dirs.length)], r = rnd(n - dr * (w.length - 1)), c = rnd(n - dc * (w.length - 1));
+            const cells = [...w].map((ch, i) => (r + dr * i) * n + c + dc * i); if (cells.every((x, i) => !g[x] || g[x] === w[i])) { cells.forEach((x, i) => g[x] = w[i]); placed.push({v, cells}); return true; } } return false; });
+          if (ok) break; }
+        const AB = 'AABCDEEEFGIILLMNNOOPRRSSTTU'; g = g.map(x => x || AB[rnd(AB.length)]);
+        st.sopa = {n, g, placed, found: [], first: null}; st.qleft = this.T; st.wait = false; this.draw(); },
+      draw() { const S = st.sopa;
+        arena.innerHTML = `<div class="sopa" style="--n:${S.n}">${S.g.map((ch, i) => { const f = S.placed.find(p => S.found.includes(p.v) && p.cells.includes(i)); return `<button class="sl${f ? ' found' : ''}${S.first === i ? ' sel' : ''}" type="button" data-i="${i}"${f ? ` style="--fc:${COLORS[f.v].c}"` : ''}>${ch}</button>`; }).join('')}</div>
+          <div class="sopaw">${S.placed.map(p => `<span class="sw${S.found.includes(p.v) ? ' done' : ''}">${blob(p.v)}<b>${W[p.v]}</b></span>`).join('')}</div>`; },
+      frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt;
+        if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
+        $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 10);
+        if (st.qleft <= 0) { st.wait = true; $('gh').classList.remove('low'); finish(); } },
+      tap(b) { const S = st.sopa, i = +b.dataset.i; if (st.wait || isNaN(i)) return;
+        if (S.first === null) { S.first = i; this.draw(); return; }
+        if (S.first === i) { S.first = null; this.draw(); return; }
+        const a = S.first, hit = S.placed.find(p => !S.found.includes(p.v) && ((p.cells[0] === a && p.cells[p.cells.length - 1] === i) || (p.cells[0] === i && p.cells[p.cells.length - 1] === a)));
+        S.first = null;
+        if (hit) { S.found.push(hit.v); this.draw(); st.n = hit.v; good(arena.querySelector(`[data-i="${i}"]`), hit.v);
+          if (S.found.length >= S.placed.length) { st.wait = true; T(() => finish(), 900); } }
+        else { this.draw(); const el = arena.querySelector(`[data-i="${i}"]`); bad(el); }
+      },
+      value() { return st.sopa ? st.sopa.found.length : 0; } },
     { id:'duel', cat:'Per a dos', duel:true, how:'Dues persones. Qui toca primer el color bo, guanya el punt.', name:'Duel', desc:'Dos jugadors, un mòbil. Qui toca primer el color bo guanya el punt. El primer a 5 guanya!', c:'#ef476f', time:0, count:true, tag:'2 jugadors · el primer a 5', ico:19,
       levels: [{opts:3, espera:700}, {opts:4, espera:1200}, {opts:4, espera:2000}],
       start() { st.pts = [0, 0]; arena.className = 'arena duel'; $('slabel').textContent = 'dalt – baix'; $('tbar').style.transform = 'scaleX(0)'; this.round(); },
@@ -509,7 +536,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
   // Tocar fora del requadre de «Tria el teu ritme» torna a la llista de jocs (sense botó extra)
   $('lvl').addEventListener('click', e => { if (e.target === $('lvl')) { $('lvl').hidden = true; $('menu').hidden = false; } });
   const toMenu = () => { clearConfetti(); $('grst').hidden = true; $('lvl').hidden = true; if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; hud(); scrollTo(0, 0); };
-  arena.addEventListener('click', e => { const m = e.target.closest('.mcard'); if (m && st && !st.end && G && G.flip) { G.flip(m); return; } const b = e.target.closest('.opt'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
+  arena.addEventListener('click', e => { const m = e.target.closest('.mcard'); if (m && st && !st.end && G && G.flip) { G.flip(m); return; } const b = e.target.closest('.opt, .sl'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
   $('again').addEventListener('click', () => start(G.idx, false, G.lv));
   $('grst').addEventListener('click', () => { if (!st || !G) return; st.end = true; cancelAnimationFrame(raf); start(G.idx, false, G.lv); });   // «Torna a començar» durant el joc
   $('tomenu').addEventListener('click', toMenu);
