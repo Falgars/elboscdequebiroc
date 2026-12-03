@@ -121,7 +121,7 @@
   const STAR_ON = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#5c3615"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d99a3a" stroke="#9c6420" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.35"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#7a4a1f" stroke="#5c3615" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#5c3615" stroke-width="1.2" opacity=".7"/></svg>', STAR_OFF = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#9a9a9a"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d4d4d4" stroke="#b3b3b3" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.5"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#a8a8a8" stroke="#909090" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#909090" stroke-width="1.2" opacity=".7"/></svg>';
   // Número fix de cada joc, dins la bola de la casella (perquè el puguin recordar i la mestra pugui dir «feu el 5»). Un joc nou rep el següent (17, 18…); no es canvien mai
   const SHOWNUM = true;   // el número fix de cada joc, dins la bola (de l'1 al 10)
-  const NUM = {quin: 1, lletres: 2, memory: 3, tots: 4, endevinalles: 5, bombolles: 6, parelles: 7, falta: 8, simon: 9, duel: 10, comu: 12, intrus: 13, serie: 14};   // 11 Jeroglífics i 15 Del clar al fosc ESBORRATS (ella, 3-12-2026); els números no es reaprofiten   // màxim 15 jocs per tema (ella, 3-12-2026; abans 10); el Duel, sempre l'últim
+  const NUM = {quin: 1, lletres: 2, memory: 3, tots: 4, endevinalles: 5, bombolles: 6, parelles: 7, falta: 8, simon: 9, duel: 10, intrus: 13, serie: 14};   // 11 Jeroglífics, 12 Què tenen en comú? i 15 Del clar al fosc ESBORRATS (ella, 3-12-2026); els números no es reaprofiten   // màxim 15 jocs per tema (ella, 3-12-2026; abans 10); el Duel, sempre l'últim
   const LVN = ['Tranquil', 'Mitjà', 'Ràpid'], LVI = ['🌱', '🌿', '🌳'];
   const lvNow = () => ls.get('nivell', 0);   // per defecte Fàcil; l'última tria val per a tots els jocs
   const dec = x => x.toFixed(1).replace('.', ',');   // decimals amb coma, com en català
@@ -348,12 +348,6 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
           if (st.pos === st.seq.length) { st.score = st.seq.length; setScore(st.score); burst(b); sGood(); st.wait = true; $('sm').textContent = 'Molt bé!'; T(() => { if (!st.end) this.more(); }, 900); } }
         else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = `Era el ${W[st.seq[st.pos]]}!`; T(() => this.light(st.seq[st.pos]), 300); T(finish, 1500); } },
       value() { return st.score; } },
-    quiz({ id:'comu', cat:'Pensar', how:'Què tenen en comú? Toca el seu color.', name:'Què tenen en comú?', desc:'Tres coses del mateix color: quin és?', c:'#bc4749', ico:0,
-      levels: [{T:40, opts:3}, {T:30, opts:4}, {T:20, opts:6}],
-      pick() { return shuffle([...PK]).slice(0, this.Q); }, color(it) { return ci(it); },
-      prompt(it) { return `<div class="rebus three">${shuffle([...PENSA[it]]).map(x => `<span class="rem">${x}</span>`).join('')}</div>`; },
-      ocls() { return oc(this.opts); },
-      options(it) { const a = ci(it); return wordOpts(a, this.opts, PK.map(ci)).map(v => btn(blob(v), v === a, 'opt picopt')).join(''); } }),
     quiz({ id:'intrus', cat:'Pensar', how:'Tres són del mateix color. Toca el que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
       levels: [{T:40}, {T:30}, {T:20}],
       pick() { return shuffle([...PK]).slice(0, this.Q).map(k => { const o = shuffle(PK.filter(x => x !== k))[0]; return {k, odd: PENSA[o][rnd(3)], set: PENSA[k]}; }); },

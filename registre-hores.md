@@ -5,7 +5,7 @@ Estimació a la baixa feta a partir dels canvis guardats: compta les estones de 
 
 | Dia | Hores | Canvis |
 |---|---|---|
-| dijous 3-12-2026 | 3 h 11 min | 39 |
-| **Total** | **3 h 11 min** | **39** |
+| dijous 3-12-2026 | 3 h 13 min | 40 |
+| **Total** | **3 h 13 min** | **40** |
 
-Última actualització: 03-12-2026 22:52
+Última actualització: 03-12-2026 22:55

@@ -128,6 +128,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - REPTE DIARI (3-12-2026, ella, NOMÉS DECIDIT, NO FET): apartat al MATEIX NIVELL que Estels, Vocabulari, Comunicació i Gramàtica = 5è botó de la BARRA DE BAIX (ella; abans s'havia pensat a la portada). Compte: amb 5 botons la lletra de la barra torna a ser més petita a 360 px. CONTINGUT (ella): repte MENTAL, tipus jeroglífic, endevinalla… (els jeroglífics tretes de Colors hi poden anar). Proposat: el mateix repte per a tothom cada dia (segons la data), sense pressa de temps, amb pistes si s'encallen. Condicions proposades: sense ratxa ni càstig, 1-2 minuts, barreja el que ja s'ha après. PREMI: encara no decidit (proposat: una cuca de llum nova a la portada cada dia que es fa). OBERT: què passa amb els reptes anteriors (a tots guardats / b últims 7 dies / c només avui); jo recomano b, amb el mateix premi si es fa més tard. Per decidir: quants al dia (1 o 3), premi, qui escriu els reptes (ella els revisa).
 
+- ESBORRAT (3-12-2026, v186, ella): 12 Què tenen en comú?. Queden 12 jocs; dels nous per pensar, 13 L'intrús i 14 La sèrie. El número 12 no es reaprofita.
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
