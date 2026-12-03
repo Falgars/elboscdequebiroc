@@ -93,6 +93,11 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - INTERROGANT DE VOCABULARI, 2 diapositives (3-12-2026, v166, ella): 1 = la de l'esquirol (de la portada); 2 = LA MATEIXA PANTALLA DE COLORS tot encès (`window.COLDEMO()` a vocabulari.html + `MISSIO.render(el, true)`) amb 2 fletxes per l'esquerra: VERDA de les glans d'Aprendre a les 2 de dalt, TARONJA de les de Jugar a les 2 de baix (es dibuixen en arribar; es creuen en un punt, inevitable). Frase: «Dues glans d’Aprendre i dues de Jugar encenen l’estel.» Punts i lliscar amb el dit.
 - XAPES 1 i 2 A LA TARGETA DE L'ESTEL (3-12-2026, v167, ella): les 2 primeres glans de baix porten la xapa blanca 1/2 com les d'Aprendre (`.mgn` a colors-missio.js).
 
+## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
+- Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
+- Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
+- Estalvi d'ús (ella ho va preguntar): converses noves de tant en tant; agrupar canvis petits; menys captures en canvis molt senzills.
+
 ## Pendent / idees
 1. Fet: sender i roure de Colors. Falta el paisatge sencer de Vocabulari quan hi hagi més temes.
 2. Noms del bosc: La missió del dia, Foc de camp (ratxa), El quadern del bosc (àlbum).
