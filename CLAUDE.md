@@ -122,6 +122,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - 5 JOCS PER PENSAR (3-12-2026, v183, ella, opció b: MÀXIM DE JOCS PER TEMA = 15, abans 10): 11 Jeroglífics (dibuix + lletres = color: 🎲+🐀 daurat, 🍽️+EJAT platejat, 🎻−Í+ETA violeta, 🦗−LL+S gris, 🐸−OTA+AT granat, 🌊+RÓ marró, 🍊 taronja, 🌹 rosa), 12 Què tenen en comú? (3 objectes → el seu color), 13 L'intrús (4 objectes, 1 d'un altre color), 14 La sèrie (AB/ABC/AAB… quin color ve?), 15 Del clar al fosc (tocar en ordre per lluminositat). Tots fets amb el motlle `quiz()` de colors-joc.js (5 rondes, temps per ritme); objectes a `PENSA`, jeroglífics a `JEROG`. El Duel continua l'últim (ordre especial). Pendent: que ella revisi els jeroglífics.
 
+- LLUNA (3-12-2026, v184): la lluna va per sobre dels estels (`z-index`) i té més zona de tocar (`::before`), perquè des de v170 alguns estels hi quedaven a sobre i els 5 tocs es perdien.
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
