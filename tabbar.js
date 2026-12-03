@@ -62,6 +62,7 @@ body.colview .qbtn{display:none}
 @keyframes qbob{50%{transform:translateY(-6px)}}
 .qg .art{display:flex;align-items:center;justify-content:center;gap:14px;height:110px}
 .qg .tk{width:70px;height:78px;animation:qtk 3s ease-in-out infinite}
+.qg .tk4{width:96px;height:112px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 6px}.qg .tk4 i{display:block;min-height:0}
 @keyframes qtk{0%,20%{transform:scale(0);opacity:0}35%{transform:scale(1.25);opacity:1}45%,100%{transform:scale(1)}}
 .qg .ar{font-size:30px;font-weight:800}.qg .es{position:relative;width:92px;height:92px}.qg .es>span{position:absolute;inset:0}
 .qg .es .on{animation:qes 3s ease-in-out infinite}@keyframes qes{0%,50%{opacity:0}65%,100%{opacity:1;filter:drop-shadow(0 0 10px rgba(255,214,90,.9))}}
