@@ -126,6 +126,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - ESBORRATS (3-12-2026, v185, ella): 11 Jeroglífics i 15 Del clar al fosc. Queden 13 jocs; els nous per pensar són 12 Què tenen en comú?, 13 L'intrús i 14 La sèrie. Els números 11 i 15 no es reaprofiten.
 
+- REPTE DIARI (3-12-2026, ella, NOMÉS DECIDIT, NO FET): nou apartat a la PORTADA, sota «Entra al bosc» (botó petit tipus «✨ Repte d'avui» que brilla si no s'ha fet). Condicions proposades: sense ratxa ni càstig, 1-2 minuts, barreja el que ja s'ha après. PREMI: encara no decidit (proposat: una cuca de llum nova a la portada cada dia que es fa).
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
