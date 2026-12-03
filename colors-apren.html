@@ -128,7 +128,20 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
   if (gq === 1 || gq === 2) { history.replaceState(null, '', 'colors-apren.html'); const ok = stops[gq - 1].querySelector('.ok');
     setTimeout(() => ok.animate([{transform: 'translateY(-50%) scale(.2)'}, {transform: 'translateY(-50%) scale(1.6)', offset: .6}, {transform: 'translateY(-50%) scale(1)'}], {duration: 900, easing: 'ease-out'}), 350);
     setTimeout(() => ESP.burst(ESP.centre(ok), {n: 26, r: 80}), 700);
-    if (q.get('cel') === '1') setTimeout(() => MISSIO.offer(), 1300); }
+    // EL VIATGE CONTINUA (3-12-2026, ella, opció a: «així la gent veu el recorregut»): després d'encendre's a la parada,
+    // la gla torna a sortir, vola en arc fins a la fletxa, la pantalla s'esvaeix i a Colors s'encén a la carpeta Aprendre i omple l'estel
+    setTimeout(() => { const a = ESP.centre(ok), bk = document.querySelector('.back'), b = ESP.centre(bk), g = document.createElement('div');
+      g.innerHTML = ok.innerHTML; g.style.cssText = `position:fixed;z-index:9000;left:${a.x - 34}px;top:${a.y - 34}px;width:68px;height:68px;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,214,90,1))`;
+      const sv = g.querySelector('svg'); if (sv) sv.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
+      const N = 30, D = 1500, c = {x: (a.x + b.x) / 2 + 70, y: Math.min(a.y, b.y) - 40}, fr = [];
+      for (let i = 0; i <= N; i++) { const t = i / N, e = t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, u = 1 - e;
+        const x = u * u * a.x + 2 * u * e * c.x + e * e * b.x, y = u * u * a.y + 2 * u * e * c.y + e * e * b.y;
+        fr.push({transform: `translate(${x - a.x}px,${y - a.y}px) rotate(${-360 * e}deg) scale(${1.15 - .6 * e})`, opacity: t > .9 ? (1 - t) / .1 : 1}); }
+      g.animate(fr, {duration: D, easing: 'linear', fill: 'forwards'});
+      const t0 = performance.now(), tr = setInterval(() => { if (performance.now() - t0 > D - 120) return clearInterval(tr); ESP.burst(ESP.centre(g), {n: 4, r: 20, ms: 600}); }, 80);
+      setTimeout(() => { g.remove(); bk.animate([{transform: 'scale(1)'}, {transform: 'scale(1.3)'}, {transform: 'scale(1)'}], {duration: 450, easing: 'ease-out'}); ESP.burst(b, {n: 28, r: 60});
+        setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, easing: 'ease-in', fill: 'forwards'});
+          setTimeout(() => { location.href = 'vocabulari.html?gla=' + gq + '#colors'; }, 470); }, 600); }, D); }, 1900); }
 })();
 </script>
 <script src="colors-missio.js"></script>
