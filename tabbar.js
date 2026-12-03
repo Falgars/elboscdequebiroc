@@ -51,6 +51,8 @@ body:has(.qbtn):not(.colview) header{grid-template-columns:44px minmax(0,1fr);pa
 body:has(.qbtn):not(.colview) header h1{grid-column:1/-1;margin-top:10px}
 body:has(.qbtn):not(.colview) header p{grid-column:1/-1}
 body.colview .qbtn{display:none}
+/* PANTALLES PRINCIPALS (3-12-2026, ella): sense fletxa d'enrere (la caseta ja porta a la portada; a dins de cada tema la fletxa hi és sempre); el títol puja a la ratlla dels botons */
+body.toplevel header .back{display:none}body.toplevel header{grid-template-columns:minmax(0,1fr)!important;padding-right:128px!important}body.toplevel header p{grid-column:1/-1;margin-right:-108px!important}body.toplevel header h1{grid-column:1/-1;margin-top:0!important;min-height:46px;display:flex;align-items:center}
 .qg{position:fixed;inset:0;z-index:100000;background:#0e2a21;color:#f6efdc;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
 .qg[hidden]{display:none}
 .qg .gx{align-self:flex-end;margin-right:16px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}

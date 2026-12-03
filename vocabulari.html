@@ -171,6 +171,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
       gs.forEach((g, k) => setTimeout(() => { g.animate([{transform: 'scale(1)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}], {duration: 700}); ESP.burst(ESP.centre(g), {n: 26, r: 80}); }, 250 + k * 350)); }, 500);
   }
   function render() {
+    document.body.classList.remove('toplevel');   // pantalla principal sense fletxa (3-12-2026, ella): la caseta ja porta a la portada
     document.body.classList.toggle('colview', location.hash === '#colors');   // Colors sense franja de dalt (ella, 2-12-2026): el nom ja és a «L'estel de Colors»
     if (location.hash === '#numeros') {
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
@@ -209,7 +210,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
     $('topics').hidden = $('folders').hidden = !!t; $('detail').hidden = !t;
     $('back').href = t ? '#' : './';
     $('back').setAttribute('aria-label', t ? 'Torna als temes' : 'Torna a Quebiroc');
-    if (!t) { $('title').textContent = 'Vocabulari'; $('sub').textContent = ''; $('sub').hidden = true; return; }
+    if (!t) { document.body.classList.add('toplevel'); $('title').textContent = 'Vocabulari'; $('sub').textContent = ''; $('sub').hidden = true; return; }
     $('sub').hidden = true; $('title').textContent = t[0]; $('sub').textContent = `Tema ${i + 1} de 30 · 20 paraules`;
     $('hint').hidden = !voice;
     $('detail').style.setProperty('--t', cols[i % cols.length]);
