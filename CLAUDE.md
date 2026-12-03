@@ -93,6 +93,9 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - INTERROGANT DE VOCABULARI, 2 diapositives (3-12-2026, v166, ella): 1 = la de l'esquirol (de la portada); 2 = LA MATEIXA PANTALLA DE COLORS tot encès (`window.COLDEMO()` a vocabulari.html + `MISSIO.render(el, true)`) amb 2 fletxes per l'esquerra: VERDA de les glans d'Aprendre a les 2 de dalt, TARONJA de les de Jugar a les 2 de baix (es dibuixen en arribar; es creuen en un punt, inevitable). Frase: «Dues glans d’Aprendre i dues de Jugar encenen l’estel.» Punts i lliscar amb el dit.
 - XAPES 1 i 2 A LA TARGETA DE L'ESTEL (3-12-2026, v167, ella): les 2 primeres glans de baix porten la xapa blanca 1/2 com les d'Aprendre (`.mgn` a colors-missio.js).
 
+- INTERROGANTS AMB 4 PREMIS (3-12-2026, v168, ella): a la guia de la portada i als «?» de Vocabulari/Comunicació/Gramàtica, 4 glans / 4 margarides / 4 pedres ➜ estel (`.tk4`, 2x2).
+- CEL «ELS TEUS ESTELS» (3-12-2026, v169, ella): comptador daurat «N/90» al costat del títol (`#hcnt`); el requadre blanc ja no diu el número: «Cada tema acabat / il·lumina un estel» (2 ratlles, sense punt, «il·lumina» triat per ella) + estel daurat al costat, NOMÉS les 2 primeres visites (`quebiroc-cel-visites`); la 1a vegada, una mà 👆 toca un estel (`quebiroc-cel-ma`; no surt si hi ha cerimònia o estel nou).
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
