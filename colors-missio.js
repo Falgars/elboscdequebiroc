@@ -7,6 +7,13 @@ const MISSIO = (() => {
   const set = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch {} };
   const stars = () => { const sd = get('sender', []), f = get('fets', []); return [sd.includes(0), sd.includes(1), f.length >= 1, f.length >= 2]; };
   const count = () => stars().filter(Boolean).length;
+  // VIATGE CURT A PARTIR DEL 3r ESTEL (3-12-2026, ella, opció a): llista global d'estels guanyats (motlle: cada tema hi afegeix el seu)
+  const ID = 'Vocabulari·Colors', EK = 'quebiroc-estels';
+  const estels = () => { try { return JSON.parse(localStorage.getItem(EK)) || []; } catch { return []; } };
+  const addEstel = () => { const e = estels(); if (!e.includes(ID)) { e.push(ID); try { localStorage.setItem(EK, JSON.stringify(e)); } catch {} } };
+  if (count() >= 4) addEstel();
+  const curt = () => estels().filter(x => x !== ID).length >= 2;   // glans: sense passar pel sender
+  const celCurt = () => estels().length >= 3;                       // estel: sense passar per la llista de temes
   const lit = () => { const n = count(); return n >= 4 ? N : n; };   // trossos del roure encesos: 1 per estrella; amb les 4, també l'esquirol
   // Es crida en acabar un exercici o un joc. Torna 'done' si s'acaba de completar la missió, 'star' si hi ha una estrella nova, o false.
   // Quan es completa la missió, surt un botó daurat que porta a la cerimònia (les glans pugen fins a l'estrella); no s'obre sol
@@ -17,7 +24,7 @@ const MISSIO = (() => {
     const re = document.getElementById('rearn') || document.querySelector('#colmissio .mglans');   // al final d'un joc, o dins la targeta de l'estel de Colors   // al final d'un joc: dins del requadre, sota el missatge de la missió
     if (re) { b.style.position = 'static'; b.style.transform = 'none'; b.style.display = 'block'; b.style.margin = '10px auto 4px'; b.style.fontSize = '17px'; re.after(b); }
     else document.body.appendChild(b); };
-  const mark = (src, o = {}) => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); if (n >= 4 && !o.quiet) setTimeout(offer, 1200); return n >= 4 ? 'done' : 'star'; };
+  const mark = (src, o = {}) => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); if (n >= 4) addEstel(); if (n >= 4 && !o.quiet) setTimeout(offer, 1200); return n >= 4 ? 'done' : 'star'; };
   const msg = r => r === 'done' ? '⭐ Has encès l’estel de Colors!' : '🌰 Nova gla! L’estel de Colors s’encén una mica més.';
   const PARTS = ['Les arrels', 'El tronc', 'La capçada', 'Les glans', 'L’esquirol'];
   const svg = () => `<svg viewBox="0 0 300 230" role="img" aria-label="El roure de Colors">
@@ -68,5 +75,5 @@ const MISSIO = (() => {
   };
   // XARXA DE SEGURETAT (2-12-2026): si l'estel ja és guanyat però la cerimònia no s'ha vist mai, el botó surt a la pantalla de Colors
   const celSeen = () => set('ceremonia', true), celPending = () => count() >= 4 && !get('ceremonia', false);
-  return {mark, msg, render, lit, stars, count, offer, celSeen, celPending, N};
+  return {mark, msg, render, lit, stars, count, offer, celSeen, celPending, curt, celCurt, N};
 })();

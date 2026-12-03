@@ -118,6 +118,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - LA FLETXA CRIDA (3-12-2026, v181, ella, opció a): després d'una gla de «fet» (`ESP.done`: repassar el cofre o Mira i escolta, Ara tu!, Com es diu?), la fletxa d'enrere fa uns saltets i brilla, a 1,4 s i a 5,2 s («per aquí»); no torna sola (autonomia).
 
+- VIATGE CURT A PARTIR DEL 3r ESTEL (3-12-2026, v182, ella, opció a): llista global `quebiroc-estels` (cada tema hi afegeix el seu en completar-se; motlle). `MISSIO.curt()` (ja hi ha 2 estels d'altres temes): la gla d'Aprendre va DIRECTA a Colors, sense passar pel sender. `MISSIO.celCurt()` (aquest és el 3r estel o més): la cerimònia va de Colors DIRECTA al cel, sense la llista de temes. Els 2 primers estels: viatge sencer.
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
