@@ -343,9 +343,9 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       ocls() { return oc(this.opts); },
       options(it) { const pool = ['vermell', 'groc', 'blau cel', 'verd clar', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => !it.cs.includes(x));
         const set = shuffle([...new Set([it.a, ...shuffle(it.cs.filter(x => x !== it.a)), ...shuffle(pool)])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); } }),
-    { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Toca la primera lletra i després l’última.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
+    { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Passa el dit per sobre de cada color, o toca’n les lletres una per una.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
       levels: [{n:6, Q:3, T:150, dirs:[[0,1]]}, {n:7, Q:4, T:120, dirs:[[0,1],[1,0]]}, {n:8, Q:5, T:100, dirs:[[0,1],[1,0],[1,1]]}],
-      // SOPA DE LLETRES (3-12-2026, ella): tocar la 1a i l'última lletra (més fàcil que arrossegar per a gent gran); Tranquil només en horitzontal
+      // SOPA DE LLETRES (3-12-2026, ella): arrossegar el dit per la paraula; Tranquil només en horitzontal
       start() { $('slabel').textContent = 'colors'; const n = this.n, words = shuffle([...Array(N).keys()].filter(v => !/\s/.test(W[v]) && W[v].length <= n)).slice(0, this.Q);
         let g, placed; for (let tries = 0; tries < 200; tries++) { g = [...Array(n * n)].fill(''); placed = [];
           const ok = words.every(v => { const w = W[v].toUpperCase(); for (let k = 0; k < 120; k++) { const [dr, dc] = this.dirs[rnd(this.dirs.length)], r = rnd(n - dr * (w.length - 1)), c = rnd(n - dc * (w.length - 1));
@@ -354,21 +354,36 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         const AB = 'AABCDEEEFGIILLMNNOOPRRSSTTU'; g = g.map(x => x || AB[rnd(AB.length)]);
         st.sopa = {n, g, placed, found: [], first: null}; st.qleft = this.T; st.wait = false; this.draw(); },
       draw() { const S = st.sopa;
-        arena.innerHTML = `<div class="sopa" style="--n:${S.n}">${S.g.map((ch, i) => { const f = S.placed.find(p => S.found.includes(p.v) && p.cells.includes(i)); return `<button class="sl${f ? ' found' : ''}${S.first === i ? ' sel' : ''}" type="button" data-i="${i}"${f ? ` style="--fc:${COLORS[f.v].c}"` : ''}>${ch}</button>`; }).join('')}</div>
-          <div class="sopaw">${S.placed.map(p => `<span class="sw${S.found.includes(p.v) ? ' done' : ''}">${blob(p.v)}<b>${W[p.v]}</b></span>`).join('')}</div>`; },
+        arena.innerHTML = `<div class="sopa" style="--n:${S.n}">${S.g.map((ch, i) => { const f = S.placed.find(p => S.found.includes(p.v) && p.cells.includes(i)); return `<button class="sl${f ? ' found' : ''}" type="button" data-i="${i}"${f ? ` style="--fc:${COLORS[f.v].c}"` : ''}>${ch}</button>`; }).join('')}</div>
+          <div class="sopaw">${S.placed.map(p => `<span class="sw${S.found.includes(p.v) ? ' done' : ''}">${blob(p.v)}<b>${W[p.v]}</b></span>`).join('')}</div>`; this.bind(); },
       frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt;
         if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
         $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 10);
         if (st.qleft <= 0) { st.wait = true; $('gh').classList.remove('low'); finish(); } },
-      tap(b) { const S = st.sopa, i = +b.dataset.i; if (st.wait || isNaN(i)) return;
-        if (S.first === null) { S.first = i; this.draw(); return; }
-        if (S.first === i) { S.first = null; this.draw(); return; }
-        const a = S.first, hit = S.placed.find(p => !S.found.includes(p.v) && ((p.cells[0] === a && p.cells[p.cells.length - 1] === i) || (p.cells[0] === i && p.cells[p.cells.length - 1] === a)));
-        S.first = null;
-        if (hit) { S.found.push(hit.v); this.draw(); st.n = hit.v; good(arena.querySelector(`[data-i="${i}"]`), hit.v);
-          if (S.found.length >= S.placed.length) { st.wait = true; T(() => finish(), 900); } }
-        else { this.draw(); const el = arena.querySelector(`[data-i="${i}"]`); bad(el); }
-      },
+      // ARROSSEGAR o TOCAR LLETRA A LLETRA (3-12-2026, ella, opció c): es passa el dit per tota la paraula; la línia es marca mentre s'arrossega (recta: horitzontal, vertical o diagonal)
+      line(a, b) { const n = st.sopa.n, r0 = Math.floor(a / n), c0 = a % n; let dr = Math.floor(b / n) - r0, dc = b % n - c0;
+        const ar = Math.abs(dr), ac = Math.abs(dc); if (ar >= 2 * ac) dc = 0; else if (ac >= 2 * ar) dr = 0; else { const m = Math.max(ar, ac); dr = Math.sign(dr) * m; dc = Math.sign(dc) * m; }
+        const len = Math.max(Math.abs(dr), Math.abs(dc)), sr = Math.sign(dr), sc = Math.sign(dc), out = [];
+        for (let k = 0; k <= len; k++) { const r = r0 + sr * k, c = c0 + sc * k; if (r < 0 || c < 0 || r >= n || c >= n) break; out.push(r * n + c); } return out; },
+      bind() { const box = arena.querySelector('.sopa'), S = st.sopa; let a = null, cur = []; S.taps = S.taps || [];
+        const cell = e => { const el = document.elementFromPoint(e.clientX, e.clientY); const b = el && el.closest('.sl'); return b ? +b.dataset.i : null; };
+        const paint = () => { const on = cur.length ? cur : S.taps; box.querySelectorAll('.sl').forEach(b => b.classList.toggle('sel', on.includes(+b.dataset.i))); };
+        const check = (sel, single) => { const hit = S.placed.find(p => !S.found.includes(p.v) && p.cells.length === sel.length && (p.cells.join() === sel.join() || [...p.cells].reverse().join() === sel.join()));
+          if (hit) { S.taps = []; S.found.push(hit.v); this.draw(); st.n = hit.v; good(arena.querySelector(`[data-i="${sel[sel.length - 1]}"]`), hit.v);
+            if (S.found.length >= S.placed.length) { st.wait = true; T(() => finish(), 900); } return true; }
+          if (!single) { S.taps = []; paint(); bad(arena.querySelector(`[data-i="${sel[sel.length - 1]}"]`)); return true; }
+          if (sel.length >= Math.max(...S.placed.map(p => p.cells.length))) { S.taps = []; paint(); bad(arena.querySelector(`[data-i="${sel[sel.length - 1]}"]`)); return true; }
+          return false; };
+        box.addEventListener('pointerdown', e => { if (st.wait || st.end) return; const i = cell(e); if (i === null) return; e.preventDefault(); a = i; cur = [i]; paint(); try { box.setPointerCapture(e.pointerId); } catch (_) {} });
+        box.addEventListener('pointermove', e => { if (a === null) return; const i = cell(e); if (i === null) return; const l = this.line(a, i); if (l.join() !== cur.join()) { cur = l; paint(); if (l.length > 1) tone([480 + l.length * 40], 'triangle', .05, .05); } });
+        const up = () => { if (a === null) return; const sel = cur; a = null; cur = [];
+          if (sel.length >= 2) { check(sel, false); return; }
+          const i = sel[0], T0 = S.taps;   // un toc: lletra a lletra
+          if (T0.length && T0[T0.length - 1] === i) T0.pop();
+          else if (T0.length && this.line(T0[0], i).join() === [...T0, i].join()) T0.push(i);
+          else S.taps = [i];
+          if (S.taps.length >= 2) check(S.taps, true); paint(); };
+        box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); },
       value() { return st.sopa ? st.sopa.found.length : 0; } },
     { id:'duel', cat:'Per a dos', duel:true, how:'Dues persones. Qui toca primer el color bo, guanya el punt.', name:'Duel', desc:'Dos jugadors, un mòbil. Qui toca primer el color bo guanya el punt. El primer a 5 guanya!', c:'#ef476f', time:0, count:true, tag:'2 jugadors · el primer a 5', ico:19,
       levels: [{opts:3, espera:700}, {opts:4, espera:1200}, {opts:4, espera:2000}],
