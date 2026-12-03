@@ -162,8 +162,25 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   // Aprendre complet (glans 1 i 2; ella, 2-12-2026): la primera vegada que es veu, la carpeta brilla i les dues glans fan espurnes (sense anar al cel)
   // arriba una gla d'un joc (3a o 4a): s'encén a la carpeta Jugar amb espurnes
   function jocGla() { const q = new URLSearchParams(location.search), n = +q.get('gla'); if (!(n >= 1 && n <= 4)) return;   // 1 i 2 arriben del sender (3-12-2026)
-    history.replaceState(null, '', 'vocabulari.html#colors'); const g = document.querySelectorAll('#colfolders .fgla')[n - 1]; if (!g) return;
-    setTimeout(() => { g.animate([{transform: 'scale(.2)'}, {transform: 'scale(1.6)', offset: .6}, {transform: 'scale(1)'}], {duration: 900, easing: 'ease-out'}); ESP.burst(ESP.centre(g), {n: 30, r: 90}); }, 350); }
+    history.replaceState(null, '', 'vocabulari.html#colors'); const g0 = document.querySelectorAll('#colfolders .fgla')[n - 1]; if (!g0) return;
+    // ENTRA PER LA FLETXA (3-12-2026, ella): la gla apareix a la fletxa verda, vola en arc girant fins al seu lloc de la carpeta,
+    // s'hi encén amb espurnes i, després, l'estel s'omple (abans l'estel s'omplia sol abans que arribés la gla)
+    const o = document.querySelector('#colmissio .mstar .on'), before = o ? o.style.clipPath : ''; let after = '';
+    if (o) setTimeout(() => { after = o.style.clipPath; o.style.transition = 'none'; o.style.clipPath = before; }, 450);
+    const G = () => document.querySelectorAll('#colfolders .fgla')[n - 1];   // es torna a dibuixar: cal buscar-la de nou
+    setTimeout(() => { const g = G(); if (!g) return; g.style.visibility = 'hidden'; const bk = document.getElementById('back'), a = ESP.centre(bk), b = ESP.centre(g), f = document.createElement('div');
+      const sv = g.querySelector('svg'); f.innerHTML = sv ? sv.outerHTML : ''; f.style.cssText = `position:fixed;z-index:9000;left:${a.x - 31}px;top:${a.y - 31}px;width:62px;height:62px;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,214,90,1))`;
+      if (f.firstElementChild) f.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(f);
+      bk.animate([{transform: 'scale(1)'}, {transform: 'scale(1.3)'}, {transform: 'scale(1)'}], {duration: 450}); ESP.burst(a, {n: 22, r: 50});
+      const N = 30, D = 1400, c = {x: (a.x + b.x) / 2 + 90, y: Math.min(a.y, b.y) - 30}, fr = [];
+      for (let i = 0; i <= N; i++) { const t = i / N, e = t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, u = 1 - e;
+        const x = u * u * a.x + 2 * u * e * c.x + e * e * b.x, y = u * u * a.y + 2 * u * e * c.y + e * e * b.y;
+        fr.push({transform: `translate(${x - a.x}px,${y - a.y}px) rotate(${360 * e}deg) scale(${.6 + .5 * Math.sin(Math.PI * e) + .4 * e})`}); }
+      f.animate(fr, {duration: D, easing: 'linear', fill: 'forwards'});
+      const t0 = performance.now(), tr = setInterval(() => { if (performance.now() - t0 > D - 120) return clearInterval(tr); ESP.burst(ESP.centre(f), {n: 4, r: 20, ms: 600}); }, 80);
+      setTimeout(() => { f.remove(); const g = G() || g0; g.style.visibility = '';
+        g.animate([{transform: 'scale(1.3)'}, {transform: 'scale(.9)', offset: .5}, {transform: 'scale(1)'}], {duration: 600, easing: 'ease-out'}); ESP.burst(ESP.centre(g), {n: 34, r: 90});
+        if (o && after) setTimeout(() => { o.style.transition = ''; o.style.clipPath = after; ESP.burst(ESP.centre(o), {n: 24, r: 70}); }, 450); }, D); }, 650); }
   function aprenFesta() {
     let sd = []; try { sd = JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || []; } catch {}
     if (!sd.includes(0) || !sd.includes(1) || localStorage.getItem('quebiroc-colors-apren-festa') || new URLSearchParams(location.search).get('cel')) return;
