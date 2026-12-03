@@ -98,6 +98,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - CEL v170 (3-12-2026, ella): els 90 estels per TOT el cel, també a dalt; sota la frase de dalt només hi ha els ÚLTIMS temes de cada apartat (posicions intercanviades), perquè els primers estels guanyats no quedin tapats.
 
+- GLA DEL COFRE v171 (3-12-2026, ella, opció c): ara fa servir la gla gran de Mira i escolta (`ESP.prize(GLA, href, '.goal .gch')`); la pàgina puja sola a dalt perquè es vegi el cofre i la gla hi entra (abans `goal.hidden` amagava el cofre i la gla anava a la cantonada). Substitueix el `prize()` propi de v155.
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
