@@ -131,7 +131,7 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
     // EL VIATGE CONTINUA (3-12-2026, ella, opció a: «així la gent veu el recorregut»): després d'encendre's a la parada,
     // la gla torna a sortir, vola en arc fins a la fletxa, la pantalla s'esvaeix i a Colors s'encén a la carpeta Aprendre i omple l'estel
     setTimeout(() => { const a = ESP.centre(ok), bk = document.querySelector('.back'), b = ESP.centre(bk), g = document.createElement('div');
-      g.innerHTML = ok.innerHTML; g.style.cssText = `position:fixed;z-index:9000;left:${a.x - 34}px;top:${a.y - 34}px;width:68px;height:68px;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,214,90,1))`;
+      g.innerHTML = (ok.querySelector('.s-on svg') || ok.querySelector('svg')).outerHTML;   /* només la gla encesa (ella, 3-12-2026: sortia també la grisa) */ g.style.cssText = `position:fixed;z-index:9000;left:${a.x - 34}px;top:${a.y - 34}px;width:68px;height:68px;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,214,90,1))`;
       const sv = g.querySelector('svg'); if (sv) sv.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
       const N = 30, D = 1500, c = {x: (a.x + b.x) / 2 + 70, y: Math.min(a.y, b.y) - 40}, fr = [];
       for (let i = 0; i <= N; i++) { const t = i / N, e = t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, u = 1 - e;
