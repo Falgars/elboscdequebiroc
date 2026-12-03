@@ -112,6 +112,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - CERIMÒNIA DES DE L'ESTEL (3-12-2026, v178, ella): a Colors, el viatge ja no surt de les 4 glans sinó de l'ESTEL de la targeta (dreta): brilla, esclat, vola en arc girant fins a la fletxa (que fa un saltet); les glans es queden. La cerimònia espera que Colors estigui dibuixat (abans de vegades se saltava la pantalla).
 
+- GLA DELS JOCS CAP A L'ESQUIROL (3-12-2026, v179, ella, opció a): als jocs, la gla 3/4 vola en arc cap a l'esquirol del requadre final (`'#guide2 svg'`), que fa un saltet amb espurnes; després fosa → Colors, on entra per la fletxa. Així cada gla va al seu dibuix: cofre → cofre, Mira i escolta → esquirol, jocs → esquirol.
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).

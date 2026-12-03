@@ -137,7 +137,7 @@
   // Gla nova en un joc (2-12-2026, ella): sense frase; la gla apareix de petit a gran al mig, amb espurnes, i es posa al requadre final
 const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = false; const big = !!mo;
   // gla de l'estel (3a o 4a; ella, 2-12-2026): també VIATJA, com les d'Aprendre: apareix gran, vola a la fletxa i es va a Colors, on s'encén a la carpeta Jugar
-  if (big && typeof ESP !== 'undefined') { re.hidden = true; const me = st, n = MISSIO.stars()[3] ? 4 : 3;   /* 3-12-2026: el lloc de la carpeta Jugar (3 o 4), no el total de glans */ setTimeout(() => { if (st === me && !$('res').hidden) ESP.prize(STAR_ON, 'vocabulari.html?gla=' + n + '#colors', '#quit', {arc: true, fade: true}); }, 1200); return; }   // a TOTS els finals (ella): gla de l'estel (mo) gran; si no, gla de «fet» més petita
+  if (big && typeof ESP !== 'undefined') { re.hidden = true; const me = st, n = MISSIO.stars()[3] ? 4 : 3;   /* 3-12-2026: el lloc de la carpeta Jugar (3 o 4), no el total de glans */ setTimeout(() => { if (st === me && !$('res').hidden) ESP.prize(STAR_ON, 'vocabulari.html?gla=' + n + '#colors', '#guide2 svg', {arc: true, fade: true});   /* 3-12-2026 (ella, opció a): la gla vola cap a l'ESQUIROL del requadre, que fa un saltet */ }, 1200); return; }   // a TOTS els finals (ella): gla de l'estel (mo) gran; si no, gla de «fet» més petita
   re.innerHTML = `<span class="pgla${big ? '' : ' small'}" style="visibility:hidden">${STAR_ON}</span>`;
   const me = st; setTimeout(() => { if (st !== me || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return;
     const g = document.createElement('div'); g.className = 'gfly' + (big ? '' : ' small'); g.innerHTML = STAR_ON; document.body.appendChild(g);
