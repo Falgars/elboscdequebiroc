@@ -96,6 +96,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - INTERROGANTS AMB 4 PREMIS (3-12-2026, v168, ella): a la guia de la portada i als «?» de Vocabulari/Comunicació/Gramàtica, 4 glans / 4 margarides / 4 pedres ➜ estel (`.tk4`, 2x2).
 - CEL «ELS TEUS ESTELS» (3-12-2026, v169, ella): comptador daurat «N/90» al costat del títol (`#hcnt`); el requadre blanc ja no diu el número: «Cada tema acabat / il·lumina un estel» (2 ratlles, sense punt, «il·lumina» triat per ella) + estel daurat al costat, NOMÉS les 2 primeres visites (`quebiroc-cel-visites`); la 1a vegada, una mà 👆 toca un estel (`quebiroc-cel-ma`; no surt si hi ha cerimònia o estel nou).
 
+- CEL v170 (3-12-2026, ella): els 90 estels per TOT el cel, també a dalt; sota la frase de dalt només hi ha els ÚLTIMS temes de cada apartat (posicions intercanviades), perquè els primers estels guanyats no quedin tapats.
+
 ## On ho vam deixar (3-12-2026, final de la conversa 1; publicat fins a v167)
 - Fet avui: sender que omple la pantalla i bafarades ajustades; interrogant «?» a Vocabulari/Comunicació/Gramàtica; targeta de l'estel com un camí (glans ➜ estel, s'omple per superfície, xapes 1 i 2); diapositiva 2 de l'interrogant de Vocabulari (pantalla de Colors amb fletxes verda i taronja).
 - Obert: què expliquen els interrogants de Comunicació i Gramàtica (ara provisional); com ensenyar que estel = estrella del cel; preparar Colors com a MOTLLE per als altres temes (proposat «La roba» o «El menjar»; cal el seu sí).
