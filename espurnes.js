@@ -70,6 +70,11 @@ const ESP = (() => {
     g.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
     g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1000, easing: 'ease-out', fill: 'forwards'});
     setTimeout(() => burst(centre(g), {n: 30, r: 100}), 650);
-    g.addEventListener('click', () => g.remove()); return g; };
+    g.addEventListener('click', () => g.remove());
+    // LA FLETXA CRIDA (3-12-2026, ella, opció a): després de la gla de «fet», la fletxa d'enrere fa uns saltets i brilla («per aquí»); ho repeteix un cop
+    const bk = [...document.querySelectorAll('.back')].find(b => b.getBoundingClientRect().width > 0);
+    const call = () => { if (!bk) return; bk.animate([{transform: 'translateY(0) scale(1)', boxShadow: '0 0 0 0 rgba(255,214,90,0)'}, {transform: 'translateY(-9px) scale(1.12)', boxShadow: '0 0 0 8px rgba(255,214,90,.55)', offset: .18}, {transform: 'translateY(0) scale(1)', offset: .36},
+      {transform: 'translateY(-7px) scale(1.08)', boxShadow: '0 0 0 6px rgba(255,214,90,.45)', offset: .54}, {transform: 'translateY(0) scale(1)', offset: .72}, {transform: 'translateY(-4px) scale(1.04)', offset: .86}, {transform: 'translateY(0) scale(1)', boxShadow: '0 0 0 0 rgba(255,214,90,0)'}], {duration: 1400, easing: 'ease-out'}); };
+    setTimeout(call, 1400); setTimeout(call, 5200); return g; };
   return {fly, burst, centre, calm, prize, done};
 })();
