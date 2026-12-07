@@ -181,7 +181,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
   const PENSA = {vermell: ['🍓', '🍅', '🚒'], groc: ['🍋', '🌻', '🐥'], taronja: ['🍊', '🥕', '🏀'], blanc: ['🥛', '☁️', '🦢'],
     negre: ['🎱', '🕷️', '🐜'], marró: ['🐻', '🪵', '🥔'], rosa: ['🐷', '🦩', '🌸'], gris: ['🐘', '🐭', '🪨']};
   const PK = Object.keys(PENSA);
-  const btn = (inner, ok, cls = 'opt') => `<button class="${cls}" type="button"${ok ? ' data-ok="1"' : ''}>${inner}</button>`;
+  const btn = (inner, ok, cls = 'opt', w) => `<button class="${cls}" type="button"${ok ? ' data-ok="1"' : ''}${w ? ` data-w="${w}"` : ''}>${inner}</button>`;
   // motlle de joc per rondes (com Endevinalles): 5 rondes, temps per ronda segons el ritme
   const quiz = o => Object.assign({time: 0, count: true, Q: 5,
     start() { st.q = 0; st.order = this.pick(); $('slabel').textContent = 'encerts'; this.ask(); },
@@ -193,7 +193,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
       $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 5);
       if (st.qleft <= 0) { markKo(st.n); sBad(); flash('Temps!', '#ff5d5d'); this.reveal(); $('gh').classList.remove('low'); this.after(1500); } },
-    tap(b) { if (st.wait) return; if (b.dataset.ok) { good(b, st.n); this.after(900); } else { bad(b); this.reveal(); this.after(1500); } },
+    tap(b) { if (st.wait) return; if (b.dataset.w) say(b.dataset.w); if (b.dataset.ok) { good(b, st.n); this.after(900); } else { bad(b); this.reveal(); this.after(1500); } },
     value() { return st.score; }}, o);
   const wordOpts = (a, k, pool) => shuffle([a, ...shuffle(pool.filter(x => x !== a)).slice(0, k - 1)]);
   const GAMES = [
@@ -326,17 +326,19 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
           if (st.pos === st.seq.length) { st.score = st.seq.length; setScore(st.score); burst(b); sGood(); st.wait = true; $('sm').textContent = 'Molt bé!'; T(() => { if (!st.end) this.more(); }, 900); } }
         else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = TEMA.colors ? `Era el ${W[st.seq[st.pos]]}!` : `Era: ${W[st.seq[st.pos]]}`; T(() => this.light(st.seq[st.pos]), 300); T(finish, 1500); } },
       value() { return st.score; } },
-    quiz({ id:'intrus', cat:'Pensar', how:'Tres són del mateix color. Toca el que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
+    quiz({ id:'intrus', sayFirst: true, cat:'Pensar', how:'Tres són del mateix color. Toca el que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
       levels: [{T:40}, {T:30}, {T:20}],
-      pick() { if (!TEMA.colors) return this.pickN(); return shuffle([...PK]).slice(0, this.Q).map(k => { const o = shuffle(PK.filter(x => x !== k))[0]; return {k, odd: PENSA[o][rnd(3)], set: PENSA[k]}; }); },
+      pick() { if (!TEMA.colors) return this.pickN(); return shuffle([...PK]).slice(0, this.Q).map(k => { const o = shuffle(PK.filter(x => x !== k))[0]; return {k, o, odd: PENSA[o][rnd(3)], set: PENSA[k]}; }); },
       // NOMBRES (7-12-2026): tres grups amb la mateixa quantitat i un amb una altra (es compta: la quantitat, no la xifra)
       pickN() { const M = [4, 6, 8][this.lv] || 4, EM = ['🍎', '🐟', '🌸', '🍋', '🎈', '🐞', '🍄', '🦋', '🍊', '🐥'];
         return [...Array(this.Q)].map(() => { const n = 1 + rnd(M), o = n === 1 ? 2 : n === M ? M - 1 : n + (rnd(2) ? 1 : -1), em = shuffle([...EM]).slice(0, 4);
-          return {k: n, set: em.slice(0, 3).map(e => Array(n).fill(e)), odd: Array(o).fill(em[3]), num: true}; }); },
+          return {k: n, o, set: em.slice(0, 3).map(e => Array(n).fill(e)), odd: Array(o).fill(em[3]), num: true}; }); },
       color(it) { return it.num ? it.k - 1 : ci(it.k); },
       prompt() { return ''; },
       ocls() { return ' emo'; },
-      options(it) { return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(it.num ? `<span class="rem cnt">${x.map(e => `<i>${e}</i>`).join('')}</span>` : `<span class="rem">${x}</span>`, ok, 'opt emo')).join(''); } }),
+      // la veu diu el color (o el nombre) de la casella que toques (ella, 8-12-2026, opció b)
+      options(it) { const wd = ok => it.num ? W[(ok ? it.o : it.k) - 1] : (ok ? it.o : it.k);
+        return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(it.num ? `<span class="rem cnt">${x.map(e => `<i>${e}</i>`).join('')}</span>` : `<span class="rem">${x}</span>`, ok, 'opt emo', wd(ok))).join(''); } }),
     quiz({ id:'serie', cat:'Pensar', how:'Mira la sèrie. Quin color ve ara?', name:'La sèrie', desc:'Descobreix l’ordre dels colors i digues quin ve després.', c:'#1d3557', ico:1,
       levels: [{T:40, opts:3, pat:['AB']}, {T:30, opts:4, pat:['ABC', 'AAB']}, {T:20, opts:4, pat:['ABC', 'AAB', 'ABB', 'ABCB']}],
       pick() { if (!TEMA.colors) return this.pickN(); const pool = ['vermell', 'groc', 'blau cel', 'verd clar', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci);
