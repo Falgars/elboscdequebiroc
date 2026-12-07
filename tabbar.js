@@ -93,6 +93,14 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
 .v2 .vline{stroke-dasharray:900;animation:vdraw 1.6s ease-out .4s backwards}@keyframes vdraw{from{stroke-dashoffset:900}}`; document.head.appendChild(vst);
     let G = null;
     const say = t => { try { const v = speechSynthesis.getVoices().find(v => /^ca/i.test(v.lang)); if (!v) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'ca-ES'; u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} };
+    // FLETXA QUE CRIDA (8-12-2026, ella): a Inici, una fletxa daurada intermitent assenyala el «?» fins que es toca per primera vegada
+    if (SEC === 'tot') { let vist = false; try { vist = !!localStorage.getItem('quebiroc-guia-vista'); } catch {}
+      if (!vist) { const ar = document.createElement('div'); ar.className = 'qarr'; ar.setAttribute('aria-hidden', 'true');
+        ar.innerHTML = '<svg viewBox="0 0 40 60"><path d="M20 4 L36 26 H26 V56 H14 V26 H4 Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="3" stroke-linejoin="round"/></svg>';
+        document.body.appendChild(ar);
+        const as = document.createElement('style'); as.textContent = `.qarr{position:absolute;z-index:21;top:calc(max(9px,env(safe-area-inset-top)) + 52px);right:23px;width:28px;height:42px;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,214,90,.9));animation:qarr 1.1s ease-in-out infinite}.qarr svg{width:100%;height:100%;display:block}
+@keyframes qarr{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(8px);opacity:.35}}@media (prefers-reduced-motion:reduce){.qarr{animation:none}}`; document.head.appendChild(as);
+        q.addEventListener('click', () => { ar.remove(); try { localStorage.setItem('quebiroc-guia-vista', '1'); } catch {} }, {once: true}); } }
     q.addEventListener('click', async () => {
       if (!G) {
         try {
