@@ -85,6 +85,7 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 @media (max-width:380px){.disc.nodisc .sq{width:84px;height:84px}.disc.nodisc,.disc{width:84px}}
 </style>
 <script>if (/[?&]gla=/.test(location.search)) document.documentElement.classList.add('fadein');</script>
+<script src="tema.js"></script>
 <style>html.fadein body{animation:fadein .55s ease-out both}@keyframes fadein{from{opacity:0}}</style>
 </head>
 <body>
@@ -104,7 +105,7 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 </main>
 <script>
 (() => {
-  const KEY = 'quebiroc-colors-sender', stops = [...document.querySelectorAll('.stop')];
+  const KEY = (TEMA.K + 'sender'), stops = [...document.querySelectorAll('.stop')];
   let seen = []; try { seen = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
   const paint = () => {
     stops.forEach((a, i) => a.classList.toggle('done', seen.includes(i)));
@@ -125,7 +126,7 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
   // arriba la gla del cofre: la de la parada 1 s'encén amb un esclat (i, si era l'última, surt el botó de l'estel)
   const q = new URLSearchParams(location.search);
   const gq = +q.get('gla');
-  if (gq === 1 || gq === 2) { history.replaceState(null, '', 'colors-apren.html'); const ok = stops[gq - 1].querySelector('.ok');
+  if (gq === 1 || gq === 2) { history.replaceState(null, '', TEMA.u('colors-apren.html')); const ok = stops[gq - 1].querySelector('.ok');
     setTimeout(() => ok.animate([{transform: 'translateY(-50%) scale(.2)'}, {transform: 'translateY(-50%) scale(1.6)', offset: .6}, {transform: 'translateY(-50%) scale(1)'}], {duration: 900, easing: 'ease-out'}), 350);
     setTimeout(() => ESP.burst(ESP.centre(ok), {n: 26, r: 80}), 700);
     // EL VIATGE CONTINUA (3-12-2026, ella, opció a: «així la gent veu el recorregut»): després d'encendre's a la parada,
@@ -141,7 +142,7 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
       const t0 = performance.now(), tr = setInterval(() => { if (performance.now() - t0 > D - 120) return clearInterval(tr); ESP.burst(ESP.centre(g), {n: 4, r: 20, ms: 600}); }, 80);
       setTimeout(() => { g.remove(); bk.animate([{transform: 'scale(1)'}, {transform: 'scale(1.3)'}, {transform: 'scale(1)'}], {duration: 450, easing: 'ease-out'}); ESP.burst(b, {n: 28, r: 60});
         setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, easing: 'ease-in', fill: 'forwards'});
-          setTimeout(() => { location.href = 'vocabulari.html?gla=' + gq + '#colors'; }, 470); }, 600); }, D); }, 1900); }
+          setTimeout(() => { location.href = TEMA.u('vocabulari.html?gla=' + gq + '#colors'); }, 470); }, 600); }, D); }, 1900); }
 })();
 </script>
 <script src="colors-missio.js"></script>

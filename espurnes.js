@@ -57,13 +57,13 @@ const ESP = (() => {
       setTimeout(() => { g.remove();
         if (lid) lid.animate([{transform: 'rotate(-40deg)'}, {transform: 'rotate(5deg)', offset: .55}, {transform: 'rotate(-3deg)', offset: .8}, {transform: 'rotate(0)'}], {duration: 520, easing: 'ease-in', fill: 'forwards'});
         setTimeout(() => { bk.animate([{transform: 'translateY(0)'}, {transform: 'translateY(-12px) scale(1.15)'}, {transform: 'translateY(0) scale(1)'}], {duration: 520, easing: 'ease-out'}); burst(centre(bk), {n: 34, r: 70}); }, 260);
-        setTimeout(() => { if (opt.fade) document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = href; }, opt.fade ? 470 : 0); }, 1300); }, D); }, 3000); return; }
+        setTimeout(() => { if (opt.fade) document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = (typeof TEMA !== 'undefined' ? TEMA.u(href) : href); }, opt.fade ? 470 : 0); }, 1300); }, D); }, 3000); return; }
     setTimeout(() => { const bk = (target && document.querySelector(target)) || document.querySelector('.back'), b0 = bk ? centre(bk) : {x: 30, y: 30}, back = {x: b0.x, y: Math.max(b0.y, 34)}, c = centre(g);
       g.animate([{transform: 'translate(0,0) scale(1.1)'}, {transform: `translate(${(back.x - c.x) * .3}px,${(back.y - c.y) * .3 - 50}px) scale(1.2)`, offset: .3},
         {transform: `translate(${back.x - c.x}px,${back.y - c.y}px) scale(.15)`, opacity: .3}], {duration: 1300, easing: 'ease-in', fill: 'forwards'});
       fly(c, back, {n: 28, ms: 1300});
       setTimeout(() => { if (bk && target) { bk.animate([{transform: 'translateY(0)'}, {transform: 'translateY(-14px) scale(1.15)'}, {transform: 'translateY(0)'}], {duration: 500}); burst(centre(bk), {n: 22, r: 60}); } }, 1250);
-      setTimeout(() => { location.href = href; }, target ? 2000 : 1450); }, 3000); };
+      setTimeout(() => { location.href = (typeof TEMA !== 'undefined' ? TEMA.u(href) : href); }, target ? 2000 : 1450); }, 3000); };
   // Gla de «fet» (2-12-2026, ella): més petita que la de l'estel; apareix amb espurnes i es queda a la pantalla (tocar-la la treu). No viatja.
   const done = (svg, size = 120) => { const g = document.createElement('div'); g.className = 'espgla'; g.innerHTML = svg;
     g.style.cssText = `position:fixed;z-index:9000;left:50%;top:42%;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;filter:drop-shadow(0 0 16px rgba(255,214,90,.9));cursor:pointer`;

@@ -55,21 +55,21 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
   <div class="goal" id="goal" role="img" aria-label="0 de 20"><svg class="gch" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 24h52v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#a0612b" stroke="#5c3615" stroke-width="2.5"/><g class="lid"><path d="M6 24c0-12 8-20 26-20s26 8 26 20z" fill="#b8742f" stroke="#5c3615" stroke-width="2.5"/></g><path d="M8 46v4a4 4 0 0 0 4 4h6M56 46v4a4 4 0 0 1-4 4h-6" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 24h52" stroke="#f2c14e" stroke-width="5"/><rect x="26" y="20" width="12" height="16" rx="3" fill="#f2c14e" stroke="#8a5a12" stroke-width="2"/><circle cx="32" cy="27" r="2.4" fill="#5c3615"/><path d="M32 28v5" stroke="#5c3615" stroke-width="2"/></svg><span class="dots" id="dots"></span></div>
   <div class="list" id="list"></div>
 </main>
-<script src="colors-data.js"></script>
+<script src="tema.js"></script>
 <script src="colors-missio.js"></script>
 <script src="espurnes.js"></script>
 <script>
 {
-  const senderDone = n => { try { const k = 'quebiroc-colors-sender', s = JSON.parse(localStorage.getItem(k)) || []; if (!s.includes(n)) { s.push(n); localStorage.setItem(k, JSON.stringify(s)); } } catch {} };
-  let ok = []; try { ok = JSON.parse(localStorage.getItem('quebiroc-colors-ok')) || []; } catch {}
-  const order = COLORS.map((k, i) => i).sort((a, b) => COLORS[a].w.localeCompare(COLORS[b].w, 'ca'));
+  const senderDone = n => { try { const k = (TEMA.K + 'sender'), s = JSON.parse(localStorage.getItem(k)) || []; if (!s.includes(n)) { s.push(n); localStorage.setItem(k, JSON.stringify(s)); } } catch {} };
+  let ok = []; try { ok = JSON.parse(localStorage.getItem((TEMA.K + 'ok'))) || []; } catch {}
+  const order = COLORS.map((k, i) => i); if (TEMA.ordre !== 'num') order.sort((a, b) => COLORS[a].w.localeCompare(COLORS[b].w, 'ca'));   // nombres: en ordre
   const list = document.getElementById('list');
   list.innerHTML = order.map((i, n) => `<button class="col" type="button" data-i="${i}" style="--d:${n * .03}s">${blob(i)}<strong>${COLORS[i].w}</strong><span class="tick" aria-label="Ja l’has tocat">✓</span></button>`).join('');
-  let heard = []; try { heard = JSON.parse(localStorage.getItem('quebiroc-colors-cofre')) || []; } catch {} if (!Array.isArray(heard)) heard = [];
+  let heard = []; try { heard = JSON.parse(localStorage.getItem((TEMA.K + 'cofre'))) || []; } catch {} if (!Array.isArray(heard)) heard = [];
   // tick verd a cada color que ja has tocat (2-12-2026, ella)
   const ticks = () => list.querySelectorAll('.col').forEach(b => b.classList.toggle('done', heard.includes(+b.dataset.i))); ticks();
   const goal = document.getElementById('goal');
-  let missio = false, was = false; try { was = (JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || []).includes(0); } catch {}
+  let missio = false, was = false; try { was = (JSON.parse(localStorage.getItem((TEMA.K + 'sender'))) || []).includes(0); } catch {}
   // comptador sense frase (2-12-2026, ella): un cofre i 20 punts que s'omplen amb el color que has tocat
   const dots = document.getElementById('dots'); dots.innerHTML = order.map(i => `<i data-i="${i}"></i>`).join('');
   const count = () => { dots.querySelectorAll('i').forEach(d => { const on = heard.includes(+d.dataset.i); if (on && !d.classList.contains('on')) { d.classList.add('on'); d.style.background = colorCss(+d.dataset.i); } }); goal.setAttribute('aria-label', `${heard.length} de ${COLORS.length}`); };
@@ -82,7 +82,7 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
   const prize = () => { try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch { window.scrollTo(0, 0); }
     ESP.prize(GLA, MISSIO.curt() ? 'vocabulari.html?gla=1#colors' : 'colors-apren.html?gla=1' + (missio === 'done' ? '&cel=1' : ''), '.goal .gch', {arc: true, lid: '.goal .gch .lid', fade: true}); };
   list.addEventListener('click', e => { const b = e.target.closest('.col'); if (!b) return;
-    const i = +b.dataset.i; if (!heard.includes(i)) { heard.push(i); const full = heard.length >= COLORS.length; try { localStorage.setItem('quebiroc-colors-cofre', JSON.stringify(full ? [] : heard)); } catch {} if (full) { senderDone(0); missio = MISSIO.mark('apren', {quiet: true}); if (missio) prize(); else { try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch {} ESP.done(GLAF); } }   /* VIATGE NOMÉS AMB GLA NOVA (3-12-2026, ella): en repassar, només una gla amb espurnes */ count(); ticks(); } b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); setTimeout(() => b.classList.remove('say'), 400); sayCa(COLORS[+b.dataset.i].w); });
+    const i = +b.dataset.i; if (!heard.includes(i)) { heard.push(i); const full = heard.length >= COLORS.length; try { localStorage.setItem((TEMA.K + 'cofre'), JSON.stringify(full ? [] : heard)); } catch {} if (full) { senderDone(0); missio = MISSIO.mark('apren', {quiet: true}); if (missio) prize(); else { try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch {} ESP.done(GLAF); } }   /* VIATGE NOMÉS AMB GLA NOVA (3-12-2026, ella): en repassar, només una gla amb espurnes */ count(); ticks(); } b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); setTimeout(() => b.classList.remove('say'), 400); sayCa(COLORS[+b.dataset.i].w); });
   // la primera vegada, una mà toca la primera bola (en lloc de la frase «Toca un color per sentir-lo»)
   if (!heard.length) { const f = list.querySelector('.col'), h = document.createElement('span'); h.className = 'hand'; h.textContent = '👆'; h.setAttribute('aria-hidden', 'true');
     f.appendChild(h); h.style.left = '58%'; h.style.top = '46%'; list.addEventListener('click', () => h.remove(), {once: true}); }

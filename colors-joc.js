@@ -5,15 +5,15 @@
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const W = COLORS.map(k => k.w);
   // colours easy to mix up are offered together more often
-  const FAM = [[1, 2, 15], [4, 5, 3], [8, 9, 7, 11], [10, 11, 18, 6], [13, 14, 17], [16, 3, 18, 6], [0, 11, 7, 6], [7, 19, 9, 0]];
+  const FAM = !TEMA.colors ? [] : [[1, 2, 15], [4, 5, 3], [8, 9, 7, 11], [10, 11, 18, 6], [13, 14, 17], [16, 3, 18, 6], [0, 11, 7, 6], [7, 19, 9, 0]];
   // Parelles massa semblants que MAI surten juntes en un mateix exercici: rosa-fúcsia, gris-platejat, taronja-daurat
-  const CLASH = [[7, 19], [14, 17], [6, 16]];
+  const CLASH = !TEMA.colors ? [] : [[7, 19], [14, 17], [6, 16]];   // famílies i xocs: només per als colors (motlle, 7-12-2026)
   // Al nivell Fàcil, a més, mai surten junts colors de la mateixa família (els que s'assemblen: FAM)
   const clash = (a, b) => CLASH.some(([x, y]) => (a === x && b === y) || (a === y && b === x)) || (typeof G !== 'undefined' && G && G.lv === 0 && FAM.some(f => f.includes(a) && f.includes(b)));
   const apart = (list, k) => { const out = []; for (const v of list) { if (out.length >= k) break; if (!out.includes(v) && !out.some(o => clash(o, v))) out.push(v); } return out; };
   // tria k colors que no xoquin; si l'atzar s'encalla, torna-ho a provar
   // Fàcil amb 9 boles: amb la norma de famílies només en caben 8, així que el 9è color fa parella amb un de la seva família, però una parella clara/fosca que es distingeix bé
-  const EASY = [[1, 2], [4, 5], [8, 9], [13, 14]];
+  const EASY = !TEMA.colors ? [] : [[1, 2], [4, 5], [8, 9], [13, 14]];
   const pickEasy9 = () => { for (let t = 0; t < 400; t++) { const set = pickApart(8); const c = shuffle([...Array(N).keys()]).find(v => !set.includes(v) && !CLASH.some(([x, y]) => set.some(o => (o === x && v === y) || (o === y && v === x))) && (o => o.length === 1 && EASY.some(([x, y]) => (x === v && y === o[0]) || (y === v && x === o[0])))(set.filter(o => FAM.some(f => f.includes(o) && f.includes(v))))); if (c !== undefined) return [...set, c]; } return pickApart(9); };
   const pickApart = k => { let best = []; for (let t = 0; t < 300 && best.length < k; t++) { const a = apart(shuffle([...Array(N).keys()]), k); if (a.length > best.length) best = a; } return best; };
   const sixApart = () => pickApart(6);
@@ -24,7 +24,7 @@
     return shuffle(apart([n, ...first, ...rest], k));
   };
   // ---------- what the player knows, kept on this phone ----------
-  const PFX = 'quebiroc-colors-';
+  const PFX = TEMA.K;
   const ls = { get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(PFX + k)); return v === null ? d : v; } catch { return d; } },
                set: (k, v) => { try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch {} } };
   const arr = k => { const a = ls.get(k, []); while (a.length < N) a.push(0); return a; };
@@ -121,7 +121,7 @@
   const STAR_ON = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#5c3615"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d99a3a" stroke="#9c6420" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.35"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#7a4a1f" stroke="#5c3615" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#5c3615" stroke-width="1.2" opacity=".7"/></svg>', STAR_OFF = '<svg viewBox="0 0 40 48" aria-hidden="true"><rect x="18.5" y="2" width="3" height="8" rx="1.5" fill="#9a9a9a"/><path d="M20 46C11 42 6.5 33 8 21h24c1.5 12-3 21-12 25z" fill="#d4d4d4" stroke="#b3b3b3" stroke-width="1.5"/><ellipse cx="14" cy="29" rx="2.6" ry="6" fill="#fff" opacity="0.5"/><path d="M4 22c0-9 7-13 16-13s16 4 16 13z" fill="#a8a8a8" stroke="#909090" stroke-width="1.5"/><path d="M9 14l5 7M15 11l4 9M22 10l2 10M28 12l-1 9M33 16l-4 6" stroke="#909090" stroke-width="1.2" opacity=".7"/></svg>';
   // Número fix de cada joc, dins la bola de la casella (perquè el puguin recordar i la mestra pugui dir «feu el 5»). Un joc nou rep el següent (17, 18…); no es canvien mai
   const SHOWNUM = true;   // el número fix de cada joc, dins la bola (de l'1 al 10)
-  const NUM = {quin: 1, lletres: 2, memory: 3, tots: 4, bombolles: 5, parelles: 6, falta: 7, simon: 8, intrus: 9, serie: 10, sopa: 11, duel: 12};   // RENUMERATS seguits (ella, 3-12-2026); el Duel, sempre l'últim
+  const NUM = TEMA.jocs ? Object.fromEntries(TEMA.jocs.map((id, i) => [id, i + 1])) : {quin: 1, lletres: 2, memory: 3, tots: 4, bombolles: 5, parelles: 6, falta: 7, simon: 8, intrus: 9, serie: 10, sopa: 11, duel: 12};   // RENUMERATS seguits (ella, 3-12-2026); el Duel, sempre l'últim
   const LVN = ['Tranquil', 'Mitjà', 'Ràpid'], LVI = ['🌱', '🌿', '🌳'];
   const lvNow = () => ls.get('nivell', 0);   // per defecte Fàcil; l'última tria val per a tots els jocs
   const dec = x => x.toFixed(1).replace('.', ',');   // decimals amb coma, com en català
@@ -346,7 +346,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Passa el dit per sobre de cada color, o toca’n les lletres una per una.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
       levels: [{n:6, Q:3, T:150, dirs:[[0,1]]}, {n:7, Q:4, T:120, dirs:[[0,1],[1,0]]}, {n:8, Q:5, T:100, dirs:[[0,1],[1,0],[1,1]]}],
       // SOPA DE LLETRES (3-12-2026, ella): arrossegar el dit per la paraula; Tranquil només en horitzontal
-      start() { $('slabel').textContent = 'colors'; const n = this.n, words = shuffle([...Array(N).keys()].filter(v => !/\s/.test(W[v]) && W[v].length <= n)).slice(0, this.Q);
+      start() { $('slabel').textContent = TEMA.unit; const n = this.n, words = shuffle([...Array(N).keys()].filter(v => !/\s/.test(W[v]) && W[v].length <= n)).slice(0, this.Q);
         let g, placed; for (let tries = 0; tries < 200; tries++) { g = [...Array(n * n)].fill(''); placed = [];
           const ok = words.every(v => { const w = W[v].toUpperCase(); for (let k = 0; k < 120; k++) { const [dr, dc] = this.dirs[rnd(this.dirs.length)], r = rnd(n - dr * (w.length - 1)), c = rnd(n - dc * (w.length - 1));
             const cells = [...w].map((ch, i) => (r + dr * i) * n + c + dc * i); if (cells.every((x, i) => !g[x] || g[x] === w[i])) { cells.forEach((x, i) => g[x] = w[i]); placed.push({v, cells}); return true; } } return false; });
@@ -397,6 +397,9 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         else { b.classList.add('bad'); sBad(); vib(80); h.classList.add('locked'); T(() => { h.classList.remove('locked'); b.classList.remove('bad'); }, this.espera); } },
       value() { return 0; } }
   ];
+  // MOTLLE (7-12-2026): cada tema tria els seus jocs, amb nom únic i instrucció pròpia
+  if (TEMA.jocs) { for (let i = GAMES.length - 1; i >= 0; i--) if (!TEMA.jocs.includes(GAMES[i].id)) GAMES.splice(i, 1);
+    GAMES.forEach(g => { if (TEMA.noms && TEMA.noms[g.id]) g.name = TEMA.noms[g.id]; if (TEMA.how && TEMA.how[g.id]) g.how = TEMA.how[g.id]; g.ico = g.ico % N; }); }
 
   // ---------- stars, stickers, daily challenge, streak ----------
   const STARS = {lletres:[3, 6, 9], parelles:[40, 28, 20], falta:[3, 4, 5], simon:[4, 6, 8], pluja:[5, 10, 15], barreja:[5, 9, 13], classifica:[8, 13, 18], trampa:[6, 12, 18], endevinalles:[3, 4, 5], quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
@@ -423,17 +426,17 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     d.innerHTML = `<span class="ic">${done ? '✓' : '🎯'}</span><span><strong>Repte del dia</strong><span>${dg.name}${done ? ' · fet!' : ''}</span></span>`;
     const msgs = m === N ? ['Ja domines tots els colors. Molt ben fet!'] : ['Hola! Juguem amb els colors?', 'Tria un joc i el teu ritme.'];   // el repte del dia, retirat (ella ho va decidir)
     $('gtxt').textContent = msgs[Math.floor(Math.random() * msgs.length)];
-    { let sd = []; try { sd = JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || []; } catch {}
+    { let sd = []; try { sd = JSON.parse(localStorage.getItem((TEMA.K + 'sender'))) || []; } catch {}
       // sense frases (2-12-2026, ella): si falten els exercicis 1 i 2, l'esquirol ensenya les dues glans i una fletxa cap a Aprendre; si no, no diu res
       const need = !sd.includes(0) || !sd.includes(1);
       document.querySelector('.guide').hidden = !need;
-      if (need) $('gtxt').innerHTML = `<a class="gnext" href="colors-apren.html" aria-label="Primer, Aprendre 1 i 2">${[0, 1].map(k => `<span class="gg${sd.includes(k) ? ' on' : ''}">${sd.includes(k) ? STAR_ON : STAR_OFF}<b>${k + 1}</b></span>`).join('')}<span class="garr">➜</span><strong>Aprendre</strong></a>`; }   // consell (no obliga): primer, el cofre i Mira i escolta
+      if (need) $('gtxt').innerHTML = `<a class="gnext" href="${TEMA.u('colors-apren.html')}" aria-label="Primer, Aprendre 1 i 2">${[0, 1].map(k => `<span class="gg${sd.includes(k) ? ' on' : ''}">${sd.includes(k) ? STAR_ON : STAR_OFF}<b>${k + 1}</b></span>`).join('')}<span class="garr">➜</span><strong>Aprendre</strong></a>`; }   // consell (no obliga): primer, el cofre i Mira i escolta
     const CATS = ['Contrarellotge', 'Paraules', 'Memòria', 'Arcade', 'Ciència dels colors', 'Per a dos'];
     const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
     let d0 = 0;
     $('cards').innerHTML = GAMES.map((g, i) => [g, i]).sort((x, y) => (x[0].id === 'duel' ? 99 : NUM[x[0].id]) - (y[0].id === 'duel' ? 99 : NUM[y[0].id])).map(([g, i]) => {   // sense temes: barrejats, per número; el Duel, al final const b = store.get(recKey(g, lvNow())), gl = g.levels ? Object.assign(Object.create(g), g.levels[lvNow()]) : g, s = b === null ? 0 : starsFor(gl, b);
       const fet = ls.get('fets', []).includes(g.id);
-      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s"><span class="ball">${blob(g.ico)}${SHOWNUM ? `<b class="num">${NUM[g.id]}</b>` : ''}</span><b class="fet${fet ? ' on' : ''}">${fet ? STAR_ON : STAR_OFF}</b><span><strong>${g.name}</strong></span></button>`; }).join('');
+      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s"><span class="ball">${blob(g.ico, 'blob', true)}${SHOWNUM ? `<b class="num">${NUM[g.id]}</b>` : ''}</span><b class="fet${fet ? ' on' : ''}">${fet ? STAR_ON : STAR_OFF}</b><span><strong>${g.name}</strong></span></button>`; }).join('');
   }
   function album() {
     const have = owned(), stars = glans();

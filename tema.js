@@ -1,0 +1,32 @@
+// MOTLLE DELS TEMES DE VOCABULARI (7-12-2026): totes les pàgines colors-*.html serveixen per a qualsevol tema.
+// El tema va a l'adreça (?t=n10) o al hash de vocabulari.html (#n10). Sense res = Colors (com sempre).
+// Cada tema: les seves dades (paraules + boles), els seus jocs (llista), els noms únics dels jocs i les instruccions.
+const TEMES = {
+  colors: {id: 'colors', nom: 'Colors', data: 'colors-data.js', unit: 'colors'},
+  n10: {id: 'n10', nom: 'Nombres 1-10', grup: 1, data: 'nombres10-data.js', unit: 'nombres', ordre: 'num',
+    jocs: ['quin', 'memory', 'lletres', 'parelles', 'sopa', 'duel'],
+    noms: {quin: 'Quin nombre és?', memory: 'Memory dels nombres', lletres: 'Lletres boges dels nombres', parelles: 'Parelles de nombres', sopa: 'Sopa de nombres', duel: 'Duel dels nombres'},
+    how: {quin: 'Mira el nombre i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: el nombre i el seu nom.', lletres: 'Toca les lletres en ordre i escriu el nombre.',
+      parelles: 'Toca un nom i després el seu nombre.', sopa: 'Busca els nombres amagats. Passa el dit per sobre de cada nombre, o toca’n les lletres una per una.',
+      duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}}
+};
+const TEMA = (() => {
+  const q = new URLSearchParams(location.search).get('t'), h = location.hash.slice(1);
+  const T = TEMES[q] || TEMES[h] || TEMES.colors;
+  T.K = 'quebiroc-' + T.id + '-';                 // Colors conserva les claus de sempre (quebiroc-colors-…)
+  T.colors = T.id === 'colors';
+  // u(): una adreça pensada per a Colors → la del tema actual (pàgines colors-*.html amb ?t=, #colors → #id, cel=colors → cel=id)
+  T.u = href => { if (T.colors || !href) return href; let [a, hs] = href.split('#'); const [p, qs = ''] = a.split('?');
+    const P = new URLSearchParams(qs); if (P.get('cel') === 'colors') P.set('cel', T.id);
+    if (/^colors-[a-z]+\.html$/.test(p) && !P.get('t')) P.set('t', T.id);
+    if (hs === 'colors') hs = T.id; const s = P.toString(); return p + (s ? '?' + s : '') + (hs !== undefined ? '#' + hs : ''); };
+  return T;
+})();
+document.write('<script src="colors-data.js"><\/script>' + (TEMA.colors ? '' : '<script src="' + TEMA.data + '"><\/script>'));   // la base (bola, veu) + les paraules del tema
+// enllaços de la pàgina cap al tema actual
+if (!TEMA.colors && !window.TEMA_NOLINKS) document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('a[href]').forEach(a => { const v = a.getAttribute('href'); const n = TEMA.u(v); if (n !== v) a.setAttribute('href', n); });
+  const fix = t => t.replace(/els colors/g, 'els ' + TEMA.unit).replace(/Colors/g, TEMA.nom);
+  document.title = fix(document.title);
+  document.querySelectorAll('h1, h2, [aria-label]').forEach(e => { if (e.hasAttribute('aria-label')) e.setAttribute('aria-label', fix(e.getAttribute('aria-label'))); if (/^H[12]$/.test(e.tagName) && !e.children.length) e.textContent = fix(e.textContent); });
+});

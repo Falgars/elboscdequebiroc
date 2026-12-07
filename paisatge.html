@@ -62,6 +62,7 @@ header h1{white-space:nowrap}@media(max-width:380px){header{gap:8px;padding:14px
  <div class="foot" id="foot"></div>
 </div>
 </div>
+<script src="tema.js"></script>
 <script src="colors-missio.js"></script>
 <script src="espurnes.js"></script>
 <script>
@@ -73,10 +74,14 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 S.forEach(t=>{t.y=Math.round(24+(t.y-31)*412/431)});   // 3-12-2026 (ella): estels per tot el cel, també a dalt (24-436 px); sota la frase de dalt només hi ha els ÚLTIMS temes de cada apartat, perquè els primers estels guanyats no quedin tapats
 // l'estrella de Colors s'encén quan la missió de Colors (les 4 glans) està completa
 let vist=[]; try{vist=JSON.parse(localStorage.getItem('quebiroc-cel-vist'))||[]}catch{}
-const CI=S.findIndex(t=>t.n==='Colors'), CEL=new URLSearchParams(location.search).get('cel')==='colors';
-const colorsOk = typeof MISSIO!=='undefined' && MISSIO.count()>=4;
-{ let E=[]; try{E=JSON.parse(localStorage.getItem('quebiroc-estels'))||[]}catch{} S.forEach(t=>{ if(E.includes(t.s+'·'+t.n)) t.on=true; }); }   // motlle: cada tema encès (llista global)
-S[CI].on = colorsOk && !CEL;   // en la cerimònia s'encén davant teu
+// MOTLLE (7-12-2026): la cerimònia val per a qualsevol tema (?cel=colors, ?cel=n10…)
+const CID=new URLSearchParams(location.search).get('cel'), CT=(typeof TEMES!=='undefined'&&TEMES[CID])||null, CNOM=CT?CT.nom:'Colors';
+const CI=S.findIndex(t=>t.s==='Vocabulari'&&t.n===CNOM), CEL=!!CT;
+let E=[]; try{E=JSON.parse(localStorage.getItem('quebiroc-estels'))||[]}catch{}
+S.forEach(t=>{ if(E.includes(t.s+'·'+t.n)) t.on=true; });   // cada tema encès (llista global)
+if (typeof MISSIO!=='undefined' && MISSIO.count()>=4) S[S.findIndex(t=>t.n==='Colors')].on=true;
+const colorsOk = CEL && S[CI].on;
+if (CEL) S[CI].on = false;   // en la cerimònia s'encén davant teu
 const n=S.filter(s=>s.on).length;
 document.getElementById('hcnt').textContent = `${n}/${S.length}`;
 // FRASE DEL CEL (3-12-2026, ella): només les 2 primeres visites; el número ja és a dalt (N/90)
@@ -91,14 +96,14 @@ const show=(i,ms)=>{const s=S[i]; if(bub)bub.remove(); clearTimeout(tm);
   tm=setTimeout(()=>{bub&&bub.classList.add('hide')},ms)};
 box.addEventListener('click',e=>{const b=e.target.closest('.st'); if(b){e.stopPropagation(); show(+b.dataset.i,3000)}});
 scene.addEventListener('click',()=>{if(bub)bub.classList.add('hide')});
-if(CEL && colorsOk){ history.replaceState(null,'','paisatge.html'); vist=vist.filter(v=>v!=='Vocabulari·Colors');
+if(CEL && colorsOk){ history.replaceState(null,'','paisatge.html'); vist=vist.filter(v=>v!=='Vocabulari·'+CNOM);
   setTimeout(async()=>{ const b=box.querySelector(`[data-i="${CI}"]`), tab=document.querySelector('.tabbar a');
     const from = tab ? ESP.centre(tab) : {x:40,y:innerHeight-40};
     await ESP.fly(from, ESP.centre(b), {n:26, ms:1500});
     S[CI].on=true; b.className='st on new'; b.innerHTML=ON; ESP.burst(ESP.centre(b));
     document.getElementById('hcnt').textContent = `${S.filter(t=>t.on).length}/${S.length}`;
     setTimeout(()=>show(CI,5000),700);
-    vist.push('Vocabulari·Colors'); try{localStorage.setItem('quebiroc-cel-vist',JSON.stringify(vist))}catch{} }, 400);
+    vist.push('Vocabulari·'+CNOM); try{localStorage.setItem('quebiroc-cel-vist',JSON.stringify(vist))}catch{} }, 400);
 } else {
 // una estrella encesa nova: s'encén davant teu i diu el seu nom 5 segons; després, només si la toques
 const nova=S.findIndex(s=>s.on && !vist.includes(s.s+'·'+s.n));
