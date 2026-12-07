@@ -58,7 +58,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
 .qg[hidden]{display:none}
 .qg .gx{align-self:flex-end;margin-right:16px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
 .qg .qsl{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.qg .qsl::-webkit-scrollbar{display:none}
-.qg .sl{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center}
+.qg .sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center}
 .qg .sl p{margin:0;font:700 26px/1.3 Quicksand,sans-serif}
 .qg .sl h3{margin:-6px 0 0;font:700 28px Quicksand,sans-serif;color:#f2c14e}
 .qg .ch{width:150px;height:150px;animation:qbob 2.4s ease-in-out infinite}.qg .ch svg,.qg .tk svg,.qg .es svg{width:100%;height:100%;display:block}
