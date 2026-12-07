@@ -41,16 +41,17 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
 // INTERROGANT «?» (3-12-2026, ella): a Vocabulari, Comunicació i Gramàtica, a l'esquerra de la caseta.
 // Obre una explicació de l'apartat. PROVISIONAL: mostra la diapositiva de l'apartat de la guia de la portada (index.html), fins que ella decideixi el contingut.
 {
-  const SEC = {voc: 0, com: 1, gram: 2}[document.body.dataset.tab];
+  const SEC = {pres: 'tot', voc: 0, com: 1, gram: 2}[document.body.dataset.tab];   // Inici (cel dels estels): tota la guia (8-12-2026, ella)
   if (SEC !== undefined && document.querySelector('.tabbar')) {
     const q = document.createElement('button'); q.type = 'button'; q.className = 'qbtn'; q.setAttribute('aria-label', 'Com funciona'); q.textContent = '?';
     document.body.appendChild(q);
     const st = document.createElement('style'); st.textContent = `
 .qbtn{position:absolute;z-index:20;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1f6a36;font:800 28px/1 Quicksand,system-ui,sans-serif;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;padding:0}
-body:has(.qbtn):not(.colview) header{grid-template-columns:44px minmax(0,1fr);padding-top:max(13px,env(safe-area-inset-top))}
-body:has(.qbtn):not(.colview) header h1{grid-column:1/-1;margin-top:10px}
-body:has(.qbtn):not(.colview) header p{grid-column:1/-1}
+body:has(.qbtn):not(.colview):not([data-tab=pres]) header{grid-template-columns:44px minmax(0,1fr);padding-top:max(13px,env(safe-area-inset-top))}
+body:has(.qbtn):not(.colview):not([data-tab=pres]) header h1{grid-column:1/-1;margin-top:10px}
+body:has(.qbtn):not(.colview):not([data-tab=pres]) header p{grid-column:1/-1}
 body.colview .qbtn{display:none}
+body[data-tab=pres] .qbtn{top:max(9px,env(safe-area-inset-top))}
 /* PANTALLES PRINCIPALS (3-12-2026, ella): sense fletxa d'enrere (la caseta ja porta a la portada; a dins de cada tema la fletxa hi és sempre); el títol puja a la ratlla dels botons */
 body.toplevel header .back{display:none}body.toplevel header{grid-template-columns:minmax(0,1fr)!important;padding-right:72px!important}body.toplevel header p{grid-column:1/-1;margin-right:-52px!important}body.toplevel header h1{grid-column:1/-1;margin-top:0!important;min-height:46px;display:flex;align-items:center}
 .qg{position:fixed;inset:0;z-index:100000;background:#0e2a21;color:#f6efdc;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
@@ -96,10 +97,14 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
       if (!G) {
         try {
           const html = await (await fetch('index.html')).text();
-          const s = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('#slides .sl.sec')[SEC];
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl')] : [doc.querySelectorAll('#slides .sl.sec')[SEC]], s = all[0];
           if (!s) return;
+          if (SEC === 'tot') {   // els dibuixos de les 2 primeres diapositives tenen l'estil a la portada: el copiem (només .art/.a1-.a4 i les seves animacions)
+            const css = [...doc.querySelectorAll('style')].map(x => x.textContent).join('\n'), a = css.indexOf('.art{'), b = css.indexOf('.gdots{');
+            if (a > 0 && b > a) { const z = document.createElement('style'); z.textContent = css.slice(a, b).replace(/(^|\n|\})(\.(?:art|a[1-4])\b)/g, '$1.qg $2'); document.head.appendChild(z); } }
           G = document.createElement('div'); G.className = 'qg'; G.setAttribute('role', 'dialog'); G.setAttribute('aria-label', 'Com funciona');
-          const extra = SEC === 0 ? [VOC2()] : [];
+          const extra = SEC === 0 ? [VOC2()] : SEC === 'tot' ? all.slice(1).map(x => x.outerHTML) : [];
           G.innerHTML = '<button class="gx" type="button" aria-label="Tanca">✕</button><div class="qsl">' + s.outerHTML + extra.join('') + '</div>' +
             (extra.length ? '<div class="qdots">' + '<i></i>'.repeat(extra.length + 1) + '</div>' : '');
           const sl = G.querySelector('.qsl'), dots = [...G.querySelectorAll('.qdots i')];
