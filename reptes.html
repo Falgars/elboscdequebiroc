@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reptes · Quebiroc</title>
+<meta name="theme-color" content="#7b4fd6">
+<link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* REPTES (8-12-2026, ella): 5è apartat. A dalt, el Repte del dia; a sota, carpetes de preguntes (quiz) per temes. Esquelet: tot «Aviat». */
+:root{color-scheme:light;--c:#7b4fd6;--bg:#f3eefc;--ink:#14261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.5 Quicksand,system-ui,sans-serif}
+header{background:var(--c);color:#fff;padding:max(14px,env(safe-area-inset-top)) 20px 26px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:center}
+.back{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center}
+h1{margin:0;font:700 clamp(32px,8vw,44px)/1.1 Quicksand,sans-serif}
+header p{grid-column:2;margin:0;opacity:.92}
+main{padding:24px 20px 32px;max-width:720px;margin:0 auto;display:grid;gap:38px}
+.day{display:flex;align-items:center;gap:16px;padding:18px;border-radius:22px;background:linear-gradient(135deg,#ffd96b,#f2b330);color:#4a2a00;box-shadow:0 6px 0 #c98a0b;text-decoration:none}
+.day .ic{flex:none;width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.45);display:grid;place-items:center;font-size:42px}
+.day strong{display:block;font:800 clamp(26px,7.4vw,32px)/1.1 Quicksand,sans-serif}
+.day small{display:inline-block;margin-top:6px;font:700 15px Quicksand,sans-serif;background:rgba(255,255,255,.5);border-radius:999px;padding:2px 12px}
+.folders{display:grid;gap:30px}
+.folder{position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;min-height:96px;border-radius:4px 20px 20px 20px;color:#fff;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 80%,#fff),var(--fc) 60%);box-shadow:0 6px 0 var(--ft)}
+.folder::before{content:"";position:absolute;z-index:-1;left:0;top:-14px;width:40%;height:26px;background:var(--ft);border-radius:12px 12px 0 0}
+.folders{isolation:isolate}
+.folder .ic{flex:none;width:62px;height:62px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.folder .ic svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.folder strong{display:block;font:700 clamp(26px,7.5vw,32px)/1.1 Quicksand,sans-serif}
+.folder small{font:700 15px Quicksand,sans-serif;opacity:.95}
+</style>
+</head>
+<body data-tab="rep" class="toplevel">
+<header>
+  <a class="back" href="./" aria-label="Torna a Quebiroc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1>Reptes</h1>
+</header>
+<main>
+  <div class="day" role="group" aria-label="Repte del dia, aviat"><span class="ic" aria-hidden="true">🧩</span><span><strong>Repte del dia</strong><small>Aviat</small></span></div>
+  <div class="folders">
+    <div class="folder" style="--fc:#2a9d8f;--ft:#1d7368"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/><circle cx="17" cy="5" r="2"/></svg></span><span><strong>Geografia</strong><small>Aviat</small></span></div>
+    <div class="folder" style="--fc:#e07a2e;--ft:#b45a18"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="14" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><path d="M12 11c-3 0-6 4-6 7a2 2 0 0 0 3 2c1-.5 2-1 3-1s2 .5 3 1a2 2 0 0 0 3-2c0-3-3-7-6-7z"/></svg></span><span><strong>Animals</strong><small>Aviat</small></span></div>
+    <div class="folder" style="--fc:#3e9b57;--ft:#2b7a42"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l8-8"/></svg></span><span><strong>Plantes</strong><small>Aviat</small></span></div>
+    <div class="folder" style="--fc:#3d7bf0;--ft:#2a5cc0"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6M3 6h6M15 6h6M4 15l5 5M9 15l-5 5M15 16h6M15 20h6"/></svg></span><span><strong>Matemàtiques</strong><small>Aviat</small></span></div>
+  </div>
+</main>
+<script src="tabbar.js"></script>
+</body>
+</html>

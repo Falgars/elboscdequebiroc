@@ -5,13 +5,14 @@
     ['voc', '#f4b400', 'vocabulari.html', 'Vocabulari', `<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>`],
     ['com', '#2fbf71', 'comunicacio.html', 'Comunicació', `<path d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 8h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2v3l-4-3h-4"/>`],
     ['gram', '#1fa9d6', 'gramatica.html', 'Gramàtica', `<path d="M3 6h9M3 11h6M3 16h4"/><path d="M12 19l.8-3.2 6-6 2.4 2.4-6 6z"/>`],
+    ['rep', '#a77bf3', 'reptes.html', 'Reptes', `<path d="M9 3h4v3a2 2 0 1 0 4 0V3h0a2 2 0 0 1 2 2v4h-3a2 2 0 1 0 0 4h3v6a2 2 0 0 1-2 2h-4v-3a2 2 0 1 0-4 0v3H5a2 2 0 0 1-2-2v-6h3a2 2 0 1 0 0-4H3V5a2 2 0 0 1 2-2z"/>`],   // REPTES (8-12-2026, ella): repte del dia + preguntes per carpetes
   ];
   const css = `
-.tabbar{position:fixed;z-index:50;left:0;right:0;bottom:0;top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;
+.tabbar{position:fixed;z-index:50;left:0;right:0;bottom:0;top:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
   padding:7px 3px max(8px,env(safe-area-inset-bottom));background:#0b2219;border-top:2px solid #f2c14e;box-shadow:0 -8px 24px rgba(0,0,0,.25);font-family:Quicksand,system-ui,sans-serif}
 .tabbar a{display:grid;justify-items:center;align-content:center;gap:4px;min-height:64px;padding:7px 0 6px;border-radius:14px;
   background:color-mix(in srgb,var(--tc) 30%,#0b2219);border:2px solid var(--tc);color:#fff;text-decoration:none;
-  font-size:clamp(12.5px,3.6vw,16px);font-weight:800;line-height:1.1;text-align:center;letter-spacing:-.03em;white-space:nowrap;transition:transform .15s,background .15s}
+  font-size:clamp(10.5px,2.95vw,15px);font-weight:800;line-height:1.1;text-align:center;letter-spacing:-.05em;white-space:nowrap;transition:transform .15s,background .15s}
 .tabbar svg{width:32px;height:32px;fill:none;stroke:var(--tc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a[aria-current=page]{background:var(--tc);border-color:#f2c14e;box-shadow:0 0 0 2px rgba(242,193,78,.35),0 4px 0 rgba(0,0,0,.35);transform:translateY(-3px)}
 .tabbar a[aria-current=page] svg{stroke:#fff}
