@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reptes · Animals · Quebiroc</title>
+<meta name="theme-color" content="#7b4fd6">
+<link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* RONDA DE PREGUNTES (8-12-2026, prova d'ella): 10 preguntes = 3 fàcils 🌱 + 3 mitjanes 🌿 + 3 difícils 🌳 + 1 extra 🌟.
+   La veu llegeix cada pregunta i cada resposta que toques. Sense pressa de temps. */
+:root{color-scheme:light;--c:#7b4fd6;--bg:#f3eefc;--ink:#14261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:18px/1.4 Quicksand,system-ui,sans-serif;display:flex;flex-direction:column}
+header{background:var(--c);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px}
+.back{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center}
+header h1{margin:0;font:700 24px/1.1 Quicksand,sans-serif;flex:1}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}.dots i.ok{background:#7be0a0}.dots i.ko{background:#ff9a9a}.dots i.cur{background:#fff;transform:scale(1.25)}
+main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:560px;width:100%;margin:0 auto;gap:16px}
+.lv{align-self:center;font:800 17px Quicksand,sans-serif;background:#fff;border-radius:999px;padding:4px 16px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.q{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:16px 16px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.q p{margin:0;flex:1;font:800 clamp(22px,6.2vw,28px)/1.25 Quicksand,sans-serif}
+.q button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:#efe7ff;font-size:26px;cursor:pointer}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:3px solid transparent;border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.12);padding:14px 8px 12px;display:grid;justify-items:center;gap:4px;cursor:pointer;font:800 clamp(19px,5.4vw,23px)/1.15 Quicksand,sans-serif;color:var(--ink);transition:transform .12s}
+.opt:active{transform:translateY(3px)}
+.opt .e{font-size:clamp(54px,16vw,72px);line-height:1}
+.opt.txt{min-height:110px;align-content:center;font-size:clamp(24px,7vw,30px)}
+.opt.good{border-color:#2fbf71;background:#eafaf1;animation:pop .35s}.opt.bad{border-color:#ff5d5d;background:#fff0f0;animation:shake .35s}
+.opt.dim{opacity:.45}
+@keyframes pop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mode{flex:1;display:grid;align-content:center;gap:18px}
+.mode button{display:flex;align-items:center;gap:16px;border:3px solid transparent;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:20px;font:800 clamp(24px,7vw,30px)/1.1 Quicksand,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.mode button b{font-size:52px;line-height:1}.mode button.on{border-color:#2fbf71}
+.bar{height:12px;border-radius:999px;background:#e3d8fb;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2fbf71,#f4b400);transform-origin:left;transform:scaleX(1)}.bar.low i{background:#ff5d5d}
+.end{flex:1;display:grid;place-items:center;text-align:center;gap:14px;align-content:center}
+.end .fox{font-size:84px;line-height:1}
+.end .bub{background:#fff;border-radius:20px;padding:12px 20px;font:800 26px Quicksand,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.end .big{font:800 96px/1 Quicksand,sans-serif;color:var(--c)}.end .big small{font-size:32px;color:#4a3a6a}
+.end .star{font:800 20px Quicksand,sans-serif;color:#7a4a00;background:#fff3c9;border-radius:14px;padding:8px 14px}
+.end a,.end button{font:800 20px Quicksand,sans-serif;border:0;border-radius:999px;padding:14px 28px;cursor:pointer;text-decoration:none}
+.end .again{background:var(--c);color:#fff}.end .out{background:#fff;color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="reptes.html" aria-label="Torna a Reptes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1>Animals</h1>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</header>
+<main id="main"></main>
+<script src="colors-data.js"></script>
+<script src="espurnes.js"></script>
+<script>
+{
+  // [nivell, pregunta, resposta bona (índex), opcions: [emoji o '', paraula]]
+  const R = [
+    [0, 'Quin animal fa «mu»?', 0, [['🐄', 'la vaca'], ['🐶', 'el gos'], ['🐔', 'la gallina'], ['🐷', 'el porc']]],
+    [0, 'Quin animal té el coll més llarg?', 1, [['🐘', "l'elefant"], ['🦒', 'la girafa'], ['🐊', 'el cocodril'], ['🐒', 'el mico']]],
+    [0, 'Quin animal pon ous?', 2, [['🐕', 'el gos'], ['🐄', 'la vaca'], ['🐔', 'la gallina'], ['🐈', 'el gat']]],
+    [1, 'Quantes potes té una aranya?', 2, [['', 'quatre'], ['', 'sis'], ['', 'vuit'], ['', 'deu']]],
+    [1, 'Quin animal del mar és un mamífer?', 0, [['🐬', 'el dofí'], ['🦈', 'el tauró'], ['🐙', 'el pop'], ['🐟', 'el peix']]],
+    [1, 'Què menja una vaca?', 0, [['🌿', "l'herba"], ['🥩', 'la carn'], ['🐟', 'el peix'], ['🍫', 'la xocolata']]],
+    [2, 'Quin és l’animal de terra més ràpid?', 0, [['🐆', 'el guepard'], ['🐎', 'el cavall'], ['🦁', 'el lleó'], ['🐇', 'el conill']]],
+    [2, 'Quin animal dorm penjat cap per avall?', 0, [['🦇', 'el ratpenat'], ['🦉', "l'òliba"], ['🐒', 'el mico'], ['🐿️', "l'esquirol"]]],
+    [2, 'Com es diu la cria de la vaca?', 1, [['', 'el poltre'], ['', 'el vedell'], ['', 'el xai'], ['', 'el garrí']]],
+    [3, 'Quin és l’animal més gran del món?', 1, [['🐘', "l'elefant"], ['🐋', 'la balena blava'], ['🦒', 'la girafa'], ['🦈', 'el tauró']]]
+  ];
+  const LV = ['🌱 Fàcil', '🌿 Mitjana', '🌳 Difícil', '🌟 Pregunta extra'];
+  const $ = id => document.getElementById(id), main = $('main');
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const say = t => { try { sayCa(t, null, .9); } catch {} };
+  let k = 0, ok = 0, res = [], lock = false, extra = false, CR = false, tm = 0, t0 = 0;
+  // TRIA DE L'USUARI (8-12-2026, ella): amb calma o contrarellotge (20 s per pregunta; si s'acaba, es veu la resposta bona)
+  const TQ = 20; let last = 'calma'; try { last = localStorage.getItem('quebiroc-reptes-mode') || 'calma'; } catch {}
+  function choose() { $('dots').innerHTML = '';
+    main.innerHTML = `<div class="mode"><button type="button" data-m="calma" class="${last === 'calma' ? 'on' : ''}"><b>🌱</b>Amb calma</button><button type="button" data-m="crono" class="${last === 'crono' ? 'on' : ''}"><b>⏱️</b>Contrarellotge</button></div>`;
+    main.querySelectorAll('.mode button').forEach(b => b.onclick = () => { CR = b.dataset.m === 'crono'; try { localStorage.setItem('quebiroc-reptes-mode', b.dataset.m); } catch {} last = b.dataset.m; k = 0; ok = 0; res = []; extra = false; ask(); }); }
+  const dots = () => { $('dots').innerHTML = R.map((_, i) => `<i class="${res[i] === true ? 'ok' : res[i] === false ? 'ko' : i === k ? 'cur' : ''}"></i>`).join(''); };
+  const tone = (f, d = .15) => { try { const A = tone.a || (tone.a = new (window.AudioContext || window.webkitAudioContext)()); f.forEach((x, i) => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = x; o.type = 'triangle'; g.gain.setValueAtTime(.12, A.currentTime + i * .09); g.gain.exponentialRampToValueAtTime(.001, A.currentTime + i * .09 + d); o.connect(g).connect(A.destination); o.start(A.currentTime + i * .09); o.stop(A.currentTime + i * .09 + d + .05); }); } catch {} };
+  function ask() {
+    lock = false; dots(); const [lv, q, , op] = R[k], txt = op.every(o => !o[0]);
+    const order = shuffle(op.map((o, i) => i));
+    main.innerHTML = `<span class="lv">${LV[lv]}</span>${CR ? '<div class="bar" id="bar"><i></i></div>' : ''}<div class="q"><p>${q}</p><button type="button" id="rep" aria-label="Torna-ho a escoltar">🔊</button></div>
+      <div class="opts">${order.map(i => `<button class="opt${txt ? ' txt' : ''}" type="button" data-i="${i}">${op[i][0] ? `<span class="e">${op[i][0]}</span>` : ''}<span>${op[i][1]}</span></button>`).join('')}</div>`;
+    $('rep').onclick = () => say(q); setTimeout(() => say(q), 250);
+    if (CR) { clearInterval(tm); t0 = performance.now(); const bi = main.querySelector('#bar i'), me = k;
+      tm = setInterval(() => { if (lock || k !== me) return clearInterval(tm); const left = Math.max(0, 1 - (performance.now() - t0) / (TQ * 1000)); bi.style.transform = `scaleX(${left})`; $('bar').classList.toggle('low', left < .25);
+        if (left <= 0) { clearInterval(tm); lock = true; res[k] = false; tone([300, 220], .2); const g = main.querySelector(`.opt[data-i="${R[k][2]}"]`); g.classList.add('good'); say(R[k][3][R[k][2]][1]);
+          main.querySelectorAll('.opt').forEach(x => { if (x !== g) x.classList.add('dim'); }); setTimeout(() => { k++; if (k < R.length) ask(); else end(); }, 2400); } }, 100); }
+  }
+  main.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || lock) return; lock = true; clearInterval(tm);
+    const [lv, , good, op] = R[k], i = +b.dataset.i; say(op[i][1]);
+    if (i === good) { b.classList.add('good'); ok++; res[k] = true; tone(lv === 3 ? [660, 880, 1100, 1320] : [660, 990]); ESP.burst(ESP.centre(b), {n: lv === 3 ? 60 : 24, r: lv === 3 ? 140 : 80}); if (lv === 3) extra = true; }
+    else { b.classList.add('bad'); res[k] = false; tone([300, 220], .2); const g = main.querySelector(`.opt[data-i="${good}"]`); setTimeout(() => { g.classList.add('good'); say(op[good][1]); }, 900); }
+    main.querySelectorAll('.opt').forEach(x => { if (x !== b && +x.dataset.i !== good) x.classList.add('dim'); });
+    setTimeout(() => { k++; if (k < R.length) ask(); else end(); }, i === good ? 1500 : 2600); });
+  function end() { dots();
+    const t = ok === 0 ? 'Ànims! Cada ronda t’ajuda a aprendre.' : ok >= 9 ? 'Fantàstic!' : ok >= 6 ? 'Molt bé!' : 'Bona feina!';
+    main.innerHTML = `<div class="end"><div class="fox" aria-hidden="true">🦊</div><div class="bub">${t}</div>${ok ? `<div class="big">${ok} <small>de 10</small></div>` : ''}
+      ${extra ? '<div class="star">🌟 Has encertat la pregunta extra!</div>' : ''}
+      <button class="again" type="button" id="again">Torna a jugar</button><a class="out" href="reptes.html">Altres reptes</a></div>`;
+    say(t); if (ok >= 9 || extra) ESP.burst({x: innerWidth / 2, y: innerHeight / 3}, {n: 80, r: 200});
+    $('again').onclick = choose; }
+  choose();
+}
+</script>
+</body>
+</html>
