@@ -27,8 +27,8 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
   nav.className = 'tabbar'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Seccions');
   nav.innerHTML = tabs.map(([id, col, href, label, ico]) =>
     `<a href="${href}" style="--tc:${col}"${id === here ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>${label}</a>`).join('');
-  document.body.appendChild(nav);
-  document.body.classList.add('has-tabbar');
+  // PORTADA SENSE BARRA DE BAIX (8-12-2026, ella, consell d'un informàtic): la portada és l'entrada; «Entra al bosc» ja hi porta
+  if (!/(^|\/)(index\.html)?$/.test(location.pathname)) { document.body.appendChild(nav); document.body.classList.add('has-tabbar'); }
   // CASETA per tornar a l'inici (2-12-2026, ella): a dalt a la dreta de les pantalles de dins (no a la portada ni durant una activitat)
   if (!/(^|\/)(index\.html)?$/.test(location.pathname)) {
     const h = document.createElement('a'); h.className = 'homebtn'; h.href = 'index.html'; h.setAttribute('aria-label', 'Inici');
