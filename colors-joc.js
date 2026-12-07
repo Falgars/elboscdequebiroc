@@ -179,8 +179,8 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
 
   // ===== JOCS PER PENSAR (3-12-2026, ella; màxim 15 jocs per tema). Jeroglífics i Del clar al fosc esborrats el mateix dia =====
   const ci = w => W.indexOf(w);
-  const PENSA = {vermell: ['🍓', '🍅', '🚒'], groc: ['🍋', '🌻', '🐥'], taronja: ['🍊', '🥕', '🏀'], blanc: ['🥛', '☁️', '🦢'],
-    negre: ['🎱', '🕷️', '🐜'], marró: ['🐻', '🪵', '🥔'], rosa: ['🐷', '🦩', '🌸'], gris: ['🐘', '🐭', '🪨']};
+  const PENSA = {vermell: ['🍓', '🍅', '🚒', '🍒', '🌶️', '🐞'], groc: ['🍋', '🌻', '🐥', '🍌', '🧀', '🌽'], taronja: ['🍊', '🥕', '🏀', '🦊', '🐅', '🍑'], blanc: ['🥛', '☁️', '🦢', '🥚', '🦷', '🐑'],
+    negre: ['🎱', '🕷️', '🐜', '🎩', '🦍', '🦇'], marró: ['🐻', '🪵', '🥔', '🍫', '🐴', '🥥'], rosa: ['🐷', '🦩', '🌸', '🎀', '🐙', '🌷'], gris: ['🐘', '🐭', '🪨', '🐺', '🦏', '🐨']};
   const PK = Object.keys(PENSA);
   const btn = (inner, ok, cls = 'opt', w) => `<button class="${cls}" type="button"${ok ? ' data-ok="1"' : ''}${w ? ` data-w="${w}"` : ''}>${inner}</button>`;
   // motlle de joc per rondes (com Endevinalles): 5 rondes, temps per ronda segons el ritme
@@ -327,11 +327,11 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
           if (st.pos === st.seq.length) { st.score = st.seq.length; setScore(st.score); burst(b); sGood(); st.wait = true; $('sm').textContent = 'Molt bé!'; T(() => { if (!st.end) this.more(); }, 900); } }
         else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = TEMA.colors ? `Era el ${W[st.seq[st.pos]]}!` : `Era: ${W[st.seq[st.pos]]}`; T(() => this.light(st.seq[st.pos]), 300); T(finish, 1500); } },
       value() { return st.score; } },
-    quiz({ id:'intrus', sayFirst: true, cat:'Pensar', how:'Tres són del mateix color. Toca el que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
+    quiz({ id:'intrus', sayFirst: true, cat:'Pensar', how:'Totes són del mateix color menys una. Toca la que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
       levels: [{T:40}, {T:30}, {T:20}],
       pick() { if (!TEMA.colors) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
         const CL = {vermell: ['rosa'], rosa: ['vermell'], groc: ['taronja'], taronja: ['groc', 'marró'], blanc: ['gris'], gris: ['blanc', 'negre'], negre: ['gris', 'marró'], marró: ['negre', 'taronja']};
-        return shuffle([...PK]).slice(0, this.Q).map(k => { const near = this.lv > 0 ? CL[k] : PK.filter(x => x !== k && !CL[k].includes(x)), o = shuffle([...near])[0]; return {k, o, odd: PENSA[o][rnd(3)], set: PENSA[k]}; }); },
+        return shuffle([...PK]).slice(0, this.Q).map(k => { const near = this.lv > 0 ? CL[k] : PK.filter(x => x !== k && !CL[k].includes(x)), o = shuffle([...near])[0]; return {k, o, odd: PENSA[o][rnd(PENSA[o].length)], set: shuffle([...PENSA[k]]).slice(0, this.lv === 2 ? 5 : 3)}; }); },   // Difícil: 6 caselles (5 + l'intrús)
       // NOMBRES (7-12-2026): tres grups amb la mateixa quantitat i un amb una altra (es compta: la quantitat, no la xifra)
       pickN() { const M = [4, 6, 8][this.lv] || 4, EM = ['🍎', '🐟', '🌸', '🍋', '🎈', '🐞', '🍄', '🦋', '🍊', '🐥'];
         return [...Array(this.Q)].map(() => { const n = 1 + rnd(M), o = n === 1 ? 2 : n === M ? M - 1 : n + (rnd(2) ? 1 : -1), em = shuffle([...EM]).slice(0, 4);
