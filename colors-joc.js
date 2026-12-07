@@ -122,8 +122,9 @@
   // Número fix de cada joc, dins la bola de la casella (perquè el puguin recordar i la mestra pugui dir «feu el 5»). Un joc nou rep el següent (17, 18…); no es canvien mai
   const SHOWNUM = true;   // el número fix de cada joc, dins la bola (de l'1 al 10)
   const NUM = {quin: 1, lletres: 2, memory: 3, tots: 4, bombolles: 5, parelles: 6, falta: 7, simon: 8, intrus: 9, serie: 10, sopa: 11, duel: 12};   // RENUMERATS seguits (ella, 3-12-2026); el Duel, sempre l'últim
-  const LVN = ['Tranquil', 'Mitjà', 'Ràpid'], LVI = ['🌱', '🌿', '🌳'];
-  const lvNow = () => ls.get('nivell', 0);   // per defecte Fàcil; l'última tria val per a tots els jocs
+  const LVN = ['Tranquil', 'Mitjà', 'Ràpid'], LVP = ['Fàcil', 'Mitjà', 'Difícil'], LVI = ['🌱', '🌿', '🌳'];
+  const lvKey = g => g && g.kind === 'pensar' ? 'nivell-p' : 'nivell';   // dues tries guardades: una per als jocs de temps i una per als de pensar
+  const lvNow = g => ls.get(lvKey(g), 0);   // per defecte Fàcil; l'última tria val per a tots els jocs
   const dec = x => x.toFixed(1).replace('.', ',');   // decimals amb coma, com en català
   const recKey = (g, lv) => g.levels ? (g.levels[lv] && g.levels[lv].rk) || `${g.id}-${lv}` : g.id;   // rk: clau pròpia quan un nivell canvia de manera de comptar
   // little celebrations
@@ -328,7 +329,9 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       value() { return st.score; } },
     quiz({ id:'intrus', sayFirst: true, cat:'Pensar', how:'Tres són del mateix color. Toca el que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
       levels: [{T:40}, {T:30}, {T:20}],
-      pick() { if (!TEMA.colors) return this.pickN(); return shuffle([...PK]).slice(0, this.Q).map(k => { const o = shuffle(PK.filter(x => x !== k))[0]; return {k, o, odd: PENSA[o][rnd(3)], set: PENSA[k]}; }); },
+      pick() { if (!TEMA.colors) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
+        const CL = {vermell: ['rosa'], rosa: ['vermell'], groc: ['taronja'], taronja: ['groc', 'marró'], blanc: ['gris'], gris: ['blanc', 'negre'], negre: ['gris', 'marró'], marró: ['negre', 'taronja']};
+        return shuffle([...PK]).slice(0, this.Q).map(k => { const near = this.lv > 0 ? CL[k] : PK.filter(x => x !== k && !CL[k].includes(x)), o = shuffle([...near])[0]; return {k, o, odd: PENSA[o][rnd(3)], set: PENSA[k]}; }); },
       // NOMBRES (7-12-2026): tres grups amb la mateixa quantitat i un amb una altra (es compta: la quantitat, no la xifra)
       pickN() { const M = [4, 6, 8][this.lv] || 4, EM = ['🍎', '🐟', '🌸', '🍋', '🎈', '🐞', '🍄', '🦋', '🍊', '🐥'];
         return [...Array(this.Q)].map(() => { const n = 1 + rnd(M), o = n === 1 ? 2 : n === M ? M - 1 : n + (rnd(2) ? 1 : -1), em = shuffle([...EM]).slice(0, 4);
@@ -411,6 +414,11 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
   // MOTLLE (7-12-2026): cada tema tria els seus jocs, amb nom únic i instrucció pròpia
   if (TEMA.jocs) { for (let i = GAMES.length - 1; i >= 0; i--) if (!TEMA.jocs.includes(GAMES[i].id)) GAMES.splice(i, 1);
     GAMES.forEach(g => { if (TEMA.noms && TEMA.noms[g.id]) g.name = TEMA.noms[g.id]; if (TEMA.how && TEMA.how[g.id]) g.how = TEMA.how[g.id]; g.ico = g.ico % N; }); }
+  // DOS TIPUS DE JOCS (ella, 8-12-2026): de TEMPS (Tranquil / Mitjà / Ràpid) i de PENSAR (Fàcil / Mitjà / Difícil).
+  // Els de pensar van sense pressa: cap compte enrere (la dificultat és més cartes, més colors, sèries més llargues…); Cartes amagades conserva el cronòmetre.
+  const PENSAR = ['memory', 'falta', 'simon', 'intrus', 'serie', 'sopa'];
+  GAMES.forEach(g => { g.kind = PENSAR.includes(g.id) ? 'pensar' : 'temps';
+    if (g.kind === 'pensar' && !g.lower) { g.calm = true; (g.levels || []).forEach(L => { if ('T' in L) L.T = 1e6; }); if ('T' in g) g.T = 1e6; } });
 
   // ---------- stars, stickers, daily challenge, streak ----------
   const STARS = {lletres:[3, 6, 9], parelles:[40, 28, 20], falta:[3, 4, 5], simon:[4, 6, 8], pluja:[5, 10, 15], barreja:[5, 9, 13], classifica:[8, 13, 18], trampa:[6, 12, 18], endevinalles:[3, 4, 5], quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
@@ -445,7 +453,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     const CATS = ['Contrarellotge', 'Paraules', 'Memòria', 'Arcade', 'Ciència dels colors', 'Per a dos'];
     const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
     let d0 = 0;
-    $('cards').innerHTML = GAMES.map((g, i) => [g, i]).sort((x, y) => (x[0].id === 'duel' ? 99 : NUM[x[0].id]) - (y[0].id === 'duel' ? 99 : NUM[y[0].id])).map(([g, i]) => {   // sense temes: barrejats, per número; el Duel, al final const b = store.get(recKey(g, lvNow())), gl = g.levels ? Object.assign(Object.create(g), g.levels[lvNow()]) : g, s = b === null ? 0 : starsFor(gl, b);
+    $('cards').innerHTML = GAMES.map((g, i) => [g, i]).sort((x, y) => (x[0].id === 'duel' ? 99 : NUM[x[0].id]) - (y[0].id === 'duel' ? 99 : NUM[y[0].id])).map(([g, i]) => {   // sense temes: barrejats, per número; el Duel, al final const b = store.get(recKey(g, lvNow(g))), gl = g.levels ? Object.assign(Object.create(g), g.levels[lvNow(g)]) : g, s = b === null ? 0 : starsFor(gl, b);
       const fet = ls.get('fets', []).includes(g.id);
       return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s"><span class="ball">${blob(g.ico, 'blob', true)}${SHOWNUM ? `<b class="num">${NUM[g.id]}</b>` : ''}</span><b class="fet${fet ? ' on' : ''}">${fet ? STAR_ON : STAR_OFF}</b><span><strong>${g.name}</strong></span></button>`; }).join('');
   }
@@ -460,13 +468,13 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
   $('cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) start(+c.dataset.i); });
   hud();
   function pickLevel(i, daily) {
-    const g = GAMES[i]; let sel = lvNow();
+    const g = GAMES[i]; let sel = lvNow(g); const NM = g.kind === 'pensar' ? LVP : LVN;
     document.body.style.setProperty('--gc', g.c); document.body.style.setProperty('--gt', g.t || '#fff');
     $('album').hidden = true;
-    const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv${k === sel ? ' on' : ''}" data-l="${k}" aria-pressed="${k === sel}"><b>${LVI[k]}</b><span><strong>${LVN[k]}</strong></span><i>${k === sel ? '✓' : ''}</i></button>`).join(''); };
+    const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv${k === sel ? ' on' : ''}" data-l="${k}" aria-pressed="${k === sel}"><b>${LVI[k]}</b><span><strong>${NM[k]}</strong></span><i>${k === sel ? '✓' : ''}</i></button>`).join(''); };
     paint();
     $('lvls').onclick = e => { const b = e.target.closest('.lv'); if (b) { sel = +b.dataset.l; paint(); } };
-    $('lgo').onclick = () => { ls.set('nivell', sel); $('lvl').hidden = true; start(i, daily, sel); };
+    $('lgo').onclick = () => { ls.set(lvKey(g), sel); $('lvl').hidden = true; start(i, daily, sel); };
     $('lvl').hidden = false;
   }
   function start(i, daily = false, lv) {
@@ -476,7 +484,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     document.body.style.setProperty('--gc', G.c); document.body.style.setProperty('--gt', G.t || '#fff');
     $('menu').hidden = true; $('game').hidden = false; $('res').hidden = true;
     $('gname').textContent = G.name; $('slabel').textContent = 'punts'; setScore(0);
-    $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
+    $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low'); document.querySelector('#gh .bar').style.visibility = G.calm ? 'hidden' : '';   // jocs de pensar: sense barra de temps
     arena.className = 'arena'; arena.innerHTML = ''; arena.style.touchAction = ''; arena.onpointerdown = arena.onpointermove = null;
     st = {score: 0, streak: 0, lock: true, end: false, daily};
     tone([1], 'sine', .01, .001);           // unlock audio on the tap
