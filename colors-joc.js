@@ -197,11 +197,11 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     value() { return st.score; }}, o);
   const wordOpts = (a, k, pool) => shuffle([a, ...shuffle(pool.filter(x => x !== a)).slice(0, k - 1)]);
   const GAMES = [
-    { id:'quin', how:'Mira el color i toca el seu nom.', name:'De quin color és?', desc:'Mira la taca i toca el nom del color.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'+3 s cada 5 encerts', ico:0,
+    { id:'quin', how:'Mira el color i toca el seu nom.', name:'Mira i tria', desc:'Mira la taca i toca el nom del color.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'+3 s cada 5 encerts', ico:0,
       levels: [{time:60, opts:3, penalty:0}, {time:40, opts:4, penalty:2}, {time:30, opts:6, penalty:3}],
       next() { const n = st.n = nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts${oc(G.opts, true)}">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
-    { id:'tots', how:'Toca el color que llegeixes.', name:'Tots els colors', desc:'Troba els ' + N + ' colors, un darrere l\u2019altre, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'', ico:1,
+    { id:'tots', how:'Toca el color que llegeixes.', name:'Tots', desc:'Troba els ' + N + ' colors, un darrere l\u2019altre, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'', ico:1,
       levels: [{k:9, pen:0, rk:'tots-0-9'}, {k:16, pen:1}, {k:N, pen:2, time:30, lower:false, unit:'colors', stars:[8, 14, 20], rk:'tots-2c'}],   // Difícil: compte enrere de 30 s
       start() { const set = this.k >= N ? [...Array(N).keys()] : this.k === 9 ? pickEasy9() : pickApart(this.k); st.total = set.length; st.left16 = shuffle([...set]); st.pen = 0; $('slabel').textContent = 'segons';
         if (!this.lower) { $('gscore').hidden = true; $('tsec').hidden = false; $('tsec').textContent = this.time; }   // Difícil: els segons al costat de la barra, sense el requadre de punts
@@ -219,7 +219,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); T(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.tried = true; if (this.pen) { if (this.lower) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d', true); } else addTime(-this.pen); } } },
       frame() { if (!this.lower) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },   // segons que queden, de 30 cap a 0
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
-    { id:'bombolles', how:'Rebenta les bombolles del color que et diem.', name:'Bombolles de colors', desc:'Rebenta les bombolles del color que et demanen abans que s\u2019escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'', ico:16,
+    { id:'bombolles', how:'Rebenta les bombolles del color que et diem.', name:'Bombolles', desc:'Rebenta les bombolles del color que et demanen abans que s\u2019escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'', ico:16,
       levels: [{vides:5, spd:.55}, {vides:3, spd:.8}, {vides:3, spd:1.1}],
       start() { st.lives = this.vides; st.bubs = []; st.spawn = 0; arena.className = 'arena bub';
         arena.innerHTML = `<div class="target">Caça el <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
@@ -249,7 +249,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         if (b.gone || st.end) return; b.gone = true; b.el.classList.add('pop'); T(() => b.el.remove(), 260);
         if (b.n === st.n) { good(null, b.n); this.newTarget(); } else { flash('Ai!', '#ff5d5d'); this.hurt(); }
       } },
-    { id:'memory', how:'Gira les cartes i troba les parelles: el color i el seu nom.', name:'Memory dels colors', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'cronòmetre', ico:7,
+    { id:'memory', how:'Gira les cartes i troba les parelles: el color i el seu nom.', name:'Memory', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'cronòmetre', ico:7,
       levels: [{pairs:4}, {pairs:6}, {pairs:8}],
       start() { st.pen = 0; st.found = 0; st.first = null; $('slabel').textContent = 'segons';
         const six = pickApart(this.pairs);
@@ -287,7 +287,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         if (a.dataset.v === b.dataset.v) { [a, b].forEach(x => x.classList.add('done')); burst(b); sGood(); markOk(+b.dataset.v); say(W[+b.dataset.v]); st.done++; $('tbar').style.transform = `scaleX(${1 - st.done / this.pairs})`; if (st.done === this.pairs) T(finish, 400); }
         else { [a, b].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); T(() => x.classList.remove('bad'), 400); }); sBad(); vib(80); if (this.pen) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d', true); } markKo(+(a.dataset.k === 'b' ? a : b).dataset.v); } },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
-    { id:'falta', cat:'Memòria', how:'Mira bé els colors. Quin ha desaparegut?', name:'Quin color ha desaparegut?', desc:'Mira bé els 6 colors… quan se n’amagui un, digues quin falta!', c:'#6d597a', time:0, count:true, Q:5, T:10, tag:'5 rondes', ico:11,
+    { id:'falta', cat:'Memòria', how:'Mira bé els colors. Quin ha desaparegut?', name:'Què ha desaparegut?', desc:'Mira bé els 6 colors… quan se n’amagui un, digues quin falta!', c:'#6d597a', time:0, count:true, Q:5, T:10, tag:'5 rondes', ico:11,
       levels: [{T:20, look:5000, opts:3}, {T:10, look:3200, opts:4}, {T:6, look:2000, opts:4}],
       start() { st.q = 0; $('slabel').textContent = 'encerts'; this.round(); },
       round() {
@@ -312,7 +312,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       },
       tap(b) { if (st.wait) return; if (+b.dataset.v === st.n) { good(b, st.n); this.reveal(); this.after(1100); } else { bad(b); this.reveal(); this.after(1700); } },
       value() { return st.score; } },
-    { id:'simon', cat:'Memòria', how:'Mira l\u2019ordre dels colors i repeteix-lo.', name:'Simon dels colors', desc:'Els colors s’encenen en ordre: repeteix la sèrie! Cada ronda, un color més.', c:'#118ab2', time:0, count:true, unit:'rondes', T:5, tag:'fins on arribaràs?', ico:4,
+    { id:'simon', cat:'Memòria', how:'Mira l\u2019ordre dels colors i repeteix-lo.', name:'Simon', desc:'Els colors s’encenen en ordre: repeteix la sèrie! Cada ronda, un color més.', c:'#118ab2', time:0, count:true, unit:'rondes', T:5, tag:'fins on arribaràs?', ico:4,
       levels: [{T:10, k:4, gap:1100}, {T:5, k:6, gap:800}, {T:3, k:6, gap:550}],
       start() { $('slabel').textContent = 'rondes'; st.six = pickApart(this.k); st.seq = [];
         arena.innerHTML = `<p class="next" id="sm">Mira i escolta…</p><div class="grid6 simon${st.six.length > 4 ? ' s3' : ''}">${st.six.map(v => `<button class="opt sbtn" type="button" data-v="${v}" aria-label="${W[v]}">${blob(v)}<small>${W[v]}</small></button>`).join('')}</div>`; this.more(); },

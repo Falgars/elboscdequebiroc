@@ -1,11 +1,10 @@
 // MOTLLE DELS TEMES DE VOCABULARI (7-12-2026): totes les pàgines colors-*.html serveixen per a qualsevol tema.
 // El tema va a l'adreça (?t=n10) o al hash de vocabulari.html (#n10). Sense res = Colors (com sempre).
-// Cada tema: les seves dades (paraules + boles), els seus jocs (llista), els noms únics dels jocs i les instruccions.
+// Cada tema: les seves dades (paraules + boles), els seus jocs (llista) i les instruccions. Els NOMS dels jocs són els mateixos a tots els temes (ella, 7-12-2026).
 const TEMES = {
   colors: {id: 'colors', nom: 'Colors', data: 'colors-data.js', unit: 'colors'},
   n10: {id: 'n10', nom: 'Nombres 1-10', grup: 1, data: 'nombres10-data.js', unit: 'nombres', ordre: 'num',
-    jocs: ['quin', 'memory', 'lletres', 'parelles', 'sopa', 'duel'],
-    noms: {quin: 'Quin nombre és?', memory: 'Memory dels nombres', lletres: 'Lletres boges dels nombres', parelles: 'Parelles de nombres', sopa: 'Sopa de nombres', duel: 'Duel dels nombres'},
+    jocs: ['quin', 'lletres', 'memory', 'parelles', 'sopa', 'duel'],
     how: {quin: 'Mira el nombre i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: el nombre i el seu nom.', lletres: 'Toca les lletres en ordre i escriu el nombre.',
       parelles: 'Toca un nom i després el seu nombre.', sopa: 'Busca els nombres amagats. Passa el dit per sobre de cada nombre, o toca’n les lletres una per una.',
       duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}}

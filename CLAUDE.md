@@ -24,7 +24,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - «ACLARIM-HO» (ella, 3-12-2026): quan una petició seva sigui breu o ambigua, NO endevinis: escriu «Aclarim-ho:» i 2-3 interpretacions curtes (a, b, c) perquè només hagi de triar. Pensa també en el «MOTLLE»: Colors és el model exportable a tots els temes de Vocabulari (ella).
 - Vol crítiques constructives, no afalacs. Les aportacions són benvingudes.
 - Objectiu: que enganxi, dinàmica, estructurada i clara. Títols clars i motivadors que evoquin l'aventura, el bosc, els arbres, les estrelles.
-- Cada joc ha de tenir un nom únic a tota la web. Criteri científic (p. ex. a Formes).
+- NOMS DELS JOCS IGUALS A TOTS ELS TEMES (ella, 7-12-2026, opció a; substitueix «cada joc, un nom únic»): el mateix joc es diu igual a tot arreu, així l'alumne l'aprèn una vegada. Noms: Mira i tria, Lletres boges, Memory, Tots, Bombolles, Parelles ràpides, Què ha desaparegut?, Simon, L'intrús, La sèrie, Sopa de lletres, Duel. Criteri científic (p. ex. a Formes).
 - Tot ha de funcionar bé al mòbil (prova 360 i 390 px d'ample).
 
 ## Estructura actual
