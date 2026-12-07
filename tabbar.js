@@ -1,7 +1,7 @@
 // Barra de seccions fixa a baix (Estrelles = el paisatge, Vocabulari, Comunicació, Gramàtica, Professional)
 {
   const tabs = [
-    ['pres', '#f2a12e', 'paisatge.html', 'Estels', `<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>`],
+    ['pres', '#f2a12e', 'paisatge.html', 'Inici', `<path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10"/>`],   // INICI (8-12-2026, ella): una casa; porta al cel dels estels, que és la «casa» de l'app
     ['voc', '#f4b400', 'vocabulari.html', 'Vocabulari', `<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>`],
     ['com', '#2fbf71', 'comunicacio.html', 'Comunicació', `<path d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 8h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2v3l-4-3h-4"/>`],
     ['gram', '#1fa9d6', 'gramatica.html', 'Gramàtica', `<path d="M3 6h9M3 11h6M3 16h4"/><path d="M12 19l.8-3.2 6-6 2.4 2.4-6 6z"/>`],
@@ -30,7 +30,7 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
   // PORTADA SENSE BARRA DE BAIX (8-12-2026, ella, consell d'un informàtic): la portada és l'entrada; «Entra al bosc» ja hi porta
   if (!/(^|\/)(index\.html)?$/.test(location.pathname)) { document.body.appendChild(nav); document.body.classList.add('has-tabbar'); }
   // CASETA per tornar a l'inici (2-12-2026, ella): a dalt a la dreta de les pantalles de dins (no a la portada ni durant una activitat)
-  if (!/(^|\/)(index\.html)?$/.test(location.pathname)) {
+  if (false) {   // CASETA DE DALT TRETA (8-12-2026, ella): ara la casa és el primer botó de la barra de baix
     const h = document.createElement('a'); h.className = 'homebtn'; h.href = 'index.html'; h.setAttribute('aria-label', 'Inici');
     h.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
     document.body.appendChild(h);
@@ -42,17 +42,17 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
 // Obre una explicació de l'apartat. PROVISIONAL: mostra la diapositiva de l'apartat de la guia de la portada (index.html), fins que ella decideixi el contingut.
 {
   const SEC = {voc: 0, com: 1, gram: 2}[document.body.dataset.tab];
-  if (SEC !== undefined && document.querySelector('.homebtn')) {
+  if (SEC !== undefined && document.querySelector('.tabbar')) {
     const q = document.createElement('button'); q.type = 'button'; q.className = 'qbtn'; q.setAttribute('aria-label', 'Com funciona'); q.textContent = '?';
     document.body.appendChild(q);
     const st = document.createElement('style'); st.textContent = `
-.qbtn{position:absolute;z-index:20;top:max(12px,env(safe-area-inset-top));right:72px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1f6a36;font:800 28px/1 Quicksand,system-ui,sans-serif;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;padding:0}
+.qbtn{position:absolute;z-index:20;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1f6a36;font:800 28px/1 Quicksand,system-ui,sans-serif;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;padding:0}
 body:has(.qbtn):not(.colview) header{grid-template-columns:44px minmax(0,1fr);padding-top:max(13px,env(safe-area-inset-top))}
 body:has(.qbtn):not(.colview) header h1{grid-column:1/-1;margin-top:10px}
 body:has(.qbtn):not(.colview) header p{grid-column:1/-1}
 body.colview .qbtn{display:none}
 /* PANTALLES PRINCIPALS (3-12-2026, ella): sense fletxa d'enrere (la caseta ja porta a la portada; a dins de cada tema la fletxa hi és sempre); el títol puja a la ratlla dels botons */
-body.toplevel header .back{display:none}body.toplevel header{grid-template-columns:minmax(0,1fr)!important;padding-right:128px!important}body.toplevel header p{grid-column:1/-1;margin-right:-108px!important}body.toplevel header h1{grid-column:1/-1;margin-top:0!important;min-height:46px;display:flex;align-items:center}
+body.toplevel header .back{display:none}body.toplevel header{grid-template-columns:minmax(0,1fr)!important;padding-right:72px!important}body.toplevel header p{grid-column:1/-1;margin-right:-52px!important}body.toplevel header h1{grid-column:1/-1;margin-top:0!important;min-height:46px;display:flex;align-items:center}
 .qg{position:fixed;inset:0;z-index:100000;background:#0e2a21;color:#f6efdc;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
 .qg[hidden]{display:none}
 .qg .gx{align-self:flex-end;margin-right:16px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
