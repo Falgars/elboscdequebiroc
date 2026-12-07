@@ -249,7 +249,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         if (b.gone || st.end) return; b.gone = true; b.el.classList.add('pop'); T(() => b.el.remove(), 260);
         if (b.n === st.n) { good(null, b.n); this.newTarget(); } else { flash('Ai!', '#ff5d5d'); this.hurt(); }
       } },
-    { id:'memory', how:'Gira les cartes i troba les parelles: el color i el seu nom.', name:'Memory', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'cronòmetre', ico:7,
+    { id:'memory', how:'Gira les cartes i troba les parelles: el color i el seu nom.', name:'Cartes amagades', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'cronòmetre', ico:7,
       levels: [{pairs:4}, {pairs:6}, {pairs:8}],
       start() { st.pen = 0; st.found = 0; st.first = null; $('slabel').textContent = 'segons';
         const six = pickApart(this.pairs);
