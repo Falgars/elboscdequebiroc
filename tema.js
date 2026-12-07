@@ -2,11 +2,13 @@
 // El tema va a l'adreça (?t=n10) o al hash de vocabulari.html (#n10). Sense res = Colors (com sempre).
 // Cada tema: les seves dades (paraules + boles), els seus jocs (llista) i les instruccions. Els NOMS dels jocs són els mateixos a tots els temes (ella, 7-12-2026).
 const TEMES = {
-  colors: {id: 'colors', nom: 'Colors', data: 'colors-data.js', unit: 'colors'},
-  n10: {id: 'n10', nom: 'Nombres 1-10', grup: 1, data: 'nombres10-data.js', unit: 'nombres', ordre: 'num',
-    jocs: ['quin', 'lletres', 'memory', 'parelles', 'sopa', 'duel'],
-    how: {quin: 'Mira el nombre i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: el nombre i el seu nom.', lletres: 'Toca les lletres en ordre i escriu el nombre.',
-      parelles: 'Toca un nom i després el seu nombre.', sopa: 'Busca els nombres amagats. Passa el dit per sobre de cada nombre, o toca’n les lletres una per una.',
+  colors: {id: 'colors', nom: 'Colors', data: 'colors-data.js', unit: 'colors', sing: 'color'},
+  n10: {id: 'n10', nom: 'Nombres 1-10', grup: 1, data: 'nombres10-data.js', unit: 'nombres', sing: 'nombre', ordre: 'num',
+    jocs: ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'intrus', 'serie', 'sopa', 'duel'],
+    how: {quin: 'Mira el nombre i toca el seu nom.', lletres: 'Toca les lletres en ordre i escriu el nombre.', memory: 'Gira les cartes i troba les parelles: el nombre i el seu nom.',
+      tots: 'Toca el nombre que llegeixes.', bombolles: 'Rebenta les bombolles del nombre que et diem.', parelles: 'Toca un nom i després el seu nombre.',
+      falta: 'Mira bé els nombres. Quin ha desaparegut?', simon: 'Mira l’ordre dels nombres i repeteix-lo.', intrus: 'Tres grups tenen les mateixes coses. Toca el que en té una altra quantitat.',
+      serie: 'Mira la sèrie. Quin nombre ve ara?', sopa: 'Busca els nombres amagats. Passa el dit per sobre de cada nombre, o toca’n les lletres una per una.',
       duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}}
 };
 const TEMA = (() => {
