@@ -110,7 +110,7 @@ const nova=S.findIndex(s=>s.on && !vist.includes(s.s+'·'+s.n));
 if(nova>=0){const b=box.querySelector(`[data-i="${nova}"]`); b.classList.add('new'); setTimeout(()=>show(nova,5000),900);
   vist.push(S[nova].s+'·'+S[nova].n); try{localStorage.setItem('quebiroc-cel-vist',JSON.stringify(vist))}catch{}}
 // MÀ 👆 (3-12-2026, ella): la 1a vegada (sense cerimònia ni estel nou), una mà toca un estel per ensenyar que es poden tocar
-else { let fet=false; try{ fet=!!localStorage.getItem('quebiroc-cel-ma') }catch{}
+else { let fet=true;   // MÀ 👆 TRETA (8-12-2026, ella): ara la fletxa del «?» ja crida l'atenció
   if(!fet){ let k=S.findIndex(t=>t.on); if(k<0){ let best=1e9; S.forEach((t,i)=>{ const d=Math.hypot(t.x-195,t.y-240)-t.z*3; if(d<best){best=d;k=i} }) }
     const t=S[k], h=document.createElement('span'); h.className='hand'; h.textContent='👆'; h.setAttribute('aria-hidden','true');
     h.style.left=(t.x-14)+'px'; h.style.top=(t.y+t.z/2-4)+'px'; box.appendChild(h);

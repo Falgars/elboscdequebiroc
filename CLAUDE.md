@@ -163,3 +163,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - INTERROGANT A INICI (8-12-2026, ella): «?» a dalt a la dreta del cel dels estels (paisatge.html). Obre TOTA la guia de la portada (5 diapositives: objectiu, com, Vocabulari, Comunicació, Gramàtica), amb punts i lliscar; tabbar.js copia d'index.html l'estil dels dibuixos (.art/.a1-.a4, prefixat amb .qg).
 - GUIA, UNA DIAPOSITIVA PER COP DE DIT (8-12-2026, ella: «lliscaven massa»): `scroll-snap-stop:always` a les diapositives (tabbar.js .qg .sl i index.html .sl).
 - FLETXA QUE ASSENYALA EL «?» (8-12-2026, ella): a Inici, fletxa daurada intermitent sota el «?» fins que es toca per primera vegada (`.qarr`, `quebiroc-guia-vista`); després ja no surt.
+- MÀ 👆 DEL CEL TRETA (8-12-2026, ella): ja no surt mai (la fletxa del «?» fa la feina).
