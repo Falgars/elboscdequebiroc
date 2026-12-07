@@ -71,7 +71,13 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
 .folder{position:relative}.folder .tstar{top:-20px;right:-12px}
 .topic,.folder{overflow:visible!important}.topic strong{padding-right:30px}#topics{padding-top:14px;row-gap:18px}
 .cel-glow .fgla{animation:gglow .9s ease-in-out infinite alternate}@keyframes gglow{to{filter:drop-shadow(0 0 12px rgba(255,214,90,1)) brightness(1.15)}}
-
+ 
+/* 7-12-2026: carpetes grans (grups) allargades dins la graella de temes */
+#topics .folder.grp{grid-column:1/-1;margin-top:12px;min-height:96px;padding:16px 70px 16px 20px}
+.topic{text-decoration:none}.topic.wide{grid-column:1/-1}.topic strong{padding-right:40px}.topic:not(.wide) strong{padding-right:16px;font-size:clamp(21px,6.3vw,27px)}
+.gcnt{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font:800 18px/1 Quicksand,sans-serif;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 12px 4px 6px}
+.gcnt i{width:24px;height:24px;display:block}.gcnt i svg{width:100%;height:100%;display:block}
+.aviat{margin:40px 0;text-align:center;font:800 28px/1.2 Quicksand,sans-serif;color:#2b7a42}.aviat span{display:block;font-size:72px;margin-bottom:8px}
 </style>
 <script>if (/[?&](gla|cel)=/.test(location.search)) document.documentElement.classList.add('fadein');</script>
 <style>html.fadein body{animation:fadein .55s ease-out both}@keyframes fadein{from{opacity:0}}</style>
@@ -83,7 +89,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   <p id="sub" hidden></p>
 </header>
 <main>
-  <div class="folders" id="folders"><a class="folder" href="#numeros" style="--fc:#ff9f1c;--ft:#d97f00"><b>1-10</b><span><strong>Números</strong></span></a></div>
+  <div class="folders" id="folders" hidden></div>
   <div class="grid" id="topics"></div>
   <section id="detail" hidden>
     <div class="folders sub" id="numfolders" hidden>
@@ -99,6 +105,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
       <a class="folder" href="granja-joc.html" style="--fc:#ff8a2b;--ft:#d9680f"><b>★</b><span><strong>Jocs</strong></span></a>
     </div>
     <div id="colmissio" hidden></div>
+    <p class="aviat" id="aviat" hidden><span aria-hidden="true">🌱</span>Aviat</p>
     <p class="hint" id="hint">Toca una paraula per sentir-la.</p>
     <ul class="words" id="words"></ul>
   </section>
@@ -109,7 +116,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
 <script src="espurnes.js"></script>
 <script>
 {
-  const topics = [
+  const OLD = Object.fromEntries([
     ['Animals de la granja', "la vaca, el bou, el vedell, el porc, l'ovella, el xai, la cabra, el cavall, l'ase, la mula, la gallina, el gall, el pollet, l'ànec, l'oca, el gall dindi, el conill, el gos, el gat, el colom"],
     ['Animals salvatges', "el lleó, el tigre, l'elefant, la girafa, la zebra, el mico, l'os, el llop, la guineu, el cérvol, el senglar, l'esquirol, el rinoceront, l'hipopòtam, el cocodril, la serp, el camell, el cangur, el lleopard, el pingüí"],
     ['Insectes i bestioles', "la formiga, l'abella, la vespa, la mosca, el mosquit, la papallona, la marieta, l'aranya, el cargol, el llimac, el cuc, la llagosta, el grill, la libèl·lula, l'escarabat, la cuca de llum, la paparra, la puça, el centpeus, l'eruga"],
@@ -140,19 +147,50 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
     ['Emocions', "content, feliç, trist, enfadat, espantat, sorprès, cansat, avorrit, nerviós, tranquil, orgullós, avergonyit, gelós, preocupat, il·lusionat, tímid, valent, l'alegria, la tristesa, la por"],
     ["Verbs d'acció", 'menjar, beure, dormir, jugar, córrer, saltar, caminar, nedar, llegir, escriure, dibuixar, cantar, ballar, parlar, escoltar, mirar, riure, plorar, obrir, tancar'],
     ['Contraris', 'gran / petit, alt / baix, llarg / curt, gros / prim, ràpid / lent, calent / fred, nou / vell, net / brut, ple / buit, fort / fluix']
+  ]);
+  // ESTRUCTURA DE VOCABULARI (7-12-2026, ella + rectificacions): carpetes grans (grups) amb subcarpetes (temes) i temes sols.
+  // Cada tema té el seu estel (s'encén amb les 4 glans; llista global quebiroc-estels, ID «Vocabulari·nom»); el de la carpeta gran s'encén quan tots els de dins ho estan.
+  // w = paraules provisionals (de la llista antiga) mentre el tema no tingui el motlle de Colors; sense w = «Aviat».
+  const T = (n, o = {}) => ({n, ...o}), O = k => OLD[k];
+  const VOC = [
+    T('Colors', {go: 'colors'}),
+    T('Nombres', {sub: [T('Nombres 1-10', {go: 'numeros', s: '1-10'}), T('Nombres 11-20', {s: '11-20', w: 'onze, dotze, tretze, catorze, quinze, setze, disset, divuit, dinou, vint'}), T('Nombres 1-100', {s: '1-100'}), T('Altres nombres')]}),
+    T('Dies, mesos i estacions', {sub: [T('Dies', {w: 'dilluns, dimarts, dimecres, dijous, divendres, dissabte, diumenge'}), T('Mesos', {w: 'gener, febrer, març, abril, maig, juny, juliol, agost, setembre, octubre, novembre, desembre'}), T('Estacions', {w: "la primavera, l'estiu, la tardor, l'hivern"})]}),
+    T('El cos', {w: O('El cos')}), T('La salut'), T('La roba', {w: O('La roba')}), T('La família', {w: O('La família')}),
+    T('Menjars', {sub: [T('Fruites', {w: O('Fruites')}), T('Verdures', {w: O('Verdures')}), T('Carn i peix'), T('Altres menjars i begudes', {w: O('El menjar')})]}),
+    T('Els transports', {w: O('Transports')}), T('Botigues i diners'),
+    T('A casa', {sub: [T('Cuina', {w: O('A la cuina')}), T('Menjador'), T('Habitacions'), T('Jardí')]}),
+    T('La ciutat', {w: O('La ciutat')}),
+    T("A l'escola", {sub: [T('Materials', {w: O("L'escola")}), T('Llocs')]}),
+    T('Professions', {w: O('Oficis')}),
+    T('Animals', {sub: [T('Mamífers'), T('Ocells', {w: O('Ocells')}), T('Rèptils i amfibis'), T('Peixos'), T('Insectes i altres petits animals', {w: O('Insectes i bestioles')})]}),
+    T('Natura', {w: O('La natura')}), T('Temps atmosfèric', {w: O('El temps')}),
+    T("El món de l'esport", {sub: [T('Esports', {w: O('Esports')}), T('Material esportiu')]}),
+    T('Aficions'),
+    T('Adjectius', {sub: [T('Adjectius'), T('Contraris', {w: O('Contraris')})]}),
+    T('Verbs', {sub: [T('Verbs del dia a dia', {w: O("Verbs d'acció")}), T('Verbs de moviment')]})
   ];
   const NUMS = ['un', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou', 'deu'];
   const cols = ['#1d8f8a', '#3d7bf0', '#ff7a45', '#7c5cff', '#2f8a4c', '#d65cd6', '#e0a100', '#ff5d5d'];
   const $ = id => document.getElementById(id);
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  $('topics').innerHTML = topics.map(([t], i) =>
-    `<button class="topic" type="button" data-i="${i}" style="--t:${cols[i % cols.length]}"><span class="tstar" data-t="${esc(t)}" aria-hidden="true">${ESTRELLA.off}</span><strong>${esc(t)}</strong></button>`).join('');
+  const FC = [['#ff9f1c', '#d97f00'], ['#3d7bf0', '#2a5cc0'], ['#2f8a4c', '#1f6a36'], ['#7c5cff', '#5a3fd0'], ['#1d8f8a', '#146b67'], ['#e0a100', '#b07d00'], ['#ff5d5d', '#cf3f3f'], ['#d65cd6', '#a83ea8']];
+  const estels = () => { try { return JSON.parse(localStorage.getItem('quebiroc-estels')) || []; } catch { return []; } };
+  const lit = t => t.n === 'Colors' ? MISSIO.count() >= 4 : estels().includes('Vocabulari·' + t.n);
+  const STAR = (t, on) => `<span class="tstar${on ? ' on' : ''}" data-t="${esc(t.n)}" aria-hidden="true">${on ? ESTRELLA.on : ESTRELLA.off}</span>`;
+  // un tema: rajola; una carpeta gran: carpeta allargada amb el seu estel i «N/M» estels de dins
+  const tile = (t, href, i, wide) => `<a class="topic${wide ? ' wide' : ''}" href="${href}" style="--t:${cols[i % cols.length]}">${STAR(t, lit(t) && !(CEL && t.n === 'Colors'))}<strong>${esc(t.s || t.n)}</strong></a>`;
+  const groupTile = (g, gi, k) => { const on = g.sub.filter(lit).length, [fc, ft] = FC[k % FC.length];
+    return `<a class="folder grp" href="#g-${gi}" style="--fc:${fc};--ft:${ft}">${STAR(g, on === g.sub.length)}<span><strong>${esc(g.n)}</strong><small class="gcnt"><i>${ESTRELLA.on}</i>${on}/${g.sub.length}</small></span></a>`; };
+  const hrefOf = (t, path) => t.go ? '#' + t.go : '#t-' + path;
+  // un tema que quedaria sol a la seva fila (entre dues carpetes grans) ocupa tota l'amplada: sense forats
+  const lone = i => { let a = i, b = i; while (a > 0 && !VOC[a - 1].sub) a--; while (b < VOC.length - 1 && !VOC[b + 1].sub) b++; return (b - a) % 2 === 0 && i === b; };
+  const drawTop = () => { let k = 0; $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join(''); };
+  const drawGroup = gi => { const g = VOC[gi]; $('topics').innerHTML = g.sub.map((t, j) => tile(t, hrefOf(t, gi + '-' + j), gi + j)).join(''); };
   // estrella de cada tema (estrella = aconseguit: s'encén quan es completa la missió del tema; de moment només Colors en té)
-  document.querySelector('#folders .folder[href="#numeros"]').insertAdjacentHTML('beforeend', `<span class="tstar" aria-hidden="true">${ESTRELLA.off}</span>`);
   const CEL = new URLSearchParams(location.search).get('cel') === 'colors';   // cerimònia: les 4 glans pugen fins a l'estrella
   const colorsStar = () => document.querySelector('.tstar[data-t="Colors"]');
-  const paintStars = () => { const st = colorsStar(); if (st && !CEL && MISSIO.count() >= 4) { st.innerHTML = ESTRELLA.on; st.classList.add('on'); } };
-  paintStars();
+
 
   let voice = null;
   const pick = () => { try { voice = speechSynthesis.getVoices().find(v => /^ca(-|_|$)/i.test(v.lang)) || null; } catch { voice = null; } };
@@ -197,14 +235,14 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
     document.body.classList.toggle('colview', location.hash === '#colors');   // Colors sense franja de dalt (ella, 2-12-2026): el nom ja és a «L'estel de Colors»
     if (location.hash === '#numeros') {
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
-      $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
-      $('sub').hidden = true; $('title').textContent = 'Números'; $('sub').textContent = 'De l\'1 al 10';
+      $('back').href = '#g-1'; $('back').setAttribute('aria-label', 'Torna a Nombres');
+      $('sub').hidden = true; $('title').textContent = 'Nombres 1-10'; $('sub').textContent = 'De l\'1 al 10';
       $('hint').hidden = !voice; $('detail').style.setProperty('--t', '#ff9f1c');
-      $('words').className = 'words nums'; $('numfolders').hidden = false; $('colfolders').hidden = true;
+      $('words').className = 'words nums'; $('numfolders').hidden = false; $('colfolders').hidden = true; $('colmissio').hidden = true; $('granjafolders').hidden = true; $('aviat').hidden = true;
       $('words').innerHTML = NUMS.map((w, k) => `<li><button type="button"><i>${k + 1}</i>${w}</button></li>`).join('');
       scrollTo(0, 0); return;
     }
-    $('granjafolders').hidden = true; $('colmissio').hidden = true;
+    $('granjafolders').hidden = true; $('colmissio').hidden = true; $('aviat').hidden = true;
     if (location.hash === '#granja') {
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
       $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna als temes');
@@ -226,20 +264,22 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
       $('hint').hidden = true; $('colmissio').hidden = false; MISSIO.render($('colmissio')); renderStars(); if (MISSIO.celPending() && !new URLSearchParams(location.search).get('cel') && !new URLSearchParams(location.search).get('gla')) setTimeout(goCel, 1200);
       scrollTo(0, 0); jocGla(); aprenFesta(); return;
     }
-    $('words').className = 'words'; $('numfolders').hidden = true; $('colfolders').hidden = true;
-    const m = /^#tema-(\d+)$/.exec(location.hash), i = m ? Number(m[1]) - 1 : -1;
-    const t = topics[i];
-    $('topics').hidden = $('folders').hidden = !!t; $('detail').hidden = !t;
-    $('back').href = t ? '#' : './';
-    $('back').setAttribute('aria-label', t ? 'Torna als temes' : 'Torna a Quebiroc');
-    if (!t) { document.body.classList.add('toplevel'); $('title').textContent = 'Vocabulari'; $('sub').textContent = ''; $('sub').hidden = true; return; }
-    $('sub').hidden = true; $('title').textContent = t[0]; $('sub').textContent = `Tema ${i + 1} de 30 · 20 paraules`;
-    $('hint').hidden = !voice;
-    $('detail').style.setProperty('--t', cols[i % cols.length]);
-    $('words').innerHTML = t[1].split(', ').map((w, k) => `<li><button type="button"><i>${k + 1}</i>${esc(w)}</button></li>`).join('');
+    $('words').className = 'words'; $('numfolders').hidden = true; $('colfolders').hidden = true; $('aviat').hidden = true;
+    const h = location.hash, mg = /^#g-(\d+)$/.exec(h), mt = /^#t-(\d+)(?:-(\d+))?$/.exec(h);
+    if (mg && VOC[+mg[1]] && VOC[+mg[1]].sub) {   // dins d'una carpeta gran
+      const g = VOC[+mg[1]]; $('topics').hidden = false; $('folders').hidden = true; $('detail').hidden = true; drawGroup(+mg[1]);
+      $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna a Vocabulari'); $('title').textContent = g.n; $('sub').hidden = true; scrollTo(0, 0); return; }
+    const t = mt ? (mt[2] !== undefined ? (VOC[+mt[1]] && VOC[+mt[1]].sub || [])[+mt[2]] : VOC[+mt[1]]) : null;
+    $('topics').hidden = !!t; $('folders').hidden = true; $('detail').hidden = !t;
+    $('back').href = t ? (mt[2] !== undefined ? '#g-' + mt[1] : '#') : './';
+    $('back').setAttribute('aria-label', t ? 'Torna enrere' : 'Torna a Quebiroc');
+    if (!t) { document.body.classList.add('toplevel'); $('title').textContent = 'Vocabulari'; $('sub').textContent = ''; $('sub').hidden = true; drawTop(); return; }
+    $('sub').hidden = true; $('title').textContent = t.n;
+    $('detail').style.setProperty('--t', cols[(+mt[1] + (+mt[2] || 0)) % cols.length]);
+    $('hint').hidden = !voice || !t.w; $('aviat').hidden = !!t.w;
+    $('words').innerHTML = t.w ? t.w.split(', ').map((w, k) => `<li><button type="button"><i>${k + 1}</i>${esc(w)}</button></li>`).join('') : '';
     scrollTo(0, 0);
   }
-  $('topics').addEventListener('click', e => { const b = e.target.closest('.topic'); if (!b) return; const nm = topics[+b.dataset.i][0]; location.hash = nm === 'Colors' ? 'colors' : nm === 'Animals de la granja' ? 'granja' : 'tema-' + (Number(b.dataset.i) + 1); });
   $('words').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; say([...b.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim().replace(' / ', ', ')); b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); });
   // Glans de les carpetes de Colors (la missió): Aprendre 1 i 2 = parades 1 i 2 del sender; Jugar = 2 jocs diferents acabats
   // Gla de la missió: grisa si encara no s'ha fet, daurada i marró quan s'ha fet (com una enganxina que es queda)
