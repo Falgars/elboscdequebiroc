@@ -155,7 +155,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   const T = (n, o = {}) => ({n, ...o}), O = k => OLD[k];
   const VOC = [
     T('Colors', {go: 'colors'}),
-    T('Nombres', {sub: [T('Nombres 1-10', {go: 'n10', s: '1-10'}), T('Nombres 11-20', {s: '11-20', w: 'onze, dotze, tretze, catorze, quinze, setze, disset, divuit, dinou, vint'}), T('Nombres 1-100', {s: '1-100'}), T('Altres nombres')]}),
+    T('Nombres', {sub: [T('Nombres 1-10', {go: 'n10', s: '1-10'}), T('Nombres 11-20', {go: 'n20', s: '11-20'}), T('Nombres 1-100', {s: '1-100'}), T('Altres nombres')]}),
     T('Dies, mesos i estacions', {sub: [T('Dies', {w: 'dilluns, dimarts, dimecres, dijous, divendres, dissabte, diumenge'}), T('Mesos', {w: 'gener, febrer, març, abril, maig, juny, juliol, agost, setembre, octubre, novembre, desembre'}), T('Estacions', {w: "la primavera, l'estiu, la tardor, l'hivern"})]}),
     T('El cos', {w: O('El cos')}), T('La salut'), T('La roba', {w: O('La roba')}), T('La família', {w: O('La família')}),
     T('Menjars', {sub: [T('Fruites', {w: O('Fruites')}), T('Verdures', {w: O('Verdures')}), T('Carn i peix'), T('Altres menjars i begudes', {w: O('El menjar')})]}),

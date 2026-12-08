@@ -333,15 +333,17 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         const CL = {vermell: ['rosa'], rosa: ['vermell'], groc: ['taronja'], taronja: ['groc', 'marró'], blanc: ['gris'], gris: ['blanc', 'negre'], negre: ['gris', 'marró'], marró: ['negre', 'taronja']};
         return shuffle([...PK]).slice(0, this.Q).map(k => { const near = this.lv > 0 ? CL[k] : PK.filter(x => x !== k && !CL[k].includes(x)), o = shuffle([...near])[0]; return {k, o, odd: PENSA[o][rnd(PENSA[o].length)], set: shuffle([...PENSA[k]]).slice(0, this.lv === 2 ? 5 : 3)}; }); },   // Difícil: 6 caselles (5 + l'intrús)
       // NOMBRES (7-12-2026): tres grups amb la mateixa quantitat i un amb una altra (es compta: la quantitat, no la xifra)
-      pickN() { const M = [4, 6, 8][this.lv] || 4, EM = ['🍎', '🐟', '🌸', '🍋', '🎈', '🐞', '🍄', '🦋', '🍊', '🐥'];
+      // NOMBRES 11-20 (8-12-2026): cada casella té una desena (🔟, en una fila sola) + les unitats; k i o són posicions (1…), el nombre és B + k
+      pickN() { const B = TEMA.base || 0, M = (B ? [4, 7, 10] : [4, 6, 8])[this.lv] || 4, EM = ['🍎', '🐟', '🌸', '🍋', '🎈', '🐞', '🍄', '🦋', '🍊', '🐥'];
+        const q = (n, e) => [...Array(Math.floor((B + n) / 10) * (B ? 1 : 0))].map(() => '<b class="ten">🔟</b>').concat(Array(B ? (B + n) % 10 : n).fill(e));
         return [...Array(this.Q)].map(() => { const n = 1 + rnd(M), o = n === 1 ? 2 : n === M ? M - 1 : n + (rnd(2) ? 1 : -1), em = shuffle([...EM]).slice(0, 4);
-          return {k: n, o, set: em.slice(0, 3).map(e => Array(n).fill(e)), odd: Array(o).fill(em[3]), num: true}; }); },
+          return {k: n, o, set: em.slice(0, 3).map(e => q(n, e)), odd: q(o, em[3]), num: true}; }); },
       color(it) { return it.num ? it.k - 1 : ci(it.k); },
       prompt() { return ''; },
       ocls() { return ' emo'; },
       // la veu diu el color (o el nombre) de la casella que toques (ella, 8-12-2026, opció b)
       options(it) { const wd = ok => it.num ? W[(ok ? it.o : it.k) - 1] : (ok ? it.o : it.k);
-        return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(it.num ? `<span class="rem cnt">${x.map(e => `<i>${e}</i>`).join('')}</span>` : `<span class="rem">${x}</span>`, ok, 'opt emo', wd(ok))).join(''); } }),
+        return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(it.num ? `<span class="rem cnt">${x.map(e => e.startsWith('<b') ? e : `<i>${e}</i>`).join('')}</span>` : `<span class="rem">${x}</span>`, ok, 'opt emo', wd(ok))).join(''); } }),
     quiz({ id:'serie', cat:'Pensar', how:'Mira la sèrie. Quin color ve ara?', name:'La sèrie', desc:'Descobreix l’ordre dels colors i digues quin ve després.', c:'#1d3557', ico:1,
       levels: [{T:40, opts:3, pat:['AB']}, {T:30, opts:4, pat:['ABC', 'AAB']}, {T:20, opts:4, pat:['ABC', 'AAB', 'ABB', 'ABCB']}],
       pick() { if (!TEMA.colors) return this.pickN(); const pool = ['vermell', 'groc', 'blau cel', 'verd clar', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci);

@@ -9,6 +9,13 @@ const TEMES = {
       tots: 'Toca el nombre que llegeixes.', bombolles: 'Rebenta les bombolles del nombre que et diem.', parelles: 'Toca un nom i després el seu nombre.',
       falta: 'Mira bé els nombres. Quin ha desaparegut?', simon: 'Mira l’ordre dels nombres i repeteix-lo.', intrus: 'Tres grups tenen les mateixes coses. Toca el que en té una altra quantitat.',
       serie: 'Mira la sèrie. Quin nombre ve ara?', sopa: 'Busca els nombres amagats. Passa el dit per sobre de cada nombre, o toca’n les lletres una per una.',
+      duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}},
+    n20: {id: 'n20', nom: 'Nombres 11-20', grup: 1, data: 'nombres20-data.js', base: 10, unit: 'nombres', sing: 'nombre', ordre: 'num',
+    jocs: ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'intrus', 'serie', 'sopa', 'duel'],
+    how: {quin: 'Mira el nombre i toca el seu nom.', lletres: 'Toca les lletres en ordre i escriu el nombre.', memory: 'Gira les cartes i troba les parelles: el nombre i el seu nom.',
+      tots: 'Toca el nombre que llegeixes.', bombolles: 'Rebenta les bombolles del nombre que et diem.', parelles: 'Toca un nom i després el seu nombre.',
+      falta: 'Mira bé els nombres. Quin ha desaparegut?', simon: 'Mira l’ordre dels nombres i repeteix-lo.', intrus: 'Tres grups tenen les mateixes coses. Toca el que en té una altra quantitat.',
+      serie: 'Mira la sèrie. Quin nombre ve ara?', sopa: 'Busca els nombres amagats. Passa el dit per sobre de cada nombre, o toca’n les lletres una per una.',
       duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}}
 };
 const TEMA = (() => {
