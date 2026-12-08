@@ -5,7 +5,7 @@
     ['voc', '#f4b400', 'vocabulari.html', 'Vocabulari', `<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>`],
     ['com', '#2fbf71', 'comunicacio.html', 'Comunicació', `<path d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 8h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2v3l-4-3h-4"/>`],
     ['gram', '#1fa9d6', 'gramatica.html', 'Gramàtica', `<path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/><path d="M5 19l4-1"/>`],   // GRAMÀTICA (8-12-2026, ella): només un llapis
-    ['rep', '#a77bf3', 'reptes.html', 'Reptes', `<path d="M9 17.5h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.8v1.9h5.4v-1.9c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3z"/><path d="M12 6.5a3 3 0 0 0-3 3"/>`],   // REPTES (8-12-2026, ella): una bombeta (pensar, idea)
+    ['rep', '#a77bf3', 'reptes.html', 'Reptes', `<path d="M9.8 19h4.4M10.6 22h2.8"/><path d="M12 6.5a4.8 4.8 0 0 0-2.9 8.6c.5.4.7.9.7 1.4V17h4.4v-.5c0-.5.2-1 .7-1.4A4.8 4.8 0 0 0 12 6.5z"/><path d="M12 1.5v2M4.6 4.6l1.4 1.4M19.4 4.6 18 6M2 11.3h2M20 11.3h2"/>`],   // REPTES (8-12-2026, ella): una bombeta amb ratlletes de llum (pensar, idea)
   ];
   const css = `
 .tabbar{position:fixed;z-index:50;left:0;right:0;bottom:0;top:auto;display:grid;grid-template-columns:60px repeat(4,minmax(0,1fr));gap:2px;align-items:center;
