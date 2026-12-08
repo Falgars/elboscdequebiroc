@@ -107,6 +107,7 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 <script>
 // PROVA A COLORS (8-12-2026, ella): fora (AMAGADES, no esborrades) les parades 3 i 4 (Ara tu!, Com es diu?); al seu lloc, el joc 1 (Mira i tria) i el joc 2 (Lletres boges), dins el sender.
 if (TEMA.cols) (() => {
+  { const g = document.querySelector('.goal'); g.hidden = true; g.style.display = 'none'; document.querySelector('h1').textContent = 'Aprendre i jugar'; }   // fora el botó «Jugar» (amagat); títol «Aprendre i jugar» (ella, 8-12-2026)
   const st = document.querySelectorAll('.stop'); st[2].hidden = st[3].hidden = true; st[2].style.display = st[3].style.display = 'none';
   const fets = (() => { try { return JSON.parse(localStorage.getItem(TEMA.K + 'fets')) || []; } catch { return []; } })();
   const off = st[2].querySelector('.ok .s-off').innerHTML, on = st[2].querySelector('.ok .s-on').innerHTML;
