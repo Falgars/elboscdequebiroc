@@ -469,7 +469,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     let d0 = 0;
     $('cards').innerHTML = GAMES.map((g, i) => [g, i]).sort((x, y) => (x[0].id === 'duel' ? 99 : NUM[x[0].id]) - (y[0].id === 'duel' ? 99 : NUM[y[0].id])).map(([g, i]) => {   // sense temes: barrejats, per número; el Duel, al final const b = store.get(recKey(g, lvNow(g))), gl = g.levels ? Object.assign(Object.create(g), g.levels[lvNow(g)]) : g, s = b === null ? 0 : starsFor(gl, b);
       const fet = ls.get('fets', []).includes(g.id);
-      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s"><span class="ball">${blob(g.ico, 'blob', true)}${SHOWNUM ? `<b class="num">${NUM[g.id]}</b>` : ''}</span>${TEMA.cols ? '' : `<b class="fet${fet ? ' on' : ''}">${fet ? STAR_ON : STAR_OFF}</b>`}<span><strong>${g.name}</strong></span></button>`; }).join('');
+      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s"><span class="ball">${blob(g.ico, 'blob', true)}${SHOWNUM ? `<b class="num">${NUM[g.id]}</b>` : ''}</span>${TEMA.cols ? (fet ? `<b class="fet on chk">${ESP.CHECK}</b>` : '') : `<b class="fet${fet ? ' on' : ''}">${fet ? STAR_ON : STAR_OFF}</b>`}<span><strong>${g.name}</strong></span></button>`; }).join('');
   }
   function album() {
     const have = owned(), stars = glans();
