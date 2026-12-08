@@ -492,6 +492,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
   }
   function start(i, daily = false, lv) {
     clearConfetti();
+    if (window.TEMA_REGEN && lv !== undefined) { TEMA_REGEN(); COLORS.forEach((k, j) => { W[j] = k.w; WS[j] = k.w.replace(/^(el|la|els|les) |^l[’']/, ''); }); }   // professions: cada partida, masculí o femení a l'atzar
     if (GAMES[i].levels && lv === undefined) return pickLevel(i, daily);
     G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; cancelAnimationFrame(raf); $('album').hidden = true; $('gscore').hidden = false; $('tsec').hidden = true;
     document.body.style.setProperty('--gc', G.c); document.body.style.setProperty('--gt', G.t || '#fff');

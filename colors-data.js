@@ -53,6 +53,6 @@ try { pickCa(); speechSynthesis.addEventListener('voiceschanged', pickCa); } cat
 const sayCa = (w, done, rate = .9) => {
   let fin = false; const end = () => { if (fin) return; fin = true; if (done) done(); };
   if (!CA.voice) { setTimeout(end, 700); return; }
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.voice = CA.voice; u.lang = CA.voice.lang; u.rate = rate; u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 2500); }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(w).replace(/ \/ /g, ', ')); u.voice = CA.voice; u.lang = CA.voice.lang; u.rate = rate; u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 2500); }
   catch { end(); }
 };
