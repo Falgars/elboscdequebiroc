@@ -255,16 +255,16 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     { id:'memory', how:'Gira les cartes i troba les parelles: el color i el seu nom.', name:'Cartes amagades', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'cronòmetre', ico:7,
       levels: [{pairs:4}, {pairs:6}, {pairs:8}],
       start() { st.pen = 0; st.found = 0; st.first = null; $('slabel').textContent = 'segons';
-        const six = pickApart(this.pairs);
+        const six = pickApart(this.pairs); st.np = six.length;   // temes curts (dies, estacions): tantes parelles com paraules
         const cards = shuffle(six.flatMap(v => [{v, k:'b'}, {v, k:'w'}]));
-        arena.innerHTML = `<div class="mgrid${this.pairs === 8 ? ' m4' : ''}">${cards.map(c => `<button class="mcard" type="button" data-v="${c.v}" data-k="${c.k}" aria-label="Carta tapada">?</button>`).join('')}</div>`; },
+        arena.innerHTML = `<div class="mgrid${six.length >= 7 ? ' m4' : ''}">${cards.map(c => `<button class="mcard" type="button" data-v="${c.v}" data-k="${c.k}" aria-label="Carta tapada">?</button>`).join('')}</div>`; },
       tap() {},
       flip(c) {
         if (st.lock || c.classList.contains('up') || c.classList.contains('done')) return;
         const v = +c.dataset.v; c.classList.add('up'); c.innerHTML = c.dataset.k === 'b' ? blob(v) : `<span>${W[v]}</span>`; tone([700], 'sine', .08, .08);
         if (!st.first) { st.first = c; return; }
         const a = st.first; st.first = null;
-        if (a.dataset.v === c.dataset.v) { [a, c].forEach(x => { x.classList.remove('up'); x.classList.add('done'); }); st.found++; sGood(); markOk(v); burst(c); say(W[v]); $('tbar').style.transform = `scaleX(${1 - st.found / this.pairs})`; if (st.found === this.pairs) T(finish, 400); }
+        if (a.dataset.v === c.dataset.v) { [a, c].forEach(x => { x.classList.remove('up'); x.classList.add('done'); }); st.found++; sGood(); markOk(v); burst(c); say(W[v]); $('tbar').style.transform = `scaleX(${1 - st.found / st.np})`; if (st.found === st.np) T(finish, 400); }
         else { st.lock = true; T(() => { [a, c].forEach(x => x.classList.add('no')); sBad(); }, 450);
           T(() => { [a, c].forEach(x => { x.classList.remove('up', 'no'); x.textContent = '?'; }); st.lock = false; }, 1100); }
       },
@@ -282,12 +282,12 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         else { bad(b); T(() => b.classList.remove('bad'), 400); } } },
     { id:'parelles', cat:'Paraules', how:'Toca un nom i després el seu color.', name:'Parelles ràpides', desc:'Uneix cada nom amb el seu color: toca el nom i després el color.', c:'#577590', time:0, lower:true, tag:'cronòmetre', ico:2,
       levels: [{pairs:4, pen:0}, {pairs:5, pen:1}, {pairs:6, pen:2}],
-      start() { st.pen = 0; st.done = 0; st.sel = null; $('slabel').textContent = 'segons'; const six = pickApart(this.pairs);
+      start() { st.pen = 0; st.done = 0; st.sel = null; $('slabel').textContent = 'segons'; const six = pickApart(this.pairs); st.np = six.length;
         arena.innerHTML = `<div class="pairs"><div class="col">${shuffle([...six]).map(v => `<button class="opt pw${wcls(W[v])}" type="button" data-v="${v}" data-k="w">${W[v]}</button>`).join('')}</div><div class="col">${shuffle([...six]).map(v => `<button class="opt pb" type="button" data-v="${v}" data-k="b" aria-label="Color">${blob(v)}</button>`).join('')}</div></div>`; },
       tap(b) { if (b.classList.contains('done')) return;
         if (!st.sel || st.sel.dataset.k === b.dataset.k) { if (st.sel) st.sel.classList.remove('sel'); st.sel = b; b.classList.add('sel'); tone([500], 'sine', .06, .06); return; }
         const a = st.sel; st.sel = null; a.classList.remove('sel');
-        if (a.dataset.v === b.dataset.v) { [a, b].forEach(x => x.classList.add('done')); burst(b); sGood(); markOk(+b.dataset.v); say(W[+b.dataset.v]); st.done++; $('tbar').style.transform = `scaleX(${1 - st.done / this.pairs})`; if (st.done === this.pairs) T(finish, 400); }
+        if (a.dataset.v === b.dataset.v) { [a, b].forEach(x => x.classList.add('done')); burst(b); sGood(); markOk(+b.dataset.v); say(W[+b.dataset.v]); st.done++; $('tbar').style.transform = `scaleX(${1 - st.done / st.np})`; if (st.done === st.np) T(finish, 400); }
         else { [a, b].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); T(() => x.classList.remove('bad'), 400); }); sBad(); vib(80); if (this.pen) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d', true); } markKo(+(a.dataset.k === 'b' ? a : b).dataset.v); } },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
     { id:'falta', cat:'Memòria', how:'Mira bé els colors. Quin ha desaparegut?', name:'Què ha desaparegut?', desc:'Mira bé els 6 colors… quan se n’amagui un, digues quin falta!', c:'#6d597a', time:0, count:true, Q:5, T:10, tag:'5 rondes', ico:11,
@@ -353,18 +353,20 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
           const seq = [...Array(len)].map((_, i) => map[p[i % p.length]]); return {seq: seq.slice(0, -1), a: seq[seq.length - 1], cs}; }); },
       // NOMBRES (7-12-2026): sèries que pugen o baixen (1, 2, 3… / 2, 4, 6… / 9, 8, 7…)
       pickN() { const ST = [[1], [1, -1, 2], [2, -2, 3, -1]][this.lv] || [1];
+        if (TEMA.cicle) { const SC = N <= 4 ? [[1], [1, -1], [1, -1, 2]][this.lv] || [1] : ST;   // dies, mesos, estacions: la sèrie fa la volta (diumenge → dilluns)
+          return [...Array(this.Q)].map(() => { const d = SC[rnd(SC.length)], a0 = rnd(N), v = [0, 1, 2, 3].map(k => ((a0 + d * k) % N + N) % N); return {seq: v.slice(0, 3), a: v[3], cs: v.slice(0, 3), num: true}; }); }
         return [...Array(this.Q)].map(() => { for (;;) { const d = ST[rnd(ST.length)], a0 = 1 + rnd(N), seq = [0, 1, 2, 3].map(k => a0 + d * k);
           if (seq.every(x => x >= 1 && x <= N)) { const v = seq.map(x => x - 1); return {seq: v.slice(0, 3), a: v[3], cs: v.slice(0, 3), num: true}; } } }); },
       color(it) { return it.a; },
       prompt(it) { return `<div class="serie">${it.seq.map(v => `<span class="sb">${blob(v)}</span>`).join('')}<span class="sq">?</span></div>`; },
       ocls() { return oc(this.opts); },
-      options(it) { if (it.num) { const set = shuffle([...new Set([it.a, ...shuffle([...Array(N).keys()].filter(x => x !== it.a && Math.abs(x - it.a) <= 3))])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); }
+      options(it) { if (it.num) { const set = shuffle([...new Set([it.a, ...shuffle([...Array(N).keys()].filter(x => x !== it.a && (TEMA.cicle ? Math.min((x - it.a + N) % N, (it.a - x + N) % N) : Math.abs(x - it.a)) <= 3))])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); }
         const pool = ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0).filter(x => !it.cs.includes(x));
         const set = shuffle([...new Set([it.a, ...shuffle(it.cs.filter(x => x !== it.a)), ...shuffle(pool)])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); } }),
     { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Passa el dit per sobre de cada color, o toca’n les lletres una per una.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
       levels: [{n:6, Q:3, T:150, dirs:[[0,1]]}, {n:7, Q:4, T:120, dirs:[[0,1],[1,0]]}, {n:8, Q:5, T:100, dirs:[[0,1],[1,0],[1,1]]}],
       // SOPA DE LLETRES (3-12-2026, ella): arrossegar el dit per la paraula; Tranquil només en horitzontal
-      start() { $('slabel').textContent = TEMA.unit; const n = this.n, words = shuffle([...Array(N).keys()].filter(v => !/\s/.test(W[v]) && W[v].length <= n)).slice(0, this.Q);
+      start() { $('slabel').textContent = TEMA.unit; const Q = Math.min(this.Q, N), L = W.filter(w => !/\s/.test(w)).map(w => w.length).sort((a, b) => a - b), n = Math.max(this.n, L[Q - 1] || 0), words = shuffle([...Array(N).keys()].filter(v => !/\s/.test(W[v]) && W[v].length <= n)).slice(0, Q);   // dies, mesos, estacions: la graella creix si les paraules són llargues
         let g, placed; for (let tries = 0; tries < 200; tries++) { g = [...Array(n * n)].fill(''); placed = [];
           const ok = words.every(v => { const w = W[v].toUpperCase(); for (let k = 0; k < 120; k++) { const [dr, dc] = this.dirs[rnd(this.dirs.length)], r = rnd(n - dr * (w.length - 1)), c = rnd(n - dc * (w.length - 1));
             const cells = [...w].map((ch, i) => (r + dr * i) * n + c + dc * i); if (cells.every((x, i) => !g[x] || g[x] === w[i])) { cells.forEach((x, i) => g[x] = w[i]); placed.push({v, cells}); return true; } } return false; });

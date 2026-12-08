@@ -1,6 +1,7 @@
 // MOTLLE DELS TEMES DE VOCABULARI (7-12-2026): totes les pàgines colors-*.html serveixen per a qualsevol tema.
 // El tema va a l'adreça (?t=n10) o al hash de vocabulari.html (#n10). Sense res = Colors (com sempre).
 // Cada tema: les seves dades (paraules + boles), els seus jocs (llista) i les instruccions. Els NOMS dels jocs són els mateixos a tots els temes (ella, 7-12-2026).
+const JOCS_T = ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'serie', 'sopa', 'duel'];
 const TEMES = {
   // COLORS EN DOS (8-12-2026, ella): carpeta gran «Colors» amb «10 colors» (bàsic) i «20 colors» (el de sempre). UN SOL ESTEL (opció a): els dos es diuen «Colors»
   // i encenen el mateix estel («Vocabulari·Colors»), el primer que s'acabi. cols = tema de colors (famílies, objectes de l'intrús…)
@@ -20,7 +21,27 @@ const TEMES = {
       tots: 'Toca el nombre que llegeixes.', bombolles: 'Rebenta les bombolles del nombre que et diem.', parelles: 'Toca un nom i després el seu nombre.',
       falta: 'Mira bé els nombres. Quin ha desaparegut?', simon: 'Mira l’ordre dels nombres i repeteix-lo.', intrus: 'Tres grups tenen les mateixes coses. Toca el que en té una altra quantitat.',
       serie: 'Mira la sèrie. Quin nombre ve ara?', sopa: 'Busca els nombres amagats. Passa el dit per sobre de cada nombre, o toca’n les lletres una per una.',
-      duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}}
+      duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}},
+  // DIES, MESOS I ESTACIONS (8-12-2026, ella): tres temes separats amb el motlle. Bola: dies = abreviatura, mesos = número, estacions = dibuix.
+  // Sense L'intrús (no té sentit); La sèrie fa la volta (cicle: diumenge → dilluns, desembre → gener, hivern → primavera). Estacions (4 paraules) sense Què ha desaparegut?.
+  dies: {id: 'dies', nom: 'Dies', grup: 2, cicle: true, data: 'dies-data.js', unit: 'dies', sing: 'dia', ordre: 'num',
+    jocs: JOCS_T,
+    how: {quin: 'Mira l’abreviatura i toca el nom del dia.', lletres: 'Toca les lletres en ordre i escriu el dia.', memory: 'Gira les cartes i troba les parelles: l’abreviatura i el seu dia.',
+      tots: 'Toca el dia que llegeixes.', bombolles: 'Rebenta les bombolles del dia que et diem.', parelles: 'Toca un dia i després la seva abreviatura.',
+      falta: 'Mira bé els dies. Quin ha desaparegut?', simon: 'Mira l’ordre dels dies i repeteix-lo.', serie: 'Mira la sèrie. Quin dia ve ara?',
+      sopa: 'Busca els dies amagats. Passa el dit per sobre de cada dia, o toca’n les lletres una per una.', duel: 'Dues persones. Qui toca primer el dia bo, guanya el punt.'}},
+  mesos: {id: 'mesos', nom: 'Mesos', grup: 2, cicle: true, data: 'mesos-data.js', unit: 'mesos', sing: 'mes', ordre: 'num',
+    jocs: JOCS_T,
+    how: {quin: 'Mira el número i toca el nom del mes.', lletres: 'Toca les lletres en ordre i escriu el mes.', memory: 'Gira les cartes i troba les parelles: el número i el seu mes.',
+      tots: 'Toca el mes que llegeixes.', bombolles: 'Rebenta les bombolles del mes que et diem.', parelles: 'Toca un mes i després el seu número.',
+      falta: 'Mira bé els mesos. Quin ha desaparegut?', simon: 'Mira l’ordre dels mesos i repeteix-lo.', serie: 'Mira la sèrie. Quin mes ve ara?',
+      sopa: 'Busca els mesos amagats. Passa el dit per sobre de cada mes, o toca’n les lletres una per una.', duel: 'Dues persones. Qui toca primer el mes bo, guanya el punt.'}},
+  est: {id: 'est', nom: 'Estacions', grup: 2, cicle: true, data: 'estacions-data.js', unit: 'estacions', sing: 'estació', ordre: 'num',
+    jocs: JOCS_T.filter(j => j !== 'falta'),
+    how: {quin: 'Mira el dibuix i toca el nom de l’estació.', lletres: 'Toca les lletres en ordre i escriu l’estació.', memory: 'Gira les cartes i troba les parelles: el dibuix i la seva estació.',
+      tots: 'Toca l’estació que llegeixes.', bombolles: 'Rebenta les bombolles de l’estació que et diem.', parelles: 'Toca una estació i després el seu dibuix.',
+      simon: 'Mira l’ordre de les estacions i repeteix-lo.', serie: 'Mira la sèrie. Quina estació ve ara?',
+      sopa: 'Busca les estacions amagades. Passa el dit per sobre de cada una, o toca’n les lletres una per una.', duel: 'Dues persones. Qui toca primer l’estació bona, guanya el punt.'}}
 };
 const TEMA = (() => {
   const q = new URLSearchParams(location.search).get('t'), h = location.hash.slice(1);

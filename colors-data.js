@@ -43,7 +43,7 @@ const blob = (i, cls = 'blob', bare) => {   // bare: sense el número (motlle de
   return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="Color"><defs><radialGradient id="${id}" cx=".36" cy=".32" r=".75">${k.g && k.g.length > 3 ? [0, .14, .4, .72, .92, 1].map((o, j) => `<stop offset="${o}" stop-color="${k.g[j]}"/>`).join('') : `<stop offset="0" stop-color="${light}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/>`}</radialGradient></defs>`
     + `<ellipse cx="50" cy="93" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><circle cx="50" cy="48" r="42" fill="url(#${id})" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>`
     + `<ellipse cx="35" cy="30" rx="13" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 35 30)"/><circle cx="52" cy="22" r="3" fill="#fff" opacity=".7"/>`
-    + (k.t && !bare ? `<text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="Quicksand,Arial,sans-serif" font-weight="700" font-size="${k.t.length > 1 ? 44 : 56}" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="2" paint-order="stroke">${k.t}</text>` : '') + `</svg>`;
+    + (k.t && !bare ? `<text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="Quicksand,Arial,sans-serif" font-weight="700" font-size="${k.e ? 50 : k.t.length > 2 ? 40 : k.t.length > 1 ? 44 : 56}" fill="#fff" stroke="${k.e ? 'none' : 'rgba(0,0,0,.35)'}" stroke-width="2" paint-order="stroke">${k.t}</text>` : '') + `</svg>`;
 };
 // Catalan voice, when the device has one
 const CA = {voice: null};
