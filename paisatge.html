@@ -47,7 +47,7 @@ header h1{white-space:nowrap}@media(max-width:380px){header{gap:8px;padding:14px
 <style>html.fadein body{animation:fadein .55s ease-out both}@keyframes fadein{from{opacity:0}}</style>
 </head><body data-tab="pres">
 <div class="app">
-<header><h1>Els teus estels</h1><span class="hcnt" id="hcnt" aria-label="Estels encesos">0/31</span></header>
+<header><h1>Els teus estels</h1><span class="hcnt" id="hcnt" aria-label="Estels encesos">0/30</span></header>
 <div class="scene" id="scene">
  <div class="moon" id="moon" style="right:34px;top:277px"></div>
  <div id="stars"></div>
@@ -87,57 +87,41 @@ const GR=[
   ['Vocabulari','Verbs i adjectius',['Verbs del dia a dia','Verbs de moviment','Adjectius','Contraris']]
 ];
 for(let i=0;i<10;i++){ GR.push(['Comunicació','Comunicació '+(i+1),[]]); GR.push(['Gramàtica','Gramàtica '+(i+1),[]]); }
-// posicions: les dels primers 10 estels antics de cada apartat, una mica més grans
+/* (ANTIC, guardat 8-12-2026) estels per grups de temes: GR, done(), frac() i la bombolla amb el nom; vegeu la branca versio-original i el commit v232 */
+// 30 ESTELS PER PUNTS (8-12-2026, ella, Cc): 10 Vocabulari, 10 Comunicació, 10 Gramàtica. Els estels NO són de cap tema (ningú ha de fer temes que no li interessen):
+// cada activitat acabada = 25 punts (4 per tema), cada estel = 100 punts. Els estels de cada apartat s'omplen per ordre amb els punts de l'apartat.
+// Sense noms ni bombolles amagades (ella: «l'estel no té subtítols amagats»).
+const SECS=['Vocabulari','Comunicació','Gramàtica'];
 const POS={   // repartits per tot el cel: Vocabulari a l'esquerra, Comunicació al mig, Gramàtica a la dreta
-  Vocabulari:[[40,150],[92,215],[36,290],[100,350],[48,420],[110,470],[30,520],[86,110],[128,275],[70,370],[20,220]].map(([x,y])=>({x,y,z:20})),
-  'Comunicació':[[175,120],[215,190],[160,260],[230,330],[180,400],[250,250],[195,470],[150,180],[245,420],[205,90]].map(([x,y])=>({x,y,z:20})),
-  'Gramàtica':[[300,110],[350,170],[290,220],[330,410],[285,470],[355,480],[262,520],[350,90],[275,160],[315,300]].map(([x,y])=>({x,y,z:20}))};
-const cnt={Vocabulari:0,'Comunicació':0,'Gramàtica':0};
-const S=GR.map(([sec,n,m])=>{ const p=POS[sec][cnt[sec]++]||{x:195,y:200,z:20}; return {s:sec,n,m,x:p.x,y:p.y,z:Math.max(30,p.z+12),f:0}; });
+  Vocabulari:[[40,150],[92,215],[36,290],[100,350],[48,420],[110,470],[30,520],[86,110],[128,275],[70,370]],
+  'Comunicació':[[175,120],[215,190],[160,260],[230,330],[180,400],[250,250],[195,470],[150,180],[245,420],[205,90]],
+  'Gramàtica':[[300,110],[350,170],[290,220],[330,410],[285,470],[355,480],[262,520],[350,90],[275,160],[315,300]]};
+const PTS={Vocabulari:0,'Comunicació':0,'Gramàtica':0};
+if(typeof TEMES!=='undefined') Object.keys(TEMES).forEach(id=>{ const K='quebiroc-'+id+'-'; let sd=[],fe=[];
+  try{sd=JSON.parse(localStorage.getItem(K+'sender'))||[]}catch{} try{fe=JSON.parse(localStorage.getItem(K+'fets'))||[]}catch{}
+  const n=[sd.includes(0),sd.includes(1),fe.length>=1,fe.length>=2].filter(Boolean).length; PTS[TEMES[id].sec||'Vocabulari']+=25*n; });
+const S=SECS.flatMap(sec=>POS[sec].map(([x,y],k)=>({s:sec,k,x,y:Math.round(24+(y-31)*412/431),z:32,f:0})));
+const fill=(t,P)=>Math.max(0,Math.min(1,(P[t.s]-t.k*100)/100));
 const box=document.getElementById('stars'), scene=document.getElementById('scene');
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-S.forEach(t=>{t.y=Math.round(24+(t.y-31)*412/431)});
-let vist=[]; try{vist=JSON.parse(localStorage.getItem('quebiroc-cel-vist'))||[]}catch{}
-const CID=new URLSearchParams(location.search).get('cel'), CT=(typeof TEMES!=='undefined'&&TEMES[CID])||null, CNOM=CT?CT.nom:'Colors', CEL=!!CT;
-let E=[]; try{E=JSON.parse(localStorage.getItem('quebiroc-estels'))||[]}catch{}
-if (typeof MISSIO!=='undefined' && MISSIO.count()>=4 && !E.includes('Vocabulari·Colors')) E.push('Vocabulari·Colors');
-const done=t=>t.m.filter(x=>E.includes(t.s+'·'+x)).length;
-const frac=t=>t.m.length?done(t)/t.m.length:0;
-const CI=S.findIndex(t=>t.s==='Vocabulari'&&t.m.includes(CNOM));
-const ceremonia = CEL && CI>=0 && E.includes('Vocabulari·'+CNOM);
-S.forEach(t=>t.f=frac(t));
-const fNew = CI>=0 ? S[CI].f : 0, fOld = ceremonia ? (done(S[CI])-1)/S[CI].m.length : fNew;
-if (ceremonia) S[CI].f = fOld;   // en la cerimònia s'omple davant teu
-// l'estel s'omple per SUPERFÍCIE (com la targeta de l'estel): % de retall des de dalt
+let OLD=null; try{OLD=JSON.parse(localStorage.getItem('quebiroc-cel-punts'))}catch{}
+const CEL=!!new URLSearchParams(location.search).get('cel');
+if(!OLD) OLD=CEL?{Vocabulari:0,'Comunicació':0,'Gramàtica':0}:PTS;   // la 1a vegada, sense animació (llevat que vingui d'acabar un tema)
+try{localStorage.setItem('quebiroc-cel-punts',JSON.stringify(PTS))}catch{}
+S.forEach(t=>t.f=fill(t,OLD));
 const INS=[100,65.9,51.2,41.9,0], cut=f=>{ const x=Math.max(0,Math.min(1,f))*4, i=Math.min(3,Math.floor(x)); return INS[i]+(INS[i+1]-INS[i])*(x-i); };
 const starHTML=t=>t.f>=1?ON:t.f<=0?OFF:`<span class="sb">${OFF}</span><span class="sf" style="clip-path:inset(${cut(t.f).toFixed(1)}% 0 0 0)">${ON}</span>`;
-const cls=t=>'st '+(t.f>=1?'on':t.f>0?'part':'off');   // OPCIÓ a (ella, 8-12-2026): els 30 sempre visibles; grisos si no s'han començat
+const cls=t=>'st '+(t.f>=1?'on':t.f>0?'part':'off');
 const hc=()=>{ document.getElementById('hcnt').textContent = `${S.filter(t=>t.f>=1).length}/${S.length}`; };
 hc();
 { const f=document.getElementById('foot'); if(f) f.hidden=true; }
-const draw=()=>{ box.innerHTML=S.map((t,i)=>true?`<button class="${cls(t)}" data-i="${i}" aria-label="${esc(t.s+' · '+t.n)}" style="left:${t.x-t.z/2}px;top:${t.y-t.z/2}px;width:${t.z}px;height:${t.z}px">${starHTML(t)}</button>`:'').join(''); };
-draw();
-let bub=null, tm=0;
-const show=(i,ms)=>{const t=S[i]; if(bub)bub.remove(); clearTimeout(tm);
-  bub=document.createElement('div'); bub.className='bub'+(t.f>=1?' gold':'');
-  bub.innerHTML=`<b>${esc((t.f>=1?'⭐ ':'')+t.n)}</b><small>${esc(t.s)} · ${done(t)} de ${t.m.length}</small>`;
-  bub.style.left=Math.min(Math.max(t.x,70),320)+'px'; bub.style.top=(t.y+t.z/2)+'px'; scene.appendChild(bub);
-  tm=setTimeout(()=>{bub&&bub.classList.add('hide')},ms)};
-box.addEventListener('click',e=>{const b=e.target.closest('.st'); if(b){e.stopPropagation(); show(+b.dataset.i,3000)}});
-scene.addEventListener('click',()=>{if(bub)bub.classList.add('hide')});
-if(ceremonia){ history.replaceState(null,'','paisatge.html');
-  setTimeout(async()=>{ const tab=document.querySelector('.tabbar a'); let b=box.querySelector(`[data-i="${CI}"]`);
-    const from = tab ? ESP.centre(tab) : {x:40,y:innerHeight-40};
-    await ESP.fly(from, ESP.centre(b), {n:26, ms:1500});
-    S[CI].f=fNew; b.className=cls(S[CI])+' new'; b.innerHTML=starHTML(S[CI]); ESP.burst(ESP.centre(b)); hc();
-    setTimeout(()=>show(CI,5000),700);
-    const k='Vocabulari·'+CNOM; if(!vist.includes(k)) vist.push(k); try{localStorage.setItem('quebiroc-cel-vist',JSON.stringify(vist))}catch{} }, 400);
-} else {
-  // un tema acabat que encara no s'ha vist al cel: el seu estel fa un saltet i diu el nom
-  const nou=E.find(k=>!vist.includes(k)), ni=nou?S.findIndex(t=>t.m.includes(nou.split('·')[1])):-1;
-  if(ni>=0){ const b=box.querySelector(`[data-i="${ni}"]`); if(b){ b.classList.add('new'); setTimeout(()=>show(ni,5000),900); }
-    E.forEach(k=>{ if(!vist.includes(k)) vist.push(k) }); try{localStorage.setItem('quebiroc-cel-vist',JSON.stringify(vist))}catch{} }
-}
+box.innerHTML=S.map((t,i)=>`<span class="${cls(t)}" data-i="${i}" aria-hidden="true" style="left:${t.x-t.z/2}px;top:${t.y-t.z/2}px;width:${t.z}px;height:${t.z}px">${starHTML(t)}</span>`).join('');
+// els punts guanyats des de l'última visita: cada estel que creix s'omple davant teu, un darrere l'altre
+const canvis=S.map((t,i)=>i).filter(i=>fill(S[i],PTS)>S[i].f);
+if(CEL) history.replaceState(null,'','paisatge.html');
+if(canvis.length) setTimeout(async()=>{ const tab=document.querySelector('.tabbar a'); const from = tab ? ESP.centre(tab) : {x:40,y:innerHeight-40};
+  for(const i of canvis){ const b=box.querySelector(`[data-i="${i}"]`); await ESP.fly(from, ESP.centre(b), {n:26, ms:1300});
+    S[i].f=fill(S[i],PTS); b.className=cls(S[i])+' new'; b.innerHTML=starHTML(S[i]); ESP.burst(ESP.centre(b), {n:S[i].f>=1?40:20}); hc();
+    await new Promise(r=>setTimeout(r,500)); } }, 500);
 // (ANTIC, guardat) cel de 100 estels: un per tema; vegeu la branca versio-mestra-guiada
 }
 
