@@ -343,7 +343,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
           return {k: n, o, set: em.slice(0, 3).map(e => q(n, e)), odd: q(o, em[3]), num: true}; }); },
       // ROBA I COMPLEMENTS (8-12-2026, ella): peces del tema i un intrús d'un altre món (un animal, una cadira, un monument…). Fàcil i Mitjà 3 + 1, Difícil 5 + 1. Mai roba i complements barrejats
       pickD() { const EX = [['🐶', 'el gos'], ['🐱', 'el gat'], ['🐘', 'l’elefant'], ['🦒', 'la girafa'], ['🐟', 'el peix'], ['🪑', 'la cadira'], ['🏛️', 'el monument'], ['🚗', 'el cotxe'], ['🚲', 'la bicicleta'], ['🍎', 'la poma'], ['🍌', 'el plàtan'], ['🌳', 'l’arbre'], ['🏠', 'la casa'], ['⚽', 'la pilota'], ['🎸', 'la guitarra'], ['📚', 'els llibres'], ['✏️', 'el llapis'], ['🚌', 'l’autobús']];
-        const AL = window.ALTRES || [];
+        const AL = window.ALTRES || []; for (let i = EX.length - 1; i >= 0; i--) if ((TEMA.exNo || []).includes(EX[i][0])) EX.splice(i, 1);   // la ciutat: sense casa, monument, cotxe…
         return [...Array(this.Q)].map(() => { const set = shuffle([...Array(N).keys()]).slice(0, this.lv === 2 ? 5 : 3), alt = false;   // ella (8-12-2026): no barrejar roba i complements; l'intrús sempre és d'un altre món
           const o = alt ? AL[rnd(AL.length)] : EX[rnd(EX.length)]; return {d: true, k: set[0], set, odd: alt ? blob(o) : `<span class="rem">${o[0]}</span>`, ow: alt ? o.w : o[1]}; }); },
       color(it) { return it.d ? it.k : it.num ? it.k - 1 : ci(it.k); },
