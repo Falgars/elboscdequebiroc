@@ -32,7 +32,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - PORTADA = la primera pàgina (index.html, el bosc amb «Entra al bosc»).
 - CASA = la pàgina dels estels (paisatge.html, el cel amb la lluna).
 - BARRA = la barra fixa de baix (tabbar.js). La CASETA = el botó quadrat de la casa, a la barra.
-- Proposats per mi (si ella els accepta): PANTALLA DEL TEMA (p. ex. Colors: carpetes Aprendre i Jugar + l'estel), SENDER (les 4 parades d'Aprendre), LLISTA DE JOCS, FINESTRA DE NIVELL (tria abans de jugar), PANTALLA FINAL (l'esquirol amb el resultat).
+- Noms meus, NOMÉS per a mi (ella no els ha de recordar; ella diu les coses com li surtin i, si hi ha dubte, jo pregunto amb «Aclarim-ho»): PANTALLA DEL TEMA (p. ex. Colors: carpetes Aprendre i Jugar + l'estel), SENDER (les 4 parades d'Aprendre), LLISTA DE JOCS, FINESTRA DE NIVELL (tria abans de jugar), PANTALLA FINAL (l'esquirol amb el resultat).
 
 ## Estructura actual
 - Barra de baix (`tabbar.js`): Estels, Vocabulari, Comunicació, Gramàtica (Professional tret el 3-12-2026).
