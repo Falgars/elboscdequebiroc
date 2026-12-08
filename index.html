@@ -132,7 +132,7 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
   nav{padding:max(14px,env(safe-area-inset-top)) 18px 0;flex-wrap:nowrap}
   nav ul{gap:0 12px;font-size:14px}
   nav ul a{padding:12px 2px}
-  .hero svg{height:74%}
+  .hero svg{height:74%;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}   /* el final del dibuix s’esvaeix (8-12-2026, ella): abans es notava una ratlla */
   .hero::after{height:50%}
   .hero .copy{padding:0 20px calc(clamp(28px,9svh,90px) + env(safe-area-inset-bottom))}   /* PORTADA EQUILIBRADA (8-12-2026, ella): el bloc de lletres puja una mica; abans el botó tocava gairebé la vora de baix */
   .hero h1{font-size:clamp(40px,12vw,56px)}
