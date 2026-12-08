@@ -4,6 +4,7 @@
   const rnd = n => Math.floor(Math.random() * n);
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const W = COLORS.map(k => k.w);
+  const WS = W.map(w => w.replace(/^(el|la|els|les) |^l[’']/, ''));   // sense l'article (roba, complements): per als jocs de lletres
   // colours easy to mix up are offered together more often
   // per NOMS (8-12-2026): així valen per a «20 colors» i per a «10 colors» (els que no hi són es descarten). Als 10 colors bàsics no cal: es distingeixen bé
   const byW = gs => !TEMA.colors ? [] : gs.map(g => g.map(w => W.indexOf(w)).filter(i => i >= 0)).filter(g => g.length > 1);
@@ -271,7 +272,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
     { id:'lletres', cat:'Paraules', how:'Toca les lletres en ordre i escriu el color.', name:'Lletres boges', desc:'Les lletres s’han barrejat! Toca-les en ordre per escriure el color.', c:'#e76f51', time:45, penalty:2, tag:'', ico:9,
       levels: [{time:90, penalty:0}, {time:60, penalty:2}, {time:45, penalty:3}],
-      next() { const n = st.n = nextN(); st.chars = [...W[n]]; st.pos = 0;
+      next() { const n = st.n = nextN(); st.chars = [...WS[n]]; st.pos = 0;
         const letters = shuffle(st.chars.map(ch => ch).filter(ch => ch !== ' '));
         arena.innerHTML = `<div class="q qs">${blob(n)}</div><div class="slots">${st.chars.map((ch, i) => ch === ' ' ? '<span class="gap"></span>' : `<span class="slot${i === 0 ? ' cur' : ''}" data-i="${i}"></span>`).join('')}</div><div class="letters">${letters.map(ch => `<button class="opt let" type="button" data-ch="${ch}">${ch}</button>`).join('')}</div>`; },
       tap(b) { if (b.disabled) return; const want = st.chars[st.pos];
@@ -299,7 +300,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         arena.innerHTML = `<div class="riddle compact"><small>Ronda ${st.q + 1} de ${this.Q}</small>${this.lv === 2 && st.q === this.Q - 1 ? (rb => ` <small class="rec">🏆 ${rb === null ? 'Encara no tens rècord' : `Últim rècord: ${rb} de ${this.Q}`}</small>`)(store.get(recKey(G, G.lv))) : ''}<p>Mira bé aquests ${TEMA.unit}!</p></div><div class="grid6 big ask">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts fopts${oc(this.opts, true)}" id="fopts">${'<button class="opt" type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">·</button>'.repeat(this.opts)}</div><button class="restart small" id="rst" type="button">↻ Torna a començar</button>`;   // espai reservat: res es mou quan surten les respostes
         $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); };
         const me = st; T(() => { if (st.end || st !== me) return;
-          const c = arena.querySelector(`.cell[data-v="${st.n}"]`); c.classList.add('gone'); c.innerHTML = '<b>?</b>'; arena.querySelector('.riddle p').textContent = TEMA.cols ? 'Quin color ha desaparegut?' : 'Quin ' + TEMA.sing + ' ha desaparegut?';
+          const c = arena.querySelector(`.cell[data-v="${st.n}"]`); c.classList.add('gone'); c.innerHTML = '<b>?</b>'; arena.querySelector('.riddle p').textContent = TEMA.cols ? 'Quin color ha desaparegut?' : (TEMA.quin || 'Quin ' + TEMA.sing) + ' ha desaparegut?';
           const opts = shuffle(apart([st.n, ...shuffle(six.filter(v => v !== st.n)).slice(0, 1), ...shuffle([...Array(N).keys()].filter(v => !six.includes(v)))], this.opts));
           $('fopts').className = 'opts fopts' + oc(this.opts, true); $('fopts').innerHTML = opts.map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('');
           st.qleft = this.T; st.wait = false; st.lock = false; }, this.look);
@@ -366,9 +367,9 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Passa el dit per sobre de cada color, o toca’n les lletres una per una.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
       levels: [{n:6, Q:3, T:150, dirs:[[0,1]]}, {n:7, Q:4, T:120, dirs:[[0,1],[1,0]]}, {n:8, Q:5, T:100, dirs:[[0,1],[1,0],[1,1]]}],
       // SOPA DE LLETRES (3-12-2026, ella): arrossegar el dit per la paraula; Tranquil només en horitzontal
-      start() { $('slabel').textContent = TEMA.unit; const Q = Math.min(this.Q, N), L = W.filter(w => !/\s/.test(w)).map(w => w.length).sort((a, b) => a - b), n = Math.max(this.n, L[Q - 1] || 0), words = shuffle([...Array(N).keys()].filter(v => !/\s/.test(W[v]) && W[v].length <= n)).slice(0, Q);   // dies, mesos, estacions: la graella creix si les paraules són llargues
+      start() { $('slabel').textContent = TEMA.unit; const Q = Math.min(this.Q, N), L = WS.filter(w => !/\s/.test(w)).map(w => w.length).sort((a, b) => a - b), n = Math.max(this.n, L[Math.min(Q, L.length) - 1] || 0), words = shuffle([...Array(N).keys()].filter(v => !/\s/.test(WS[v]) && WS[v].length <= n)).slice(0, Q);   // dies, mesos, estacions: la graella creix si les paraules són llargues
         let g, placed; for (let tries = 0; tries < 200; tries++) { g = [...Array(n * n)].fill(''); placed = [];
-          const ok = words.every(v => { const w = W[v].toUpperCase(); for (let k = 0; k < 120; k++) { const [dr, dc] = this.dirs[rnd(this.dirs.length)], r = rnd(n - dr * (w.length - 1)), c = rnd(n - dc * (w.length - 1));
+          const ok = words.every(v => { const w = WS[v].toUpperCase(); for (let k = 0; k < 120; k++) { const [dr, dc] = this.dirs[rnd(this.dirs.length)], r = rnd(n - dr * (w.length - 1)), c = rnd(n - dc * (w.length - 1));
             const cells = [...w].map((ch, i) => (r + dr * i) * n + c + dc * i); if (cells.every((x, i) => !g[x] || g[x] === w[i])) { cells.forEach((x, i) => g[x] = w[i]); placed.push({v, cells}); return true; } } return false; });
           if (ok) break; }
         const AB = 'AABCDEEEFGIILLMNNOOPRRSSTTU'; g = g.map(x => x || AB[rnd(AB.length)]);

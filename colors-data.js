@@ -37,12 +37,13 @@ const metal = (m, cls, id) => {
 };
 // a shiny ball of the colour, lit from the top left, with a reflection
 const blob = (i, cls = 'blob', bare) => {   // bare: sense el número (motlle de nombres)
-  const k = COLORS[i], id = 'cg' + (++blobId);
+  let k = COLORS[i]; const id = 'cg' + (++blobId);
   if (METAL[i]) return metal(METAL[i], cls, id);
-  const light = k.g ? k.g[0] : shade(k.c, k.c === '#ffffff' ? 0 : .45), mid = k.g ? k.g[1] : k.c, dark = k.g ? k.g[2] : shade(k.c, k.c === '#ffffff' ? -.22 : -.45);
+  if (k.d && bare) k = {c: shade(k.c, -.42)};   // llista de jocs: bola de color (el número blanc s'hi llegeix)
+  const light = k.d ? '#ffffff' : k.g ? k.g[0] : shade(k.c, k.c === '#ffffff' ? 0 : .45), mid = k.g ? k.g[1] : k.c, dark = k.d ? shade(k.c, -.16) : k.g ? k.g[2] : shade(k.c, k.c === '#ffffff' ? -.22 : -.45);   // k.d: bola clara amb un dibuix (roba, complements)
   return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="Color"><defs><radialGradient id="${id}" cx=".36" cy=".32" r=".75">${k.g && k.g.length > 3 ? [0, .14, .4, .72, .92, 1].map((o, j) => `<stop offset="${o}" stop-color="${k.g[j]}"/>`).join('') : `<stop offset="0" stop-color="${light}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/>`}</radialGradient></defs>`
     + `<ellipse cx="50" cy="93" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><circle cx="50" cy="48" r="42" fill="url(#${id})" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>`
-    + `<ellipse cx="35" cy="30" rx="13" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 35 30)"/><circle cx="52" cy="22" r="3" fill="#fff" opacity=".7"/>`
+    + (k.d && !bare ? `<g transform="translate(15 13) scale(.7)" stroke="#3b2a1e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${k.d}</g>` : `<ellipse cx="35" cy="30" rx="13" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 35 30)"/><circle cx="52" cy="22" r="3" fill="#fff" opacity=".7"/>`)
     + (k.t && !bare ? `<text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="Quicksand,Arial,sans-serif" font-weight="700" font-size="${k.e ? 50 : k.t.length > 2 ? 40 : k.t.length > 1 ? 44 : 56}" fill="#fff" stroke="${k.e ? 'none' : 'rgba(0,0,0,.35)'}" stroke-width="2" paint-order="stroke">${k.t}</text>` : '') + `</svg>`;
 };
 // Catalan voice, when the device has one

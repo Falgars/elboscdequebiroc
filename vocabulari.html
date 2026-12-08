@@ -158,7 +158,9 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
     T('Colors', {un: true, sub: [T('10 colors', {go: 'c10', c: 1}), T('20 colors', {go: 'colors', c: 1})]}),   // 8-12-2026 (ella): bàsic i avançat, UN SOL ESTEL
     T('Nombres', {sub: [T('Nombres 1-10', {go: 'n10', s: '1-10'}), T('Nombres 11-20', {go: 'n20', s: '11-20'}), T('Nombres 1-100', {s: '1-100'}), T('Altres nombres')]}),
     T('Dies, mesos i estacions', {sub: [T('Dies', {go: 'dies'}), T('Mesos', {go: 'mesos'}), T('Estacions', {go: 'est'})]}),   // 8-12-2026: motlle (ella)
-    T('El cos', {w: O('El cos')}), T('La salut'), T('La roba', {w: O('La roba')}), T('La família', {w: O('La família')}),
+    T('El cos', {w: O('El cos')}), T('La salut'),
+    T('Roba i complements', {sub: [T('Roba', {un: true, sub: [T('10 paraules', {go: 'r10', c: 1}), T('20 paraules', {go: 'r20', c: 1})]}), T('Complements', {un: true, sub: [T('10 paraules', {go: 'k10', c: 1}), T('20 paraules', {go: 'k20', c: 1})]})]}),   // 8-12-2026 (ella): carpetes dins de carpeta
+    T('La família', {w: O('La família')}),
     T('Menjars', {sub: [T('Fruites', {w: O('Fruites')}), T('Verdures', {w: O('Verdures')}), T('Carn i peix'), T('Altres menjars i begudes', {w: O('El menjar')})]}),
     T('Els transports', {w: O('Transports')}), T('Botigues i diners'),
     T('A casa', {sub: [T('Cuina', {w: O('A la cuina')}), T('Menjador'), T('Habitacions'), T('Jardí')]}),
@@ -181,7 +183,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   const colorsDone = () => { try { const sd = JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || [], f = JSON.parse(localStorage.getItem('quebiroc-colors-fets')) || []; return sd.includes(0) && sd.includes(1) && f.length >= 2; } catch { return false; } };
   const glN = id => { try { const sd = JSON.parse(localStorage.getItem('quebiroc-' + id + '-sender')) || [], f = JSON.parse(localStorage.getItem('quebiroc-' + id + '-fets')) || []; return sd.includes(0) && sd.includes(1) && f.length >= 2; } catch { return false; } };
   // «10 colors» i «20 colors»: cadascun mostra si l'ha acabat; l'estel de Colors (la carpeta gran) s'encén amb el primer que s'acabi
-  const lit = t => t.c ? (t.go === 'colors' ? colorsDone() : glN(t.go)) : t.un ? (colorsDone() || glN('c10') || estels().includes('Vocabulari·Colors')) : estels().includes('Vocabulari·' + t.n);
+  const lit = t => t.c ? (t.go === 'colors' ? colorsDone() : glN(t.go)) : t.un ? (estels().includes('Vocabulari·' + t.n) || (t.n === 'Colors' && (colorsDone() || glN('c10')))) : estels().includes('Vocabulari·' + t.n);
   const STAR = (t, on) => `<span class="tstar${on ? ' on' : ''}" data-t="${esc(t.n)}" aria-hidden="true">${on ? ESTRELLA.on : ESTRELLA.off}</span>`;
   // un tema: rajola; una carpeta gran: carpeta allargada amb el seu estel i «N/M» estels de dins
   const tile = (t, href, i, wide) => `<a class="topic${wide ? ' wide' : ''}" href="${href}" style="--t:${cols[i % cols.length]}">${STAR(t, lit(t) && !(CEL && t.n === TEMA.nom))}<strong>${esc(t.s || t.n)}</strong></a>`;
@@ -192,7 +194,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   const lone = i => { let a = i, b = i; while (a > 0 && !VOC[a - 1].sub) a--; while (b < VOC.length - 1 && !VOC[b + 1].sub) b++; return (b - a) % 2 === 0 && i === b; };
   const drawTop = () => { let k = 0; $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join('');
     if (window.CAMI && CAMI.get('voc')) CAMI.blink($('topics').firstElementChild, 'colors'); }   // camí de la 1a vegada: Colors fa pampallugues;
-  const drawGroup = gi => { const g = VOC[gi]; $('topics').innerHTML = g.sub.map((t, j) => tile(t, hrefOf(t, gi + '-' + j), gi + j)).join('');
+  const drawGroup = (gi, gj) => { const g = gj === undefined ? VOC[gi] : VOC[gi].sub[gj]; let k = 0; $('topics').innerHTML = g.sub.map((t, j) => t.sub ? groupTile(t, gi + '-' + j, gi + j + k++) : tile(t, hrefOf(t, gi + '-' + j), gi + j + (gj || 0))).join('');   // una carpeta pot tenir carpetes a dins (Roba i complements)
     if (window.CAMI && g.un && CAMI.get('colors')) CAMI.blink($('topics').firstElementChild, 'c10'); };   // camí de la 1a vegada: «10 colors»
   // estrella de cada tema (estrella = aconseguit: s'encén quan es completa la missió del tema; de moment només Colors en té)
   const CEL = new URLSearchParams(location.search).get('cel') === TEMA.id;   // cerimònia: les 4 glans pugen fins a l'estrella
@@ -276,10 +278,11 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
       scrollTo(0, 0); jocGla(); aprenFesta(); return;
     }
     $('words').className = 'words'; $('numfolders').hidden = true; $('colfolders').hidden = true; $('aviat').hidden = true;
-    const h = location.hash, mg = /^#g-(\d+)$/.exec(h), mt = /^#t-(\d+)(?:-(\d+))?$/.exec(h);
-    if (mg && VOC[+mg[1]] && VOC[+mg[1]].sub) {   // dins d'una carpeta gran
-      const g = VOC[+mg[1]]; $('topics').hidden = false; $('folders').hidden = true; $('detail').hidden = true; drawGroup(+mg[1]);
-      $('back').href = '#'; $('back').setAttribute('aria-label', 'Torna a Vocabulari'); $('title').textContent = g.n; $('sub').hidden = true; scrollTo(0, 0); return; }
+    const h = location.hash, mg = /^#g-(\d+)(?:-(\d+))?$/.exec(h), mt = /^#t-(\d+)(?:-(\d+))?$/.exec(h);
+    const gsub = mg && mg[2] !== undefined ? +mg[2] : undefined;
+    if (mg && VOC[+mg[1]] && VOC[+mg[1]].sub && (gsub === undefined || (VOC[+mg[1]].sub[gsub] || {}).sub)) {   // dins d'una carpeta gran (o d'una carpeta de dins)
+      const g = gsub === undefined ? VOC[+mg[1]] : VOC[+mg[1]].sub[gsub]; $('topics').hidden = false; $('folders').hidden = true; $('detail').hidden = true; drawGroup(+mg[1], gsub);
+      $('back').href = gsub === undefined ? '#' : '#g-' + mg[1]; $('back').setAttribute('aria-label', 'Torna a Vocabulari'); $('title').textContent = g.n; $('sub').hidden = true; scrollTo(0, 0); return; }
     const t = mt ? (mt[2] !== undefined ? (VOC[+mt[1]] && VOC[+mt[1]].sub || [])[+mt[2]] : VOC[+mt[1]]) : null;
     $('topics').hidden = !!t; $('folders').hidden = true; $('detail').hidden = !t;
     $('back').href = t ? (mt[2] !== undefined ? '#g-' + mt[1] : '#') : './';
@@ -330,7 +333,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
         await wait(D); c.remove(); $('back').animate([{transform: 'scale(1)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}], {duration: 450}); }
       if (MISSIO.celCurt()) { await wait(450); document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); await wait(470); fi(); return; }   // a partir del 3r estel: directe al cel, sense la llista de temes
       ESP.burst(back, {n: 18, r: 50});
-      history.replaceState(null, '', 'vocabulari.html?cel=' + TEMA.id + (TEMA.grup !== undefined && !TEMA.un ? '#g-' + TEMA.grup : '')); render(); scrollTo(0, 0);
+      history.replaceState(null, '', 'vocabulari.html?cel=' + TEMA.id + (TEMA.un ? (TEMA.cer || '') : TEMA.grup !== undefined ? '#g-' + TEMA.grup : '')); render(); scrollTo(0, 0);
       const st = colorsStar(); st.scrollIntoView({block: 'center'}); await wait(350);
       await ESP.fly({x: innerWidth / 2, y: -10}, ESP.centre(st), {n: 22, ms: 1100});
       st.innerHTML = ESTRELLA.on; st.classList.add('on', 'pop'); ESP.burst(ESP.centre(st)); await wait(900);
