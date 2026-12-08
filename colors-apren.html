@@ -150,6 +150,8 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 <script src="espurnes.js"></script>
 <script src="tabbar.js"></script>
 <script>
+// 8-12-2026 (ella): sense la pantalla del tema a Colors, la fletxa del sender torna a la carpeta Colors (10 / 20)
+if (TEMA.cols) addEventListener('DOMContentLoaded', () => { const bk = document.querySelector('a.back'); if (bk) bk.setAttribute('href', 'vocabulari.html#g-0'); });
 // CAMINS DE LA PRIMERA VEGADA, AL SENDER (8-12-2026, ella): primer brilla el COFRE (parada 1); quan s'hi ha entrat, brilla la parada 2 (Mira i escolta). Només a Colors (10 i 20 colors).
 (() => { if (!window.CAMI || !TEMA.cols) return;
   const st = document.querySelectorAll('.stop'), go = (i, k) => { const a = st[i], d = a && a.querySelector('.disc'); if (!d) return;
