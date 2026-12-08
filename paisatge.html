@@ -89,7 +89,7 @@ for(let i=0;i<10;i++){ GR.push(['Comunicació','Comunicació '+(i+1),[]]); GR.pu
 const POS={   // repartits per tot el cel: Vocabulari a l'esquerra, Comunicació al mig, Gramàtica a la dreta
   Vocabulari:[[40,150],[92,215],[36,290],[100,350],[48,420],[110,470],[30,520],[86,110],[128,275],[70,370]].map(([x,y])=>({x,y,z:20})),
   'Comunicació':[[175,120],[215,190],[160,260],[230,330],[180,400],[250,250],[195,470],[150,180],[245,420],[205,90]].map(([x,y])=>({x,y,z:20})),
-  'Gramàtica':[[300,110],[350,170],[290,220],[330,410],[285,470],[355,480],[300,350],[350,90],[275,160],[315,300]].map(([x,y])=>({x,y,z:20}))};
+  'Gramàtica':[[300,110],[350,170],[290,220],[330,410],[285,470],[355,480],[262,520],[350,90],[275,160],[315,300]].map(([x,y])=>({x,y,z:20}))};
 const cnt={Vocabulari:0,'Comunicació':0,'Gramàtica':0};
 const S=GR.map(([sec,n,m])=>{ const p=POS[sec][cnt[sec]++]||{x:195,y:200,z:20}; return {s:sec,n,m,x:p.x,y:p.y,z:Math.max(30,p.z+12),f:0}; });
 const box=document.getElementById('stars'), scene=document.getElementById('scene');
@@ -108,12 +108,12 @@ const fNew = CI>=0 ? S[CI].f : 0, fOld = ceremonia ? (done(S[CI])-1)/S[CI].m.len
 if (ceremonia) S[CI].f = fOld;   // en la cerimònia s'omple davant teu
 // l'estel s'omple per SUPERFÍCIE (com la targeta de l'estel): % de retall des de dalt
 const INS=[100,65.9,51.2,41.9,0], cut=f=>{ const x=Math.max(0,Math.min(1,f))*4, i=Math.min(3,Math.floor(x)); return INS[i]+(INS[i+1]-INS[i])*(x-i); };
-const starHTML=t=>t.f>=1?ON:`<span class="sb">${OFF}</span><span class="sf" style="clip-path:inset(${cut(t.f).toFixed(1)}% 0 0 0)">${ON}</span>`;
-const cls=t=>'st '+(t.f>=1?'on':'part');
+const starHTML=t=>t.f>=1?ON:t.f<=0?OFF:`<span class="sb">${OFF}</span><span class="sf" style="clip-path:inset(${cut(t.f).toFixed(1)}% 0 0 0)">${ON}</span>`;
+const cls=t=>'st '+(t.f>=1?'on':t.f>0?'part':'off');   // OPCIÓ a (ella, 8-12-2026): els 30 sempre visibles; grisos si no s'han començat
 const hc=()=>{ document.getElementById('hcnt').textContent = `${S.filter(t=>t.f>=1).length}/${S.length}`; };
 hc();
 { const f=document.getElementById('foot'); if(f) f.hidden=true; }
-const draw=()=>{ box.innerHTML=S.map((t,i)=>(t.f>0||(ceremonia&&i===CI))?`<button class="${cls(t)}${(ceremonia&&i===CI&&t.f===0)?' hid':''}" data-i="${i}" aria-label="${esc(t.s+' · '+t.n)}" style="left:${t.x-t.z/2}px;top:${t.y-t.z/2}px;width:${t.z}px;height:${t.z}px">${starHTML(t)}</button>`:'').join(''); };
+const draw=()=>{ box.innerHTML=S.map((t,i)=>true?`<button class="${cls(t)}" data-i="${i}" aria-label="${esc(t.s+' · '+t.n)}" style="left:${t.x-t.z/2}px;top:${t.y-t.z/2}px;width:${t.z}px;height:${t.z}px">${starHTML(t)}</button>`:'').join(''); };
 draw();
 let bub=null, tm=0;
 const show=(i,ms)=>{const t=S[i]; if(bub)bub.remove(); clearTimeout(tm);
