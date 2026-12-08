@@ -26,7 +26,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 .opt{border:3px solid transparent;border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.12);padding:14px 8px 12px;display:grid;justify-items:center;gap:4px;cursor:pointer;font:800 clamp(19px,5.4vw,23px)/1.15 Quicksand,sans-serif;color:var(--ink);transition:transform .12s}
 .opt:active{transform:translateY(3px)}
 .opt .e{font-size:clamp(54px,16vw,72px);line-height:1}
-.opts.list{grid-template-columns:1fr;gap:10px}.opt.txt{min-height:64px;align-content:center;padding:12px 16px;font-size:clamp(22px,6.2vw,26px)}
+.opts.list{grid-template-columns:1fr;gap:10px}.opts.list .opt{grid-auto-flow:column;justify-content:center;align-items:center;gap:12px}.opts.list .opt .e{font-size:36px}.opt.txt{min-height:64px;align-content:center;padding:12px 16px;font-size:clamp(22px,6.2vw,26px)}
 .opt.good{border-color:#2fbf71;background:#eafaf1;animation:pop .35s}.opt.bad{border-color:#ff5d5d;background:#fff0f0;animation:shake .35s}
 .opt.dim{opacity:.45}
 @keyframes pop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -124,7 +124,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       $('go').onclick = () => { put('nivell', L); put('mode', CR ? 'crono' : 'calma'); Q = shuffle([...R[L]]); k = 0; ok = 0; res = []; ask(); }; };
     paint(); }
   function ask() {
-    lock = false; dots(); const [q, , op] = Q[k], txt = op.every(o => !o[0]);
+    lock = false; dots(); const [q, , op] = Q[k], txt = L > 0 || op.every(o => !o[0]);   // Fàcil: quadrats amb dibuix; Mitjà i Difícil: rectangles un sota l'altre (ella, 8-12-2026)
     const order = shuffle(op.map((o, i) => i));
     main.innerHTML = `<span class="lv">${LVI[L]} ${LVN[L]} · ${k + 1} de ${Q.length}</span>${CR ? '<div class="bar" id="bar"><i></i></div>' : ''}<div class="q"><p>${q}</p><button type="button" id="rep" aria-label="Torna-ho a escoltar">🔊</button></div>
       <div class="opts${txt ? ' list' : ''}">${order.map(i => `<button class="opt${txt ? ' txt' : ''}" type="button" data-i="${i}">${op[i][0] ? `<span class="e">${op[i][0]}</span>` : ''}<span>${op[i][1]}</span></button>`).join('')}</div>`;
