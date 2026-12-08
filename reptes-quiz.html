@@ -13,6 +13,8 @@
 :root{color-scheme:light;--c:#7b4fd6;--bg:#f3eefc;--ink:#14261e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:18px/1.4 Quicksand,system-ui,sans-serif;display:flex;flex-direction:column}
+/* CASETA A LES PANTALLES DE TRIAR (ella, 8-12-2026, opció a): llista de rondes, tria de nivell i final; no durant les preguntes */
+.homebtn{margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:#1f6a36;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homebtn svg{width:26px;height:26px}body.playing .homebtn{display:none}
 header{background:var(--c);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px}
 .back{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center}
 header h1{margin:0;font:700 24px/1.1 Quicksand,sans-serif;flex:1}
@@ -62,6 +64,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   <a class="back" href="reptes.html" aria-label="Torna a Reptes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <h1>Animals</h1>
   <div class="dots" id="dots" aria-hidden="true"></div>
+  <a class="homebtn" href="paisatge.html" aria-label="Casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a>
 </header>
 <main id="main"></main>
 <script src="colors-data.js"></script>
@@ -498,17 +501,17 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   const dots = () => { $('dots').innerHTML = Q.map((_, i) => `<i class="${res[i] === true ? 'ok' : res[i] === false ? 'ko' : i === k ? 'cur' : ''}"></i>`).join(''); };
   // UNA SOLA PANTALLA PER TRIAR: el nivell i el ritme, i «Som-hi!»
   // LLISTA DE RONDES (Al mar, A la granja…): només les que tenen preguntes es poden obrir
-  function rounds() { $('dots').innerHTML = ''; clearInterval(tm); RD = null;
+  function rounds() { document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm); RD = null;
     main.innerHTML = `<div class="rounds">${RONDES.map((r, i) => `<button type="button" class="rd${r.q ? '' : ' soon'}" data-r="${i}"${r.q ? '' : ' disabled'}><b>${r.ico}</b><span>${r.nom}${r.q ? '' : '<small>Aviat</small>'}</span></button>`).join('')}</div>`;
     main.querySelectorAll('.rd[data-r]').forEach(b => b.onclick = () => { RD = RONDES[+b.dataset.r]; R = RD.q; document.querySelector('header h1').textContent = RD.nom; choose(); }); }
-  function choose() { $('dots').innerHTML = ''; clearInterval(tm);
+  function choose() { document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm);
     const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<i class="ck">${i === L ? '✓' : ''}</i></button>`).join('')}</div>
       <button type="button" class="go" id="go">Som-hi!</button></div>`;
       main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = +b.dataset.l; paint(); });
       
       $('go').onclick = () => { M = ['calma', 'q15', 't60'][L]; put('nivell', L); Q = shuffle([...R[L]]); k = 0; ok = 0; res = []; tEnd = M === 't60' ? performance.now() + TT * 1000 : 0; ask(); }; };
     paint(); }
-  function ask() {
+  function ask() { document.body.classList.add('playing');
     lock = false; dots(); const [q, , op] = Q[k], txt = L > 0 || op.every(o => !o[0]);   // Fàcil: quadrats amb dibuix; Mitjà i Difícil: rectangles un sota l'altre (ella, 8-12-2026)
     const order = shuffle(op.map((o, i) => i));
     main.innerHTML = `<span class="lv">${LVI[L]} ${LVN[L]} · ${k + 1} de ${Q.length}</span>${M !== 'calma' ? `<div class="bar${M === 't60' ? ' tot' : ''}" id="bar"><i></i>${M === 't60' ? '<b id="secs"></b>' : ''}</div>` : ''}<div class="q"><p>${q}</p><button type="button" id="rep" aria-label="Torna-ho a escoltar">🔊</button></div>
@@ -530,7 +533,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     else { b.classList.add('bad'); res[k] = false; tone([300, 220], .2); const g = main.querySelector(`.opt[data-i="${good}"]`); setTimeout(() => { g.classList.add('good'); if (L === 0) say(op[good][1]); }, 900); }
     main.querySelectorAll('.opt').forEach(x => { if (x !== b && +x.dataset.i !== good) x.classList.add('dim'); });
     setTimeout(() => { if (M === 't60' && performance.now() >= tEnd) return; next(); }, M === 't60' ? (i === good ? 700 : 1500) : (i === good ? 1500 : 2600)); });   // a 60 s, més àgil
-  function end() { clearInterval(tm); dots();
+  function end() { document.body.classList.remove('playing'); clearInterval(tm); dots();
     let extra = '';   // ⚡ 60 s: si les acaba totes abans del minut, el temps que li sobra és el seu rècord
     if (M === 't60') { const lft = Math.max(0, Math.round((tEnd - performance.now()) / 1000)), key = 'rec70-' + RD.id + '-' + L, old = +get(key, -1);
       if (k >= Q.length - 1 && ok === Q.length && lft > 0) { if (lft > old) put(key, lft); extra = `<div class="rec">⚡ Et sobren ${lft} s${old >= 0 && lft > old ? ' · Nou rècord!' : old >= 0 ? ` · Rècord: ${Math.max(old, lft)} s` : ''}</div>`; }
