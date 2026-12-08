@@ -28,6 +28,12 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - NOMS DELS JOCS IGUALS A TOTS ELS TEMES (ella, 7-12-2026, opció a; substitueix «cada joc, un nom únic»): el mateix joc es diu igual a tot arreu, així l'alumne l'aprèn una vegada. Noms: Mira i tria, Lletres boges, Cartes amagades (abans Memory; ella, 8-12-2026), Tots, Bombolles, Parelles ràpides, Què ha desaparegut?, Simon, L'intrús, La sèrie, Sopa de lletres, Duel. Criteri científic (p. ex. a Formes).
 - Tot ha de funcionar bé al mòbil (prova 360 i 390 px d'ample).
 
+## NOMS DELS LLOCS (entre ella i jo, 8-12-2026)
+- PORTADA = la primera pàgina (index.html, el bosc amb «Entra al bosc»).
+- CASA = la pàgina dels estels (paisatge.html, el cel amb la lluna).
+- BARRA = la barra fixa de baix (tabbar.js). La CASETA = el botó quadrat de la casa, a la barra.
+- Proposats per mi (si ella els accepta): PANTALLA DEL TEMA (p. ex. Colors: carpetes Aprendre i Jugar + l'estel), SENDER (les 4 parades d'Aprendre), LLISTA DE JOCS, FINESTRA DE NIVELL (tria abans de jugar), PANTALLA FINAL (l'esquirol amb el resultat).
+
 ## Estructura actual
 - Barra de baix (`tabbar.js`): Estels, Vocabulari, Comunicació, Gramàtica (Professional tret el 3-12-2026).
 - Vocabulari (`vocabulari.html`) → Colors (`#colors`): carpetes Aprèn i Jocs, «La teva missió», el roure i barra de progrés.
