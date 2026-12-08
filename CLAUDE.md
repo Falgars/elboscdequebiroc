@@ -18,7 +18,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - PRINCIPI DE DISSENY (2-12-2026, ella): POQUES FRASES, només les imprescindibles; MOLTES ICONES, MOVIMENT i INTUÏCIÓ (que s'entengui sense llegir). Abans d'afegir un text, pensa si una icona o una animació ho pot dir.
 - TO: són ADULTS. Missatges sincers, càlids i sobris; mai elogis exagerats ni infantils («Increïble!», «Ets un crac!») per coses senzilles:
   que no sembli que ens en riem. Frases tipus «Molt ben fet», «Bona feina! Cada partida t’ajuda a aprendre».
-- Abans de publicar, ensenya captures a mida de mòbil (390 px). Publica només quan digui «Publica».
+- Abans de publicar, ensenya captures a mida de mòbil (390 px). Publica només quan digui «Publica» o «CC» (8-12-2026, ella: drecera; val en majúscula o minúscula, «cc», «Cc», «CC», sola o com a paraula a part, mai dins d'una altra paraula). Jo puc continuar dient «Publica».
 - Ara ens centrem NOMÉS en Colors, que serà el model per a la resta de temes. No toquis cap altre tema sense que t'ho demani.
 - REGISTRE D'HORES (ella, 2-12-2026): al final de cada sessió de feina, executa `python3 eines/hores.py` (reescriu `registre-hores.md` a partir dels canvis de git) i guarda-ho amb el canvi. Si et pregunta quantes hores porta, llegeix-lo. NO li diguis les hores si no te les demana (ella, 2-12-2026).
 - «ACLARIM-HO» (ella, 3-12-2026): quan una petició seva sigui breu o ambigua, NO endevinis: escriu «Aclarim-ho:» i 2-3 interpretacions curtes (a, b, c) perquè només hagi de triar. Pensa també en el «MOTLLE»: Colors és el model exportable a tots els temes de Vocabulari (ella).
