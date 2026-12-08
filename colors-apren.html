@@ -107,7 +107,7 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 <script>
 // PROVA A COLORS (8-12-2026, ella): fora (AMAGADES, no esborrades) les parades 3 i 4 (Ara tu!, Com es diu?); al seu lloc, el joc 1 (Mira i tria) i el joc 2 (Lletres boges), dins el sender.
 if (TEMA.cols) (() => {
-  { const g = document.querySelector('.goal'); g.hidden = true; g.style.display = 'none'; document.querySelector('h1').textContent = 'Aprendre i jugar'; }   // fora el botó «Jugar» (amagat); títol «Aprendre i jugar» (ella, 8-12-2026)
+  { const g = document.querySelector('.goal'); g.classList.add('mini'); g.querySelector('strong').textContent = 'Més jocs'; g.setAttribute('aria-label', 'Més jocs'); document.querySelector('h1').textContent = 'Aprendre i jugar'; }   // 8-12-2026 (ella, opció a): al final del camí, botó petit «🎲 Més jocs» (abans amagat)   // fora el botó «Jugar» (amagat); títol «Aprendre i jugar» (ella, 8-12-2026)
   const st = document.querySelectorAll('.stop'); st[2].hidden = st[3].hidden = true; st[2].style.display = st[3].style.display = 'none';
   const fets = (() => { try { return JSON.parse(localStorage.getItem(TEMA.K + 'fets')) || []; } catch { return []; } })();
   const off = st[2].querySelector('.ok .s-off').innerHTML, on = st[2].querySelector('.ok .s-on').innerHTML;
@@ -183,6 +183,7 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
 .stop.done .disc .ok.p25{filter:drop-shadow(0 0 6px rgba(255,200,60,.9))}
 @media (max-height:720px){header{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:6px}header .pcount{margin-top:2px;padding:2px 14px 2px 4px}.pcount .ps{width:34px;height:34px}.pcount b{font-size:23px}.trail>.stop,.trail>.stop:first-of-type{margin:2px 0}.disc,.disc.nodisc{width:70px;height:70px}.disc.nodisc .sq{width:74px;height:74px}.disc.nodisc .ico{width:78px;height:68px}.txt{padding:9px 14px}}
 .stop.pend .ok.p25 .pt{background:#eceeed;color:#7d8781;border-color:#c4cbc6}.stop.pend .disc .ok.p25{filter:none}
+.goal.mini{align-self:center;display:inline-flex;gap:10px;padding:8px 22px;margin-top:10px!important;background:#fff;color:#c25a00;border:3px solid #ff8a2b;box-shadow:0 4px 0 #f3c79c}.goal.mini b{font-size:28px}.goal.mini strong{font-size:22px}
 .plus{position:fixed;z-index:9000;pointer-events:none;font:800 54px/1 Quicksand,sans-serif;color:#ffd84a;-webkit-text-stroke:2px #8a5200;text-shadow:0 3px 0 #8a5200,0 0 18px rgba(255,210,80,.9)}
 </style>
 <script>
@@ -199,6 +200,7 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
   nous.forEach(a => a.classList.add('pend'));   // es posen daurades quan arriba l'animació
   const INS = [100, 65.9, 51.2, 41.9, 0], E = ESTRELLA;
   const hd = document.querySelector('header'); hd.insertAdjacentHTML('beforeend', `<div class="pcount" aria-live="polite"><span class="ps"><span class="off">${E.off}</span><span class="on">${E.on}</span></span><b>0</b><small>/100</small></div>`);
+  { const mn = document.querySelector('main'), fit = () => { mn.style.minHeight = `calc(100svh - ${hd.offsetHeight}px - 98px - env(safe-area-inset-bottom))`; dispatchEvent(new Event('resize')); }; fit(); addEventListener('load', fit); }   // la franja és més alta (comptador): «Més jocs» no queda sota la barra
   const pc = hd.querySelector('.pcount'), num = pc.querySelector('b'), on = pc.querySelector('.on');
   let n = vs.filter(a => a.classList.contains('done') && !a.classList.contains('pend')).length;
   const show = k => { num.textContent = k * 25; on.style.clipPath = `inset(${INS[Math.min(k, 4)]}% 0 0 0)`; };
