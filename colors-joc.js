@@ -180,7 +180,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
   // ===== JOCS PER PENSAR (3-12-2026, ella; màxim 15 jocs per tema). Jeroglífics i Del clar al fosc esborrats el mateix dia =====
   const ci = w => W.indexOf(w);
   const PENSA = {vermell: ['🍓', '🍅', '🚒', '🍒', '🌶️', '🐞'], groc: ['🍋', '🌻', '🐥', '🍌', '🧀', '🌽'], taronja: ['🍊', '🥕', '🏀', '🦊', '🐅', '🍑'], blanc: ['🥛', '☁️', '🦢', '🥚', '🦷', '🐑'],
-    negre: ['🎱', '🕷️', '🐜', '🎩', '🦍', '🦇'], marró: ['🐻', '🪵', '🥔', '🍫', '🐴', '🥥'], rosa: ['🐷', '🦩', '🌸', '🎀', '🐙', '🌷'], gris: ['🐘', '🐭', '🪨', '🐺', '🦏', '🐨']};
+    negre: ['🎱', '🕷️', '🐜', '🎩', '🦍', '🦇'], marró: ['🐻', '🪵', '🥔', '🍫', '🐴', '🥥'], rosa: ['🦩', '🌸', '🎀', '🐙', '🌷'], gris: ['🐘', '🐭', '🪨', '🐺', '🦏', '🐨']};
   const PK = Object.keys(PENSA);
   const btn = (inner, ok, cls = 'opt', w) => `<button class="${cls}" type="button"${ok ? ' data-ok="1"' : ''}${w ? ` data-w="${w}"` : ''}>${inner}</button>`;
   // motlle de joc per rondes (com Endevinalles): 5 rondes, temps per ronda segons el ritme

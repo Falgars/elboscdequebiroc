@@ -1,8 +1,8 @@
 // Els 20 animals de la granja: paraula (amb article) i dibuix.
 // g = animals que s'assemblen (no surten mai junts com a opcions); s = mida (les cries, més petites)
 const GRANJA = [
-  {w:'la vaca', e:'🐄', g:'vaca'}, {w:'el bou', e:'🐂'}, {w:'el vedell', e:'🐄', s:.66, g:'vaca'}, {w:'el porc', e:'🐖'},
-  {w:'l’ovella', e:'🐑', g:'ovella'}, {w:'el xai', e:'🐑', s:.66, g:'ovella'}, {w:'la cabra', e:'🐐'}, {w:'el cavall', e:'🐎', g:'cavall'},
+  {w:'la vaca', e:'🐄', g:'vaca'}, {w:'el bou', e:'🐂'}, {w:'el vedell', e:'🐄', s:.66, g:'vaca'}, {w:'el cabrit', e:'🐐', s:.66, g:'cabra'},
+  {w:'l’ovella', e:'🐑', g:'ovella'}, {w:'el xai', e:'🐑', s:.66, g:'ovella'}, {w:'la cabra', e:'🐐', g:'cabra'}, {w:'el cavall', e:'🐎', g:'cavall'},
   {w:'l’ase', e:'🫏'}, {w:'la mula', e:'🐴', g:'cavall'}, {w:'la gallina', e:'🐔'}, {w:'el gall', e:'🐓'},
   {w:'el pollet', e:'🐤'}, {w:'l’ànec', e:'🦆'}, {w:'l’oca', e:'🪿'}, {w:'el gall dindi', e:'🦃'},
   {w:'el conill', e:'🐇'}, {w:'el gos', e:'🐕'}, {w:'el gat', e:'🐈'}, {w:'el colom', e:'🕊️'}
@@ -11,7 +11,7 @@ const GPAL = ['#ffe1d6', '#ffeab8', '#dff3d2', '#d8ecff', '#f1e2ff', '#ffdcee', 
 GRANJA.forEach((a, i) => { a.c = GPAL[i % GPAL.length]; });
 // Words that identify each animal when said aloud (without accents)
 const GRANJA_SAY = [
-  ['vaca', 'baca', 'vaques'], ['bou', 'bo', 'bow', 'buey', 'bau'], ['vedell', 'vadell', 'bedell', 'vedel', 'badell'], ['porc', 'pork', 'porco', 'porque', 'port'],
+  ['vaca', 'baca', 'vaques'], ['bou', 'bo', 'bow', 'buey', 'bau'], ['vedell', 'vadell', 'bedell', 'vedel', 'badell'], ['cabrit', 'cabrito', 'cabrid', 'cabrits'],
   ['ovella', 'obella', 'oveja', 'lovella', 'ovela'], ['xai', 'shai', 'chai', 'xay', 'sai', 'shy'], ['cabra', 'cabre'], ['cavall', 'caball', 'cabal', 'caval', 'caballo'],
   ['ase', 'asa', 'ace', 'lase', 'asse'], ['mula', 'muela', 'mulla'], ['gallina', 'gayina', 'gallines', 'galina'], ['gall', 'gal', 'gai', 'gay', 'gallo'],
   ['pollet', 'poyet', 'pollo', 'polet', 'pullet'], ['anec', 'lanec', 'anek', 'anech'], ['oca', 'loca', 'occa'], ['dindi', 'indi', 'dindy', 'dindio'],
