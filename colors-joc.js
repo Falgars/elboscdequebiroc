@@ -332,7 +332,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       value() { return st.score; } },
     quiz({ id:'intrus', sayFirst: true, cat:'Pensar', how:'Totes són del mateix color menys una. Toca la que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
       levels: [{T:40}, {T:30}, {T:20}],
-      pick() { if (!TEMA.cols) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
+      pick() { if (TEMA.dib) return this.pickD(); if (!TEMA.cols) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
         const CL = {vermell: ['rosa'], rosa: ['vermell'], groc: ['taronja'], taronja: ['groc', 'marró'], blanc: ['gris'], gris: ['blanc', 'negre'], negre: ['gris', 'marró'], marró: ['negre', 'taronja']};
         return shuffle([...PK]).slice(0, this.Q).map(k => { const near = this.lv > 0 ? CL[k] : PK.filter(x => x !== k && !CL[k].includes(x)), o = shuffle([...near])[0]; return {k, o, odd: PENSA[o][rnd(PENSA[o].length)], set: shuffle([...PENSA[k]]).slice(0, this.lv === 2 ? 5 : 3)}; }); },   // Difícil: 6 caselles (5 + l'intrús)
       // NOMBRES (7-12-2026): tres grups amb la mateixa quantitat i un amb una altra (es compta: la quantitat, no la xifra)
@@ -341,15 +341,21 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         const q = (n, e) => [...Array(Math.floor((B + n) / 10) * (B ? 1 : 0))].map(() => '<b class="ten">🔟</b>').concat(Array(B ? (B + n) % 10 : n).fill(e));
         return [...Array(this.Q)].map(() => { const n = 1 + rnd(M), o = n === 1 ? 2 : n === M ? M - 1 : n + (rnd(2) ? 1 : -1), em = shuffle([...EM]).slice(0, 4);
           return {k: n, o, set: em.slice(0, 3).map(e => q(n, e)), odd: q(o, em[3]), num: true}; }); },
-      color(it) { return it.num ? it.k - 1 : ci(it.k); },
+      // ROBA I COMPLEMENTS (8-12-2026, ella): peces del tema i un intrús. Fàcil: una cosa d'un altre món (un animal, una cadira, un monument…); Mitjà: de tot una mica; Difícil: una peça de l'altra carpeta (roba ↔ complements), 5 + 1
+      pickD() { const EX = [['🐶', 'el gos'], ['🐱', 'el gat'], ['🐘', 'l’elefant'], ['🦒', 'la girafa'], ['🐟', 'el peix'], ['🪑', 'la cadira'], ['🏛️', 'el monument'], ['🚗', 'el cotxe'], ['🚲', 'la bicicleta'], ['🍎', 'la poma'], ['🍌', 'el plàtan'], ['🌳', 'l’arbre'], ['🏠', 'la casa'], ['⚽', 'la pilota'], ['🎸', 'la guitarra'], ['📚', 'els llibres'], ['✏️', 'el llapis'], ['🚌', 'l’autobús']];
+        const AL = window.ALTRES || [];
+        return [...Array(this.Q)].map(() => { const set = shuffle([...Array(N).keys()]).slice(0, this.lv === 2 ? 5 : 3), alt = AL.length && (this.lv === 2 || (this.lv === 1 && rnd(2)));
+          const o = alt ? AL[rnd(AL.length)] : EX[rnd(EX.length)]; return {d: true, k: set[0], set, odd: alt ? blob(o) : `<span class="rem">${o[0]}</span>`, ow: alt ? o.w : o[1]}; }); },
+      color(it) { return it.d ? it.k : it.num ? it.k - 1 : ci(it.k); },
       prompt() { return ''; },
       ocls() { return ' emo'; },
       // la veu diu el color (o el nombre) de la casella que toques (ella, 8-12-2026, opció b)
-      options(it) { const wd = ok => it.num ? W[(ok ? it.o : it.k) - 1] : (ok ? it.o : it.k);
+      options(it) { if (it.d) return shuffle([...it.set.map(v => [blob(v), false, W[v]]), [it.odd, true, it.ow]]).map(([x, ok, w]) => btn(x, ok, 'opt emo picopt', w)).join('');
+        const wd = ok => it.num ? W[(ok ? it.o : it.k) - 1] : (ok ? it.o : it.k);
         return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(it.num ? `<span class="rem cnt">${x.map(e => e.startsWith('<b') ? e : `<i>${e}</i>`).join('')}</span>` : `<span class="rem">${x}</span>`, ok, 'opt emo', wd(ok))).join(''); } }),
     quiz({ id:'serie', cat:'Pensar', how:'Mira la sèrie. Quin color ve ara?', name:'La sèrie', desc:'Descobreix l’ordre dels colors i digues quin ve després.', c:'#1d3557', ico:1,
-      levels: [{T:40, opts:3, pat:['AB']}, {T:30, opts:4, pat:['ABC', 'AAB']}, {T:20, opts:4, pat:['ABC', 'AAB', 'ABB', 'ABCB']}],
-      pick() { if (!TEMA.cols) return this.pickN(); const pool = ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0);
+      levels: [{T:40, opts:3, pat:['AB']}, {T:30, opts:4, pat:['ABC', 'AAB']}, {T:20, opts:4, pat:['ABC', 'AAB', 'ABB', 'ABCB', 'ABBA']}],
+      pick() { if (!TEMA.cols && !TEMA.dib) return this.pickN(); const pool = TEMA.dib ? [...Array(N).keys()] : ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0);   // roba: samarreta, pantalons, pantalons, samarreta…
         return [...Array(this.Q)].map(() => { const p = this.pat[rnd(this.pat.length)], cs = shuffle([...pool]).slice(0, 3), map = {A: cs[0], B: cs[1], C: cs[2]}, len = p.length * 2 + 1;
           const seq = [...Array(len)].map((_, i) => map[p[i % p.length]]); return {seq: seq.slice(0, -1), a: seq[seq.length - 1], cs}; }); },
       // NOMBRES (7-12-2026): sèries que pugen o baixen (1, 2, 3… / 2, 4, 6… / 9, 8, 7…)
@@ -362,7 +368,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       prompt(it) { return `<div class="serie">${it.seq.map(v => `<span class="sb">${blob(v)}</span>`).join('')}<span class="sq">?</span></div>`; },
       ocls() { return oc(this.opts); },
       options(it) { if (it.num) { const set = shuffle([...new Set([it.a, ...shuffle([...Array(N).keys()].filter(x => x !== it.a && (TEMA.cicle ? Math.min((x - it.a + N) % N, (it.a - x + N) % N) : Math.abs(x - it.a)) <= 3))])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); }
-        const pool = ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0).filter(x => !it.cs.includes(x));
+        const pool = (TEMA.dib ? [...Array(N).keys()] : ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0)).filter(x => !it.cs.includes(x));
         const set = shuffle([...new Set([it.a, ...shuffle(it.cs.filter(x => x !== it.a)), ...shuffle(pool)])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); } }),
     { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Passa el dit per sobre de cada color, o toca’n les lletres una per una.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
       levels: [{n:6, Q:3, T:150, dirs:[[0,1]]}, {n:7, Q:4, T:120, dirs:[[0,1],[1,0]]}, {n:8, Q:5, T:100, dirs:[[0,1],[1,0],[1,1]]}],
