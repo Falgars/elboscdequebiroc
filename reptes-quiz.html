@@ -34,6 +34,8 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 .opt.good{border-color:#2fbf71;background:#eafaf1;animation:pop .35s}.opt.bad{border-color:#ff5d5d;background:#fff0f0;animation:shake .35s}
 .opt.dim{opacity:.45}
 @keyframes pop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.map{width:calc(100% + 16px);margin:0 -8px;height:auto;display:block;border-radius:18px;box-shadow:0 4px 0 rgba(0,0,0,.1)}.map .oc{fill:#bfe3f5;stroke:none}.map .ct{fill:#8fcf7a;stroke:#4f8f45;stroke-width:1}.map .ct.hl{fill:#ff9f1c;stroke:#b25e00}.map .oc.hl{fill:#2f7fd0}.map.tap [data-z]{cursor:pointer}.map .good{fill:#2fbf71!important}.map .bad{fill:#ff5d5d!important}
+.opts.list.m2{grid-template-columns:1fr 1fr}.opts.m2 .opt.txt{min-height:58px;padding:8px 10px;font-size:clamp(20px,5.6vw,24px)}   /* amb mapa: respostes 2x2 perquè tot hi càpiga a 360x640 */
 .rounds{display:grid;gap:14px;align-content:start}
 .rd{display:flex;align-items:center;gap:16px;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:16px 18px;font:800 clamp(24px,7vw,30px)/1.1 Quicksand,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
 .rd b{font-size:48px;line-height:1}.rd small{display:block;font:700 15px Quicksand,sans-serif;color:#6b5a8a}.rd.soon{opacity:.6;cursor:default}
@@ -69,6 +71,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 <main id="main"></main>
 <script src="colors-data.js"></script>
 <script src="espurnes.js"></script>
+<script src="mapa-mon.js"></script>
 <script>
 {
   // RONDES PER NIVELL (8-12-2026, ella): 10 preguntes Fàcils 🌱, 10 Mitjanes 🌿 o 10 Difícils 🌳; l'usuari tria el nivell i el ritme (amb calma o contrarellotge).
@@ -485,6 +488,16 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       ['Quina abella pon els ous al rusc?', 0, [['', "la reina"], ['', "totes"], ['', "els mascles"], ['', "les obreres"]]]
     ]]}
   ];
+
+  // GEOGRAFIA (8-12-2026, ella, opció a): el món, continents i oceans. Fàcil = tocar al mapa; Mitjà = mapa amb una zona pintada + 4 respostes; Difícil = curiositats.
+  // Continents: 6 (Amèrica junta, com s'ensenya a Catalunya). Fronteres entre països: MAI (n'hi ha de discutides).
+  const ZN = {"af": "l'Àfrica", "am": "Amèrica", "as": "l'Àsia", "eu": "Europa", "oc": "Oceania", "an": "l'Antàrtida", "pa": "l'oceà Pacífic", "at": "l'oceà Atlàntic", "in": "l'oceà Índic", "ar": "l'oceà Àrtic"};
+  const GEO = [
+    {id: 'mon', nom: 'El món', ico: '🌍', q: [[{"t": "tap", "id": "af", "q": "Toca l'Àfrica"}, {"t": "tap", "id": "am", "q": "Toca Amèrica"}, {"t": "tap", "id": "as", "q": "Toca l'Àsia"}, {"t": "tap", "id": "eu", "q": "Toca Europa"}, {"t": "tap", "id": "oc", "q": "Toca Oceania"}, {"t": "tap", "id": "an", "q": "Toca l'Antàrtida"}, {"t": "tap", "id": "pa", "q": "Toca l'oceà Pacífic"}, {"t": "tap", "id": "at", "q": "Toca l'oceà Atlàntic"}, {"t": "tap", "id": "in", "q": "Toca l'oceà Índic"}, {"t": "tap", "id": "ar", "q": "Toca l'oceà Àrtic"}], [["Quin continent és el de color taronja?", 0, [["", "l'Àfrica"], ["", "l'Antàrtida"], ["", "Amèrica"], ["", "Oceania"]], "af"], ["Quin continent és el de color taronja?", 0, [["", "Amèrica"], ["", "Europa"], ["", "Oceania"], ["", "l'Àsia"]], "am"], ["Quin continent és el de color taronja?", 0, [["", "l'Àsia"], ["", "Oceania"], ["", "Europa"], ["", "l'Àfrica"]], "as"], ["Quin continent és el de color taronja?", 0, [["", "Europa"], ["", "Amèrica"], ["", "l'Àsia"], ["", "l'Àfrica"]], "eu"], ["Quin continent és el de color taronja?", 0, [["", "Oceania"], ["", "Amèrica"], ["", "l'Àsia"], ["", "l'Antàrtida"]], "oc"], ["Quin continent és el de color taronja?", 0, [["", "l'Antàrtida"], ["", "Europa"], ["", "Oceania"], ["", "l'Àsia"]], "an"], ["Quin oceà és el de color blau fosc?", 0, [["", "l'oceà Pacífic"], ["", "l'oceà Índic"], ["", "l'oceà Àrtic"], ["", "l'oceà Atlàntic"]], "pa"], ["Quin oceà és el de color blau fosc?", 0, [["", "l'oceà Atlàntic"], ["", "l'oceà Índic"], ["", "l'oceà Àrtic"], ["", "l'oceà Pacífic"]], "at"], ["Quin oceà és el de color blau fosc?", 0, [["", "l'oceà Índic"], ["", "l'oceà Pacífic"], ["", "l'oceà Àrtic"], ["", "l'oceà Atlàntic"]], "in"], ["Quin oceà és el de color blau fosc?", 0, [["", "l'oceà Àrtic"], ["", "l'oceà Atlàntic"], ["", "l'oceà Índic"], ["", "l'oceà Pacífic"]], "ar"]], [["Quin és el continent més gran?", 0, [["", "l'Àsia"], ["", "l'Àfrica"], ["", "Amèrica"], ["", "Europa"]]], ["Quin és l’oceà més gran?", 0, [["", "el Pacífic"], ["", "l'Atlàntic"], ["", "l'Índic"], ["", "l'Àrtic"]]], ["A quin continent hi viu més gent?", 0, [["", "a l'Àsia"], ["", "a l'Àfrica"], ["", "a Europa"], ["", "a Amèrica"]]], ["Quin continent està cobert gairebé tot de gel?", 0, [["", "l'Antàrtida"], ["", "Europa"], ["", "l'Àsia"], ["", "Oceania"]]], ["Quin oceà hi ha entre Europa i Amèrica?", 0, [["", "l'Atlàntic"], ["", "el Pacífic"], ["", "l'Índic"], ["", "l'Àrtic"]]], ["Quin és el continent més petit?", 0, [["", "Oceania"], ["", "Europa"], ["", "l'Àfrica"], ["", "l'Antàrtida"]]], ["Quin oceà està cobert de gel bona part de l’any?", 0, [["", "l'Àrtic"], ["", "l'Índic"], ["", "l'Atlàntic"], ["", "el Pacífic"]]], ["Per quin d’aquests continents passa l’equador?", 0, [["", "per l'Àfrica"], ["", "per Europa"], ["", "per l'Antàrtida"], ["", "per l'Amèrica del Nord"]]], ["Quina part de la Terra està coberta d’aigua?", 0, [["", "unes tres quartes parts"], ["", "la meitat"], ["", "una quarta part"], ["", "tota"]]], ["Quin mar hi ha entre el sud d’Europa i el nord de l’Àfrica?", 0, [["", "el Mediterrani"], ["", "el Carib"], ["", "el Bàltic"], ["", "el mar Roig"]]]]]},
+    {id: 'cat', nom: 'Catalunya', ico: '🏞️'}
+  ];
+  const CARP = {animals: {nom: 'Animals', r: RONDES}, geo: {nom: 'Geografia', r: GEO}}, CK = new URLSearchParams(location.search).get('c') in CARP ? new URLSearchParams(location.search).get('c') : 'animals', CR = CARP[CK];
+  document.querySelector('header h1').textContent = CR.nom; document.title = CR.nom + ' · Quebiroc';
   let RD = null, R = null;
 
   const LVN = ['Fàcil', 'Mitjà', 'Difícil'], LVI = ['🌱', '🌿', '🌳'];
@@ -502,8 +515,8 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   // UNA SOLA PANTALLA PER TRIAR: el nivell i el ritme, i «Som-hi!»
   // LLISTA DE RONDES (Al mar, A la granja…): només les que tenen preguntes es poden obrir
   function rounds() { document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm); RD = null;
-    main.innerHTML = `<div class="rounds">${RONDES.map((r, i) => `<button type="button" class="rd${r.q ? '' : ' soon'}" data-r="${i}"${r.q ? '' : ' disabled'}><b>${r.ico}</b><span>${r.nom}${r.q ? '' : '<small>Aviat</small>'}</span></button>`).join('')}</div>`;
-    main.querySelectorAll('.rd[data-r]').forEach(b => b.onclick = () => { RD = RONDES[+b.dataset.r]; R = RD.q; document.querySelector('header h1').textContent = RD.nom; choose(); }); }
+    main.innerHTML = `<div class="rounds">${CR.r.map((r, i) => `<button type="button" class="rd${r.q ? '' : ' soon'}" data-r="${i}"${r.q ? '' : ' disabled'}><b>${r.ico}</b><span>${r.nom}${r.q ? '' : '<small>Aviat</small>'}</span></button>`).join('')}</div>`;
+    main.querySelectorAll('.rd[data-r]').forEach(b => b.onclick = () => { RD = CR.r[+b.dataset.r]; R = RD.q; document.querySelector('header h1').textContent = RD.nom; choose(); }); }
   function choose() { document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm);
     const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<i class="ck">${i === L ? '✓' : ''}</i></button>`).join('')}</div>
       <button type="button" class="go" id="go">Som-hi!</button></div>`;
@@ -511,11 +524,11 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       
       $('go').onclick = () => { M = ['calma', 'q15', 't60'][L]; put('nivell', L); Q = shuffle([...R[L]]); k = 0; ok = 0; res = []; tEnd = M === 't60' ? performance.now() + TT * 1000 : 0; ask(); }; };
     paint(); }
-  function ask() { document.body.classList.add('playing');
+  function ask() { document.body.classList.add('playing'); if (Q[k].t === 'tap') return askTap();
     lock = false; dots(); const [q, , op] = Q[k], txt = L > 0 || op.every(o => !o[0]);   // Fàcil: quadrats amb dibuix; Mitjà i Difícil: rectangles un sota l'altre (ella, 8-12-2026)
     const order = shuffle(op.map((o, i) => i));
-    main.innerHTML = `<span class="lv">${LVI[L]} ${LVN[L]} · ${k + 1} de ${Q.length}</span>${M !== 'calma' ? `<div class="bar${M === 't60' ? ' tot' : ''}" id="bar"><i></i>${M === 't60' ? '<b id="secs"></b>' : ''}</div>` : ''}<div class="q"><p>${q}</p><button type="button" id="rep" aria-label="Torna-ho a escoltar">🔊</button></div>
-      <div class="opts${txt ? ' list' : ''}">${order.map(i => `<button class="opt${txt ? ' txt' : ''}" type="button" data-i="${i}">${op[i][0] ? `<span class="e">${op[i][0]}</span>` : ''}<span>${op[i][1]}</span></button>`).join('')}</div>`;
+    main.innerHTML = `<span class="lv">${LVI[L]} ${LVN[L]} · ${k + 1} de ${Q.length}</span>${M !== 'calma' ? `<div class="bar${M === 't60' ? ' tot' : ''}" id="bar"><i></i>${M === 't60' ? '<b id="secs"></b>' : ''}</div>` : ''}<div class="q"><p>${q}</p><button type="button" id="rep" aria-label="Torna-ho a escoltar">🔊</button></div>${Q[k][3] ? mapSVG(Q[k][3]) : ''}
+      <div class="opts${txt ? ' list' : ''}${Q[k][3] ? ' m2' : ''}">${order.map(i => `<button class="opt${txt ? ' txt' : ''}" type="button" data-i="${i}">${op[i][0] ? `<span class="e">${op[i][0]}</span>` : ''}<span>${op[i][1]}</span></button>`).join('')}</div>`;
     $('rep').onclick = () => say(q); setTimeout(() => say(q), 250);
     if (M === 't60') { clearInterval(tm); const bi = main.querySelector('#bar i'), sc = $('secs');
       const tick = () => { const ms = tEnd - performance.now(), left = Math.max(0, ms / (TT * 1000)); bi.style.transform = `scaleX(${left})`; $('bar').classList.toggle('low', ms < 10000); sc.textContent = Math.max(0, Math.ceil(ms / 1000));
@@ -526,6 +539,16 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
         if (left <= 0) { clearInterval(tm); lock = true; res[k] = false; tone([300, 220], .2); const g = main.querySelector(`.opt[data-i="${Q[k][1]}"]`); g.classList.add('good'); if (L === 0) say(Q[k][2][Q[k][1]][1]);
           main.querySelectorAll('.opt').forEach(x => { if (x !== g) x.classList.add('dim'); }); setTimeout(next, 2400); } }, 100); }
   }
+
+  // MAPA (8-12-2026): Natural Earth (domini públic). hl = zona pintada; tap = es pot tocar
+  const mapSVG = (hl, tap) => `<svg class="map${tap ? ' tap' : ''}" viewBox="0 0 ${MAPA.w} ${MAPA.h}" role="img" aria-label="Mapa del món"><rect width="${MAPA.w}" height="${MAPA.h}" rx="18" fill="#bfe3f5"/>${Object.entries(MAPA.o).map(([z, d]) => `<path class="oc${z === hl ? ' hl' : ''}" data-z="${z}" d="${d}"/>`).join('')}${Object.entries(MAPA.c).map(([z, d]) => `<path class="ct${z === hl ? ' hl' : ''}" data-z="${z}" d="${d}"/>`).join('')}</svg>`;
+  function askTap() { const it = Q[k]; lock = false; dots();
+    main.innerHTML = `<span class="lv">${LVI[L]} ${LVN[L]} · ${k + 1} de ${Q.length}</span><div class="q"><p>${it.q}</p><button type="button" id="rep" aria-label="Torna-ho a escoltar">🔊</button></div>${mapSVG('', true)}`;
+    $('rep').onclick = () => say(it.q); setTimeout(() => say(it.q), 250);
+    main.querySelector('.map').addEventListener('click', e => { const z = e.target.closest('[data-z]'); if (!z || lock) return; lock = true; const id = z.dataset.z;
+      say(ZN[id]);
+      if (id === it.id) { z.classList.add('good'); ok++; res[k] = true; tone([660, 990]); ESP.burst({x: e.clientX, y: e.clientY}, {n: 24, r: 80}); setTimeout(next, 1600); }
+      else { z.classList.add('bad'); res[k] = false; tone([300, 220], .2); setTimeout(() => { main.querySelectorAll(`.map [data-z="${it.id}"]`).forEach(x => x.classList.add('good')); say(ZN[it.id]); }, 1000); setTimeout(next, 3200); } }); }
   const next = () => { k++; if (k < Q.length) ask(); else end(); };
   main.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || lock) return; lock = true; if (M !== 't60') clearInterval(tm);
     const [, good, op] = Q[k], i = +b.dataset.i; if (L === 0) say(op[i][1]);   // la veu diu les respostes NOMÉS al Fàcil (ella)
@@ -544,7 +567,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       ${up ? `<button class="again" type="button" id="up">Prova el ${LVN[L + 1]} ${LVI[L + 1]}</button>` : ''}
       <button class="${up ? 'out' : 'again'}" type="button" id="again">Torna a jugar</button><button class="out" type="button" id="others">Altres rondes</button></div>`;
     say(t); if (ok >= 9) ESP.burst({x: innerWidth / 2, y: innerHeight / 3}, {n: 80, r: 200});
-    $('again').onclick = choose; $('others').onclick = () => { document.querySelector('header h1').textContent = 'Animals'; rounds(); }; if (up) $('up').onclick = () => { L++; choose(); }; }
+    $('again').onclick = choose; $('others').onclick = () => { document.querySelector('header h1').textContent = CR.nom; rounds(); }; if (up) $('up').onclick = () => { L++; choose(); }; }
   rounds();
 }
 </script>
