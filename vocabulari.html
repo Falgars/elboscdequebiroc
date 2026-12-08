@@ -259,6 +259,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
     }
     if (location.hash === '#' + TEMA.id) {   // MOTLLE (7-12-2026): la pantalla de Colors serveix per a qualsevol tema
       const fa = $('colfolders').querySelectorAll('a'); fa[0].href = TEMA.u('colors-apren.html'); fa[1].href = TEMA.u('colors-joc.html');
+      if (window.CAMI && TEMA.id === 'colors') CAMI.blink(fa[0], 'aprendre');   // camí de la 1a vegada: la carpeta Aprendre de Colors
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
       $('back').href = TEMA.grup !== undefined ? '#g-' + TEMA.grup : '#'; $('back').setAttribute('aria-label', 'Torna enrere');
       $('sub').hidden = true; $('title').textContent = TEMA.nom; $('sub').textContent = COLORS.length + ' colors';
