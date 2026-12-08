@@ -63,7 +63,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .words.cols button i{width:36px;height:36px;border:2px solid rgba(0,0,0,.15);border-radius:50%}
 .words.nums button i{width:44px;height:44px;font-size:22px;border-radius:12px}
 [hidden]{display:none!important}
-body.colview header{background:none;padding-bottom:0;position:absolute;top:0;left:0;z-index:5}body.colview main{padding-top:max(70px,calc(env(safe-area-inset-top) + 62px))}body.colview main{display:flex;flex-direction:column;min-height:calc(100svh - 96px - env(safe-area-inset-bottom));box-sizing:border-box;padding-bottom:clamp(0px,1.5svh,16px)}body.colview #detail{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:clamp(4px,2.5svh,32px)}body.colview #words,body.colview #hint{display:none}body.colview #colfolders{margin:0;gap:clamp(18px,3.5svh,44px)}body.colview .folder.ill{min-height:clamp(104px,15svh,140px);padding-top:10px;padding-bottom:10px}body.colview .rcard{padding:8px 14px 10px}body.colview #colmissio .mis{margin-top:0}body.colview header h1,body.colview #sub{display:none}body.colview .back{background:#1f8a7a;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.colview header{background:none;padding-bottom:0;position:absolute;top:0;left:0;z-index:5}body.colview main{padding-top:max(70px,calc(env(safe-area-inset-top) + 62px))}body.colview main{display:flex;flex-direction:column;min-height:calc(100svh - 96px - env(safe-area-inset-bottom));box-sizing:border-box;padding-bottom:clamp(0px,1.5svh,16px)}body.colview #detail{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:clamp(4px,2.5svh,32px)}body.colview #words,body.colview #hint{display:none}body.colview #colfolders{margin:0;gap:clamp(18px,3.5svh,44px)}body.colview .folder.ill{min-height:clamp(104px,15svh,140px);padding-top:10px;padding-bottom:10px}body.colview .rcard{padding:8px 14px 10px}body.colview #colmissio .mis{margin-top:0}#etiq{display:none}body.colview #etiq:not([hidden]){display:inline-block;margin-left:12px;padding:6px 16px;border-radius:999px;background:#fff;color:#7a2f7a;border:3px solid #d65cd6;font:800 clamp(20px,5.6vw,24px)/1.2 Quicksand,system-ui,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.12);vertical-align:middle}body.colview header h1,body.colview #sub{display:none}body.colview .back{background:#1f8a7a;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .topic{position:relative}
 .tstar{position:absolute;z-index:2;top:-20px;right:-12px;width:64px;height:64px;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}.tstar svg{width:100%;height:100%;display:block}
 .tstar:not(.on){opacity:.75}.tstar.on{filter:drop-shadow(0 0 8px rgba(255,214,90,.95))}.tstar.pop{animation:tpop 1s ease-out}
@@ -85,6 +85,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
 <body data-tab="voc">
 <header>
   <a class="back" id="back" href="./" aria-label="Torna a Quebiroc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <b class="etiq" id="etiq" hidden></b>
   <h1 id="title">Vocabulari</h1>
   <p id="sub" hidden></p>
 </header>
@@ -239,7 +240,8 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   function render() {
     document.body.classList.remove('toplevel');   // pantalla principal sense fletxa (3-12-2026, ella): la caseta ja porta a la portada
     if (TEMES[location.hash.slice(1)] && location.hash.slice(1) !== TEMA.id) { location.reload(); return; }   // un altre tema: dades i glans pròpies
-    document.body.classList.toggle('colview', location.hash === '#' + TEMA.id);   // Colors sense franja de dalt (ella, 2-12-2026): el nom ja és a «L'estel de Colors»
+    document.body.classList.toggle('colview', location.hash === '#' + TEMA.id);
+    $('etiq').hidden = !(TEMA.etiq && location.hash === '#' + TEMA.id); $('etiq').textContent = TEMA.etiq || '';   // 10 colors / 20 colors (ella, 8-12-2026)   // Colors sense franja de dalt (ella, 2-12-2026): el nom ja és a «L'estel de Colors»
     if (location.hash === '#numeros') {
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
       $('back').href = '#g-1'; $('back').setAttribute('aria-label', 'Torna a Nombres');

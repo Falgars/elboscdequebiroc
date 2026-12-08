@@ -4,8 +4,8 @@
 const TEMES = {
   // COLORS EN DOS (8-12-2026, ella): carpeta gran «Colors» amb «10 colors» (bàsic) i «20 colors» (el de sempre). UN SOL ESTEL (opció a): els dos es diuen «Colors»
   // i encenen el mateix estel («Vocabulari·Colors»), el primer que s'acabi. cols = tema de colors (famílies, objectes de l'intrús…)
-  colors: {id: 'colors', nom: 'Colors', grup: 0, un: true, cols: true, data: 'colors-data.js', unit: 'colors', sing: 'color'},
-  c10: {id: 'c10', nom: 'Colors', grup: 0, un: true, cols: true, data: 'colors10-data.js', unit: 'colors', sing: 'color',
+  colors: {id: 'colors', nom: 'Colors', etiq: '20 colors', grup: 0, un: true, cols: true, data: 'colors-data.js', unit: 'colors', sing: 'color'},
+  c10: {id: 'c10', nom: 'Colors', etiq: '10 colors', grup: 0, un: true, cols: true, data: 'colors10-data.js', unit: 'colors', sing: 'color',
     jocs: ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'intrus', 'serie', 'sopa', 'duel']},
   n10: {id: 'n10', nom: 'Nombres 1-10', grup: 1, data: 'nombres10-data.js', unit: 'nombres', sing: 'nombre', ordre: 'num',
     jocs: ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'intrus', 'serie', 'sopa', 'duel'],
