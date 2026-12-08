@@ -592,6 +592,11 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
   $('grst').addEventListener('click', () => { if (!st || !G) return; st.end = true; cancelAnimationFrame(raf); start(G.idx, false, G.lv); });   // «Torna a començar» durant el joc
   $('tomenu').addEventListener('click', toMenu);
   $('quit').addEventListener('click', toMenu);
-  if (direct >= 0) { $('menu').hidden = true; $('tomenu').textContent = 'Altres jocs'; start(direct); }
+  // des del sender (?s=1, prova a Colors, 8-12-2026): la fletxa i el botó final tornen al sender
+  const fromS = direct >= 0 && new URLSearchParams(location.search).get('s') === '1';
+  if (fromS) { const back = () => { location.href = TEMA.u('colors-apren.html'); };
+    ['quit', 'tomenu'].forEach(k => { const b = $(k), c = b.cloneNode(true); b.replaceWith(c); c.addEventListener('click', back); });
+    $('lvl').addEventListener('click', e => { if (e.target === $('lvl')) back(); }); }
+  if (direct >= 0) { $('menu').hidden = true; $('tomenu').textContent = fromS ? 'Torna al camí' : 'Altres jocs'; start(direct); }
   addEventListener('visibilitychange', () => { if (document.hidden && st && !st.end && G) toMenu(); });
 }

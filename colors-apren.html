@@ -105,19 +105,32 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
   </div>
 </main>
 <script>
+// PROVA A COLORS (8-12-2026, ella): fora (AMAGADES, no esborrades) les parades 3 i 4 (Ara tu!, Com es diu?); al seu lloc, el joc 1 (Mira i tria) i el joc 2 (Lletres boges), dins el sender.
+if (TEMA.cols) (() => {
+  const st = document.querySelectorAll('.stop'); st[2].hidden = st[3].hidden = true; st[2].style.display = st[3].style.display = 'none';
+  const fets = (() => { try { return JSON.parse(localStorage.getItem(TEMA.K + 'fets')) || []; } catch { return []; } })();
+  const off = st[2].querySelector('.ok .s-off').innerHTML, on = st[2].querySelector('.ok .s-on').innerHTML;
+  const base = TEMA.u('colors-joc.html'), url = id => base + (base.includes('?') ? '&' : '?') + 's=1#' + id;
+  const J = [['quin', 'Mira i tria', '#ff7a45', 1, ''], ['lletres', 'Lletres boges', '#e76f51', 2, ' r']];
+  const html = J.map(([id, nm, c, n, r]) => `<a class="stop jstop${r}${fets.includes(id) ? ' done' : ''}" data-j="${id}" href="${url(id)}" style="--ft:#7a3a12"><span class="disc nodisc" data-dot><svg class="sq" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="40" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="4"/><circle cx="36" cy="36" r="10" fill="#fff" opacity=".35"/><text x="50" y="70" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="800" font-size="50" fill="#fff">${n}</text></svg><span class="ok" aria-hidden="true"><span class="s-off">${off}</span><span class="s-on">${on}</span></span></span><span class="txt"><strong>${nm}</strong></span></a>`).join('');
+  st[3].insertAdjacentHTML('afterend', html);
+})();
 (() => {
-  const KEY = (TEMA.K + 'sender'), stops = [...document.querySelectorAll('.stop')];
+  const KEY = (TEMA.K + 'sender'), stops = [...document.querySelectorAll('.stop:not(.jstop)')], js = [...document.querySelectorAll('.stop.jstop')];
   let seen = []; try { seen = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
   const paint = () => {
     stops.forEach((a, i) => a.classList.toggle('done', seen.includes(i)));
-    const n = stops.findIndex((a, i) => !seen.includes(i));
+    const n = stops.findIndex((a, i) => !a.hidden && !seen.includes(i));
     stops.forEach((a, i) => a.classList.toggle('next', i === n));
+    let f = []; try { f = JSON.parse(localStorage.getItem(TEMA.K + 'fets')) || []; } catch {}
+    const nj = n < 0 ? js.findIndex(a => !f.includes(a.dataset.j)) : -1;
+    js.forEach((a, i) => { a.classList.toggle('done', f.includes(a.dataset.j)); a.classList.toggle('next', i === nj); });
   };
   paint();
   const trail = document.getElementById('trail');
   const draw = () => {
     const box = trail.getBoundingClientRect();
-    const pts = [...trail.querySelectorAll('[data-dot]')].map(el => { const r = el.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; });
+    const pts = [...trail.querySelectorAll('[data-dot]')].filter(el => el.offsetParent).map(el => { const r = el.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; });
     let d = `M${pts[0][0]},${pts[0][1]}`;
     for (let k = 1; k < pts.length; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], my = (y0 + y1) / 2; d += ` C${x0},${my} ${x1},${my} ${x1},${y1}`; }
     document.getElementById('pathBg').setAttribute('d', d); document.getElementById('pathFg').setAttribute('d', d);
