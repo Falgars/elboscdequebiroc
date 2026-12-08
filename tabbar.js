@@ -8,14 +8,16 @@
     ['rep', '#a77bf3', 'reptes.html', 'Reptes', `<path d="M9 3h4v3a2 2 0 1 0 4 0V3h0a2 2 0 0 1 2 2v4h-3a2 2 0 1 0 0 4h3v6a2 2 0 0 1-2 2h-4v-3a2 2 0 1 0-4 0v3H5a2 2 0 0 1-2-2v-6h3a2 2 0 1 0 0-4H3V5a2 2 0 0 1 2-2z"/>`],   // REPTES (8-12-2026, ella): repte del dia + preguntes per carpetes
   ];
   const css = `
-.tabbar{position:fixed;z-index:50;left:0;right:0;bottom:0;top:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
+.tabbar{position:fixed;z-index:50;left:0;right:0;bottom:0;top:auto;display:grid;grid-template-columns:60px repeat(4,minmax(0,1fr));gap:2px;align-items:center;
   padding:7px 3px max(8px,env(safe-area-inset-bottom));background:#0b2219;border-top:2px solid #f2c14e;box-shadow:0 -8px 24px rgba(0,0,0,.25);font-family:Quicksand,system-ui,sans-serif}
 .tabbar a{display:grid;justify-items:center;align-content:center;gap:4px;min-height:64px;padding:7px 0 6px;border-radius:14px;
   background:color-mix(in srgb,var(--tc) 30%,#0b2219);border:2px solid var(--tc);color:#fff;text-decoration:none;
-  font-size:clamp(10.5px,2.95vw,15px);font-weight:800;line-height:1.1;text-align:center;letter-spacing:-.05em;white-space:nowrap;transition:transform .15s,background .15s}
+  font-size:clamp(11px,3.1vw,15px);font-weight:800;line-height:1.1;text-align:center;letter-spacing:-.05em;white-space:nowrap;transition:transform .15s,background .15s}
 .tabbar svg{width:32px;height:32px;fill:none;stroke:var(--tc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a[aria-current=page]{background:var(--tc);border-color:#f2c14e;box-shadow:0 0 0 2px rgba(242,193,78,.35),0 4px 0 rgba(0,0,0,.35);transform:translateY(-3px)}
 .tabbar a[aria-current=page] svg{stroke:#fff}
+/* CASA SENSE PARAULA (8-12-2026, v200, ella): botó quadrat i més petit; així les 4 paraules tenen més lloc */
+.tabbar a.home{width:56px;height:56px;min-height:0;padding:0;justify-self:center;align-content:center}.tabbar a.home svg{width:34px;height:34px}
 .tabbar a:active{transform:scale(.95)}
 .tabbar a:focus-visible{outline:3px solid #fff;outline-offset:1px}
 body.has-tabbar{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -27,7 +29,7 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
   const nav = document.createElement('div');
   nav.className = 'tabbar'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Seccions');
   nav.innerHTML = tabs.map(([id, col, href, label, ico]) =>
-    `<a href="${href}" style="--tc:${col}"${id === here ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>${label}</a>`).join('');
+    `<a href="${href}" style="--tc:${col}"${id === 'pres' ? ` class="home" aria-label="${label}"` : ''}${id === here ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>${id === 'pres' ? '' : label}</a>`).join('');
   // PORTADA SENSE BARRA DE BAIX (8-12-2026, ella, consell d'un informàtic): la portada és l'entrada; «Entra al bosc» ja hi porta
   if (!/(^|\/)(index\.html)?$/.test(location.pathname)) { document.body.appendChild(nav); document.body.classList.add('has-tabbar'); }
   // CASETA per tornar a l'inici (2-12-2026, ella): a dalt a la dreta de les pantalles de dins (no a la portada ni durant una activitat)
