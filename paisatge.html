@@ -104,7 +104,7 @@ if(typeof TEMES!=='undefined') Object.keys(TEMES).forEach(id=>{ const K='quebiro
   PTS[TEMES[id].sec||'Vocabulari']+=25*n; });
 PTS.Vocabulari+=COLP;
 const S=SECS.flatMap(sec=>POS[sec].map(([x,y],k)=>({s:sec,k,x,y:Math.round(24+(y-31)*412/431),z:32,f:0})));
-const fill=(t,P)=>Math.max(0,Math.min(1,(P[t.s]-t.k*100)/100));
+const fill=(t,P)=>(P[t.s]-t.k*100)>=100?1:0;   // 8-12-2026 (ella): al cel, l'estel NO s'omple a quarts: s'encén sencer amb 100 punts (abans: Math.max(0,Math.min(1,(P[t.s]-t.k*100)/100)))
 const box=document.getElementById('stars'), scene=document.getElementById('scene');
 let OLD=null; try{OLD=JSON.parse(localStorage.getItem('quebiroc-cel-punts'))}catch{}
 const CEL=!!new URLSearchParams(location.search).get('cel');
