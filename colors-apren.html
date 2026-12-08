@@ -107,7 +107,15 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 <script>
 // PROVA A COLORS (8-12-2026, ella): fora (AMAGADES, no esborrades) les parades 3 i 4 (Ara tu!, Com es diu?); al seu lloc, el joc 1 (Mira i tria) i el joc 2 (Lletres boges), dins el sender.
 if (TEMA.cols) (() => {
-  { const g = document.querySelector('.goal'); g.classList.add('mini'); g.querySelector('strong').textContent = 'Més jocs'; g.setAttribute('aria-label', 'Més jocs'); document.querySelector('h1').textContent = 'Aprendre i jugar'; }   // 8-12-2026 (ella, opció a): al final del camí, botó petit «🎲 Més jocs» (abans amagat)   // fora el botó «Jugar» (amagat); títol «Aprendre i jugar» (ella, 8-12-2026)
+  { const g0 = document.querySelector('.goal'); const ends = document.createElement('div'); ends.className = 'ends'; ends.setAttribute('data-dot', ''); g0.removeAttribute('data-dot'); g0.before(ends); ends.appendChild(g0);
+    // MÉS PRÀCTICA (8-12-2026, ella, opció a): Ara tu! i Com es diu?, SENSE PUNTS (els 100 punts només surten del camí)
+    ends.insertAdjacentHTML('afterbegin', `<button class="goal mini prac" type="button" aria-label="Més pràctica"><b>💬</b><strong>Més pràctica</strong></button>`);
+    const st = document.querySelectorAll('.stop'), ico = i => st[i].querySelector('.disc > svg').outerHTML;
+    document.body.insertAdjacentHTML('beforeend', `<div class="psheet" hidden><div class="pbox"><a class="pitem" href="${TEMA.u('colors-pres.html')}${TEMA.u('colors-pres.html').includes('?') ? '&' : '?'}mode=repeteix">${ico(2)}<strong>Ara tu!</strong></a><a class="pitem" href="${TEMA.u('colors-pres.html')}${TEMA.u('colors-pres.html').includes('?') ? '&' : '?'}mode=pensa">${ico(3)}<strong>Com es diu?</strong></a><button class="pclose" type="button" aria-label="Tanca">✕</button></div></div>`);
+    const sh = document.querySelector('.psheet');
+    ends.querySelector('.prac').onclick = () => { sh.hidden = false; };
+    sh.onclick = e => { if (e.target === sh || e.target.closest('.pclose')) sh.hidden = true; }; }
+  { const g = document.querySelector('.goal:not(.prac)'); g.classList.add('mini'); g.querySelector('strong').textContent = 'Més jocs'; g.setAttribute('aria-label', 'Més jocs'); document.querySelector('h1').textContent = 'Aprendre i jugar'; }   // 8-12-2026 (ella, opció a): al final del camí, botó petit «🎲 Més jocs» (abans amagat)   // fora el botó «Jugar» (amagat); títol «Aprendre i jugar» (ella, 8-12-2026)
   const st = document.querySelectorAll('.stop'); st[2].hidden = st[3].hidden = true; st[2].style.display = st[3].style.display = 'none';
   const fets = (() => { try { return JSON.parse(localStorage.getItem(TEMA.K + 'fets')) || []; } catch { return []; } })();
   const off = st[2].querySelector('.ok .s-off').innerHTML, on = st[2].querySelector('.ok .s-on').innerHTML;
@@ -184,6 +192,13 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
 @media (max-height:720px){header{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:6px}header .pcount{margin-top:2px;padding:2px 14px 2px 4px}.pcount .ps{width:34px;height:34px}.pcount b{font-size:23px}.trail>.stop,.trail>.stop:first-of-type{margin:2px 0}.disc,.disc.nodisc{width:70px;height:70px}.disc.nodisc .sq{width:74px;height:74px}.disc.nodisc .ico{width:78px;height:68px}.txt{padding:9px 14px}}
 .stop.pend .ok.p25 .pt{background:#eceeed;color:#7d8781;border-color:#c4cbc6}.stop.pend .disc .ok.p25{filter:none}
 .goal.mini{align-self:center;display:inline-flex;gap:10px;padding:8px 22px;margin-top:10px!important;background:#fff;color:#c25a00;border:3px solid #ff8a2b;box-shadow:0 4px 0 #f3c79c}.goal.mini b{font-size:28px}.goal.mini strong{font-size:22px}
+.ends{display:flex;justify-content:center;gap:10px;margin-top:10px;position:relative;z-index:1}.ends .goal.mini{margin-top:0!important;padding:8px 12px;gap:6px;flex:1 1 0;justify-content:center;max-width:190px}.ends .goal.mini strong{font-size:19px;white-space:nowrap}.ends .goal.mini b{font-size:24px}
+.ends{padding:0 4px}@media(max-width:380px){.ends{gap:8px}.ends .goal.mini{padding:8px 6px;gap:4px}.ends .goal.mini strong{font-size:17px}.ends .goal.mini b{font-size:21px}}
+.goal.prac{color:#1f6a36;border-color:#2f9e44;box-shadow:0 4px 0 #b9dcc2;font:inherit;cursor:pointer}
+.psheet{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}.psheet[hidden]{display:none}
+.pbox{position:relative;width:100%;max-width:520px;background:#f3faf5;border-radius:26px 26px 0 0;padding:28px 18px calc(28px + env(safe-area-inset-bottom));display:grid;gap:14px;animation:pup .25s ease-out}@keyframes pup{from{transform:translateY(40px);opacity:0}}
+.pitem{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:12px 18px;text-decoration:none;color:#1f6a36;box-shadow:0 4px 0 #d5e8da}.pitem svg{width:72px;height:72px;flex:none}.pitem strong{font:700 26px/1.1 Quicksand,sans-serif}
+.pclose{position:absolute;top:-22px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#333;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .plus{position:fixed;z-index:9000;pointer-events:none;font:800 54px/1 Quicksand,sans-serif;color:#ffd84a;-webkit-text-stroke:2px #8a5200;text-shadow:0 3px 0 #8a5200,0 0 18px rgba(255,210,80,.9)}
 </style>
 <script>
