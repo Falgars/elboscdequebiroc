@@ -17,7 +17,7 @@
 .tabbar a[aria-current=page]{background:var(--tc);border-color:#f2c14e;box-shadow:0 0 0 2px rgba(242,193,78,.35),0 4px 0 rgba(0,0,0,.35);transform:translateY(-3px)}
 .tabbar a[aria-current=page] svg{stroke:#fff}
 /* CASA SENSE PARAULA (8-12-2026, v200, ella): botó quadrat i més petit; així les 4 paraules tenen més lloc */
-.tabbar a.home{width:56px;height:56px;min-height:0;padding:0;justify-self:center;align-content:center}.tabbar a.home svg{width:34px;height:34px;transform:translateY(-2px)}
+.tabbar a.home{width:56px;height:56px;min-height:0;padding:0;justify-self:center;align-content:center}.tabbar a.home svg{width:34px;height:34px}.tabbar a.home[aria-current=page]{transform:none}
 .tabbar a:active{transform:scale(.95)}
 .tabbar a:focus-visible{outline:3px solid #fff;outline-offset:1px}
 body.has-tabbar{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
