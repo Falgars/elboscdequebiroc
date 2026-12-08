@@ -5,15 +5,17 @@
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const W = COLORS.map(k => k.w);
   // colours easy to mix up are offered together more often
-  const FAM = !TEMA.colors ? [] : [[1, 2, 15], [4, 5, 3], [8, 9, 7, 11], [10, 11, 18, 6], [13, 14, 17], [16, 3, 18, 6], [0, 11, 7, 6], [7, 19, 9, 0]];
+  // per NOMS (8-12-2026): així valen per a «20 colors» i per a «10 colors» (els que no hi són es descarten). Als 10 colors bàsics no cal: es distingeixen bé
+  const byW = gs => !TEMA.colors ? [] : gs.map(g => g.map(w => W.indexOf(w)).filter(i => i >= 0)).filter(g => g.length > 1);
+  const FAM = byW([['blau cel', 'blau marí', 'turquesa'], ['verd clar', 'verd fosc', 'groc'], ['lila', 'violeta', 'rosa', 'granat'], ['marró', 'granat', 'beix', 'taronja'], ['blanc', 'gris', 'platejat'], ['daurat', 'groc', 'beix', 'taronja'], ['vermell', 'granat', 'rosa', 'taronja'], ['rosa', 'fúcsia', 'violeta', 'vermell']]);
   // Parelles massa semblants que MAI surten juntes en un mateix exercici: rosa-fúcsia, gris-platejat, taronja-daurat
-  const CLASH = !TEMA.colors ? [] : [[7, 19], [14, 17], [6, 16]];   // famílies i xocs: només per als colors (motlle, 7-12-2026)
+  const CLASH = byW([['rosa', 'fúcsia'], ['gris', 'platejat'], ['taronja', 'daurat']]);   // famílies i xocs: només per als colors (motlle, 7-12-2026)
   // Al nivell Fàcil, a més, mai surten junts colors de la mateixa família (els que s'assemblen: FAM)
   const clash = (a, b) => CLASH.some(([x, y]) => (a === x && b === y) || (a === y && b === x)) || (typeof G !== 'undefined' && G && G.lv === 0 && FAM.some(f => f.includes(a) && f.includes(b)));
   const apart = (list, k) => { const out = []; for (const v of list) { if (out.length >= k) break; if (!out.includes(v) && !out.some(o => clash(o, v))) out.push(v); } return out; };
   // tria k colors que no xoquin; si l'atzar s'encalla, torna-ho a provar
   // Fàcil amb 9 boles: amb la norma de famílies només en caben 8, així que el 9è color fa parella amb un de la seva família, però una parella clara/fosca que es distingeix bé
-  const EASY = !TEMA.colors ? [] : [[1, 2], [4, 5], [8, 9], [13, 14]];
+  const EASY = byW([['blau cel', 'blau marí'], ['verd clar', 'verd fosc'], ['lila', 'violeta'], ['blanc', 'gris']]);
   const pickEasy9 = () => { for (let t = 0; t < 400; t++) { const set = pickApart(8); const c = shuffle([...Array(N).keys()]).find(v => !set.includes(v) && !CLASH.some(([x, y]) => set.some(o => (o === x && v === y) || (o === y && v === x))) && (o => o.length === 1 && EASY.some(([x, y]) => (x === v && y === o[0]) || (y === v && x === o[0])))(set.filter(o => FAM.some(f => f.includes(o) && f.includes(v))))); if (c !== undefined) return [...set, c]; } return pickApart(9); };
   const pickApart = k => { let best = []; for (let t = 0; t < 300 && best.length < k; t++) { const a = apart(shuffle([...Array(N).keys()]), k); if (a.length > best.length) best = a; } return best; };
   const sixApart = () => pickApart(6);
@@ -223,7 +225,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     { id:'bombolles', how:'Rebenta les bombolles del color que et diem.', name:'Bombolles', desc:'Rebenta les bombolles del color que et demanen abans que s\u2019escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'', ico:16,
       levels: [{vides:5, spd:.55}, {vides:3, spd:.8}, {vides:3, spd:1.1}],
       start() { st.lives = this.vides; st.bubs = []; st.spawn = 0; arena.className = 'arena bub';
-        arena.innerHTML = `<div class="target">${TEMA.colors ? 'Caça el' : 'Caça:'} <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
+        arena.innerHTML = `<div class="target">${TEMA.cols ? 'Caça el' : 'Caça:'} <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
       newTarget() { st.n = nextN(); $('tg').textContent = W[st.n]; say(W[st.n]); },
       lives() { $('lv').textContent = '♥'.repeat(st.lives) + '♡'.repeat(Math.max(0, this.vides - st.lives)); },
       hurt() { st.lives--; this.lives(); sBad(); vib(120); if (st.lives <= 0) finish(); },
@@ -297,7 +299,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         arena.innerHTML = `<div class="riddle compact"><small>Ronda ${st.q + 1} de ${this.Q}</small>${this.lv === 2 && st.q === this.Q - 1 ? (rb => ` <small class="rec">🏆 ${rb === null ? 'Encara no tens rècord' : `Últim rècord: ${rb} de ${this.Q}`}</small>`)(store.get(recKey(G, G.lv))) : ''}<p>Mira bé aquests ${TEMA.unit}!</p></div><div class="grid6 big ask">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts fopts${oc(this.opts, true)}" id="fopts">${'<button class="opt" type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">·</button>'.repeat(this.opts)}</div><button class="restart small" id="rst" type="button">↻ Torna a començar</button>`;   // espai reservat: res es mou quan surten les respostes
         $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); };
         const me = st; T(() => { if (st.end || st !== me) return;
-          const c = arena.querySelector(`.cell[data-v="${st.n}"]`); c.classList.add('gone'); c.innerHTML = '<b>?</b>'; arena.querySelector('.riddle p').textContent = TEMA.colors ? 'Quin color ha desaparegut?' : 'Quin ' + TEMA.sing + ' ha desaparegut?';
+          const c = arena.querySelector(`.cell[data-v="${st.n}"]`); c.classList.add('gone'); c.innerHTML = '<b>?</b>'; arena.querySelector('.riddle p').textContent = TEMA.cols ? 'Quin color ha desaparegut?' : 'Quin ' + TEMA.sing + ' ha desaparegut?';
           const opts = shuffle(apart([st.n, ...shuffle(six.filter(v => v !== st.n)).slice(0, 1), ...shuffle([...Array(N).keys()].filter(v => !six.includes(v)))], this.opts));
           $('fopts').className = 'opts fopts' + oc(this.opts, true); $('fopts').innerHTML = opts.map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('');
           st.qleft = this.T; st.wait = false; st.lock = false; }, this.look);
@@ -325,11 +327,11 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       tap(b) { if (st.wait) return; const v = +b.dataset.v; this.light(v);
         if (v === st.seq[st.pos]) { st.pos++; st.qleft = this.T; markOk(v);
           if (st.pos === st.seq.length) { st.score = st.seq.length; setScore(st.score); burst(b); sGood(); st.wait = true; $('sm').textContent = 'Molt bé!'; T(() => { if (!st.end) this.more(); }, 900); } }
-        else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = TEMA.colors ? `Era el ${W[st.seq[st.pos]]}!` : `Era: ${W[st.seq[st.pos]]}`; T(() => this.light(st.seq[st.pos]), 300); T(finish, 1500); } },
+        else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = TEMA.cols ? `Era el ${W[st.seq[st.pos]]}!` : `Era: ${W[st.seq[st.pos]]}`; T(() => this.light(st.seq[st.pos]), 300); T(finish, 1500); } },
       value() { return st.score; } },
     quiz({ id:'intrus', sayFirst: true, cat:'Pensar', how:'Totes són del mateix color menys una. Toca la que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
       levels: [{T:40}, {T:30}, {T:20}],
-      pick() { if (!TEMA.colors) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
+      pick() { if (!TEMA.cols) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
         const CL = {vermell: ['rosa'], rosa: ['vermell'], groc: ['taronja'], taronja: ['groc', 'marró'], blanc: ['gris'], gris: ['blanc', 'negre'], negre: ['gris', 'marró'], marró: ['negre', 'taronja']};
         return shuffle([...PK]).slice(0, this.Q).map(k => { const near = this.lv > 0 ? CL[k] : PK.filter(x => x !== k && !CL[k].includes(x)), o = shuffle([...near])[0]; return {k, o, odd: PENSA[o][rnd(PENSA[o].length)], set: shuffle([...PENSA[k]]).slice(0, this.lv === 2 ? 5 : 3)}; }); },   // Difícil: 6 caselles (5 + l'intrús)
       // NOMBRES (7-12-2026): tres grups amb la mateixa quantitat i un amb una altra (es compta: la quantitat, no la xifra)
@@ -346,7 +348,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
         return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(it.num ? `<span class="rem cnt">${x.map(e => e.startsWith('<b') ? e : `<i>${e}</i>`).join('')}</span>` : `<span class="rem">${x}</span>`, ok, 'opt emo', wd(ok))).join(''); } }),
     quiz({ id:'serie', cat:'Pensar', how:'Mira la sèrie. Quin color ve ara?', name:'La sèrie', desc:'Descobreix l’ordre dels colors i digues quin ve després.', c:'#1d3557', ico:1,
       levels: [{T:40, opts:3, pat:['AB']}, {T:30, opts:4, pat:['ABC', 'AAB']}, {T:20, opts:4, pat:['ABC', 'AAB', 'ABB', 'ABCB']}],
-      pick() { if (!TEMA.colors) return this.pickN(); const pool = ['vermell', 'groc', 'blau cel', 'verd clar', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci);
+      pick() { if (!TEMA.cols) return this.pickN(); const pool = ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0);
         return [...Array(this.Q)].map(() => { const p = this.pat[rnd(this.pat.length)], cs = shuffle([...pool]).slice(0, 3), map = {A: cs[0], B: cs[1], C: cs[2]}, len = p.length * 2 + 1;
           const seq = [...Array(len)].map((_, i) => map[p[i % p.length]]); return {seq: seq.slice(0, -1), a: seq[seq.length - 1], cs}; }); },
       // NOMBRES (7-12-2026): sèries que pugen o baixen (1, 2, 3… / 2, 4, 6… / 9, 8, 7…)
@@ -357,7 +359,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       prompt(it) { return `<div class="serie">${it.seq.map(v => `<span class="sb">${blob(v)}</span>`).join('')}<span class="sq">?</span></div>`; },
       ocls() { return oc(this.opts); },
       options(it) { if (it.num) { const set = shuffle([...new Set([it.a, ...shuffle([...Array(N).keys()].filter(x => x !== it.a && Math.abs(x - it.a) <= 3))])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); }
-        const pool = ['vermell', 'groc', 'blau cel', 'verd clar', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => !it.cs.includes(x));
+        const pool = ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0).filter(x => !it.cs.includes(x));
         const set = shuffle([...new Set([it.a, ...shuffle(it.cs.filter(x => x !== it.a)), ...shuffle(pool)])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); } }),
     { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Passa el dit per sobre de cada color, o toca’n les lletres una per una.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
       levels: [{n:6, Q:3, T:150, dirs:[[0,1]]}, {n:7, Q:4, T:120, dirs:[[0,1],[1,0]]}, {n:8, Q:5, T:100, dirs:[[0,1],[1,0],[1,1]]}],
@@ -405,7 +407,7 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
       levels: [{opts:3, espera:700}, {opts:4, espera:1200}, {opts:4, espera:2000}],
       start() { st.pts = [0, 0]; arena.className = 'arena duel'; $('slabel').textContent = 'dalt – baix'; $('tbar').style.transform = 'scaleX(0)'; this.round(); },
       round() { st.wait = false; const n = st.n = nextN(), set = near(n, this.opts);
-        const half = p => `<div class="half${p ? '' : ' top'}"><p class="dtarget">${TEMA.colors ? 'Toca el' : 'Toca:'} <b>${W[n]}</b></p><div class="opts ${this.opts === 6 ? 'six' : this.opts === 3 ? 'three' : 'four'}">${shuffle([...set]).map(v => `<button class="opt picopt" type="button" data-v="${v}" data-p="${p}" aria-label="Color">${blob(v)}</button>`).join('')}</div><b class="dpts">${st.pts[p]}</b></div>`;
+        const half = p => `<div class="half${p ? '' : ' top'}"><p class="dtarget">${TEMA.cols ? 'Toca el' : 'Toca:'} <b>${W[n]}</b></p><div class="opts ${this.opts === 6 ? 'six' : this.opts === 3 ? 'three' : 'four'}">${shuffle([...set]).map(v => `<button class="opt picopt" type="button" data-v="${v}" data-p="${p}" aria-label="Color">${blob(v)}</button>`).join('')}</div><b class="dpts">${st.pts[p]}</b></div>`;
         arena.innerHTML = half(0) + half(1); setScore(`${st.pts[0]}–${st.pts[1]}`); },
       tap(b) { if (st.wait) return; const p = +b.dataset.p, h = b.closest('.half'); if (h.classList.contains('locked')) return;
         if (+b.dataset.v === st.n) { st.wait = true; st.pts[p]++; b.classList.add('good'); burst(b); sGood(); say(W[st.n]); setScore(`${st.pts[0]}–${st.pts[1]}`); flash(p ? 'Punt per a baix!' : 'Punt per a dalt!', '#2fbf71');

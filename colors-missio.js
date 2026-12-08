@@ -25,7 +25,7 @@ const MISSIO = (() => {
     const re = document.getElementById('rearn') || document.querySelector('#colmissio .mglans');   // al final d'un joc, o dins la targeta de l'estel de Colors   // al final d'un joc: dins del requadre, sota el missatge de la missió
     if (re) { b.style.position = 'static'; b.style.transform = 'none'; b.style.display = 'block'; b.style.margin = '10px auto 4px'; b.style.fontSize = '17px'; re.after(b); }
     else document.body.appendChild(b); };
-  const mark = (src, o = {}) => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); if (n >= 4) addEstel(); if (n >= 4 && !o.quiet) setTimeout(offer, 1200); return n >= 4 ? 'done' : 'star'; };
+  const mark = (src, o = {}) => { const n = count(), old = get('missio-n', 0); if (n <= old) return false; set('missio-n', n); set('roure-nou', true); if (n >= 4) { if (estels().includes(ID)) set('ceremonia', true); addEstel(); } if (n >= 4 && !o.quiet) setTimeout(offer, 1200); return n >= 4 ? 'done' : 'star'; };   // si l'estel ja era encès (l'altre nivell de Colors): sense cerimònia repetida
   const msg = r => r === 'done' ? '⭐ Has encès l’estel de ' + TM.nom + '!' : '🌰 Nova gla! L’estel de ' + TM.nom + ' s’encén una mica més.';
   const PARTS = ['Les arrels', 'El tronc', 'La capçada', 'Les glans', 'L’esquirol'];
   const svg = () => `<svg viewBox="0 0 300 230" role="img" aria-label="El roure de Colors">

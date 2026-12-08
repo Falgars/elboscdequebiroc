@@ -154,7 +154,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   // w = paraules provisionals (de la llista antiga) mentre el tema no tingui el motlle de Colors; sense w = «Aviat».
   const T = (n, o = {}) => ({n, ...o}), O = k => OLD[k];
   const VOC = [
-    T('Colors', {go: 'colors'}),
+    T('Colors', {un: true, sub: [T('10 colors', {go: 'c10', c: 1}), T('20 colors', {go: 'colors', c: 1})]}),   // 8-12-2026 (ella): bàsic i avançat, UN SOL ESTEL
     T('Nombres', {sub: [T('Nombres 1-10', {go: 'n10', s: '1-10'}), T('Nombres 11-20', {go: 'n20', s: '11-20'}), T('Nombres 1-100', {s: '1-100'}), T('Altres nombres')]}),
     T('Dies, mesos i estacions', {sub: [T('Dies', {w: 'dilluns, dimarts, dimecres, dijous, divendres, dissabte, diumenge'}), T('Mesos', {w: 'gener, febrer, març, abril, maig, juny, juliol, agost, setembre, octubre, novembre, desembre'}), T('Estacions', {w: "la primavera, l'estiu, la tardor, l'hivern"})]}),
     T('El cos', {w: O('El cos')}), T('La salut'), T('La roba', {w: O('La roba')}), T('La família', {w: O('La família')}),
@@ -178,18 +178,21 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   const FC = [['#ff9f1c', '#d97f00'], ['#3d7bf0', '#2a5cc0'], ['#2f8a4c', '#1f6a36'], ['#7c5cff', '#5a3fd0'], ['#1d8f8a', '#146b67'], ['#e0a100', '#b07d00'], ['#ff5d5d', '#cf3f3f'], ['#d65cd6', '#a83ea8']];
   const estels = () => { try { return JSON.parse(localStorage.getItem('quebiroc-estels')) || []; } catch { return []; } };
   const colorsDone = () => { try { const sd = JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || [], f = JSON.parse(localStorage.getItem('quebiroc-colors-fets')) || []; return sd.includes(0) && sd.includes(1) && f.length >= 2; } catch { return false; } };
-  const lit = t => t.n === TEMA.nom ? MISSIO.count() >= 4 : t.n === 'Colors' ? colorsDone() : estels().includes('Vocabulari·' + t.n);
+  const glN = id => { try { const sd = JSON.parse(localStorage.getItem('quebiroc-' + id + '-sender')) || [], f = JSON.parse(localStorage.getItem('quebiroc-' + id + '-fets')) || []; return sd.includes(0) && sd.includes(1) && f.length >= 2; } catch { return false; } };
+  // «10 colors» i «20 colors»: cadascun mostra si l'ha acabat; l'estel de Colors (la carpeta gran) s'encén amb el primer que s'acabi
+  const lit = t => t.c ? (t.go === 'colors' ? colorsDone() : glN(t.go)) : t.un ? (colorsDone() || glN('c10') || estels().includes('Vocabulari·Colors')) : estels().includes('Vocabulari·' + t.n);
   const STAR = (t, on) => `<span class="tstar${on ? ' on' : ''}" data-t="${esc(t.n)}" aria-hidden="true">${on ? ESTRELLA.on : ESTRELLA.off}</span>`;
   // un tema: rajola; una carpeta gran: carpeta allargada amb el seu estel i «N/M» estels de dins
   const tile = (t, href, i, wide) => `<a class="topic${wide ? ' wide' : ''}" href="${href}" style="--t:${cols[i % cols.length]}">${STAR(t, lit(t) && !(CEL && t.n === TEMA.nom))}<strong>${esc(t.s || t.n)}</strong></a>`;
   const groupTile = (g, gi, k) => { const on = g.sub.filter(lit).length, [fc, ft] = FC[k % FC.length];
-    return `<a class="folder grp" href="#g-${gi}" style="--fc:${fc};--ft:${ft}">${STAR(g, on === g.sub.length)}<span><strong>${esc(g.n)}</strong><small class="gcnt"><i>${ESTRELLA.on}</i>${on}/${g.sub.length}</small></span></a>`; };
+    return `<a class="folder grp" href="#g-${gi}" style="--fc:${fc};--ft:${ft}">${g.un ? STAR(g, lit(g) && !(CEL && g.n === TEMA.nom)) : STAR(g, on === g.sub.length)}<span><strong>${esc(g.n)}</strong>${g.un ? '' : `<small class="gcnt"><i>${ESTRELLA.on}</i>${on}/${g.sub.length}</small>`}</span></a>`; };
   const hrefOf = (t, path) => t.go ? '#' + t.go : '#t-' + path;
   // un tema que quedaria sol a la seva fila (entre dues carpetes grans) ocupa tota l'amplada: sense forats
   const lone = i => { let a = i, b = i; while (a > 0 && !VOC[a - 1].sub) a--; while (b < VOC.length - 1 && !VOC[b + 1].sub) b++; return (b - a) % 2 === 0 && i === b; };
   const drawTop = () => { let k = 0; $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join('');
-    if (window.CAMI && CAMI.get('voc')) CAMI.blink($('topics').querySelector('.topic'), 'colors'); }   // camí de la 1a vegada: Colors fa pampallugues;
-  const drawGroup = gi => { const g = VOC[gi]; $('topics').innerHTML = g.sub.map((t, j) => tile(t, hrefOf(t, gi + '-' + j), gi + j)).join(''); };
+    if (window.CAMI && CAMI.get('voc')) CAMI.blink($('topics').firstElementChild, 'colors'); }   // camí de la 1a vegada: Colors fa pampallugues;
+  const drawGroup = gi => { const g = VOC[gi]; $('topics').innerHTML = g.sub.map((t, j) => tile(t, hrefOf(t, gi + '-' + j), gi + j)).join('');
+    if (window.CAMI && g.un && CAMI.get('colors')) CAMI.blink($('topics').firstElementChild, 'c10'); };   // camí de la 1a vegada: «10 colors»
   // estrella de cada tema (estrella = aconseguit: s'encén quan es completa la missió del tema; de moment només Colors en té)
   const CEL = new URLSearchParams(location.search).get('cel') === TEMA.id;   // cerimònia: les 4 glans pugen fins a l'estrella
   const colorsStar = () => document.querySelector(`.tstar[data-t="${TEMA.nom}"]`);
@@ -259,7 +262,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
     }
     if (location.hash === '#' + TEMA.id) {   // MOTLLE (7-12-2026): la pantalla de Colors serveix per a qualsevol tema
       const fa = $('colfolders').querySelectorAll('a'); fa[0].href = TEMA.u('colors-apren.html'); fa[1].href = TEMA.u('colors-joc.html');
-      if (window.CAMI && TEMA.id === 'colors') CAMI.blink(fa[0], 'aprendre');   // camí de la 1a vegada: la carpeta Aprendre de Colors
+      if (window.CAMI && TEMA.cols) CAMI.blink(fa[0], 'aprendre');   // camí de la 1a vegada: la carpeta Aprendre de Colors
       $('topics').hidden = $('folders').hidden = true; $('detail').hidden = false;
       $('back').href = TEMA.grup !== undefined ? '#g-' + TEMA.grup : '#'; $('back').setAttribute('aria-label', 'Torna enrere');
       $('sub').hidden = true; $('title').textContent = TEMA.nom; $('sub').textContent = COLORS.length + ' colors';
@@ -325,7 +328,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
         await wait(D); c.remove(); $('back').animate([{transform: 'scale(1)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}], {duration: 450}); }
       if (MISSIO.celCurt()) { await wait(450); document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); await wait(470); fi(); return; }   // a partir del 3r estel: directe al cel, sense la llista de temes
       ESP.burst(back, {n: 18, r: 50});
-      history.replaceState(null, '', 'vocabulari.html?cel=' + TEMA.id + (TEMA.grup !== undefined ? '#g-' + TEMA.grup : '')); render(); scrollTo(0, 0);
+      history.replaceState(null, '', 'vocabulari.html?cel=' + TEMA.id + (TEMA.grup !== undefined && !TEMA.un ? '#g-' + TEMA.grup : '')); render(); scrollTo(0, 0);
       const st = colorsStar(); st.scrollIntoView({block: 'center'}); await wait(350);
       await ESP.fly({x: innerWidth / 2, y: -10}, ESP.centre(st), {n: 22, ms: 1100});
       st.innerHTML = ESTRELLA.on; st.classList.add('on', 'pop'); ESP.burst(ESP.centre(st)); await wait(900);

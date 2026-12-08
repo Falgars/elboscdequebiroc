@@ -2,7 +2,11 @@
 // El tema va a l'adreça (?t=n10) o al hash de vocabulari.html (#n10). Sense res = Colors (com sempre).
 // Cada tema: les seves dades (paraules + boles), els seus jocs (llista) i les instruccions. Els NOMS dels jocs són els mateixos a tots els temes (ella, 7-12-2026).
 const TEMES = {
-  colors: {id: 'colors', nom: 'Colors', data: 'colors-data.js', unit: 'colors', sing: 'color'},
+  // COLORS EN DOS (8-12-2026, ella): carpeta gran «Colors» amb «10 colors» (bàsic) i «20 colors» (el de sempre). UN SOL ESTEL (opció a): els dos es diuen «Colors»
+  // i encenen el mateix estel («Vocabulari·Colors»), el primer que s'acabi. cols = tema de colors (famílies, objectes de l'intrús…)
+  colors: {id: 'colors', nom: 'Colors', grup: 0, un: true, cols: true, data: 'colors-data.js', unit: 'colors', sing: 'color'},
+  c10: {id: 'c10', nom: 'Colors', grup: 0, un: true, cols: true, data: 'colors10-data.js', unit: 'colors', sing: 'color',
+    jocs: ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'intrus', 'serie', 'sopa', 'duel']},
   n10: {id: 'n10', nom: 'Nombres 1-10', grup: 1, data: 'nombres10-data.js', unit: 'nombres', sing: 'nombre', ordre: 'num',
     jocs: ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'intrus', 'serie', 'sopa', 'duel'],
     how: {quin: 'Mira el nombre i toca el seu nom.', lletres: 'Toca les lletres en ordre i escriu el nombre.', memory: 'Gira les cartes i troba les parelles: el nombre i el seu nom.',

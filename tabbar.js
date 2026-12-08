@@ -41,8 +41,8 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
     let gv = false; try { gv = !!localStorage.getItem('quebiroc-guia-vista'); } catch {}
     if (/vocabulari\.html$/.test(location.pathname)) CAMI.done('voc');   // ja hi és
     if (gv) CAMI.blink(nav.querySelector('[data-k="voc"]'), 'voc');
-    const t0 = document.querySelector('#topics .topic'); if (t0 && CAMI.get('voc') && !location.hash) CAMI.blink(t0, 'colors');
-    const fa0 = document.querySelector('#colfolders a'); if (fa0 && /^#colors$/.test(location.hash) && !/[?&]t=/.test(location.search)) CAMI.blink(fa0, 'aprendre'); }
+    const t0 = document.querySelector('#topics > :first-child'); if (t0 && CAMI.get('voc') && !location.hash) CAMI.blink(t0, 'colors');
+    const fa0 = document.querySelector('#colfolders a'); if (fa0 && /^#(colors|c10)$/.test(location.hash) && !/[?&]t=/.test(location.search)) CAMI.blink(fa0, 'aprendre'); }
   // CASETA per tornar a l'inici (2-12-2026, ella): a dalt a la dreta de les pantalles de dins (no a la portada ni durant una activitat)
   if (false) {   // CASETA DE DALT TRETA (8-12-2026, ella): ara la casa és el primer botó de la barra de baix
     const h = document.createElement('a'); h.className = 'homebtn'; h.href = 'index.html'; h.setAttribute('aria-label', 'Inici');

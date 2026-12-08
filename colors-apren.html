@@ -150,8 +150,8 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 <script src="espurnes.js"></script>
 <script src="tabbar.js"></script>
 <script>
-// CAMINS DE LA PRIMERA VEGADA, AL SENDER (8-12-2026, ella): primer brilla el COFRE (parada 1); quan s'hi ha entrat, brilla la parada 2 (Mira i escolta). Només a Colors.
-(() => { if (!window.CAMI || TEMA.id !== 'colors') return;
+// CAMINS DE LA PRIMERA VEGADA, AL SENDER (8-12-2026, ella): primer brilla el COFRE (parada 1); quan s'hi ha entrat, brilla la parada 2 (Mira i escolta). Només a Colors (10 i 20 colors).
+(() => { if (!window.CAMI || !TEMA.cols) return;
   const st = document.querySelectorAll('.stop'), go = (i, k) => { const a = st[i], d = a && a.querySelector('.disc'); if (!d) return;
     d.classList.add('camid'); a.addEventListener('click', () => CAMI.done(k), {once: true}); };
   if (!CAMI.get('cofre')) go(0, 'cofre'); else if (!CAMI.get('parada2')) go(1, 'parada2'); })();
