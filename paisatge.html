@@ -96,10 +96,13 @@ const POS={   // repartits per tot el cel: Vocabulari a l'esquerra, Comunicació
   Vocabulari:[[40,150],[92,215],[36,290],[100,350],[48,420],[110,470],[30,520],[86,110],[128,275],[70,370]],
   'Comunicació':[[175,120],[215,190],[160,260],[230,330],[180,400],[250,250],[195,470],[150,180],[245,420],[205,90]],
   'Gramàtica':[[300,110],[350,170],[290,220],[330,410],[285,470],[355,480],[262,520],[350,90],[275,160],[315,300]]};
-const PTS={Vocabulari:0,'Comunicació':0,'Gramàtica':0};
+const PTS={Vocabulari:0,'Comunicació':0,'Gramàtica':0}; let COLP=0;
 if(typeof TEMES!=='undefined') Object.keys(TEMES).forEach(id=>{ const K='quebiroc-'+id+'-'; let sd=[],fe=[];
   try{sd=JSON.parse(localStorage.getItem(K+'sender'))||[]}catch{} try{fe=JSON.parse(localStorage.getItem(K+'fets'))||[]}catch{}
-  const n=[sd.includes(0),sd.includes(1),fe.length>=1,fe.length>=2].filter(Boolean).length; PTS[TEMES[id].sec||'Vocabulari']+=25*n; });
+  const n=[sd.includes(0),sd.includes(1),fe.length>=1,fe.length>=2].filter(Boolean).length;
+  if(id==='colors'||id==='c10'){ COLP=Math.max(COLP,25*n); return; }   // 8-12-2026 (ella, opció b): TOT Colors (10 i 20) compta com a màxim 100 punts
+  PTS[TEMES[id].sec||'Vocabulari']+=25*n; });
+PTS.Vocabulari+=COLP;
 const S=SECS.flatMap(sec=>POS[sec].map(([x,y],k)=>({s:sec,k,x,y:Math.round(24+(y-31)*412/431),z:32,f:0})));
 const fill=(t,P)=>Math.max(0,Math.min(1,(P[t.s]-t.k*100)/100));
 const box=document.getElementById('stars'), scene=document.getElementById('scene');
