@@ -116,7 +116,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   let Q = [], L = +get('nivell', 0), M = ['calma', 'q15', 't60'].includes(get('mode', 'calma')) ? get('mode', 'calma') : 'q15', k = 0, ok = 0, res = [], lock = false, tm = 0, t0 = 0;
   // RITME (ella, 8-12-2026): 🐢 amb calma / ⏱️ 15 s per pregunta (si s'acaba, es veu la bona) / ⚡ 60 s per a les 10 preguntes (quan s'acaba el minut, s'acaba la ronda)
   const TQ = 15, TT = 60; let tEnd = 0; if (get('mode', 'calma') === 'crono') M = 'q15';
-  const MODES = [['calma', '🐢', 'Amb calma'], ['q15', '⏱️', '15 s per pregunta'], ['t60', '⚡', '60 s per a tot']];
+  const MODES = [['calma', '🐢', 'Sense rellotge'], ['q15', '⏱️', '15 s per pregunta'], ['t60', '⚡', '60 s per a tot']];
   const dots = () => { $('dots').innerHTML = Q.map((_, i) => `<i class="${res[i] === true ? 'ok' : res[i] === false ? 'ko' : i === k ? 'cur' : ''}"></i>`).join(''); };
   // UNA SOLA PANTALLA PER TRIAR: el nivell i el ritme, i «Som-hi!»
   // LLISTA DE RONDES (Al mar, A la granja…): només les que tenen preguntes es poden obrir
