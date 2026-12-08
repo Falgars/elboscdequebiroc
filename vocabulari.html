@@ -190,7 +190,10 @@ addEventListener('hashchange', () => { if (colSalt()) document.documentElement.s
   const colorsDone = () => { try { const sd = JSON.parse(localStorage.getItem('quebiroc-colors-sender')) || [], f = JSON.parse(localStorage.getItem('quebiroc-colors-fets')) || []; return sd.includes(0) && sd.includes(1) && f.length >= 2; } catch { return false; } };
   const glN = id => { try { const sd = JSON.parse(localStorage.getItem('quebiroc-' + id + '-sender')) || [], f = JSON.parse(localStorage.getItem('quebiroc-' + id + '-fets')) || []; return sd.includes(0) && sd.includes(1) && f.length >= 2; } catch { return false; } };
   // «10 colors» i «20 colors»: cadascun mostra si l'ha acabat; l'estel de Colors (la carpeta gran) s'encén amb el primer que s'acabi
-  const lit = t => t.c ? (t.go === 'colors' ? colorsDone() : glN(t.go)) : t.un ? (estels().includes('Vocabulari·' + t.n) || (t.n === 'Colors' && (colorsDone() || glN('c10')))) : estels().includes('Vocabulari·' + t.n);
+  /* (ANTIC) const lit = t => t.c ? (t.go === 'colors' ? colorsDone() : glN(t.go)) : t.un ? (estels().includes('Vocabulari·' + t.n) || (t.n === 'Colors' && (colorsDone() || glN('c10')))) : estels().includes('Vocabulari·' + t.n); */
+  // 8-12-2026 (ella, Cc): cada tema s'encén amb les seves 4 activitats; la carpeta de 10/20 (o 8/16) NOMÉS amb la versió gran (fer «10 colors» encén «10 colors», no «Colors»);
+  // una carpeta amb temes diferents, quan tots els de dins estan encesos. Totes les carpetes i rajoles tenen el seu estel (gris si no està fet).
+  const lit = t => t.go ? (t.go === 'colors' ? colorsDone() : glN(t.go)) : t.un ? lit(t.sub[t.sub.length - 1]) : t.sub ? t.sub.every(lit) : false;
   const STAR = (t, on) => `<span class="tstar${on ? ' on' : ''}" data-t="${esc(t.n)}" aria-hidden="true">${on ? ESTRELLA.on : ESTRELLA.off}</span>`;
   // un tema: rajola; una carpeta gran: carpeta allargada amb el seu estel i «N/M» estels de dins
   const tile = (t, href, i, wide) => `<a class="topic${wide ? ' wide' : ''}" href="${href}" style="--t:${cols[i % cols.length]}">${STAR(t, lit(t) && !(CEL && t.n === TEMA.nom))}<strong>${esc(t.s || t.n)}</strong></a>`;
