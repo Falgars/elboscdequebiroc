@@ -29,9 +29,19 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
   const nav = document.createElement('div');
   nav.className = 'tabbar'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Seccions');
   nav.innerHTML = tabs.map(([id, col, href, label, ico]) =>
-    `<a href="${href}" style="--tc:${col}"${id === 'pres' ? ` class="home" aria-label="${label}"` : ''}${id === here ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>${id === 'pres' ? '' : label}</a>`).join('');
+    `<a href="${href}" data-k="${id}" style="--tc:${col}"${id === 'pres' ? ` class="home" aria-label="${label}"` : ''}${id === here ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>${id === 'pres' ? '' : label}</a>`).join('');
   // PORTADA SENSE BARRA DE BAIX (8-12-2026, ella, consell d'un informàtic): la portada és l'entrada; «Entra al bosc» ja hi porta
   if (!/(^|\/)(index\.html)?$/.test(location.pathname)) { document.body.appendChild(nav); document.body.classList.add('has-tabbar'); }
+  // CAMINS DE LA PRIMERA VEGADA (8-12-2026, ella): sense frases; una cosa fa pampallugues (resplendor daurat suau) només fins que es toca la primera vegada.
+  // 1 a casa: el «?» (+ la fletxa)  →  2 a la barra: Vocabulari  →  3 dins de Vocabulari: Colors
+  window.CAMI = {get: k => { try { return !!localStorage.getItem('quebiroc-cami-' + k); } catch { return true; } }, done: k => { try { localStorage.setItem('quebiroc-cami-' + k, '1'); } catch {} },
+    blink(el, k) { if (!el || CAMI.get(k)) return; el.classList.add('cami'); el.addEventListener('click', () => { CAMI.done(k); el.classList.remove('cami'); }, {once: true}); }};
+  { const cs = document.createElement('style'); cs.textContent = '.cami{animation:cami 1.3s ease-in-out infinite}@keyframes cami{0%,100%{box-shadow:0 0 0 0 rgba(255,214,90,0),0 4px 0 rgba(0,0,0,.1);filter:none}50%{box-shadow:0 0 0 6px #ffbf1f,0 0 28px 10px rgba(255,180,20,.85);filter:brightness(1.12)}}@media (prefers-reduced-motion:reduce){.cami{animation:none;box-shadow:0 0 0 5px #ffd65a}}';
+    document.head.appendChild(cs);
+    let gv = false; try { gv = !!localStorage.getItem('quebiroc-guia-vista'); } catch {}
+    if (/vocabulari\.html$/.test(location.pathname)) CAMI.done('voc');   // ja hi és
+    if (gv) CAMI.blink(nav.querySelector('[data-k="voc"]'), 'voc');
+    const t0 = document.querySelector('#topics .topic'); if (t0 && CAMI.get('voc') && !location.hash) CAMI.blink(t0, 'colors'); }
   // CASETA per tornar a l'inici (2-12-2026, ella): a dalt a la dreta de les pantalles de dins (no a la portada ni durant una activitat)
   if (false) {   // CASETA DE DALT TRETA (8-12-2026, ella): ara la casa és el primer botó de la barra de baix
     const h = document.createElement('a'); h.className = 'homebtn'; h.href = 'index.html'; h.setAttribute('aria-label', 'Inici');
@@ -103,7 +113,8 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
         document.body.appendChild(ar);
         const as = document.createElement('style'); as.textContent = `.qarr{position:absolute;z-index:21;top:calc(max(12px,env(safe-area-inset-top)) + 24px);right:60px;width:30px;height:42px;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,214,90,.9));animation:qarr 1.1s ease-in-out infinite}.qarr svg{width:100%;height:100%;display:block;transform:rotate(58deg)}
 @keyframes qarr{0%,100%{transform:translate(0,0);opacity:1}50%{transform:translate(-5px,3px);opacity:.35}}@media (prefers-reduced-motion:reduce){.qarr{animation:none}}`; document.head.appendChild(as);
-        q.addEventListener('click', () => { ar.remove(); try { localStorage.setItem('quebiroc-guia-vista', '1'); } catch {} }, {once: true}); } }
+        q.classList.add('cami');
+        q.addEventListener('click', () => { ar.remove(); q.classList.remove('cami'); try { localStorage.setItem('quebiroc-guia-vista', '1'); } catch {} if (!CAMI.get('voc')) CAMI.blink(document.querySelector('.tabbar [data-k="voc"]'), 'voc'); }, {once: true}); } }
     q.addEventListener('click', async () => {
       if (!G) {
         try {

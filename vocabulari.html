@@ -187,7 +187,8 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
   const hrefOf = (t, path) => t.go ? '#' + t.go : '#t-' + path;
   // un tema que quedaria sol a la seva fila (entre dues carpetes grans) ocupa tota l'amplada: sense forats
   const lone = i => { let a = i, b = i; while (a > 0 && !VOC[a - 1].sub) a--; while (b < VOC.length - 1 && !VOC[b + 1].sub) b++; return (b - a) % 2 === 0 && i === b; };
-  const drawTop = () => { let k = 0; $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join(''); };
+  const drawTop = () => { let k = 0; $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join('');
+    if (window.CAMI && CAMI.get('voc')) CAMI.blink($('topics').querySelector('.topic'), 'colors'); }   // camí de la 1a vegada: Colors fa pampallugues;
   const drawGroup = gi => { const g = VOC[gi]; $('topics').innerHTML = g.sub.map((t, j) => tile(t, hrefOf(t, gi + '-' + j), gi + j)).join(''); };
   // estrella de cada tema (estrella = aconseguit: s'encén quan es completa la missió del tema; de moment només Colors en té)
   const CEL = new URLSearchParams(location.search).get('cel') === TEMA.id;   // cerimònia: les 4 glans pugen fins a l'estrella

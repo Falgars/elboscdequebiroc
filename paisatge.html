@@ -86,7 +86,7 @@ const n=S.filter(s=>s.on).length;
 document.getElementById('hcnt').textContent = `${n}/${S.length}`;
 // FRASE DEL CEL (3-12-2026, ella): només les 2 primeres visites; el número ja és a dalt (N/90)
 { let v=0; try{ v=(+localStorage.getItem('quebiroc-cel-visites')||0)+1; localStorage.setItem('quebiroc-cel-visites',v) }catch{}
-  const f=document.getElementById('foot'); if(v>0 && v<=2) f.innerHTML='<span class="ft">Cada tema acabat<br>il·lumina un estel</span><span class="fs" aria-hidden="true">'+ON+'</span>'; else f.hidden=true; }
+  const f=document.getElementById('foot'); if(false && v>0 && v<=2) f.innerHTML='<span class="ft">Cada tema acabat<br>il·lumina un estel</span><span class="fs" aria-hidden="true">'+ON+'</span>'; else f.hidden=true; }
 box.innerHTML=S.map((s,i)=>`<button class="st ${s.on?'on':'off'}" data-i="${i}" aria-label="${esc(s.s+' · '+s.n)}" style="left:${s.x-s.z/2}px;top:${s.y-s.z/2}px;width:${s.z}px;height:${s.z}px">${s.on?ON:OFF}</button>`).join('');
 let bub=null, tm=0;
 const show=(i,ms)=>{const s=S[i]; if(bub)bub.remove(); clearTimeout(tm);
