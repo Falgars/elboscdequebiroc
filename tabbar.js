@@ -101,7 +101,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
       if (!vist) { const ar = document.createElement('div'); ar.className = 'qarr'; ar.setAttribute('aria-hidden', 'true');
         ar.innerHTML = '<svg viewBox="0 0 40 60"><path d="M20 4 L36 26 H26 V56 H14 V26 H4 Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="3" stroke-linejoin="round"/></svg>';
         document.body.appendChild(ar);
-        const as = document.createElement('style'); as.textContent = `.qarr{position:absolute;z-index:21;top:calc(max(12px,env(safe-area-inset-top)) + 27px);right:60px;width:22px;height:30px;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,214,90,.9));animation:qarr 1.1s ease-in-out infinite}.qarr svg{width:100%;height:100%;display:block;transform:rotate(58deg)}
+        const as = document.createElement('style'); as.textContent = `.qarr{position:absolute;z-index:21;top:calc(max(12px,env(safe-area-inset-top)) + 24px);right:60px;width:30px;height:42px;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,214,90,.9));animation:qarr 1.1s ease-in-out infinite}.qarr svg{width:100%;height:100%;display:block;transform:rotate(58deg)}
 @keyframes qarr{0%,100%{transform:translate(0,0);opacity:1}50%{transform:translate(-5px,3px);opacity:.35}}@media (prefers-reduced-motion:reduce){.qarr{animation:none}}`; document.head.appendChild(as);
         q.addEventListener('click', () => { ar.remove(); try { localStorage.setItem('quebiroc-guia-vista', '1'); } catch {} }, {once: true}); } }
     q.addEventListener('click', async () => {
