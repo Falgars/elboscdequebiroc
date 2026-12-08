@@ -502,7 +502,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     main.innerHTML = `<div class="rounds">${RONDES.map((r, i) => `<button type="button" class="rd${r.q ? '' : ' soon'}" data-r="${i}"${r.q ? '' : ' disabled'}><b>${r.ico}</b><span>${r.nom}${r.q ? '' : '<small>Aviat</small>'}</span></button>`).join('')}</div>`;
     main.querySelectorAll('.rd[data-r]').forEach(b => b.onclick = () => { RD = RONDES[+b.dataset.r]; R = RD.q; document.querySelector('header h1').textContent = RD.nom; choose(); }); }
   function choose() { $('dots').innerHTML = ''; clearInterval(tm);
-    const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<span class="tag">${TAG[i]}</span><i class="ck">${i === L ? '✓' : ''}</i></button>`).join('')}</div>
+    const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<i class="ck">${i === L ? '✓' : ''}</i></button>`).join('')}</div>
       <button type="button" class="go" id="go">Som-hi!</button></div>`;
       main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = +b.dataset.l; paint(); });
       
