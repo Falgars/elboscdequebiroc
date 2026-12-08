@@ -4,8 +4,8 @@
     ['pres', '#f2a12e', 'paisatge.html', 'Inici', `<path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 10v9.5h4.6v-5.6h3.8v5.6h4.6V10"/>`],   // INICI (8-12-2026, ella): una casa; porta al cel dels estels, que és la «casa» de l'app
     ['voc', '#f4b400', 'vocabulari.html', 'Vocabulari', `<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>`],
     ['com', '#2fbf71', 'comunicacio.html', 'Comunicació', `<path d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 8h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2v3l-4-3h-4"/>`],
-    ['gram', '#1fa9d6', 'gramatica.html', 'Gramàtica', `<path d="M3 6h9M3 11h6M3 16h4"/><path d="M12 19l.8-3.2 6-6 2.4 2.4-6 6z"/>`],
-    ['rep', '#a77bf3', 'reptes.html', 'Reptes', `<path d="M9 3h4v3a2 2 0 1 0 4 0V3h0a2 2 0 0 1 2 2v4h-3a2 2 0 1 0 0 4h3v6a2 2 0 0 1-2 2h-4v-3a2 2 0 1 0-4 0v3H5a2 2 0 0 1-2-2v-6h3a2 2 0 1 0 0-4H3V5a2 2 0 0 1 2-2z"/>`],   // REPTES (8-12-2026, ella): repte del dia + preguntes per carpetes
+    ['gram', '#1fa9d6', 'gramatica.html', 'Gramàtica', `<path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/><path d="M5 19l4-1"/>`],   // GRAMÀTICA (8-12-2026, ella): només un llapis
+    ['rep', '#a77bf3', 'reptes.html', 'Reptes', `<path d="M9 17.5h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.1.9 1.8v1.9h5.4v-1.9c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3z"/><path d="M12 6.5a3 3 0 0 0-3 3"/>`],   // REPTES (8-12-2026, ella): una bombeta (pensar, idea)
   ];
   const css = `
 .tabbar{position:fixed;z-index:50;left:0;right:0;bottom:0;top:auto;display:grid;grid-template-columns:60px repeat(4,minmax(0,1fr));gap:2px;align-items:center;
