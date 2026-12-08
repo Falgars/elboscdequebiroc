@@ -61,5 +61,4 @@
   COLORS.splice(0, COLORS.length, ...L.map(([w, c, d]) => ({w, c, d})));
   COLOR_SAY.splice(0, COLOR_SAY.length, ...L.map(([w]) => { const k = key(w).replace('ç', 'c'); return SAY[k] || SAY[k.replace(/ç/g, 'c')] || [k]; }));
   Object.keys(METAL).forEach(k => delete METAL[k]);
-  window.ALTRES = (TEMA.grp === 'comp' ? ROBA : COMP).slice(0, 10).map(([w, c, d]) => ({w, c, d}));   // L'intrús (Mitjà i Difícil): una peça de l'altra carpeta
 })();
