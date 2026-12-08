@@ -42,3 +42,11 @@ if (!TEMA.colors && !window.TEMA_NOLINKS) document.addEventListener('DOMContentL
   document.title = fix(document.title);
   document.querySelectorAll('h1, h2, [aria-label]').forEach(e => { if (e.hasAttribute('aria-label')) e.setAttribute('aria-label', fix(e.getAttribute('aria-label'))); if (/^H[12]$/.test(e.tagName) && !e.children.length) e.textContent = fix(e.textContent); });
 });
+// 10 COLORS / 20 COLORS (8-12-2026, ella): l'etiqueta també al sender, al cofre i a la llista de jocs (al costat del títol)
+if (TEMA.etiq) document.addEventListener('DOMContentLoaded', () => {
+  if (!/colors-(apren|llista|joc)\.html$/.test(location.pathname)) return;
+  const h = document.querySelector('header h1, .mh h1'); if (!h) return;
+  const s = document.createElement('span'); s.textContent = TEMA.etiq;
+  s.style.cssText = 'display:inline-block;margin-left:10px;padding:2px 12px;border-radius:999px;background:#fff;color:#7a2f7a;border:2px solid #d65cd6;font:800 18px/1.3 Quicksand,system-ui,sans-serif;vertical-align:middle;white-space:nowrap;text-shadow:none';
+  h.appendChild(s);
+});
