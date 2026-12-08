@@ -26,6 +26,8 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 .opt{border:3px solid transparent;border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.12);padding:14px 8px 12px;display:grid;justify-items:center;gap:4px;cursor:pointer;font:800 clamp(19px,5.4vw,23px)/1.15 Quicksand,sans-serif;color:var(--ink);transition:transform .12s}
 .opt:active{transform:translateY(3px)}
 .opt .e{font-size:clamp(54px,16vw,72px);line-height:1}
+/* Fàcil més gran (ella, 8-12-2026): els quadrats omplen l'espai de sota */
+.opts:not(.list){flex:1;grid-auto-rows:1fr;max-height:560px}.opts:not(.list) .opt{align-content:center;gap:8px;font-size:clamp(22px,6.4vw,28px)}.opts:not(.list) .opt .e{font-size:clamp(64px,21vw,100px)}
 .opts.list{grid-template-columns:1fr;gap:10px}.opts.list .opt{grid-auto-flow:column;justify-content:center;align-items:center;gap:12px}.opts.list .opt .e{font-size:36px}.opt.txt{min-height:64px;align-content:center;padding:12px 16px;font-size:clamp(22px,6.2vw,26px)}
 .opt.good{border-color:#2fbf71;background:#eafaf1;animation:pop .35s}.opt.bad{border-color:#ff5d5d;background:#fff0f0;animation:shake .35s}
 .opt.dim{opacity:.45}
@@ -70,27 +72,27 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   // [pregunta, resposta bona (índex), opcions: [emoji o '', paraula]]. Amb emoji: quadrats 2x2; només text: rectangles un sota l'altre.
   const RONDES = [
     {id: 'mar', nom: 'Al mar', ico: '🌊', q: [[
-      ['Quin d’aquests animals viu al mar?', 0, [['🐬', 'el dofí'], ['🐄', 'la vaca'], ['🐈', 'el gat'], ['🐔', 'la gallina']]],
       ['Quin animal té vuit braços?', 0, [['🐙', 'el pop'], ['🐟', 'el peix'], ['🐢', 'la tortuga'], ['🦀', 'el cranc']]],
-      ['Quin animal té pinces?', 0, [['🦀', 'el cranc'], ['🐬', 'el dofí'], ['🐙', 'el pop'], ['🐟', 'el peix']]],
-      ['Quin animal és el més gran?', 0, [['🐋', 'la balena'], ['🦀', 'el cranc'], ['🐟', 'el peix'], ['🐙', 'el pop']]],
-      ['Quin animal té les dents grans i esmolades?', 0, [['🦈', 'el tauró'], ['🐬', 'el dofí'], ['🐢', 'la tortuga'], ['🐙', 'el pop']]],
-      ['Quin animal del mar té closca?', 0, [['🐢', 'la tortuga'], ['🐬', 'el dofí'], ['🐙', 'el pop'], ['🦈', 'el tauró']]],
-      ['On viuen els dofins?', 0, [['🌊', 'al mar'], ['☁️', 'al cel'], ['🏜️', 'al desert'], ['🌳', 'al bosc']]],
-      ['Quin d’aquests animals NO viu al mar?', 0, [['🐄', 'la vaca'], ['🐬', 'el dofí'], ['🐙', 'el pop'], ['🦀', 'el cranc']]],
-      ['Quin animal neda amb aletes?', 0, [['🐟', 'el peix'], ['🐄', 'la vaca'], ['🐑', "l'ovella"], ['🐓', 'el gall']]],
-      ['Quin animal del mar és petit i rosat?', 0, [['🦐', 'la gamba'], ['🐋', 'la balena'], ['🐬', 'el dofí'], ['🐢', 'la tortuga']]]
+      ['Quin animal camina de costat?', 0, [['🦀', 'el cranc'], ['🐬', 'el dofí'], ['🐢', 'la tortuga'], ['🐟', 'el peix']]],
+      ['Quin és l’animal més gran del mar?', 0, [['🐋', 'la balena'], ['🦈', 'el tauró'], ['🐬', 'el dofí'], ['🐙', 'el pop']]],
+      ['Quin animal perd dents i li’n surten de noves tota la vida?', 0, [['🦈', 'el tauró'], ['🐋', 'la balena'], ['🐢', 'la tortuga'], ['🐙', 'el pop']]],
+      ['Quin animal surt del mar per pondre els ous a la platja?', 0, [['🐢', 'la tortuga'], ['🐬', 'el dofí'], ['🦈', 'el tauró'], ['🐙', 'el pop']]],
+      ['Quin animal del mar respira aire, com nosaltres?', 0, [['🐬', 'el dofí'], ['🐟', 'el peix'], ['🦀', 'el cranc'], ['🦈', 'el tauró']]],
+      ['Quin animal treu tinta per escapar-se?', 0, [['🦑', 'el calamar'], ['🐢', 'la tortuga'], ['🐬', 'el dofí'], ['🐟', 'el peix']]],
+      ['Quin ocell neda molt bé però no pot volar?', 0, [['🐧', 'el pingüí'], ['🦅', "l'àguila"], ['🦜', 'el lloro'], ['🦆', "l'ànec"]]],
+      ['Quin animal porta la casa a sobre?', 0, [['🐚', 'el cargol de mar'], ['🐟', 'el peix'], ['🐬', 'el dofí'], ['🦈', 'el tauró']]],
+      ['Quin animal es torna vermell quan es cou?', 0, [['🦐', 'la gamba'], ['🐟', 'el peix'], ['🐙', 'el pop'], ['🐬', 'el dofí']]]
     ], [
-      ['Quantes potes té un cranc?', 2, [['', 'sis'], ['', 'vuit'], ['', 'deu'], ['', 'dotze']]],
-      ['El dofí és…', 1, [['', 'un peix'], ['', 'un mamífer'], ['', 'un ocell'], ['', 'un insecte']]],
+      ['Quantes potes té un cranc, comptant-hi les pinces?', 2, [['', 'sis'], ['', 'vuit'], ['', 'deu'], ['', 'dotze']]],
+      ['El dofí és…', 1, [['', 'un peix'], ['', 'un mamífer'], ['', 'un ocell'], ['', 'un rèptil']]],
       ['Com respiren els peixos?', 1, [['', 'amb els pulmons'], ['', 'amb les brànquies'], ['', 'amb la pell'], ['', 'amb les aletes']]],
-      ['Què fa el pop quan té por?', 0, [['', 'treu tinta'], ['', 'canta'], ['', 'vola'], ['', 's’adorm']]],
+      ['Quin animal del mar canvia de color per amagar-se?', 0, [['', 'el pop'], ['', 'el dofí'], ['', 'la balena'], ['', 'el tauró']]],
       ['Quin animal del mar té cinc braços?', 0, [['', "l'estrella de mar"], ['', 'el pop'], ['', 'la medusa'], ['', 'el cranc']]],
-      ['On ponen els ous les tortugues de mar?', 0, [['', 'a la sorra de la platja'], ['', 'dins l’aigua'], ['', 'dalt dels arbres'], ['', 'a les roques del fons']]],
+      ['Què menja la balena blava?', 0, [['', 'animals molt petits (krill)'], ['', 'taurons'], ['', 'dofins'], ['', 'pedres']]],
       ['Quin animal té el cos transparent i pot picar?', 0, [['', 'la medusa'], ['', 'el dofí'], ['', 'la tortuga'], ['', 'el cranc']]],
-      ['Com és l’aigua del mar?', 1, [['', 'dolça'], ['', 'salada'], ['', 'picant'], ['', 'amarga']]],
-      ['Quin peix té el nas llarg com una espasa?', 0, [['', 'el peix espasa'], ['', 'el tauró'], ['', 'el dofí'], ['', 'la sardina']]],
-      ['Quin d’aquests animals és un mamífer?', 0, [['🐋', 'la balena'], ['🦈', 'el tauró'], ['🐟', 'el peix'], ['🦀', 'el cranc']]]
+      ['Quin animal dorm amb mig cervell despert?', 0, [['', 'el dofí'], ['', 'el cranc'], ['', 'la medusa'], ['', 'la gamba']]],
+      ['Quin peix té una punta llarga com una espasa?', 0, [['', 'el peix espasa'], ['', 'el tauró'], ['', 'la sardina'], ['', 'el peix globus']]],
+      ['Quin peix s’infla com una pilota quan té por?', 0, [['', 'el peix globus'], ['', 'la sardina'], ['', 'el tauró'], ['', 'el peix espasa']]]
     ], [
       ['Quin és l’animal més gran del món?', 0, [['', 'la balena blava'], ['', 'el tauró balena'], ['', 'el calamar gegant'], ['', "l'elefant"]]],
       ['Quants cors té un pop?', 2, [['', 'un'], ['', 'dos'], ['', 'tres'], ['', 'quatre']]],
@@ -98,9 +100,9 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       ['Com troben el camí els dofins sota l’aigua?', 0, [['', 'amb sons'], ['', 'amb la llum'], ['', 'amb l’olfacte'], ['', 'amb la cua']]],
       ['Quin mar toca la costa de Catalunya?', 0, [['', 'el mar Mediterrani'], ['', 'el mar Cantàbric'], ['', 'el mar del Nord'], ['', 'el mar Roig']]],
       ['Quin és el peix més gran del món?', 0, [['', 'el tauró balena'], ['', 'la balena blava'], ['', 'el tauró blanc'], ['', 'el peix espasa']]],
-      ['Quants braços té un calamar?', 1, [['', 'vuit'], ['', 'deu'], ['', 'sis'], ['', 'dotze']]],
-      ['Quin animal viu dins una closca buida d’un altre animal?', 0, [['', 'el cranc ermità'], ['', 'la tortuga'], ['', 'el pop'], ['', 'la gamba']]],
-      ['En els cavallets de mar, qui porta els ous?', 0, [['', 'el mascle'], ['', 'la femella'], ['', 'tots dos'], ['', 'ningú']]],
+      ['Quants braços i tentacles té un calamar, en total?', 1, [['', 'vuit'], ['', 'deu'], ['', 'sis'], ['', 'dotze']]],
+      ['Quin animal viu dins la closca buida d’un altre animal?', 0, [['', 'el cranc ermità'], ['', 'la tortuga'], ['', 'el pop'], ['', 'la gamba']]],
+      ['En els cavallets de mar, qui porta els ous fins que neixen?', 0, [['', 'el mascle'], ['', 'la femella'], ['', 'tots dos'], ['', 'ningú']]],
       ['Quin és l’oceà més gran del món?', 0, [['', 'el Pacífic'], ['', "l'Atlàntic"], ['', "l'Índic"], ['', "l'Àrtic"]]]
     ]]},
     {id: 'granja', nom: 'A la granja', ico: '🐄'}, {id: 'bosc', nom: 'Al bosc', ico: '🌲'}, {id: 'sabana', nom: 'A la sabana', ico: '🦒'}, {id: 'petits', nom: 'Els petits animals', ico: '🐝'}
