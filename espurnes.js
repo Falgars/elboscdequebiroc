@@ -35,7 +35,7 @@ const ESP = (() => {
   const NOGLA = () => typeof TEMA !== 'undefined' && TEMA.cols;
   const COIN = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cg25" cx="35%" cy="30%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffd84a"/><stop offset="1" stop-color="#e0a114"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#cg25)" stroke="#b87a06" stroke-width="6"/><text x="50" y="64" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="800" font-size="40" fill="#5c3500">25</text></svg>';
   const CHECK = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#2f9e44" stroke="#1d6b2d" stroke-width="6"/><path d="M29 52l14 14 28-30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const prize = (svg, href, target, opt = {}) => { if (NOGLA()) svg = COIN; const g = document.createElement('div'); g.innerHTML = svg;
+  const prize = (svg, href, target, opt = {}) => { if (NOGLA()) { svg = COIN; setTimeout(() => ding(), 350); } const g = document.createElement('div'); g.innerHTML = svg;
     // més imponent (2-12-2026, ella): neix molt petita, creix a poc a poc fins a ben gran, amb resplendor i moltes espurnes
     g.style.cssText = 'position:fixed;z-index:9000;left:50%;top:44%;width:200px;height:200px;margin:-100px 0 0 -100px;pointer-events:none';
     g.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
@@ -80,5 +80,13 @@ const ESP = (() => {
     const call = () => { if (!bk) return; bk.animate([{transform: 'translateY(0) scale(1)', boxShadow: '0 0 0 0 rgba(255,214,90,0)'}, {transform: 'translateY(-9px) scale(1.12)', boxShadow: '0 0 0 8px rgba(255,214,90,.55)', offset: .18}, {transform: 'translateY(0) scale(1)', offset: .36},
       {transform: 'translateY(-7px) scale(1.08)', boxShadow: '0 0 0 6px rgba(255,214,90,.45)', offset: .54}, {transform: 'translateY(0) scale(1)', offset: .72}, {transform: 'translateY(-4px) scale(1.04)', offset: .86}, {transform: 'translateY(0) scale(1)', boxShadow: '0 0 0 0 rgba(255,214,90,0)'}], {duration: 1400, easing: 'ease-out'}); };
     setTimeout(call, 1400); setTimeout(call, 5200); return g; };
-  return {fly, burst, centre, calm, prize, done, COIN, CHECK, NOGLA};
+  // SONS DE PREMI (8-12-2026, ella: «falten sorolls de premi»): Web Audio, sense fitxers. ding = moneda de 25; estel = campanetes que pugen
+  let AC = null; const ac = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} return AC; };
+  addEventListener('pointerdown', () => ac(), {once: true, capture: true});
+  const tone = (f, t0, d, v = .18, type = 'sine') => { const a = ac(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+    o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .05); };
+  const ding = () => { tone(1318.5, 0, .35, .16, 'triangle'); tone(1975.5, .09, .55, .14, 'triangle'); tone(3951, .09, .3, .03); };
+  const estel = () => { [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093].forEach((f, i) => { tone(f, i * .11, 1.1, .12, 'triangle'); tone(f * 2, i * .11, .5, .025); });
+    [261.63, 329.63, 392].forEach(f => tone(f, .8, 2.2, .07)); [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, 1.05 + i * .06, 1.6, .05, 'triangle')); };
+  return {fly, burst, centre, calm, prize, done, COIN, CHECK, NOGLA, ding, estel};
 })();

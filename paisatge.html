@@ -123,7 +123,7 @@ const canvis=S.map((t,i)=>i).filter(i=>fill(S[i],PTS)>S[i].f);
 if(CEL) history.replaceState(null,'','paisatge.html');
 if(canvis.length) setTimeout(async()=>{ const tab=document.querySelector('.tabbar a'); const from = tab ? ESP.centre(tab) : {x:40,y:innerHeight-40};
   for(const i of canvis){ const b=box.querySelector(`[data-i="${i}"]`); await ESP.fly(from, ESP.centre(b), {n:26, ms:1300});
-    S[i].f=fill(S[i],PTS); b.className=cls(S[i])+' new'; b.innerHTML=starHTML(S[i]); ESP.burst(ESP.centre(b), {n:S[i].f>=1?40:20}); hc();
+    S[i].f=fill(S[i],PTS); b.className=cls(S[i])+' new'; b.innerHTML=starHTML(S[i]); if(S[i].f>=1) ESP.estel(); ESP.burst(ESP.centre(b), {n:S[i].f>=1?40:20}); hc();
     await new Promise(r=>setTimeout(r,500)); } }, 500);
 // (ANTIC, guardat) cel de 100 estels: un per tema; vegeu la branca versio-mestra-guiada
 }
