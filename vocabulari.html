@@ -198,14 +198,14 @@ addEventListener('hashchange', () => { if (colSalt()) document.documentElement.s
   // un tema: rajola; una carpeta gran: carpeta allargada amb el seu estel i «N/M» estels de dins
   const tile = (t, href, i, wide) => `<a class="topic${wide ? ' wide' : ''}" href="${href}" style="--t:${cols[i % cols.length]}">${STAR(t, lit(t) && !(CEL && t.n === TEMA.nom))}<strong>${esc(t.s || t.n)}</strong></a>`;
   const groupTile = (g, gi, k) => { const on = g.sub.filter(lit).length, [fc, ft] = FC[k % FC.length];
-    return `<a class="folder grp" href="#g-${gi}" style="--fc:${fc};--ft:${ft}">${g.un ? STAR(g, lit(g) && !(CEL && g.n === TEMA.nom)) : STAR(g, on === g.sub.length)}<span><strong>${esc(g.n)}</strong>${g.un ? '' : `<small class="gcnt"><i>${ESTRELLA.on}</i>${on}/${g.sub.length}</small>`}</span></a>`; };
+    return `<a class="folder grp" href="#g-${gi}" style="--fc:${fc};--ft:${ft}">${g.un ? STAR(g, lit(g) && !(CEL && g.n === TEMA.nom)) : STAR(g, on === g.sub.length)}<span><strong>${esc(g.n)}</strong>${g.un ? '' : `<small class="gcnt"><i>${on === g.sub.length ? ESTRELLA.on : ESTRELLA.off}</i>${on}/${g.sub.length}</small>`}</span></a>`; };
   const hrefOf = (t, path) => t.go ? '#' + t.go : '#t-' + path;
   // un tema que quedaria sol a la seva fila (entre dues carpetes grans) ocupa tota l'amplada: sense forats
   const lone = i => { let a = i, b = i; while (a > 0 && !VOC[a - 1].sub) a--; while (b < VOC.length - 1 && !VOC[b + 1].sub) b++; return (b - a) % 2 === 0 && i === b; };
   const drawTop = () => { let k = 0; $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join('');
     if (window.CAMI && CAMI.get('voc')) CAMI.blink($('topics').firstElementChild, 'colors'); }   // camí de la 1a vegada: Colors fa pampallugues;
   const drawGroup = (gi, gj) => { const g = gj === undefined ? VOC[gi] : VOC[gi].sub[gj]; let k = 0; $('topics').innerHTML = g.sub.map((t, j) => t.sub ? groupTile(t, gi + '-' + j, gi + j + k++) : tile(t, hrefOf(t, gi + '-' + j), gi + j + (gj || 0))).join('');   // una carpeta pot tenir carpetes a dins (Roba i complements)
-    if (window.CAMI && g.un && CAMI.get('colors')) CAMI.blink($('topics').firstElementChild, 'c10'); };   // camí de la 1a vegada: «10 colors»
+    /* (TRET 8-12-2026, ella: «10 colors fa pampallugues i no n'hauria de fer») if (window.CAMI && g.un && CAMI.get('colors')) CAMI.blink($('topics').firstElementChild, 'c10'); */ };   // camí de la 1a vegada: «10 colors»
   // estrella de cada tema (estrella = aconseguit: s'encén quan es completa la missió del tema; de moment només Colors en té)
   const CEL = new URLSearchParams(location.search).get('cel') === TEMA.id;   // cerimònia: les 4 glans pugen fins a l'estrella
   const colorsStar = () => document.querySelector(`.tstar[data-t="${TEMA.nom}"]`);
