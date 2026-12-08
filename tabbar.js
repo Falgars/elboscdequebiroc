@@ -123,15 +123,16 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
           const doc = new DOMParser().parseFromString(html, 'text/html');
           const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl')] : [doc.querySelectorAll('#slides .sl.sec')[SEC]], s = all[0];
           if (!s) return;
-          if (SEC === 'tot') {   // els dibuixos de les 2 primeres diapositives tenen l'estil a la portada: el copiem (només .art/.a1-.a4 i les seves animacions)
+          {   // (8-12-2026: sempre) els dibuixos de les 2 primeres diapositives tenen l'estil a la portada: el copiem (només .art/.a1-.a4 i les seves animacions)
             const css = [...doc.querySelectorAll('style')].map(x => x.textContent).join('\n'), a = css.indexOf('.art{'), b = css.indexOf('.gdots{');
             if (a > 0 && b > a) { const z = document.createElement('style'); z.textContent = css.slice(a, b).replace(/(^|\n|\})(\.(?:art|a[1-4])\b)/g, '$1.qg $2'); document.head.appendChild(z); } }
           G = document.createElement('div'); G.className = 'qg'; G.setAttribute('role', 'dialog'); G.setAttribute('aria-label', 'Com funciona');
-          const extra = SEC === 0 ? [VOC2()] : SEC === 'tot' ? all.slice(1).map(x => x.outerHTML) : [];
+          const PUNTS = doc.querySelectorAll('#slides .sl')[1];   // 8-12-2026 (ella): la diapositiva dels punts (abans, a Vocabulari, VOC2 amb glans: guardat a sota, sense ús)
+          const extra = SEC === 0 && PUNTS ? [PUNTS.outerHTML] : SEC === 'tot' ? all.slice(1).map(x => x.outerHTML) : [];
           G.innerHTML = '<button class="gx" type="button" aria-label="Tanca">✕</button><div class="qsl">' + s.outerHTML + extra.join('') + '</div>' +
             (extra.length ? '<div class="qdots">' + '<i></i>'.repeat(extra.length + 1) + '</div>' : '');
           const sl = G.querySelector('.qsl'), dots = [...G.querySelectorAll('.qdots i')];
-          let cur = -1; const onS = () => { const k = Math.round(sl.scrollLeft / sl.clientWidth); if (k === cur) return; cur = k; dots.forEach((d, i) => d.classList.toggle('on', i === k)); say(sl.children[k].querySelector('p').textContent); if (k === 1) arrows(); };
+          let cur = -1; const onS = () => { const k = Math.round(sl.scrollLeft / sl.clientWidth); if (k === cur) return; cur = k; dots.forEach((d, i) => d.classList.toggle('on', i === k)); say(sl.children[k].querySelector('p').textContent); if (k === 1 && sl.querySelector('.v2')) arrows(); };
           sl.addEventListener('scroll', () => { clearTimeout(sl._t); sl._t = setTimeout(onS, 120); });
           dots.forEach((d, i) => d.addEventListener('click', () => sl.scrollTo({left: i * sl.clientWidth, behavior: 'smooth'})));
           G._reset = () => { sl.scrollLeft = 0; cur = -1; if (dots.length) onS(); else say(sl.querySelector('p').textContent); };
