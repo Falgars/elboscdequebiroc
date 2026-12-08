@@ -40,6 +40,7 @@ main{padding:10px 16px max(32px,env(safe-area-inset-bottom));max-width:560px;mar
 .disc .ico{width:58px;height:52px}   /* el cofre de paraules */
 .disc .sq{width:74px;height:74px}.disc.nodisc .sq{width:96px;height:96px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}   /* Mira i escolta: l'esquirol (ho va demanar ella) */
 .disc.nodisc{background:none;box-shadow:none}.disc.nodisc .ico{width:96px;height:84px;margin-left:-8px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}   /* el cofre, sense rodona i més gran (ho va demanar ella) */
+.disc.camid>svg{animation:camid 1.3s ease-in-out infinite!important}@keyframes camid{0%,100%{filter:drop-shadow(0 0 0 rgba(255,190,30,0))}50%{filter:drop-shadow(0 0 8px #ffbf1f) drop-shadow(0 0 22px rgba(255,180,20,1)) brightness(1.12)}}@media (prefers-reduced-motion:reduce){.disc.camid>svg{animation:none!important;filter:drop-shadow(0 0 5px #ffbf1f)}}
 .stop .disc{z-index:2}.disc .gm{position:absolute;z-index:3;top:-16px;right:-20px;width:40px;height:48px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}   /* gla de la missió (exercicis 1 i 2) */
 .stop.r .disc .gm{right:auto;left:-18px}
 .disc .gm>span{position:absolute;inset:0}.disc .gm svg{width:100%;height:100%;display:block}.disc .gm .g-on{display:none}
@@ -148,5 +149,12 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 <script src="colors-missio.js"></script>
 <script src="espurnes.js"></script>
 <script src="tabbar.js"></script>
+<script>
+// CAMINS DE LA PRIMERA VEGADA, AL SENDER (8-12-2026, ella): primer brilla el COFRE (parada 1); quan s'hi ha entrat, brilla la parada 2 (Mira i escolta). Només a Colors.
+(() => { if (!window.CAMI || TEMA.id !== 'colors') return;
+  const st = document.querySelectorAll('.stop'), go = (i, k) => { const a = st[i], d = a && a.querySelector('.disc'); if (!d) return;
+    d.classList.add('camid'); a.addEventListener('click', () => CAMI.done(k), {once: true}); };
+  if (!CAMI.get('cofre')) go(0, 'cofre'); else if (!CAMI.get('parada2')) go(1, 'parada2'); })();
+</script>
 </body>
 </html>
