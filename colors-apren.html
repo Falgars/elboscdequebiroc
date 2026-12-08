@@ -141,7 +141,7 @@ if (TEMA.cols) (() => {
   // arriba la gla del cofre: la de la parada 1 s'encén amb un esclat (i, si era l'última, surt el botó de l'estel)
   const q = new URLSearchParams(location.search);
   const gq = +q.get('gla');
-  if (gq === 1 || gq === 2) { history.replaceState(null, '', TEMA.u('colors-apren.html')); const ok = stops[gq - 1].querySelector('.ok');
+  if ((gq === 1 || gq === 2) && !TEMA.cols) { history.replaceState(null, '', TEMA.u('colors-apren.html')); const ok = stops[gq - 1].querySelector('.ok');
     setTimeout(() => ok.animate([{transform: 'translateY(-50%) scale(.2)'}, {transform: 'translateY(-50%) scale(1.6)', offset: .6}, {transform: 'translateY(-50%) scale(1)'}], {duration: 900, easing: 'ease-out'}), 350);
     setTimeout(() => ESP.burst(ESP.centre(ok), {n: 26, r: 80}), 700);
     // EL VIATGE CONTINUA (3-12-2026, ella, opció a: «així la gent veu el recorregut»): després d'encendre's a la parada,
@@ -171,6 +171,52 @@ if (TEMA.cols) addEventListener('DOMContentLoaded', () => { const bk = document.
   const st = document.querySelectorAll('.stop'), go = (i, k) => { const a = st[i], d = a && a.querySelector('.disc'); if (!d) return;
     d.classList.add('camid'); a.addEventListener('click', () => CAMI.done(k), {once: true}); };
   if (!CAMI.get('cofre')) go(0, 'cofre'); else if (!CAMI.get('parada2')) go(1, 'parada2'); })();
+</script>
+<style>
+/* PUNTS A COLORS (8-12-2026, ella, opció a): cada activitat 25 punts; 100 encenen l'estel */
+header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 16px 4px 6px;margin-top:6px}
+.pcount .ps{position:relative;width:40px;height:40px}.pcount .ps span{position:absolute;inset:0}.pcount .ps svg{width:100%;height:100%;display:block}
+.pcount .ps .on{transition:clip-path 1s ease-out}
+.pcount b{font:800 26px/1 Quicksand,sans-serif}.pcount small{font:700 18px/1 Quicksand,sans-serif;opacity:.95}
+.disc .ok.p25{display:block}.ok.p25 .pt{display:grid;place-items:center;width:50px;height:50px;margin:-2px;border-radius:50%;background:#eceeed;color:#7d8781;font:800 21px/1 Quicksand,sans-serif;border:3px solid #c4cbc6;box-sizing:border-box}
+.stop.done .ok.p25 .pt{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84a 45%,#e0a114);color:#5c3500;border-color:#b87a06}
+.stop.done .disc .ok.p25{filter:drop-shadow(0 0 6px rgba(255,200,60,.9))}
+@media (max-height:720px){header{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:6px}header .pcount{margin-top:2px;padding:2px 14px 2px 4px}.pcount .ps{width:34px;height:34px}.pcount b{font-size:23px}.trail>.stop,.trail>.stop:first-of-type{margin:2px 0}.disc,.disc.nodisc{width:70px;height:70px}.disc.nodisc .sq{width:74px;height:74px}.disc.nodisc .ico{width:78px;height:68px}.txt{padding:9px 14px}}
+.stop.pend .ok.p25 .pt{background:#eceeed;color:#7d8781;border-color:#c4cbc6}.stop.pend .disc .ok.p25{filter:none}
+.plus{position:fixed;z-index:9000;pointer-events:none;font:800 54px/1 Quicksand,sans-serif;color:#ffd84a;-webkit-text-stroke:2px #8a5200;text-shadow:0 3px 0 #8a5200,0 0 18px rgba(255,210,80,.9)}
+</style>
+<script>
+(() => { if (!TEMA.cols) return;
+  if (/[?&]gla=/.test(location.search)) history.replaceState(null, '', TEMA.u('colors-apren.html'));
+  const vs = [...document.querySelectorAll('.stop')].filter(a => a.style.display !== 'none');
+  const key = a => a.dataset.j || (a.classList.contains('r') ? 'mira' : 'cofre');
+  const KP = TEMA.K + 'punts-vist';
+  let vist; try { vist = JSON.parse(localStorage.getItem(KP)); } catch {}
+  const fets = vs.filter(a => a.classList.contains('done')).map(key);
+  if (!Array.isArray(vist)) vist = fets.slice();   // el progrés d'abans no fa animació
+  const nous = vs.filter(a => a.classList.contains('done') && !vist.includes(key(a)));
+  vs.forEach(a => { const o = a.querySelector('.ok'); if (o) { o.className = 'ok p25'; o.innerHTML = '<span class="pt">25</span>'; } });
+  nous.forEach(a => a.classList.add('pend'));   // es posen daurades quan arriba l'animació
+  const INS = [100, 65.9, 51.2, 41.9, 0], E = ESTRELLA;
+  const hd = document.querySelector('header'); hd.insertAdjacentHTML('beforeend', `<div class="pcount" aria-live="polite"><span class="ps"><span class="off">${E.off}</span><span class="on">${E.on}</span></span><b>0</b><small>/100</small></div>`);
+  const pc = hd.querySelector('.pcount'), num = pc.querySelector('b'), on = pc.querySelector('.on');
+  let n = vs.filter(a => a.classList.contains('done') && !a.classList.contains('pend')).length;
+  const show = k => { num.textContent = k * 25; on.style.clipPath = `inset(${INS[Math.min(k, 4)]}% 0 0 0)`; };
+  show(n);
+  const cel = () => { try { if (MISSIO.celPending()) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { location.href = TEMA.u('vocabulari.html?cel=colors#colors'); }, 470); }, 900); } catch (e) {} };
+  const one = (a, done) => { const o = a.querySelector('.ok'), r = o.getBoundingClientRect(), c = {x: r.left + r.width / 2, y: r.top + r.height / 2};
+    const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+25'; document.body.appendChild(p);
+    const w = p.offsetWidth, h = p.offsetHeight; p.style.left = (c.x - w / 2) + 'px'; p.style.top = (c.y - h / 2) + 'px';
+    a.classList.remove('pend'); ESP.burst(c, {n: 40, r: 110});
+    p.animate([{transform: 'scale(.2)', opacity: 0}, {transform: 'scale(1.35)', opacity: 1, offset: .55}, {transform: 'scale(1)', opacity: 1}], {duration: 700, easing: 'ease-out', fill: 'forwards'});
+    setTimeout(() => { const t = num.getBoundingClientRect(), d = {x: t.left + t.width / 2, y: t.top + t.height / 2};
+      ESP.fly(c, d, {n: 26, ms: 900});
+      p.animate([{transform: 'translate(0,0) scale(1)', opacity: 1}, {transform: `translate(${d.x - c.x}px,${d.y - c.y}px) scale(.45)`, opacity: .2}], {duration: 900, easing: 'ease-in', fill: 'forwards'});
+      setTimeout(() => { p.remove(); n++; show(n); pc.animate([{transform: 'scale(1)'}, {transform: 'scale(1.25)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'ease-out'}); ESP.burst(d, {n: 30, r: 70}); done(); }, 900); }, 1100); };
+  const go = () => { const a = nous.shift(); if (!a) { localStorage.setItem(KP, JSON.stringify(vs.filter(x => x.classList.contains('done')).map(key))); return cel(); }
+    a.scrollIntoView({block: 'nearest'}); one(a, () => setTimeout(go, 400)); };
+  if (nous.length) setTimeout(go, 500); else { localStorage.setItem(KP, JSON.stringify(fets)); cel(); }
+})();
 </script>
 </body>
 </html>
