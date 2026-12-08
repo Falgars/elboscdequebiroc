@@ -43,10 +43,10 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 .mode button.o0,.mode button.o1,.mode button.o2{background:#ffdcb0}
 .mode button{border:4px solid transparent}.mode button.on{border-color:#2b1a4a;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .mode .ck{margin-left:auto;font-style:normal;font-size:30px;font-weight:900}
-@media (max-height:740px){.mode{gap:10px}.mode .row{gap:7px}.mode .box{padding:6px 10px 10px}.mode .ht{font-size:19px;margin-bottom:-3px}.mode button{padding:5px 14px !important}main{padding-top:10px}.mode button{padding:8px 14px;font-size:clamp(19px,5.6vw,23px);box-shadow:0 4px 0 rgba(0,0,0,.12)}.mode button b{font-size:30px}.mode .ck{font-size:24px}.mode .go{padding:12px}}
+@media (max-height:740px){.mode{gap:10px}.mode .row{gap:7px}.mode .box{padding:6px 10px 10px}.mode .ht{font-size:19px;margin-bottom:-3px}.mode button{padding:16px 14px !important}main{padding-top:10px}.mode button{padding:8px 14px;font-size:clamp(19px,5.6vw,23px);box-shadow:0 4px 0 rgba(0,0,0,.12)}.mode button b{font-size:30px}.mode .ck{font-size:24px}.mode .go{padding:12px}}
 .mode .row{display:grid;gap:12px}.mode .row.two{grid-template-columns:1fr}
 /* NIVELL i RITME en requadres amb títol (ella, 8-12-2026, opció c) */
-.mode .box{background:#fff;border-radius:24px;padding:12px 12px 16px;box-shadow:0 4px 0 rgba(0,0,0,.08)}.mode .ht{margin:0 0 0 6px;font:800 22px/1.1 Quicksand,sans-serif}.mode .ht.g{color:#1e6b3a}.mode .ht.o{color:#9a4a00}
+.mode .box{background:#fff;border-radius:24px;padding:12px 12px 16px;box-shadow:0 4px 0 rgba(0,0,0,.08)}.mode .ht{margin:0 0 0 6px;font:800 22px/1.1 Quicksand,sans-serif}.mode .ht.g{color:#1e6b3a}.mode .tag{margin-left:auto;font:800 21px/1 Quicksand,sans-serif;color:#2b1a4a;white-space:nowrap}.mode .tag~.ck{margin-left:4px;width:34px;text-align:right}.mode .row.box button{padding-top:24px;padding-bottom:24px}.mode .ht.o{color:#9a4a00}
 .mode .go{justify-content:center;background:var(--c);color:#fff;box-shadow:0 6px 0 #5a35a8;margin-top:8px}
 .bar{height:12px;border-radius:999px;background:#e3d8fb;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2fbf71,#f4b400);transform-origin:left;transform:scaleX(1)}.bar.low i{background:#ff5d5d}.bar.tot{position:relative;height:30px;border-radius:12px}.bar.tot b{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:800 20px Quicksand,sans-serif;color:#2b1a4a}.bar.tot.low b{color:#c0001a}.end .rec{font:800 20px Quicksand,sans-serif;color:#4a2a00;background:#fff3c9;border-radius:14px;padding:8px 16px}
 .end{flex:1;display:grid;place-items:center;text-align:center;gap:14px;align-content:center}
@@ -492,7 +492,8 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   const tone = (f, d = .15) => { try { const A = tone.a || (tone.a = new (window.AudioContext || window.webkitAudioContext)()); f.forEach((x, i) => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = x; o.type = 'triangle'; g.gain.setValueAtTime(.12, A.currentTime + i * .09); g.gain.exponentialRampToValueAtTime(.001, A.currentTime + i * .09 + d); o.connect(g).connect(A.destination); o.start(A.currentTime + i * .09); o.stop(A.currentTime + i * .09 + d + .05); }); } catch {} };
   let Q = [], L = +get('nivell', 0), M = ['calma', 'q15', 't60'].includes(get('mode', 'calma')) ? get('mode', 'calma') : 'q15', k = 0, ok = 0, res = [], lock = false, tm = 0, t0 = 0;
   // RITME (ella, 8-12-2026): 🐢 amb calma / ⏱️ 15 s per pregunta (si s'acaba, es veu la bona) / ⚡ 60 s per a les 10 preguntes (quan s'acaba el minut, s'acaba la ronda)
-  const TQ = 15, TT = 60; let tEnd = 0; if (get('mode', 'calma') === 'crono') M = 'q15';
+  const TQ = 15, TT = 70;   // NIVELL = RITME (ella, 8-12-2026): Fàcil sense rellotge, Mitjà 15 s per pregunta, Difícil 70 s per a tot
+  const TAG = ['🐢', '⏱️ 15 s', '⚡ 70 s']; let tEnd = 0; if (get('mode', 'calma') === 'crono') M = 'q15';
   const MODES = [['calma', '🐢', 'Sense rellotge'], ['q15', '⏱️', '15 s per pregunta'], ['t60', '⚡', '60 s per a tot']];
   const dots = () => { $('dots').innerHTML = Q.map((_, i) => `<i class="${res[i] === true ? 'ok' : res[i] === false ? 'ko' : i === k ? 'cur' : ''}"></i>`).join(''); };
   // UNA SOLA PANTALLA PER TRIAR: el nivell i el ritme, i «Som-hi!»
@@ -501,12 +502,11 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     main.innerHTML = `<div class="rounds">${RONDES.map((r, i) => `<button type="button" class="rd${r.q ? '' : ' soon'}" data-r="${i}"${r.q ? '' : ' disabled'}><b>${r.ico}</b><span>${r.nom}${r.q ? '' : '<small>Aviat</small>'}</span></button>`).join('')}</div>`;
     main.querySelectorAll('.rd[data-r]').forEach(b => b.onclick = () => { RD = RONDES[+b.dataset.r]; R = RD.q; document.querySelector('header h1').textContent = RD.nom; choose(); }); }
   function choose() { $('dots').innerHTML = ''; clearInterval(tm);
-    const paint = () => { main.innerHTML = `<div class="mode"><div class="row box"><h2 class="ht g">Nivell</h2>${LVN.map((n, i) => `<button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<i class="ck">${i === L ? '✓' : ''}</i></button>`).join('')}</div>
-      <div class="row two box"><h2 class="ht o">Ritme</h2>${MODES.map(([id, ic, n], i) => `<button type="button" data-m="${id}" class="o${i}${M === id ? ' on' : ''}"><b>${ic}</b>${n}<i class="ck">${M === id ? '✓' : ''}</i></button>`).join('')}</div>
+    const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<span class="tag">${TAG[i]}</span><i class="ck">${i === L ? '✓' : ''}</i></button>`).join('')}</div>
       <button type="button" class="go" id="go">Som-hi!</button></div>`;
       main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = +b.dataset.l; paint(); });
-      main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { M = b.dataset.m; paint(); });
-      $('go').onclick = () => { put('nivell', L); put('mode', M); Q = shuffle([...R[L]]); k = 0; ok = 0; res = []; tEnd = M === 't60' ? performance.now() + TT * 1000 : 0; ask(); }; };
+      
+      $('go').onclick = () => { M = ['calma', 'q15', 't60'][L]; put('nivell', L); Q = shuffle([...R[L]]); k = 0; ok = 0; res = []; tEnd = M === 't60' ? performance.now() + TT * 1000 : 0; ask(); }; };
     paint(); }
   function ask() {
     lock = false; dots(); const [q, , op] = Q[k], txt = L > 0 || op.every(o => !o[0]);   // Fàcil: quadrats amb dibuix; Mitjà i Difícil: rectangles un sota l'altre (ella, 8-12-2026)
@@ -520,21 +520,21 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       tick(); tm = setInterval(() => { if (!document.contains(bi)) return clearInterval(tm); tick(); }, 100); }
     if (M === 'q15') { clearInterval(tm); t0 = performance.now(); const bi = main.querySelector('#bar i'), me = k;
       tm = setInterval(() => { if (lock || k !== me) return clearInterval(tm); const left = Math.max(0, 1 - (performance.now() - t0) / (TQ * 1000)); bi.style.transform = `scaleX(${left})`; $('bar').classList.toggle('low', left < .25);
-        if (left <= 0) { clearInterval(tm); lock = true; res[k] = false; tone([300, 220], .2); const g = main.querySelector(`.opt[data-i="${Q[k][1]}"]`); g.classList.add('good'); say(Q[k][2][Q[k][1]][1]);
+        if (left <= 0) { clearInterval(tm); lock = true; res[k] = false; tone([300, 220], .2); const g = main.querySelector(`.opt[data-i="${Q[k][1]}"]`); g.classList.add('good'); if (L === 0) say(Q[k][2][Q[k][1]][1]);
           main.querySelectorAll('.opt').forEach(x => { if (x !== g) x.classList.add('dim'); }); setTimeout(next, 2400); } }, 100); }
   }
   const next = () => { k++; if (k < Q.length) ask(); else end(); };
   main.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || lock) return; lock = true; if (M !== 't60') clearInterval(tm);
-    const [, good, op] = Q[k], i = +b.dataset.i; say(op[i][1]);
+    const [, good, op] = Q[k], i = +b.dataset.i; if (L === 0) say(op[i][1]);   // la veu diu les respostes NOMÉS al Fàcil (ella)
     if (i === good) { b.classList.add('good'); ok++; res[k] = true; tone([660, 990]); ESP.burst(ESP.centre(b), {n: 24, r: 80}); }
-    else { b.classList.add('bad'); res[k] = false; tone([300, 220], .2); const g = main.querySelector(`.opt[data-i="${good}"]`); setTimeout(() => { g.classList.add('good'); say(op[good][1]); }, 900); }
+    else { b.classList.add('bad'); res[k] = false; tone([300, 220], .2); const g = main.querySelector(`.opt[data-i="${good}"]`); setTimeout(() => { g.classList.add('good'); if (L === 0) say(op[good][1]); }, 900); }
     main.querySelectorAll('.opt').forEach(x => { if (x !== b && +x.dataset.i !== good) x.classList.add('dim'); });
     setTimeout(() => { if (M === 't60' && performance.now() >= tEnd) return; next(); }, M === 't60' ? (i === good ? 700 : 1500) : (i === good ? 1500 : 2600)); });   // a 60 s, més àgil
   function end() { clearInterval(tm); dots();
     let extra = '';   // ⚡ 60 s: si les acaba totes abans del minut, el temps que li sobra és el seu rècord
-    if (M === 't60') { const lft = Math.max(0, Math.round((tEnd - performance.now()) / 1000)), key = 'rec60-' + RD.id + '-' + L, old = +get(key, -1);
+    if (M === 't60') { const lft = Math.max(0, Math.round((tEnd - performance.now()) / 1000)), key = 'rec70-' + RD.id + '-' + L, old = +get(key, -1);
       if (k >= Q.length - 1 && ok === Q.length && lft > 0) { if (lft > old) put(key, lft); extra = `<div class="rec">⚡ Et sobren ${lft} s${old >= 0 && lft > old ? ' · Nou rècord!' : old >= 0 ? ` · Rècord: ${Math.max(old, lft)} s` : ''}</div>`; }
-      else if (performance.now() >= tEnd) extra = '<div class="rec">⏰ S’ha acabat el minut</div>'; }
+      else if (performance.now() >= tEnd) extra = '<div class="rec">⏰ S’ha acabat el temps</div>'; }
     const t = ok === 0 ? 'Ànims! Cada ronda t’ajuda a aprendre.' : ok >= 9 ? 'Fantàstic!' : ok >= 6 ? 'Molt bé!' : 'Bona feina!';
     const up = ok >= 9 && L < 2;   // anima suaument a pujar de nivell
     main.innerHTML = `<div class="end"><div class="fox" aria-hidden="true">🦊</div><div class="bub">${t}</div>${ok ? `<div class="big">${ok} <small>de ${Q.length}</small></div>` : ''}${extra}
