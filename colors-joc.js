@@ -140,12 +140,12 @@
   let confRaf = 0;
   // Gla nova en un joc (2-12-2026, ella): sense frase; la gla apareix de petit a gran al mig, amb espurnes, i es posa al requadre final
 const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = false; const big = !!mo;
-  if (TEMA.cols && !big) { re.hidden = true; return; }   // Colors sense glans (ella, 8-12-2026): sense punts nous, res
+  if (TEMA.nou && !big) { re.hidden = true; return; }   // Colors sense glans (ella, 8-12-2026): sense punts nous, res
   // gla de l'estel (3a o 4a; ella, 2-12-2026): també VIATJA, com les d'Aprendre: apareix gran, vola a la fletxa i es va a Colors, on s'encén a la carpeta Jugar
   if (big && typeof ESP !== 'undefined') { re.hidden = true; const me = st, n = MISSIO.stars()[3] ? 4 : 3;   /* 3-12-2026: el lloc de la carpeta Jugar (3 o 4), no el total de glans */ setTimeout(() => { if (st === me && !$('res').hidden) ESP.prize(STAR_ON, 'vocabulari.html?gla=' + n + '#colors', '#guide2 svg', {arc: true, fade: true});   /* 3-12-2026 (ella, opció a): la gla vola cap a l'ESQUIROL del requadre, que fa un saltet */ }, 1200); return; }   // a TOTS els finals (ella): gla de l'estel (mo) gran; si no, gla de «fet» més petita
-  re.innerHTML = `<span class="pgla${big ? '' : ' small'}" style="visibility:hidden">${TEMA.cols ? ESP.COIN : STAR_ON}</span>`;
+  re.innerHTML = `<span class="pgla${big ? '' : ' small'}" style="visibility:hidden">${TEMA.nou ? ESP.COIN : STAR_ON}</span>`;
   const me = st; setTimeout(() => { if (st !== me || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return;
-    const g = document.createElement('div'); g.className = 'gfly' + (big ? '' : ' small'); g.innerHTML = TEMA.cols ? ESP.COIN : STAR_ON; document.body.appendChild(g);
+    const g = document.createElement('div'); g.className = 'gfly' + (big ? '' : ' small'); g.innerHTML = TEMA.nou ? ESP.COIN : STAR_ON; document.body.appendChild(g);
     g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1000, easing: 'ease-out', fill: 'forwards'});
     if (typeof ESP !== 'undefined') setTimeout(() => ESP.burst(ESP.centre(g), big ? {n: 30, r: 110} : {n: 16, r: 70}), 700);
     setTimeout(() => { const a = g.getBoundingClientRect(), b = tgt.getBoundingClientRect(), k = b.height / a.height;
@@ -462,14 +462,14 @@ const clearConfetti = () => { document.getElementById('celbtn')?.remove(); docum
     { let sd = []; try { sd = JSON.parse(localStorage.getItem((TEMA.K + 'sender'))) || []; } catch {}
       // sense frases (2-12-2026, ella): si falten els exercicis 1 i 2, l'esquirol ensenya les dues glans i una fletxa cap a Aprendre; si no, no diu res
       const need = !sd.includes(0) || !sd.includes(1);
-      document.querySelector('.guide').hidden = !need || TEMA.cols;
+      document.querySelector('.guide').hidden = !need || TEMA.nou;
       if (need) $('gtxt').innerHTML = `<a class="gnext" href="${TEMA.u('colors-apren.html')}" aria-label="Primer, Aprendre 1 i 2">${[0, 1].map(k => `<span class="gg${sd.includes(k) ? ' on' : ''}">${sd.includes(k) ? STAR_ON : STAR_OFF}<b>${k + 1}</b></span>`).join('')}<span class="garr">➜</span><strong>Aprendre</strong></a>`; }   // consell (no obliga): primer, el cofre i Mira i escolta
     const CATS = ['Contrarellotge', 'Paraules', 'Memòria', 'Arcade', 'Ciència dels colors', 'Per a dos'];
     const catOf = g => g.cat || ({bombolles:'Arcade', memory:'Memòria'})[g.id] || 'Contrarellotge';
     let d0 = 0;
     $('cards').innerHTML = GAMES.map((g, i) => [g, i]).sort((x, y) => (x[0].id === 'duel' ? 99 : NUM[x[0].id]) - (y[0].id === 'duel' ? 99 : NUM[y[0].id])).map(([g, i]) => {   // sense temes: barrejats, per número; el Duel, al final const b = store.get(recKey(g, lvNow(g))), gl = g.levels ? Object.assign(Object.create(g), g.levels[lvNow(g)]) : g, s = b === null ? 0 : starsFor(gl, b);
       const fet = ls.get('fets', []).includes(g.id);
-      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s"><span class="ball">${blob(g.ico, 'blob', true)}${SHOWNUM ? `<b class="num">${NUM[g.id]}</b>` : ''}</span>${TEMA.cols ? (fet ? `<b class="fet on chk">${ESP.CHECK}</b>` : '') : `<b class="fet${fet ? ' on' : ''}">${fet ? STAR_ON : STAR_OFF}</b>`}<span><strong>${g.name}</strong></span></button>`; }).join('');
+      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s"><span class="ball">${blob(g.ico, 'blob', true)}${SHOWNUM ? `<b class="num">${NUM[g.id]}</b>` : ''}</span>${TEMA.nou ? (fet ? `<b class="fet on chk">${ESP.CHECK}</b>` : '') : `<b class="fet${fet ? ' on' : ''}">${fet ? STAR_ON : STAR_OFF}</b>`}<span><strong>${g.name}</strong></span></button>`; }).join('');
   }
   function album() {
     const have = owned(), stars = glans();

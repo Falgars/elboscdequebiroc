@@ -119,9 +119,9 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
 <script>
 // 8-12-2026 (ella: «tota la pantalla… al sender»): la PANTALLA DEL TEMA de Colors (10 i 20) ja no es mostra: s'entra directament al SENDER.
 // No s'esborra res: només la cerimònia de l'estel (?cel=) hi passa encara. Si l'estel és guanyat i no s'ha vist la cerimònia, hi va sola.
-function colSalt(){ const h = location.hash.slice(1); if (h !== 'colors' && h !== 'c10') return false; if (new URLSearchParams(location.search).get('cel')) return false;
+function colSalt(){ const h = location.hash.slice(1); if (typeof TEMES === 'undefined' || !TEMES[h]) return false; /* 8-12-2026 (ella): TOTS els temes van directes al camí, com Colors */ if (new URLSearchParams(location.search).get('cel')) return false;
   /* 8-12-2026: la cerimònia la llança el sender, després del +25 */
-  location.replace(h === 'c10' ? 'colors-apren.html?t=c10' : 'colors-apren.html'); return true; }
+  location.replace(h === 'colors' ? 'colors-apren.html' : 'colors-apren.html?t=' + h); return true; }
 if (colSalt()) document.documentElement.style.visibility = 'hidden';
 addEventListener('hashchange', () => { if (colSalt()) document.documentElement.style.visibility = 'hidden'; });
 {

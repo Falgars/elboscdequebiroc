@@ -32,7 +32,7 @@ const ESP = (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Premi d'una parada del sender (2-12-2026, ella): la gla apareix de petit a gran al mig, amb espurnes, i vola cap a la fletxa de tornar; després es va a href
   // 8-12-2026 (ella): «Ja no posis glans a Colors» → moneda daurada «25» (punts nous) o ✓ (repassar)
-  const NOGLA = () => typeof TEMA !== 'undefined' && TEMA.cols;
+  const NOGLA = () => typeof TEMA !== 'undefined' && TEMA.nou;
   const COIN = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cg25" cx="35%" cy="30%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffd84a"/><stop offset="1" stop-color="#e0a114"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#cg25)" stroke="#b87a06" stroke-width="6"/><text x="50" y="64" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="800" font-size="40" fill="#5c3500">25</text></svg>';
   const CHECK = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#2f9e44" stroke="#1d6b2d" stroke-width="6"/><path d="M29 52l14 14 28-30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const prize = (svg, href, target, opt = {}) => { if (NOGLA()) { svg = COIN; setTimeout(() => ding(), 350); } const g = document.createElement('div'); g.innerHTML = svg;

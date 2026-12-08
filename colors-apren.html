@@ -106,7 +106,7 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 </main>
 <script>
 // PROVA A COLORS (8-12-2026, ella): fora (AMAGADES, no esborrades) les parades 3 i 4 (Ara tu!, Com es diu?); al seu lloc, el joc 1 (Mira i tria) i el joc 2 (Lletres boges), dins el sender.
-if (TEMA.cols) (() => {
+if (TEMA.nou) (() => {
   { const g0 = document.querySelector('.goal'); const ends = document.createElement('div'); ends.className = 'ends'; ends.setAttribute('data-dot', ''); g0.removeAttribute('data-dot'); g0.before(ends); ends.appendChild(g0);
     // MÉS PRÀCTICA (8-12-2026, ella, opció a): Ara tu! i Com es diu?, SENSE PUNTS (els 100 punts només surten del camí)
     ends.insertAdjacentHTML('afterbegin', `<button class="goal mini prac" type="button" aria-label="Més pràctica"><b>💬</b><strong>Més pràctica</strong></button>`);
@@ -151,7 +151,7 @@ if (TEMA.cols) (() => {
   // arriba la gla del cofre: la de la parada 1 s'encén amb un esclat (i, si era l'última, surt el botó de l'estel)
   const q = new URLSearchParams(location.search);
   const gq = +q.get('gla');
-  if ((gq === 1 || gq === 2) && !TEMA.cols) { history.replaceState(null, '', TEMA.u('colors-apren.html')); const ok = stops[gq - 1].querySelector('.ok');
+  if ((gq === 1 || gq === 2) && !TEMA.nou) { history.replaceState(null, '', TEMA.u('colors-apren.html')); const ok = stops[gq - 1].querySelector('.ok');
     setTimeout(() => ok.animate([{transform: 'translateY(-50%) scale(.2)'}, {transform: 'translateY(-50%) scale(1.6)', offset: .6}, {transform: 'translateY(-50%) scale(1)'}], {duration: 900, easing: 'ease-out'}), 350);
     setTimeout(() => ESP.burst(ESP.centre(ok), {n: 26, r: 80}), 700);
     // EL VIATGE CONTINUA (3-12-2026, ella, opció a: «així la gent veu el recorregut»): després d'encendre's a la parada,
@@ -175,7 +175,7 @@ if (TEMA.cols) (() => {
 <script src="tabbar.js"></script>
 <script>
 // 8-12-2026 (ella): sense la pantalla del tema a Colors, la fletxa del sender torna a la carpeta Colors (10 / 20)
-if (TEMA.cols) addEventListener('DOMContentLoaded', () => { const bk = document.querySelector('a.back'); if (bk) bk.setAttribute('href', 'vocabulari.html#g-0'); });
+if (TEMA.nou) addEventListener('DOMContentLoaded', () => { const bk = document.querySelector('a.back'); if (bk) bk.setAttribute('href', TEMA.grup !== undefined ? 'vocabulari.html#g-' + TEMA.grup : 'vocabulari.html'); });   // la fletxa torna a la carpeta del tema
 // CAMINS DE LA PRIMERA VEGADA, AL SENDER (8-12-2026, ella): primer brilla el COFRE (parada 1); quan s'hi ha entrat, brilla la parada 2 (Mira i escolta). Només a Colors (10 i 20 colors).
 (() => { if (!window.CAMI || !TEMA.cols) return;
   const st = document.querySelectorAll('.stop'), go = (i, k) => { const a = st[i], d = a && a.querySelector('.disc'); if (!d) return;
@@ -205,7 +205,7 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
 .plus{position:fixed;z-index:9000;pointer-events:none;font:800 54px/1 Quicksand,sans-serif;color:#ffd84a;-webkit-text-stroke:2px #8a5200;text-shadow:0 3px 0 #8a5200,0 0 18px rgba(255,210,80,.9)}
 </style>
 <script>
-(() => { if (!TEMA.cols) return;
+(() => { if (!TEMA.nou) return;
   if (/[?&]gla=/.test(location.search)) history.replaceState(null, '', TEMA.u('colors-apren.html'));
   const vs = [...document.querySelectorAll('.stop')].filter(a => a.style.display !== 'none');
   const key = a => a.dataset.j || (a.classList.contains('r') ? 'mira' : 'cofre');

@@ -181,6 +181,8 @@ const TEMA = (() => {
   const T = TEMES[q] || TEMES[h] || TEMES.colors;
   T.K = 'quebiroc-' + T.id + '-';                 // Colors conserva les claus de sempre (quebiroc-colors-…)
   T.colors = T.id === 'colors';
+  // TOTS ELS TEMES COM COLORS (8-12-2026, ella, Cc): T.nou = camí de 4 passos amb punts, sense glans ni etiqueta «10/20 paraules» (guardada a etiqOff). T.cols continua sent només el contingut de colors.
+  T.nou = true; if (T.etiq) { T.etiqOff = T.etiq; T.etiq = ''; }
   // u(): una adreça pensada per a Colors → la del tema actual (pàgines colors-*.html amb ?t=, #colors → #id, cel=colors → cel=id)
   T.u = href => { if (T.colors || !href) return href; let [a, hs] = href.split('#'); const [p, qs = ''] = a.split('?');
     const P = new URLSearchParams(qs); if (P.get('cel') === 'colors') P.set('cel', T.id);
