@@ -203,7 +203,7 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
   let n = vs.filter(a => a.classList.contains('done') && !a.classList.contains('pend')).length;
   const show = k => { num.textContent = k * 25; on.style.clipPath = `inset(${INS[Math.min(k, 4)]}% 0 0 0)`; };
   show(n);
-  const cel = () => { try { if (MISSIO.celPending()) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { location.href = TEMA.u('vocabulari.html?cel=colors#colors'); }, 470); }, 900); } catch (e) {} };
+  const cel = () => { try { if (MISSIO.celPending()) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { MISSIO.celSeen(); location.href = TEMA.u('paisatge.html?cel=colors'); }, 470); }, 900); } catch (e) {} };   /* directe al cel, sense la pantalla de les glans */
   const one = (a, done) => { const o = a.querySelector('.ok'), r = o.getBoundingClientRect(), c = {x: r.left + r.width / 2, y: r.top + r.height / 2};
     const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+25'; document.body.appendChild(p);
     const w = p.offsetWidth, h = p.offsetHeight; p.style.left = (c.x - w / 2) + 'px'; p.style.top = (c.y - h / 2) + 'px';
