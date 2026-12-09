@@ -52,6 +52,13 @@ header h1{white-space:nowrap}@media(max-width:380px){header{gap:8px;padding:14px
 @keyframes fogf{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.06) skewX(-3deg)}100%{transform:scale(1.04,.95) skewX(3deg)}}
 @keyframes fogs{0%{opacity:0;transform:translateY(14px)}20%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
 @media (prefers-reduced-motion:reduce){.fog .fl,.fog .f2,.fog .spk circle{animation:none}}
+.flow path{stroke-dasharray:9 32;opacity:.5;animation:flowd 2.6s linear infinite}.flow path:nth-child(2){animation-duration:3.3s;stroke-dasharray:8 34}.flow path:nth-child(3){animation-duration:2.2s}
+@keyframes flowd{to{stroke-dashoffset:-84}}
+.refl ellipse{transform-box:fill-box;transform-origin:center;opacity:.8;animation:reflx 2.2s ease-in-out infinite alternate}.refl ellipse:nth-child(2n){animation-delay:-1.1s}.refl ellipse:nth-child(3n){animation-delay:-.6s}
+@keyframes reflx{0%{transform:scaleX(.7);opacity:.45}100%{transform:scaleX(1.15);opacity:.95}}
+.st.on{animation:twk 2.6s ease-in-out infinite}.st.on:nth-child(2n){animation-delay:-.9s;animation-duration:3.1s}.st.on:nth-child(3n){animation-delay:-1.7s;animation-duration:2.2s}
+@keyframes twk{0%,100%{opacity:1;filter:drop-shadow(0 0 4px rgba(255,220,110,.6))}50%{opacity:.7;filter:drop-shadow(0 0 12px rgba(255,230,140,1))}}
+@media (prefers-reduced-motion:reduce){.flow path,.refl ellipse,.st.on{animation:none}}
 </style><script>if (/[?&]cel=/.test(location.search)) document.documentElement.classList.add('fadein');</script>
 <style>html.fadein body{animation:fadein .55s ease-out both}@keyframes fadein{from{opacity:0}}</style>
 </head><body data-tab="pres">
@@ -67,6 +74,9 @@ header h1{white-space:nowrap}@media(max-width:380px){header{gap:8px;padding:14px
   <path d="M-120 230 Q120 200 240 222 T510 215 V420 H-120z" fill="#5d9e62"/>
   <path d="M300 95 C285 150 330 185 300 235 C275 280 300 320 285 420 H510 V95z" fill="#5aa0c8"/>
   <path d="M300 95 C285 150 330 185 300 235 C275 280 300 320 285 360" fill="none" stroke="#bfe3f2" stroke-width="3" opacity=".7"/>
+  <!-- 9-12-2026 (ella): EL RIU CORRE (ratlles d'aigua que baixen) i REFLEX DE LA LLUNA (franges daurades que tremolen) -->
+  <g class="flow" fill="none" stroke="#e4f4fb" stroke-linecap="round"><path d="M322 95 C307 150 352 185 322 235 C297 280 322 320 307 420" stroke-width="2.4"/><path d="M346 95 C331 150 376 185 346 235 C321 280 346 320 331 420" stroke-width="2"/><path d="M372 95 C357 150 402 185 372 235 C347 280 372 320 357 420" stroke-width="2.4"/></g>
+  <g class="refl" fill="#fff3b8"><ellipse cx="372" cy="104" rx="13" ry="2.2"/><ellipse cx="370" cy="113" rx="10" ry="2"/><ellipse cx="373" cy="122" rx="8" ry="1.8"/><ellipse cx="369" cy="131" rx="6" ry="1.6"/><ellipse cx="372" cy="140" rx="4" ry="1.4"/></g>
   <rect x="78" y="125" width="22" height="95" rx="7" fill="#6b4a2b"/>
   <path d="M89 210 l-22 16 M89 210 l22 14" stroke="#6b4a2b" stroke-width="7" stroke-linecap="round"/>
   <g fill="#2f6f3f"><circle cx="89" cy="92" r="52"/><circle cx="48" cy="118" r="34"/><circle cx="130" cy="118" r="34"/><circle cx="70" cy="62" r="30"/><circle cx="112" cy="62" r="30"/></g>
