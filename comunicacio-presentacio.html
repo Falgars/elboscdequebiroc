@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentació · Comunicació · Quebiroc</title>
+<meta name="theme-color" content="#3d7bf0">
+<link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* COMUNICACIÓ · PRESENTACIÓ (9-12-2026, ella): dues carpetes, «Presentació» (text) i «Diàleg». Textos originals, català senzill (A1). */
+:root{color-scheme:light;--c:#3d7bf0;--bg:#eef3ff;--ink:#14261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:18px/1.5 Quicksand,system-ui,sans-serif}
+header{background:var(--c);color:#fff;padding:max(14px,env(safe-area-inset-top)) 20px 22px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:center}
+.back{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center}
+h1{margin:0;font:700 clamp(30px,8vw,40px)/1.1 Quicksand,sans-serif}
+main{padding:26px 18px 40px;max-width:720px;margin:0 auto}
+.bubs{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
+.bub{position:relative;display:grid;justify-items:center;align-content:center;gap:8px;text-align:center;min-height:160px;padding:16px 10px;border-radius:28px;background:#fff;border:3px solid var(--k);box-shadow:0 5px 0 color-mix(in srgb,var(--k) 40%,transparent);color:var(--ink);text-decoration:none}
+.bub::after{content:"";position:absolute;bottom:-14px;left:30px;width:24px;height:24px;background:#fff;border-right:3px solid var(--k);border-bottom:3px solid var(--k);transform:rotate(45deg) skew(8deg,8deg);border-radius:0 0 6px 0}
+.bub:nth-child(even)::after{left:auto;right:30px}
+.bub .em{font-size:46px;line-height:1;width:76px;height:76px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--k) 16%,#fff)}
+.bub h2{margin:0;font:700 clamp(21px,5.8vw,24px)/1.15 Quicksand,sans-serif;color:color-mix(in srgb,var(--k) 65%,#14261e)}
+.bub:active{transform:translateY(2px)}
+.view[hidden],.menu[hidden]{display:none}
+.all{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 18px;padding:14px;border:0;border-radius:18px;background:var(--c);color:#fff;font:700 21px/1 Quicksand,sans-serif;box-shadow:0 5px 0 #2a5bbf;cursor:pointer}
+.all:active{transform:translateY(3px);box-shadow:0 2px 0 #2a5bbf}
+.card{background:#fff;border-radius:24px;padding:8px 6px;box-shadow:0 4px 0 #cfdcf7}
+.ln{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:16px;font:600 clamp(21px,5.8vw,24px)/1.35 Quicksand,sans-serif}
+.ln+.ln{border-top:2px dashed #e1e9fa}
+.ln.on{background:#fff6d6}
+.spk{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:0;background:#e7efff;display:grid;place-items:center;cursor:pointer}
+.spk svg{width:24px;height:24px}
+.ln .t{flex:1}
+/* diàleg: bafarades de xat, Marta a l'esquerra i Pau a la dreta */
+.chat{display:grid;gap:14px}
+.msg{display:flex;align-items:flex-end;gap:8px}
+.msg.r{flex-direction:row-reverse}
+.av{flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 22px/1 Quicksand,sans-serif}
+.msg.l .av{background:#d9488f}.msg.r .av{background:#2f9e5e}
+.say{position:relative;max-width:78%;padding:12px 14px;border-radius:20px;background:#fff;box-shadow:0 3px 0 #cfdcf7;font:600 clamp(20px,5.6vw,23px)/1.35 Quicksand,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer}
+.msg.l .say{border:3px solid #f1b4d2;border-bottom-left-radius:6px}.msg.r .say{border:3px solid #9fd8b6;border-bottom-right-radius:6px;background:#f2fbf5}
+.say .nm{display:block;font:700 15px/1 Quicksand,sans-serif;margin-bottom:4px}
+.msg.l .nm{color:#a3245f}.msg.r .nm{color:#1d7444}
+.say.on{background:#fff6d6}
+.say .spk{width:40px;height:40px}
+</style>
+</head>
+<body data-tab="com">
+<header>
+  <a class="back" id="back" href="comunicacio.html" aria-label="Torna a Comunicació"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1 id="ttl">Presentació</h1>
+</header>
+<main>
+  <div class="menu" id="menu">
+    <div class="bubs">
+      <a class="bub" style="--k:#3d7bf0" href="#text"><span class="em" aria-hidden="true">🙋</span><h2>Presentació</h2></a>
+      <a class="bub" style="--k:#d9488f" href="#dialeg"><span class="em" aria-hidden="true">💬</span><h2>Diàleg</h2></a>
+    </div>
+  </div>
+  <section class="view" id="text" hidden>
+    <button class="all" type="button" data-all="text"><span aria-hidden="true">▶</span> Escolta-ho tot</button>
+    <div class="card" id="tlist"></div>
+  </section>
+  <section class="view" id="dialeg" hidden>
+    <button class="all" type="button" data-all="dialeg"><span aria-hidden="true">▶</span> Escolta-ho tot</button>
+    <div class="chat" id="dlist"></div>
+  </section>
+</main>
+<script>
+// TEXTOS ORIGINALS (escrits per a Quebiroc, 9-12-2026). Català senzill; «soc» sense accent (IEC 2016).
+const TEXT = [
+  'Hola! Em dic Marta.',
+  'Tinc trenta-dos anys.',
+  'Fa dos anys que visc a Catalunya.',
+  'Visc a Lleida amb el meu fill.',
+  'Treballo en una botiga de roba.',
+  'Parlo tres llengües, i ara aprenc català.',
+  'M’agrada caminar i escoltar música.',
+  'Encantada de conèixer-te!'];
+const DIALEG = [
+  ['P', 'Hola, bon dia!'],
+  ['M', 'Bon dia!'],
+  ['P', 'Com et dius?'],
+  ['M', 'Em dic Marta. I tu?'],
+  ['P', 'Jo em dic Pau. Ets nova al barri?'],
+  ['M', 'Sí, fa poc que hi visc.'],
+  ['P', 'I on treballes?'],
+  ['M', 'En una botiga de roba. I tu?'],
+  ['P', 'Soc mestre a l’escola del costat.'],
+  ['M', 'Encantada, Pau.'],
+  ['P', 'Igualment, Marta. Fins aviat!'],
+  ['M', 'Adéu, fins aviat!']];
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#3d7bf0"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#3d7bf0" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+let VOICE = null, run = 0;
+const pick = () => { try { VOICE = speechSynthesis.getVoices().find(v => /^ca(-|_|$)/i.test(v.lang)) || null; } catch {} };
+try { pick(); speechSynthesis.addEventListener('voiceschanged', pick); } catch {}
+const say = (t, done) => { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'ca-ES'; if (VOICE) u.voice = VOICE; u.rate = .85; let ok = false; const end = () => { if (!ok) { ok = true; done && done(); } }; u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 1500 + t.length * 110); } catch { done && done(); } };
+const mark = el => { document.querySelectorAll('.on').forEach(e => e.classList.remove('on')); el && el.classList.add('on'); };
+const one = (el, t) => { run++; try { speechSynthesis.cancel(); } catch {} mark(el); say(t, () => mark(null)); };
+const $ = id => document.getElementById(id);
+$('tlist').innerHTML = TEXT.map((t, i) => `<div class="ln" data-i="${i}"><button class="spk" type="button" aria-label="Escolta">${SPK}</button><span class="t">${t}</span></div>`).join('');
+$('dlist').innerHTML = DIALEG.map(([q, t], i) => `<div class="msg ${q === 'M' ? 'l' : 'r'}"><span class="av" aria-hidden="true">${q}</span><div class="say" data-i="${i}" role="button" tabindex="0"><span><span class="nm">${q === 'M' ? 'Marta' : 'Pau'}</span>${t}</span></div></div>`).join('');
+$('tlist').addEventListener('click', e => { const l = e.target.closest('.ln'); if (l) one(l, TEXT[l.dataset.i]); });
+$('dlist').addEventListener('click', e => { const l = e.target.closest('.say'); if (l) one(l, DIALEG[l.dataset.i][1]); });
+document.querySelectorAll('[data-all]').forEach(b => b.onclick = () => {
+  const els = [...document.querySelectorAll(b.dataset.all === 'text' ? '#tlist .ln' : '#dlist .say')], tx = b.dataset.all === 'text' ? TEXT : DIALEG.map(d => d[1]);
+  run++; const me = run; try { speechSynthesis.cancel(); } catch {}
+  const go = i => { if (me !== run) return; if (i >= els.length) { mark(null); return; } mark(els[i]); els[i].scrollIntoView({block: 'nearest', behavior: 'smooth'}); say(tx[i], () => setTimeout(() => go(i + 1), 350)); };
+  go(0); });
+const show = () => { const h = location.hash.slice(1); const v = h === 'text' || h === 'dialeg' ? h : '';
+  $('menu').hidden = !!v; $('text').hidden = v !== 'text'; $('dialeg').hidden = v !== 'dialeg';
+  $('ttl').textContent = v === 'dialeg' ? 'Diàleg' : 'Presentació'; $('back').setAttribute('href', v ? '#' : 'comunicacio.html');
+  run++; try { speechSynthesis.cancel(); } catch {} mark(null); scrollTo(0, 0); };
+addEventListener('hashchange', show); show();
+</script>
+<script src="tabbar.js"></script>
+</body>
+</html>
