@@ -89,7 +89,7 @@ const say = (t, done) => { try { const u = new SpeechSynthesisUtterance(t); u.la
 const mark = el => { document.querySelectorAll('.on').forEach(e => e.classList.remove('on')); el && el.classList.add('on'); };
 const $ = id => document.getElementById(id);
 Object.entries(D).forEach(([k, d]) => {
-  $('l-' + k).innerHTML = d.l.map(([q, t], i) => { const cli = q === 'C', who = cli ? d.cli : 'D', nm = cli ? NOM[d.cli] : d.dep;
+  $('l-' + k).innerHTML = d.l.map(([q, t], i) => { const cli = q !== 'D', who = q === 'C' ? d.cli : q, nm = cli ? NOM[who] : d.dep;
     return `<div class="msg ${cli ? 'l' : 'r'}"><span class="av c${who}" aria-hidden="true">${who}</span><div class="say s${who}" data-i="${i}" role="button" tabindex="0"><span><span class="nm">${nm}</span>${t}</span></div></div>`; }).join('');
   $('l-' + k).addEventListener('click', e => { const l = e.target.closest('.say'); if (!l) return; run++; try { speechSynthesis.cancel(); } catch {} mark(l); say(d.l[l.dataset.i][1], () => mark(null)); });
 });
