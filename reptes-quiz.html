@@ -59,6 +59,9 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 .end .big{font:800 96px/1 Quicksand,sans-serif;color:var(--c)}.end .big small{font-size:32px;color:#4a3a6a}
 .end a,.end button{font:800 20px Quicksand,sans-serif;border:0;border-radius:999px;padding:14px 28px;cursor:pointer;text-decoration:none}
 .end .again{background:var(--c);color:#fff}.end .out{background:#fff;color:var(--ink)}
+
+.end .flor{width:78px;height:78px;margin:6px auto 0;filter:drop-shadow(0 0 12px rgba(255,190,210,.9));animation:florPop .7s ease-out both}.end .flor svg{width:100%;height:100%;display:block}
+@keyframes florPop{0%{transform:scale(.1);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -557,15 +560,19 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     main.querySelectorAll('.opt').forEach(x => { if (x !== b && +x.dataset.i !== good) x.classList.add('dim'); });
     setTimeout(() => { if (M === 't60' && performance.now() >= tEnd) return; next(); }, M === 't60' ? (i === good ? 700 : 1500) : (i === good ? 1500 : 2600)); });   // a 60 s, més àgil
   function end() { document.body.classList.remove('playing'); clearInterval(tm); dots();
+    // 9-12-2026 (ella): cada ronda acabada (qualsevol, a qualsevol nivell) dona una FLOR a casa; si és nova, la flor surt aquí amb el so
+    let flor = false; { const fk = CK + ':' + RD.id + ':' + L; let F = []; try { F = JSON.parse(get('fets', '[]')) || []; } catch {} if (!F.includes(fk)) { F.push(fk); put('fets', JSON.stringify(F)); flor = true; } }
     let extra = '';   // ⚡ 60 s: si les acaba totes abans del minut, el temps que li sobra és el seu rècord
     if (M === 't60') { const lft = Math.max(0, Math.round((tEnd - performance.now()) / 1000)), key = 'rec70-' + RD.id + '-' + L, old = +get(key, -1);
       if (k >= Q.length - 1 && ok === Q.length && lft > 0) { if (lft > old) put(key, lft); extra = `<div class="rec">⚡ Et sobren ${lft} s${old >= 0 && lft > old ? ' · Nou rècord!' : old >= 0 ? ` · Rècord: ${Math.max(old, lft)} s` : ''}</div>`; }
       else if (performance.now() >= tEnd) extra = '<div class="rec">⏰ S’ha acabat el temps</div>'; }
     const t = ok === 0 ? 'Ànims! Cada ronda t’ajuda a aprendre.' : ok >= 9 ? 'Fantàstic!' : ok >= 6 ? 'Molt bé!' : 'Bona feina!';
     const up = ok >= 9 && L < 2;   // anima suaument a pujar de nivell
-    main.innerHTML = `<div class="end"><div class="fox" aria-hidden="true">🦊</div><div class="bub">${t}</div>${ok ? `<div class="big">${ok} <small>de ${Q.length}</small></div>` : ''}${extra}
+    const FLOR = '<svg viewBox="-17 -17 34 34" aria-hidden="true">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1" stroke="#c2456a" stroke-width=".8"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>';
+    main.innerHTML = `<div class="end"><div class="fox" aria-hidden="true">🦊</div><div class="bub">${t}</div>${ok ? `<div class="big">${ok} <small>de ${Q.length}</small></div>` : ''}${extra}${flor ? `<div class="flor">${FLOR}</div>` : ''}
       ${up ? `<button class="again" type="button" id="up">Prova el ${LVN[L + 1]} ${LVI[L + 1]}</button>` : ''}
       <button class="${up ? 'out' : 'again'}" type="button" id="again">Torna a jugar</button><button class="out" type="button" id="others">Altres rondes</button></div>`;
+    if (flor) setTimeout(() => { const f = main.querySelector('.flor'); if (f && typeof ESP !== 'undefined') { ESP.ding && ESP.ding(); ESP.burst(ESP.centre(f), {n: 30, r: 80}); } }, 450);
     say(t); if (ok >= 9) ESP.burst({x: innerWidth / 2, y: innerHeight / 3}, {n: 80, r: 200});
     $('again').onclick = choose; $('others').onclick = () => { document.querySelector('header h1').textContent = CR.nom; rounds(); }; if (up) $('up').onclick = () => { L++; choose(); }; }
   rounds();
