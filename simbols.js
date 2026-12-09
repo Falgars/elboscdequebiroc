@@ -17,5 +17,9 @@
     ronda(ck, id) { return SIMB.fets().some(f => f.startsWith(ck + ':' + id + ':')); },
     carpeta(ck) { let ids = null; try { ids = JSON.parse(localStorage.getItem('quebiroc-reptes-rondes-' + ck)); } catch {}
       return !!(ids && ids.length && ids.every(id => SIMB.ronda(ck, id))); }};
+  // 9-12-2026 (ella, opció c): GLA QUE S'OMPLE de baix a dalt (frac 0-1) = punts que porta cap a la gla següent (25/50/75/100)
+  SIMB.glaP = frac => { const t = Math.round((1 - Math.max(0, Math.min(1, frac))) * 100);
+    return `<svg viewBox="-13 -18 26 34" aria-hidden="true"><g>${gla(false).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g><g style="clip-path:inset(${t}% 0 0 0)">${gla(true).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></svg>`; };
+  SIMB.reptesP = () => 25 * SIMB.fets().length;   // punts de Reptes (25 per ronda i nivell nous)
   window.SIMB = SIMB;
 })();

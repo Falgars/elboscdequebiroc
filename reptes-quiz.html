@@ -61,6 +61,9 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 .end .again{background:var(--c);color:#fff}.end .out{background:#fff;color:var(--ink)}
 
 .end .veure{display:inline-block;background:#ff8fb1;color:#4a1024;box-shadow:0 4px 0 #c2456a;margin:4px auto 2px}
+.prow{display:flex;align-items:center;justify-content:center;gap:14px}.prow .flor{margin:0;width:66px;height:66px}.prow .rcnt{margin:0}
+@media (max-height:740px){.end{gap:8px}.end .fox{width:84px;height:84px}.end .big{font-size:76px}.end .bub{font-size:23px;padding:9px 18px}}
+.rcnt{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px auto 0;background:#fff;border-radius:999px;padding:6px 18px 6px 10px;box-shadow:0 3px 0 rgba(0,0,0,.1);font:800 30px Quicksand,sans-serif;color:#5a3818;width:max-content}.rcnt .rg svg{width:40px;height:52px;display:block}.rcnt small{font-size:20px;color:#8a6a4a}
 .end .flor{width:78px;height:78px;margin:6px auto 0;filter:drop-shadow(0 0 12px rgba(255,190,210,.9));animation:florPop .7s ease-out both}.end .flor svg{width:100%;height:100%;display:block}
 @keyframes florPop{0%{transform:scale(.1);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1)}}
 </style>
@@ -579,12 +582,17 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     const FLOR = '<svg viewBox="-17 -17 34 34" aria-hidden="true">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1" stroke="#c2456a" stroke-width=".8"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>';
     // 9-12-2026 (ella, 1a + 2b): moneda daurada «100» (una ronda = una flor sencera) + botó per anar a casa a veure la flor (la flor rosa d'abans, FLOR, queda sense ús)
     const MON100 = (typeof ESP !== 'undefined' && ESP.COIN ? ESP.COIN : '').replace('font-size="40" fill="#5c3500">25<', 'font-size="31" fill="#5c3500">100<');
-    main.innerHTML = `<div class="end"><div class="fox" aria-hidden="true">${ESP.QUERALT}</div><div class="bub">${t}</div>${ok ? `<div class="big">${ok} <small>de ${Q.length}</small></div>` : ''}${extra}${flor ? `<div class="flor">${ESP.COIN}</div>` : ''}
+    main.innerHTML = `<div class="end"><div class="fox" aria-hidden="true">${ESP.QUERALT}</div><div class="bub">${t}</div>${ok ? `<div class="big">${ok} <small>de ${Q.length}</small></div>` : ''}${extra}<div class="prow">${flor ? `<div class="flor">${ESP.COIN}</div>` : ''}${window.SIMB ? (() => { const P = SIMB.reptesP(), cur = P % 100 || (P ? 100 : 0), ini = flor ? cur - 25 : cur; return `<div class="rcnt" id="rcnt" data-to="${cur}"><span class="rg">${SIMB.glaP(ini / 100)}</span><b id="rcn">${ini}</b><small>/100</small></div>`; })() : ''}</div>
       ${casa ? '' : `${up ? `<button class="again" type="button" id="up">Prova el ${LVN[L + 1]} ${LVI[L + 1]}</button>` : ''}
       <button class="${up ? 'out' : 'again'}" type="button" id="again">Torna a jugar</button><button class="out" type="button" id="others">Altres rondes</button>`}</div>`;
     if (flor) setTimeout(() => { const f = main.querySelector('.flor'); if (f && typeof ESP !== 'undefined') { ESP.ding && ESP.ding(); ESP.burst(ESP.centre(f), {n: 30, r: 80}); } }, 450);
+    // 9-12-2026 (ella, opció c): els 25 VOLEN al comptador de la gla (25/50/75/100), que puja i s'omple; amb 100, la gla sencera i cap a casa
+    if (flor && window.SIMB) setTimeout(async () => { const f = main.querySelector('.flor'), c = $('rcnt'); if (!f || !c) return; const to = +c.dataset.to;
+      if (ESP.fly) await ESP.fly(ESP.centre(f), ESP.centre(c.querySelector('.rg')), {n: 22, ms: 800});
+      c.querySelector('.rg').innerHTML = SIMB.glaP(to / 100); $('rcn').textContent = to; c.animate([{transform: 'scale(1)'}, {transform: 'scale(1.18)'}, {transform: 'scale(1)'}], {duration: 450});
+      ESP.burst(ESP.centre(c.querySelector('.rg')), {n: to === 100 ? 50 : 22, r: to === 100 ? 110 : 60}); if (to === 100 && ESP.estel) ESP.estel(); }, 1000);
     // 9-12-2026 (ella): com a Vocabulari: amb una flor nova, cap a CASA de seguida (la moneda ~1,5 s i fosa); s'hi queda. El botó «Mira la teva flor» (v253) tret.
-    if (casa) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'paisatge.html'; }, 420); }, 1700);
+    if (casa) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'paisatge.html'; }, 420); }, 3600);   // 9-12-2026: més temps (3,6 s) per veure la gla sencera
     say(t); if (ok >= 9) ESP.burst({x: innerWidth / 2, y: innerHeight / 3}, {n: 80, r: 200});
     if (casa) return;   // va sola a casa
     $('again').onclick = choose; $('others').onclick = () => { document.querySelector('header h1').textContent = CR.nom; rounds(); }; if (up) $('up').onclick = () => { L++; choose(); }; }
