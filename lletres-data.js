@@ -10,8 +10,9 @@
     ['ge', 'gé', 'je', 'g'], ['hac', 'ac', 'hache', 'h'], ['i', 'í', 'y'], ['jota', 'yota', 'j'], ['ca', 'ka', 'k'], ['ela', 'ele', 'el', 'l'], ['ema', 'eme', 'em', 'm'],
     ['ena', 'ene', 'en', 'n'], ['o', 'ó', 'ò', 'oh'], ['pe', 'pé', 'p'], ['cu', 'ku', 'q'], ['erra', 'erre', 'era', 'r'], ['essa', 'ese', 'esa', 's'],
     ['te', 'té', 't'], ['u', 'ú', 'uh'], ['ve', 'vé', 'be baixa', 've baixa', 'v'], ['ve doble', 'be doble', 'uve doble', 'w'], ['ics', 'iks', 'equis', 'x'], ['i grega', 'y grega', 'griega', 'y'], ['zeta', 'seta', 'ceta', 'z']];
-  const a = TEMA.id === 'ab2' ? 13 : 0;
-  COLORS.splice(0, COLORS.length, ...L.slice(a, a + 13).map(([w, t, c]) => ({w, t, c})));
-  COLOR_SAY.splice(0, COLOR_SAY.length, ...S.slice(a, a + 13));
+  // 9-12-2026 (ella): «l'abecedari no es pot separar, millor aprendre'l junt» → tema `ab` amb les 26 (ab1/ab2 es conserven, sense enllaç)
+  const a = TEMA.id === 'ab2' ? 13 : 0, n = TEMA.id === 'ab' ? 26 : 13;
+  COLORS.splice(0, COLORS.length, ...L.slice(a, a + n).map(([w, t, c]) => ({w, t, c})));
+  COLOR_SAY.splice(0, COLOR_SAY.length, ...S.slice(a, a + n));
   Object.keys(METAL).forEach(k => delete METAL[k]);
 })();

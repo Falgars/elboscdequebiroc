@@ -49,6 +49,10 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .nb .gtiles{grid-template-columns:1fr 1fr;gap:12px}
 .nb .gt{padding:10px 6px;border-radius:16px;background:color-mix(in srgb,var(--k) 10%,#fff);border:3px solid color-mix(in srgb,var(--k) 55%,#fff)}
 .nb .gt .lt{font-size:clamp(30px,8.5vw,38px);color:var(--k)}
+.nb .nblink{position:absolute;inset:0;border-radius:inherit;z-index:2}
+.nb .abz{font:800 clamp(24px,7vw,30px)/1 Quicksand,sans-serif;color:var(--k);letter-spacing:2px}
+.nb .gpd{position:absolute;top:-14px;right:-8px;width:50px;height:36px;z-index:3;pointer-events:none}.nb .gpd svg{width:100%;height:100%;display:block}
+.nb .gpd:not(.on){opacity:.55;filter:grayscale(1)}.nb .gpd.on{filter:drop-shadow(0 0 6px rgba(79,134,198,.9))}
 .nb:not(.off):active{transform:translateY(2px)}
 .nb .gt{position:relative;margin-top:8px}.nb .gt .pd{top:-18px;right:-12px;width:40px;height:29px}
 
@@ -65,13 +69,12 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 </header>
 <main>
   <div class="nbs">
-    <section class="nb" style="--k:#1f9bd1" aria-label="L’abecedari">
+    <section class="nb" style="--k:#1f9bd1;position:relative" aria-label="L’abecedari">
       <div class="cov"><span class="ic" aria-hidden="true">Aa</span></div>
       <div class="pg"><h2>L’abecedari</h2>
-        <div class="gtiles">
-          <a class="gt" href="colors-apren.html?t=ab1" data-t="ab1"><span class="lt">A–M</span><span class="pd" aria-hidden="true"></span></a>
-          <a class="gt" href="colors-apren.html?t=ab2" data-t="ab2"><span class="lt">N–Z</span><span class="pd" aria-hidden="true"></span></a>
-        </div></div>
+        <span class="abz" aria-hidden="true">A B C … Z</span></div>
+      <a class="nblink" href="colors-apren.html?t=ab" aria-label="L’abecedari"></a><span class="pd gpd" data-t="ab" aria-hidden="true"></span>
+      <!-- 9-12-2026 (ella): ja no es separa en A–M i N–Z; els temes ab1/ab2 es conserven sense enllaç -->
     </section>
     <section class="nb off" style="--k:#ef8a25" aria-label="Ordinals i cardinals">
       <div class="cov"><span class="ic" aria-hidden="true">1r</span></div>
@@ -118,7 +121,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 <script>
 // pedra de cada meitat: blava quan s'han fet les 4 activitats (com l'estel de les rajoles de Vocabulari)
 addEventListener('DOMContentLoaded', () => { const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>';
-  document.querySelectorAll('.gt').forEach(a => { const d = a.querySelector('.pd'); d.innerHTML = P; if (window.QPUNTS && QPUNTS.fet(a.dataset.t)) d.classList.add('on'); }); });
+  document.querySelectorAll('.gt, .gpd').forEach(a => { const d = a.classList.contains('gpd') ? a : a.querySelector('.pd'); d.innerHTML = P; if (window.QPUNTS && QPUNTS.fet(a.dataset.t)) d.classList.add('on'); }); });
 </script>
 <script src="tabbar.js"></script>
 </body>

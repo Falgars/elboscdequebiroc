@@ -24,6 +24,16 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .soon p{margin:0;color:#4a5c52;max-width:32ch}
 .soon ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .soon li{background:#fff;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+
+/* CARPETES DE COMUNICACIÓ = BAFARADES (9-12-2026, ella: 8 carpetes; diferents de Vocabulari i de Gramàtica) */
+.bubs{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
+.bub{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;text-align:center;min-height:150px;padding:16px 10px 14px;border-radius:28px;background:#fff;border:3px solid var(--k);box-shadow:0 5px 0 color-mix(in srgb,var(--k) 40%,transparent);color:var(--ink)}
+.bub::after{content:"";position:absolute;bottom:-14px;left:30px;width:24px;height:24px;background:#fff;border-right:3px solid var(--k);border-bottom:3px solid var(--k);transform:rotate(45deg) skew(8deg,8deg);border-radius:0 0 6px 0}
+.bub:nth-child(even)::after{left:auto;right:30px}
+.bub .em{font-size:46px;line-height:1;width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--k) 16%,#fff)}
+.bub h2{margin:0;font:700 clamp(19px,5.3vw,22px)/1.15 Quicksand,sans-serif;color:color-mix(in srgb,var(--k) 65%,#14261e)}
+.bub .sn{font:700 15px/1 Quicksand,sans-serif;color:#3b5a2f;background:#eef8e6;border:2px solid #b9dfa4;border-radius:999px;padding:4px 10px}
+.soon[hidden]{display:none}
 </style>
 </head>
 <body data-tab="com" class="toplevel">
@@ -33,7 +43,18 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   <p>Parlar i entendre’s en català.</p>
 </header>
 <main>
-  <div class="soon">
+  <div class="bubs">
+    <section class="bub" style="--k:#f08c2e" aria-label="Salutacions"><span class="em" aria-hidden="true">👋</span><h2>Salutacions</h2><span class="sn">🌱 Aviat</span></section>
+    <section class="bub" style="--k:#3d7bf0" aria-label="Presentació"><span class="em" aria-hidden="true">🙋</span><h2>Presentació</h2><span class="sn">🌱 Aviat</span></section>
+    <section class="bub" style="--k:#d9488f" aria-label="Aficions"><span class="em" aria-hidden="true">🎨</span><h2>Aficions</h2><span class="sn">🌱 Aviat</span></section>
+    <section class="bub" style="--k:#2f9e5e" aria-label="A la botiga"><span class="em" aria-hidden="true">🛒</span><h2>A la botiga</h2><span class="sn">🌱 Aviat</span></section>
+    <section class="bub" style="--k:#c2410c" aria-label="Al restaurant"><span class="em" aria-hidden="true">🍽️</span><h2>Al restaurant</h2><span class="sn">🌱 Aviat</span></section>
+    <section class="bub" style="--k:#0f9aa6" aria-label="Al metge"><span class="em" aria-hidden="true">🩺</span><h2>Al metge</h2><span class="sn">🌱 Aviat</span></section>
+    <section class="bub" style="--k:#7a5cf0" aria-label="Rutina diària"><span class="em" aria-hidden="true">⏰</span><h2>Rutina diària</h2><span class="sn">🌱 Aviat</span></section>
+    <section class="bub" style="--k:#b8860b" aria-label="A la perruqueria"><span class="em" aria-hidden="true">💇</span><h2>A la perruqueria</h2><span class="sn">🌱 Aviat</span></section>
+  </div>
+  <!-- 9-12-2026: l'«Aviat» d'abans, amagat (no esborrat) -->
+  <div class="soon" hidden>
     <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 8h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2v3l-4-3h-4"/></svg></div>
     <h2>Aviat</h2>
     <p>Aquí hi haurà frases per fer-se entendre en el dia a dia.</p>
