@@ -54,7 +54,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 .mode .go{justify-content:center;background:var(--c);color:#fff;box-shadow:0 6px 0 #5a35a8;margin-top:8px}
 .bar{height:12px;border-radius:999px;background:#e3d8fb;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2fbf71,#f4b400);transform-origin:left;transform:scaleX(1)}.bar.low i{background:#ff5d5d}.bar.tot{position:relative;height:30px;border-radius:12px}.bar.tot b{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:800 20px Quicksand,sans-serif;color:#2b1a4a}.bar.tot.low b{color:#c0001a}.end .rec{font:800 20px Quicksand,sans-serif;color:#4a2a00;background:#fff3c9;border-radius:14px;padding:8px 16px}
 .end{flex:1;display:grid;place-items:center;text-align:center;gap:14px;align-content:center}
-.end .fox{font-size:84px;line-height:1}
+.end .fox{font-size:84px;line-height:1;width:110px;height:110px;margin:0 auto}.end .fox svg{width:100%;height:100%;display:block}   /* 9-12-2026 (ella): la Queralt, l'esquirol de Reptes (abans guineu 🦊) */
 .end .bub{background:#fff;border-radius:20px;padding:12px 20px;font:800 26px Quicksand,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .end .big{font:800 96px/1 Quicksand,sans-serif;color:var(--c)}.end .big small{font-size:32px;color:#4a3a6a}
 .end a,.end button{font:800 20px Quicksand,sans-serif;border:0;border-radius:999px;padding:14px 28px;cursor:pointer;text-decoration:none}
@@ -577,7 +577,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     const FLOR = '<svg viewBox="-17 -17 34 34" aria-hidden="true">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1" stroke="#c2456a" stroke-width=".8"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>';
     // 9-12-2026 (ella, 1a + 2b): moneda daurada «100» (una ronda = una flor sencera) + botó per anar a casa a veure la flor (la flor rosa d'abans, FLOR, queda sense ús)
     const MON100 = (typeof ESP !== 'undefined' && ESP.COIN ? ESP.COIN : '').replace('font-size="40" fill="#5c3500">25<', 'font-size="31" fill="#5c3500">100<');
-    main.innerHTML = `<div class="end"><div class="fox" aria-hidden="true">🦊</div><div class="bub">${t}</div>${ok ? `<div class="big">${ok} <small>de ${Q.length}</small></div>` : ''}${extra}${flor ? `<div class="flor">${ESP.COIN}</div>` : ''}
+    main.innerHTML = `<div class="end"><div class="fox" aria-hidden="true">${ESP.QUERALT}</div><div class="bub">${t}</div>${ok ? `<div class="big">${ok} <small>de ${Q.length}</small></div>` : ''}${extra}${flor ? `<div class="flor">${ESP.COIN}</div>` : ''}
       ${casa ? '' : `${up ? `<button class="again" type="button" id="up">Prova el ${LVN[L + 1]} ${LVI[L + 1]}</button>` : ''}
       <button class="${up ? 'out' : 'again'}" type="button" id="again">Torna a jugar</button><button class="out" type="button" id="others">Altres rondes</button>`}</div>`;
     if (flor) setTimeout(() => { const f = main.querySelector('.flor'); if (f && typeof ESP !== 'undefined') { ESP.ding && ESP.ding(); ESP.burst(ESP.centre(f), {n: 30, r: 80}); } }, 450);

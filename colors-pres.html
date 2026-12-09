@@ -91,6 +91,7 @@ body.auto.paused .paused-tag{display:block}
 <script src="tema.js"></script>
 <script src="colors-missio.js"></script>
 <script src="espurnes.js"></script>
+<script>/* 9-12-2026 (ella): a dalt de Mira i escolta, el personatge de l'apartat (Biel / Roc), no l'esquirol */ (() => { const t = document.getElementById('topsq'); if (t && ESP.guia) { t.innerHTML = ESP.guia().replace('<svg ', '<svg class="tsq" '); } })();</script>
 <script>
 {
   // Mira i escolta acabat (2-12-2026, ella): sense frase, la gla 2 apareix i vola fins al sender, com al cofre
