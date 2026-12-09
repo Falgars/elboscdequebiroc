@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Els teus estels · Quebiroc</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: càlid i tranquil, per a adults que aprenen català
+   IDEA: un àlbum de cromos que és el cel del capvespre
+   PICTURE: el paisatge sencer, amb 90 estrelles per encendre
+   COLOUR and TYPE: blau nit, rosa i taronja de posta, daurat de premi; Quicksand
+   LAYOUT: una sola pantalla de mòbil */
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1c2a55;font-family:Quicksand,system-ui,sans-serif;color:#24323a;overflow-x:clip}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{background:#2a7a5e;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px}
+header b{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center;font-size:22px}
+header h1{margin:0;font-size:26px}
+.hcnt{margin-right:66px;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.22);color:#ffd84a;font:700 24px/1.2 Quicksand,system-ui,sans-serif;white-space:nowrap}
+header h1{white-space:nowrap}@media(max-width:380px){header{gap:8px;padding:14px 12px}header h1{font-size:23px}.hcnt{font-size:20px;padding:3px 9px;margin-right:58px}}
+.scene{position:relative;flex:1;min-height:620px;overflow:hidden;background:linear-gradient(#1c2a55 0%,#3b3f7a 40%,#a8627e 64%,#f2a65e 74%,#f7c77f 80%)}
+.sky{position:absolute;left:0;right:0;top:0;height:500px}
+.st{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.st::after{content:"";position:absolute;inset:-10px}
+.st svg{width:100%;height:100%;display:block;pointer-events:none}
+.st.off{opacity:.45}.st.part{position:absolute}.st .sb,.st .sf{position:absolute;inset:0;display:block}.st .sb{opacity:.55}.st.part{filter:drop-shadow(0 0 6px rgba(255,214,90,.55))}.st.hid{opacity:0}.st.on{filter:drop-shadow(0 0 10px rgba(255,214,90,.95))}
+.st.new{animation:neix 1.6s ease-out both}
+@keyframes neix{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.5);opacity:1}100%{transform:scale(1)}}
+.bub{position:absolute;z-index:5;transform:translate(-50%,8px);background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 0 rgba(0,0,0,.25);text-align:center;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.bub b{display:block;font-size:18px;color:#24323a}.bub small{display:block;font-size:16px;font-weight:700;color:#5e4c3c}
+.bub.gold b{color:#7a4a00}
+.bub.hide{opacity:0}
+.moon{position:absolute;width:46px;height:46px;border-radius:50%;background:#fff3c9;box-shadow:0 0 0 14px rgba(255,246,216,.15),0 0 40px rgba(255,246,216,.5)}
+.land{position:absolute;left:0;right:0;bottom:0;height:300px}
+.foot{position:absolute;left:14px;right:14px;top:12px;bottom:auto;z-index:2;background:rgba(255,255,255,.94);border-radius:18px;padding:12px 16px;font-weight:800;font-size:19px;text-align:center}
+.foot[hidden]{display:none}
+.foot{display:flex;align-items:center;justify-content:center;gap:14px;line-height:1.3}.foot .fs{width:48px;height:48px;flex:none;filter:drop-shadow(0 0 8px rgba(255,214,90,.9))}.foot .fs svg{width:100%;height:100%;display:block}
+.hand{position:absolute;z-index:6;font-size:46px;pointer-events:none;animation:tap 1.3s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}@keyframes tap{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-14px) scale(1.1)}}
+.foot small{display:block;font-weight:700;font-size:16px;color:#3e4d55;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.st.new{animation:none}}
+#reset{position:fixed;inset:0;z-index:9500;background:rgba(10,15,40,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+#reset .rb{background:#fff;border-radius:22px;padding:22px 20px;max-width:330px;text-align:center;font:600 18px/1.35 Quicksand,system-ui,sans-serif;color:#2b2b2b}
+#reset .rb b{display:block;font-size:20px;margin-bottom:8px}#reset button{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:999px;font:800 18px Quicksand,system-ui,sans-serif}
+#rsi{background:#d9534f;color:#fff}#rno{background:#eee6d8;color:#3a2b10}
+.moon{cursor:pointer;z-index:5;touch-action:manipulation}.moon::before{content:'';position:absolute;inset:-14px;border-radius:50%}   /* 3-12-2026: la lluna per sobre dels estels i amb més zona de tocar (de vegades els 5 tocs anaven a un estel) */
+</style><script>if (/[?&]cel=/.test(location.search)) document.documentElement.classList.add('fadein');</script>
+<style>html.fadein body{animation:fadein .55s ease-out both}@keyframes fadein{from{opacity:0}}</style>
+</head><body data-tab="pres">
+<div class="app">
+<header><h1>Els teus estels</h1><span class="hcnt" id="hcnt" aria-label="Estels encesos">0/30</span></header>
+<div class="scene" id="scene">
+ <div class="moon" id="moon" style="right:34px;top:277px"></div>
+ <div id="stars"></div>
+ <svg class="land" viewBox="0 0 390 300" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 90 Q80 40 170 80 T390 70 V300 H0z" fill="#3f6f5a"/>
+  <path d="M0 140 Q110 100 220 130 T390 120 V300 H0z" fill="#4f8f5f"/>
+  <path d="M230 300 C250 240 300 220 390 205 V300z" fill="#5aa0c8" opacity=".9"/>
+  <g fill="#8a8f94"><ellipse cx="300" cy="262" rx="12" ry="6"/><ellipse cx="335" cy="245" rx="9" ry="5"/><ellipse cx="275" cy="285" rx="10" ry="5"/></g>
+  <rect x="78" y="70" width="14" height="70" rx="5" fill="#6b4a2b"/><circle cx="85" cy="60" r="38" fill="#2f6f3f"/><circle cx="60" cy="78" r="24" fill="#2f6f3f"/><circle cx="110" cy="78" r="24" fill="#2f6f3f"/>
+  <g><circle cx="150" cy="170" r="5" fill="#e8322b"/><circle cx="170" cy="185" r="5" fill="#ffd23f"/><circle cx="190" cy="168" r="5" fill="#ff8fb1"/><circle cx="135" cy="195" r="5" fill="#e8322b"/></g>
+ </svg>
+ <div class="foot" id="foot"></div>
+</div>
+</div>
+<script src="tema.js"></script>
+<script src="colors-missio.js"></script>
+<script src="espurnes.js"></script>
+<script>
+{
+const ON=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 9.0L61.2 37.6L91.8 39.4L68.1 58.9L75.9 88.6L50.0 72.0L24.1 88.6L31.9 58.9L8.2 39.4L38.8 37.6Z" fill="none" stroke="#7a4a00" stroke-width="13" stroke-linejoin="round"/><path d="M50.0 9.0L61.2 37.6L91.8 39.4L68.1 58.9L75.9 88.6L50.0 72.0L24.1 88.6L31.9 58.9L8.2 39.4L38.8 37.6Z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M50 53L50.0 9.0L61.2 37.6Z" fill="#ffd84a"/><path d="M50 53L61.2 37.6L91.8 39.4Z" fill="#ffe680"/><path d="M50 53L91.8 39.4L68.1 58.9Z" fill="#ffd84a"/><path d="M50 53L68.1 58.9L75.9 88.6Z" fill="#d9970c"/><path d="M50 53L75.9 88.6L50.0 72.0Z" fill="#c98508"/><path d="M50 53L50.0 72.0L24.1 88.6Z" fill="#d9970c"/><path d="M50 53L24.1 88.6L31.9 58.9Z" fill="#c98508"/><path d="M50 53L31.9 58.9L8.2 39.4Z" fill="#d9970c"/><path d="M50 53L8.2 39.4L38.8 37.6Z" fill="#ffd84a"/><path d="M50 53L38.8 37.6L50.0 9.0Z" fill="#ffe680"/><path d="M82 14l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#fff"/></svg>`, OFF=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 9.0L61.2 37.6L91.8 39.4L68.1 58.9L75.9 88.6L50.0 72.0L24.1 88.6L31.9 58.9L8.2 39.4L38.8 37.6Z" fill="none" stroke="#9aa39d" stroke-width="13" stroke-linejoin="round"/><path d="M50.0 9.0L61.2 37.6L91.8 39.4L68.1 58.9L75.9 88.6L50.0 72.0L24.1 88.6L31.9 58.9L8.2 39.4L38.8 37.6Z" fill="#dfe3e0" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M50.0 9.0L61.2 37.6L91.8 39.4L68.1 58.9L75.9 88.6L50.0 72.0L24.1 88.6L31.9 58.9L8.2 39.4L38.8 37.6Z" fill="#dfe3e0"/></svg>`;
+const S100=[{"s": "Vocabulari", "n": "Colors", "x": 86, "y": 200, "z": 22, "on": false}, {"s": "Vocabulari", "n": "Nombres 1-10", "x": 19, "y": 462, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Nombres 11-20", "x": 83, "y": 457, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Nombres 1-100", "x": 39, "y": 430, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Altres nombres", "x": 131, "y": 417, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Dies", "x": 107, "y": 409, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Mesos", "x": 80, "y": 404, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Estacions", "x": 25, "y": 385, "z": 18, "on": false}, {"s": "Vocabulari", "n": "El cos", "x": 36, "y": 354, "z": 18, "on": false}, {"s": "Vocabulari", "n": "La salut", "x": 78, "y": 353, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Roba", "x": 101, "y": 338, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Complements", "x": 134, "y": 358, "z": 16, "on": false}, {"s": "Vocabulari", "n": "La família", "x": 58, "y": 338, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Fruites", "x": 20, "y": 328, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Verdures", "x": 121, "y": 319, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Carn i peix", "x": 75, "y": 310, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Altres menjars i begudes", "x": 128, "y": 299, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Els transports", "x": 67, "y": 275, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Botigues i diners", "x": 67, "y": 254, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Cuina", "x": 36, "y": 253, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Menjador", "x": 127, "y": 241, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Habitacions", "x": 89, "y": 240, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Jardí", "x": 39, "y": 201, "z": 16, "on": false}, {"s": "Vocabulari", "n": "La ciutat", "x": 122, "y": 182, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Materials", "x": 24, "y": 174, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Llocs", "x": 98, "y": 166, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Professions", "x": 39, "y": 146, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Mamífers", "x": 97, "y": 140, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Ocells", "x": 71, "y": 128, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Rèptils i amfibis", "x": 53, "y": 117, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Peixos i marisc", "x": 83, "y": 108, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Insectes i altres petits animals", "x": 116, "y": 107, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Natura", "x": 21, "y": 104, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Temps atmosfèric", "x": 42, "y": 86, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Esports", "x": 82, "y": 84, "z": 16, "on": false}, {"s": "Vocabulari", "n": "Material esportiu", "x": 66, "y": 70, "z": 18, "on": false}, {"s": "Vocabulari", "n": "Aficions", "x": 108, "y": 68, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Adjectius", "x": 48, "y": 57, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Contraris", "x": 103, "y": 39, "z": 20, "on": false}, {"s": "Vocabulari", "n": "Verbs del dia a dia", "x": 18, "y": 34, "z": 14, "on": false}, {"s": "Vocabulari", "n": "Verbs de moviment", "x": 44, "y": 31, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 1", "x": 217, "y": 431, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 2", "x": 139, "y": 341, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 3", "x": 235, "y": 131, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 4", "x": 211, "y": 317, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 5", "x": 167, "y": 180, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 6", "x": 182, "y": 378, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 7", "x": 145, "y": 440, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 8", "x": 150, "y": 227, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 9", "x": 245, "y": 193, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 10", "x": 241, "y": 380, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 11", "x": 254, "y": 460, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 12", "x": 230, "y": 168, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 13", "x": 188, "y": 270, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 14", "x": 239, "y": 305, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 15", "x": 152, "y": 255, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 16", "x": 236, "y": 332, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 17", "x": 237, "y": 275, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 18", "x": 159, "y": 404, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 19", "x": 200, "y": 210, "z": 20, "on": false}, {"s": "Comunicació", "n": "Tema 20", "x": 244, "y": 238, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 21", "x": 157, "y": 300, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 22", "x": 158, "y": 127, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 23", "x": 196, "y": 137, "z": 14, "on": false}, {"s": "Comunicació", "n": "Tema 24", "x": 199, "y": 404, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 25", "x": 230, "y": 82, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 26", "x": 218, "y": 34, "z": 18, "on": false}, {"s": "Comunicació", "n": "Tema 27", "x": 143, "y": 40, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 28", "x": 237, "y": 106, "z": 16, "on": false}, {"s": "Comunicació", "n": "Tema 29", "x": 193, "y": 39, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 1", "x": 376, "y": 311, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 2", "x": 281, "y": 276, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 3", "x": 365, "y": 270, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 4", "x": 322, "y": 397, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 5", "x": 278, "y": 246, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 6", "x": 276, "y": 361, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 7", "x": 365, "y": 217, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 8", "x": 373, "y": 134, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 9", "x": 369, "y": 347, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 10", "x": 374, "y": 389, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 11", "x": 272, "y": 303, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 12", "x": 312, "y": 142, "z": 18, "on": false}, {"s": "Gramàtica", "n": "Tema 13", "x": 308, "y": 371, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 14", "x": 376, "y": 449, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 15", "x": 321, "y": 346, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 16", "x": 290, "y": 330, "z": 18, "on": false}, {"s": "Gramàtica", "n": "Tema 17", "x": 280, "y": 137, "z": 18, "on": false}, {"s": "Gramàtica", "n": "Tema 18", "x": 356, "y": 421, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 19", "x": 272, "y": 385, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 20", "x": 349, "y": 121, "z": 18, "on": false}, {"s": "Gramàtica", "n": "Tema 21", "x": 332, "y": 153, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 22", "x": 325, "y": 241, "z": 18, "on": false}, {"s": "Gramàtica", "n": "Tema 23", "x": 353, "y": 161, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 24", "x": 305, "y": 441, "z": 16, "on": false}, {"s": "Gramàtica", "n": "Tema 25", "x": 287, "y": 187, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 26", "x": 305, "y": 48, "z": 18, "on": false}, {"s": "Gramàtica", "n": "Tema 27", "x": 368, "y": 97, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 28", "x": 286, "y": 77, "z": 20, "on": false}, {"s": "Gramàtica", "n": "Tema 29", "x": 332, "y": 71, "z": 14, "on": false}, {"s": "Gramàtica", "n": "Tema 30", "x": 361, "y": 61, "z": 14, "on": false}];   // (guardat, 8-12-2026) els 100 estels antics, un per tema
+
+// 30 ESTELS (8-12-2026, ella, opció b): un estel per APARTAT GRAN (10 Vocabulari, 10 Comunicació, 10 Gramàtica).
+// Cada estel s'omple a poc a poc (un tros per tema acabat) i NOMÉS es veu quan s'ha començat: el cel no ensenya mai «tot el que falta».
+const GR=[
+  // 8-12-2026 (ella, opció a): Colors té el SEU estel (s'encén sencer en acabar Colors); els nombres, en un altre. Ara Vocabulari té 11 estels (31 en total).
+  ['Vocabulari','Colors',['Colors']],
+  ['Vocabulari','Nombres',['Nombres 1-10','Nombres 11-20','Nombres 1-100','Altres nombres']],
+  ['Vocabulari','Calendari i temps',['Dies','Mesos','Estacions','Temps atmosfèric']],
+  ['Vocabulari','Cos, salut i roba',['El cos','La salut','Roba','Complements']],
+  ['Vocabulari','Les persones',['La família','Professions']],
+  ['Vocabulari','Menjars',['Fruites','Verdures','Carn i peix','Altres menjars i begudes']],
+  ['Vocabulari','A casa',['Cuina','Menjador','Habitacions','Jardí']],
+  ['Vocabulari','La ciutat',['La ciutat','Botigues i diners','Els transports']],
+  ['Vocabulari','Animals i natura',['Mamífers','Ocells','Rèptils i amfibis','Peixos i marisc','Insectes i altres petits animals','Natura']],
+  ['Vocabulari','Escola, esport i aficions',['Materials','Llocs','Esports','Material esportiu','Aficions']],
+  ['Vocabulari','Verbs i adjectius',['Verbs del dia a dia','Verbs de moviment','Adjectius','Contraris']]
+];
+for(let i=0;i<10;i++){ GR.push(['Comunicació','Comunicació '+(i+1),[]]); GR.push(['Gramàtica','Gramàtica '+(i+1),[]]); }
+/* (ANTIC, guardat 8-12-2026) estels per grups de temes: GR, done(), frac() i la bombolla amb el nom; vegeu la branca versio-original i el commit v232 */
+// 30 ESTELS PER PUNTS (8-12-2026, ella, Cc): 10 Vocabulari, 10 Comunicació, 10 Gramàtica. Els estels NO són de cap tema (ningú ha de fer temes que no li interessen):
+// cada activitat acabada = 25 punts (4 per tema), cada estel = 100 punts. Els estels de cada apartat s'omplen per ordre amb els punts de l'apartat.
+// Sense noms ni bombolles amagades (ella: «l'estel no té subtítols amagats»).
+const SECS=['Vocabulari','Comunicació','Gramàtica'];
+const POS={   // repartits per tot el cel: Vocabulari a l'esquerra, Comunicació al mig, Gramàtica a la dreta
+  Vocabulari:[[40,150],[92,215],[36,290],[100,350],[48,420],[110,470],[30,520],[86,110],[128,275],[70,370]],
+  'Comunicació':[[175,120],[215,190],[160,260],[230,330],[180,400],[250,250],[195,470],[150,180],[245,420],[205,90]],
+  'Gramàtica':[[300,110],[350,170],[290,220],[330,410],[285,470],[355,480],[262,520],[350,90],[275,160],[315,300]]};
+const PTS={Vocabulari:0,'Comunicació':0,'Gramàtica':0}; const GP={};
+if(typeof TEMES!=='undefined') Object.keys(TEMES).forEach(id=>{ const K='quebiroc-'+id+'-'; let sd=[],fe=[];
+  try{sd=JSON.parse(localStorage.getItem(K+'sender'))||[]}catch{} try{fe=JSON.parse(localStorage.getItem(K+'fets'))||[]}catch{}
+  const n=[sd.includes(0),sd.includes(1),fe.length>=1,fe.length>=2].filter(Boolean).length;
+  // 8-12-2026 (ella, opció b, i després «totes les carpetes com Colors»): una carpeta de versions (10/20, 8/16) compta com a màxim 100 punts (la millor de les dues)
+  const T=TEMES[id], k=T.un?'g'+T.grup:id; GP[k]=GP[k]||{s:T.sec||'Vocabulari',p:0}; GP[k].p=Math.max(GP[k].p,25*n); });
+Object.values(GP).forEach(g=>PTS[g.s]+=g.p);
+const S=SECS.flatMap(sec=>POS[sec].map(([x,y],k)=>({s:sec,k,x,y:Math.round(24+(y-31)*412/431),z:32,f:0})));
+const fill=(t,P)=>(P[t.s]-t.k*100)>=100?1:0;   // 8-12-2026 (ella): al cel, l'estel NO s'omple a quarts: s'encén sencer amb 100 punts (abans: Math.max(0,Math.min(1,(P[t.s]-t.k*100)/100)))
+const box=document.getElementById('stars'), scene=document.getElementById('scene');
+let OLD=null; try{OLD=JSON.parse(localStorage.getItem('quebiroc-cel-punts'))}catch{}
+const CEL=!!new URLSearchParams(location.search).get('cel');
+if(!OLD) OLD=CEL?{Vocabulari:0,'Comunicació':0,'Gramàtica':0}:PTS;   // la 1a vegada, sense animació (llevat que vingui d'acabar un tema)
+try{localStorage.setItem('quebiroc-cel-punts',JSON.stringify(PTS))}catch{}
+S.forEach(t=>t.f=fill(t,OLD));
+const INS=[100,65.9,51.2,41.9,0], cut=f=>{ const x=Math.max(0,Math.min(1,f))*4, i=Math.min(3,Math.floor(x)); return INS[i]+(INS[i+1]-INS[i])*(x-i); };
+const starHTML=t=>t.f>=1?ON:t.f<=0?OFF:`<span class="sb">${OFF}</span><span class="sf" style="clip-path:inset(${cut(t.f).toFixed(1)}% 0 0 0)">${ON}</span>`;
+const cls=t=>'st '+(t.f>=1?'on':t.f>0?'part':'off');
+const hc=()=>{ document.getElementById('hcnt').textContent = `${S.filter(t=>t.f>=1).length}/${S.length}`; };
+hc();
+{ const f=document.getElementById('foot'); if(f) f.hidden=true; }
+box.innerHTML=S.map((t,i)=>`<span class="${cls(t)}" data-i="${i}" aria-hidden="true" style="left:${t.x-t.z/2}px;top:${t.y-t.z/2}px;width:${t.z}px;height:${t.z}px">${starHTML(t)}</span>`).join('');
+// els punts guanyats des de l'última visita: cada estel que creix s'omple davant teu, un darrere l'altre
+const canvis=S.map((t,i)=>i).filter(i=>fill(S[i],PTS)>S[i].f);
+if(CEL) history.replaceState(null,'','paisatge.html');
+if(canvis.length) setTimeout(async()=>{ const tab=document.querySelector('.tabbar a'); const from = tab ? ESP.centre(tab) : {x:40,y:innerHeight-40};
+  for(const i of canvis){ const b=box.querySelector(`[data-i="${i}"]`); await ESP.fly(from, ESP.centre(b), {n:26, ms:1300});
+    S[i].f=fill(S[i],PTS); b.className=cls(S[i])+' new'; b.innerHTML=starHTML(S[i]); if(S[i].f>=1) ESP.estel(); ESP.burst(ESP.centre(b), {n:S[i].f>=1?40:20}); hc();
+    await new Promise(r=>setTimeout(r,500)); } }, 500);
+// (ANTIC, guardat) cel de 100 estels: un per tema; vegeu la branca versio-mestra-guiada
+}
+
+// BOTÓ AMAGAT per a proves (2-12-2026): tocar la lluna 5 vegades seguides → esborra tot el progrés d'aquest mòbil, amb pregunta abans
+(()=>{ let n=0, t=0; const m=document.getElementById('moon'); if(!m) return; m.style.pointerEvents='auto';
+  m.addEventListener('click', e=>{ e.stopPropagation(); clearTimeout(t); t=setTimeout(()=>n=0,1500); if(++n<5) return; n=0;
+    const d=document.createElement('div'); d.id='reset';
+    d.innerHTML='<div class="rb"><b>Vols esborrar tot el teu progrés?</b>Glans, estels i rècords de tota la web, en aquest mòbil. No es pot desfer.<button id="rsi" type="button">Sí, esborra-ho</button><button id="rno" type="button">No</button></div>';
+    document.body.appendChild(d);
+    d.querySelector('#rno').onclick=()=>d.remove();
+    d.querySelector('#rsi').onclick=()=>{ try{ Object.keys(localStorage).filter(k=>(k.startsWith('quebiroc-')&&k!=='quebiroc-install-dismissed')||k.startsWith('memory-')).forEach(k=>localStorage.removeItem(k)); }catch{}
+      d.querySelector('.rb').innerHTML='<b>Fet.</b>Tot torna a començar.'; setTimeout(()=>location.href='paisatge.html',1500); };
+  }); })();
+</script>
+<script src="tabbar.js"></script></body></html>
