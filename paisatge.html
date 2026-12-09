@@ -134,14 +134,16 @@ const ON0=s=>Math.max(0,Math.min(10,Math.floor((OLD[s]||0)/100)));
 const EL={Vocabulari:[...box.children],'Comunicació':[...document.getElementById('gGla').children],'Gramàtica':[...document.getElementById('gPed').children],Reptes:[...document.getElementById('gFlo').children]};
 const nous=[]; SECS.forEach(s=>{ for(let k=ON0(s);k<N(s);k++) nous.push(EL[s][k]); });
 nous.forEach(e=>{ e.dataset.on=e.innerHTML; e.classList.replace('on','off'); e.style.visibility='hidden'; });
+if(!nous.length) setTimeout(()=>GUIA(),700);
 if(nous.length) setTimeout(async()=>{ const tab=document.querySelector('.tabbar a'); const from=tab?ESP.centre(tab):{x:40,y:innerHeight-40};
   for(const e of nous){ const r=e.getBoundingClientRect(), to={x:r.left+r.width/2,y:r.top+r.height/2};
     await ESP.fly(from,to,{n:26,ms:1300}); e.style.visibility=''; e.classList.replace('off','on'); ESP.estel(); ESP.burst(to,{n:40});
-    await new Promise(r=>setTimeout(r,600)); } },500);
+    await new Promise(r=>setTimeout(r,600)); } setTimeout(()=>GUIA(),400); },500);
 // PRIMERA VEGADA (9-12-2026, ella, opció a): CERCLE TARONJA al primer estel + FLETXA corba fins a Vocabulari (barra de baix).
 // Desapareix per sempre quan s'ha tocat Vocabulari (`quebiroc-cami-voc`). El «?» ja no fa llum.
-setTimeout(()=>{ let fet=true; try{fet=!!localStorage.getItem('quebiroc-cami-voc')}catch{} if(fet||DEMO) return;
-  const st0=box.children[0], tab=document.querySelector('.tabbar [data-k="voc"]'); if(!st0||!tab) return;
+// 9-12-2026 (ella): també per al 2n ESTEL: quan ja n'hi ha un d'encès, el cercle va al següent estel gris i la fletxa a Vocabulari, fins que es torna a tocar Vocabulari (`quebiroc-cami-voc2`). Surt DESPRÉS de l'animació del premi nou.
+const GUIA=()=>{ if(DEMO) return; const k=nv===0?'quebiroc-cami-voc':nv===1?'quebiroc-cami-voc2':null; if(!k) return; let fet=true; try{fet=!!localStorage.getItem(k)}catch{} if(fet) return;
+  const st0=box.children[nv], tab=document.querySelector('.tabbar [data-k="voc"]'); if(!st0||!tab) return;
   const NS='http://www.w3.org/2000/svg', sv=document.createElementNS(NS,'svg'); sv.setAttribute('class','guia1'); sv.setAttribute('aria-hidden','true');
   const cs=document.createElement('style'); cs.textContent=`.guia1{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;overflow:visible}
 .guia1 .gc{fill:none;stroke:#ff8a1f;stroke-width:5;filter:drop-shadow(0 0 6px rgba(255,138,31,.9));animation:gpul 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -156,7 +158,7 @@ setTimeout(()=>{ let fet=true; try{fet=!!localStorage.getItem('quebiroc-cami-voc
     const dx=bx-cx, dy=by-cy, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, h=16;
     sv.innerHTML=`<circle class="gc" cx="${ax}" cy="${ay}" r="${r}"/><path class="gl" d="M${sx} ${sy} Q${cx} ${cy} ${bx-ux*h} ${by-uy*h}"/><path class="gh" d="M${bx} ${by} L${bx-ux*h*1.6+px*h} ${by-uy*h*1.6+py*h} L${bx-ux*h*1.6-px*h} ${by-uy*h*1.6-py*h}Z"/>`; };
   document.body.appendChild(sv); draw(); addEventListener('resize',draw);
-  tab.addEventListener('click',()=>sv.remove(),{once:true}); },700);
+  tab.addEventListener('click',()=>{ sv.remove(); try{localStorage.setItem(k,'1')}catch{} },{once:true}); };
 }
 // BOTÓ AMAGAT per a proves (2-12-2026): tocar la lluna 5 vegades seguides → esborra tot el progrés d'aquest mòbil, amb pregunta abans
 (()=>{ let n=0, t=0; const m=document.getElementById('moon'); if(!m) return; m.style.pointerEvents='auto';
