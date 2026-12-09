@@ -40,7 +40,7 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
     document.head.appendChild(cs);
     let gv = false; try { gv = !!localStorage.getItem('quebiroc-guia-vista'); } catch {}
     if (/vocabulari\.html$/.test(location.pathname)) CAMI.done('voc');   // ja hi és
-    if (gv) CAMI.blink(nav.querySelector('[data-k="voc"]'), 'voc');
+    if (gv || here === 'pres') CAMI.blink(nav.querySelector('[data-k="voc"]'), 'voc');   // 9-12-2026: a casa, Vocabulari brilla de seguida (amb la fletxa taronja)
     const t0 = document.querySelector('#topics > :first-child'); if (t0 && CAMI.get('voc') && !location.hash) CAMI.blink(t0, 'colors');
     const fa0 = document.querySelector('#colfolders a'); if (fa0 && /^#(colors|c10)$/.test(location.hash) && !/[?&]t=/.test(location.search)) CAMI.blink(fa0, 'aprendre'); }
   // CASETA per tornar a l'inici (2-12-2026, ella): a dalt a la dreta de les pantalles de dins (no a la portada ni durant una activitat)
@@ -109,7 +109,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
     const say = t => { try { const v = speechSynthesis.getVoices().find(v => /^ca/i.test(v.lang)); if (!v) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'ca-ES'; u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} };
     // FLETXA QUE CRIDA (8-12-2026, ella; DIAGONAL des de l'esquerra, en la direcció de la «t» d'«acabat», apuntant al «?»): a Inici, una fletxa daurada intermitent assenyala el «?» fins que es toca per primera vegada
     if (SEC === 'tot') { let vist = false; try { vist = !!localStorage.getItem('quebiroc-guia-vista'); } catch {}
-      if (!vist) { const ar = document.createElement('div'); ar.className = 'qarr'; ar.setAttribute('aria-hidden', 'true');
+      if (false && !vist) { const ar   /* 9-12-2026 (ella): el «?» ja no fa llum ni té fletxa; ara la 1a vegada hi ha el cercle taronja a un estel amb una fletxa cap a Vocabulari (paisatge.html) */ = document.createElement('div'); ar.className = 'qarr'; ar.setAttribute('aria-hidden', 'true');
         ar.innerHTML = '<svg viewBox="0 0 40 60"><path d="M20 4 L36 26 H26 V56 H14 V26 H4 Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="3" stroke-linejoin="round"/></svg>';
         document.body.appendChild(ar);
         const as = document.createElement('style'); as.textContent = `.qarr{position:absolute;z-index:21;top:calc(max(12px,env(safe-area-inset-top)) + 24px);right:60px;width:30px;height:42px;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,214,90,.9));animation:qarr 1.1s ease-in-out infinite}.qarr svg{width:100%;height:100%;display:block;transform:rotate(58deg)}
