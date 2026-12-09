@@ -104,7 +104,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
     const vst = document.createElement('style'); vst.textContent = `.qg .v2{gap:14px;padding:0 10px}.v2 .vbox{width:100%;flex:1;min-height:0;max-height:calc(100% - 110px);display:flex;justify-content:center;align-items:flex-start}
 .v2 .vdemo{position:relative;width:390px;flex:none;padding:16px 14px 16px 54px;background:#ecf7f6;border-radius:22px;transform-origin:top center;color:#17302a;text-align:left}
 .v2 .vdemo .folders{display:grid;gap:20px;margin:6px 0 18px}.v2 .vdemo .mis{margin:0}.v2 .varr{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-.v2 .vline{stroke-dasharray:900;animation:vdraw 1.6s ease-out .4s backwards}@keyframes vdraw{from{stroke-dashoffset:900}}`; document.head.appendChild(vst);
+.qg .st .gris svg{filter:grayscale(1) brightness(1.1);opacity:.7}.v2 .vline{stroke-dasharray:900;animation:vdraw 1.6s ease-out .4s backwards}@keyframes vdraw{from{stroke-dashoffset:900}}`; document.head.appendChild(vst);
     let G = null;
     const say = t => { try { const v = speechSynthesis.getVoices().find(v => /^ca/i.test(v.lang)); if (!v) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'ca-ES'; u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} };
     // FLETXA QUE CRIDA (8-12-2026, ella; DIAGONAL des de l'esquerra, en la direcció de la «t» d'«acabat», apuntant al «?»): a Inici, una fletxa daurada intermitent assenyala el «?» fins que es toca per primera vegada
@@ -128,7 +128,17 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
             if (a > 0 && b > a) { const z = document.createElement('style'); z.textContent = css.slice(a, b).replace(/(^|\n|\})(\.(?:art|a[1-4])\b)/g, '$1.qg $2'); document.head.appendChild(z); } }
           G = document.createElement('div'); G.className = 'qg'; G.setAttribute('role', 'dialog'); G.setAttribute('aria-label', 'Com funciona');
           const PUNTS = doc.querySelectorAll('#slides .sl')[1];   // 8-12-2026 (ella): la diapositiva dels punts (abans, a Vocabulari, VOC2 amb glans: guardat a sota, sense ús)
-          const extra = SEC === 0 && PUNTS ? [PUNTS.outerHTML] : SEC === 'tot' ? all.slice(1).map(x => x.outerHTML) : [];
+          let PH = PUNTS ? PUNTS.outerHTML : '';   // 9-12-2026 (ella): 2a diapositiva a TOTS els apartats, cadascun amb el seu premi (estel, flor, pedra, gla)
+          if (PUNTS && typeof SEC === 'number') {
+            const PR = [null,
+              '<svg viewBox="-17 -17 34 34" aria-hidden="true">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>',
+              '<svg viewBox="-20 -20 40 40" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
+              '<svg viewBox="-17 -18 34 34" aria-hidden="true"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>'][SEC];
+            const TX = ['un estel', 'una flor', 'una pedra', 'una gla'][SEC];
+            const d = document.createElement('div'); d.innerHTML = PH; const st = d.querySelector('.st');
+            if (PR && st) { st.querySelector('.off').innerHTML = PR; st.querySelector('.off').classList.add('gris'); st.querySelector('.on').innerHTML = PR; }
+            d.querySelector('p').textContent = 'Cada activitat, 25 punts. Amb 100, guanyes ' + TX + '.'; PH = d.innerHTML; }
+          const extra = typeof SEC === 'number' && PH ? [PH] : SEC === 'tot' ? all.slice(1).map(x => x.outerHTML) : [];   // abans: només Vocabulari (SEC === 0)
           G.innerHTML = '<button class="gx" type="button" aria-label="Tanca">✕</button><div class="qsl">' + s.outerHTML + extra.join('') + '</div>' +
             (extra.length ? '<div class="qdots">' + '<i></i>'.repeat(extra.length + 1) + '</div>' : '');
           const sl = G.querySelector('.qsl'), dots = [...G.querySelectorAll('.qdots i')];
