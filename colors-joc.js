@@ -142,9 +142,12 @@
 const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = false; const big = !!mo;
   if (TEMA.nou && !big) { re.hidden = true; return; }   // Colors sense glans (ella, 8-12-2026): sense punts nous, res
   // gla de l'estel (3a o 4a; ella, 2-12-2026): també VIATJA, com les d'Aprendre: apareix gran, vola a la fletxa i es va a Colors, on s'encén a la carpeta Jugar
-  if (big && TEMA.nou && typeof ESP !== 'undefined') setTimeout(() => ESP.ding(), 900);   // 9-12-2026 (ella, opció a): als jocs, la moneda es queda al requadre final (sense viatge); les espurnes surten en tornar al camí
+  if (big && TEMA.nou && typeof ESP !== 'undefined') setTimeout(() => ESP.ding(), 650);   // 9-12-2026 (ella, opció a): als jocs, la moneda es queda al requadre final (sense viatge); les espurnes surten en tornar al camí
   if (big && !TEMA.nou && typeof ESP !== 'undefined') { re.hidden = true; const me = st, n = MISSIO.stars()[3] ? 4 : 3;   /* 3-12-2026: el lloc de la carpeta Jugar (3 o 4), no el total de glans */ setTimeout(() => { if (st === me && !$('res').hidden) ESP.prize(STAR_ON, 'vocabulari.html?gla=' + n + '#colors', '#guide2 svg', {arc: true, fade: true});   /* 3-12-2026 (ella, opció a): la gla vola cap a l'ESQUIROL del requadre, que fa un saltet */ }, 1200); return; }   // a TOTS els finals (ella): gla de l'estel (mo) gran; si no, gla de «fet» més petita
   re.innerHTML = `<span class="pgla${big ? '' : ' small'}" style="visibility:hidden">${TEMA.nou ? ESP.COIN : STAR_ON}</span>`;
+  // 9-12-2026 (ella, Cc): amb monedes, la moneda surt DIRECTAMENT petita dins del requadre, sota la frase (sense la moneda gran al mig que la tapava)
+  if (TEMA.nou) { const me0 = st; setTimeout(() => { if (st !== me0 || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return; tgt.style.visibility = 'visible';
+    tgt.animate([{transform: 'scale(.1)', opacity: 0}, {transform: 'scale(1.3)', opacity: 1, offset: .6}, {transform: 'scale(1)'}], {duration: 600, easing: 'ease-out'}); if (typeof ESP !== 'undefined') setTimeout(() => ESP.burst(ESP.centre(tgt), {n: 26, r: 70}), 250); }, 500); return; }
   const me = st; setTimeout(() => { if (st !== me || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return;
     const g = document.createElement('div'); g.className = 'gfly' + (big ? '' : ' small'); g.innerHTML = TEMA.nou ? ESP.COIN : STAR_ON; document.body.appendChild(g);
     g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1000, easing: 'ease-out', fill: 'forwards'});

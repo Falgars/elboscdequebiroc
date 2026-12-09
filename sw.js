@@ -1,5 +1,5 @@
 // Service worker del Bosc de Quebiroc: xarxa primer, memòria cau si no hi ha connexió.
-const CACHE = 'quebiroc-v250';
+const CACHE = 'quebiroc-v251';
 const CORE = ['./', './index.html', './paisatge.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './numeros.html', './memory.html', './apren.html', './jocs.html', './vocabulari.html', './comunicacio.html', './gramatica.html', './professional.html', './tabbar.js', './espurnes.js', './contrarellotge.html', './presentacio.html', './colors-data.js', './colors-pres.html', './colors-apren.html', './colors-joc.html', './colors-joc.js', './colors-llista.html', './colors-missio.js', './granja-data.js', './granja-pres.html', './granja-apren.html', './granja-joc.html', './granja-joc.js', './tema.js', './nombres10-data.js', './nombres20-data.js', './colors10-data.js', './dies-data.js', './mesos-data.js', './estacions-data.js', './roba-data.js', './ciutat-data.js', './professions-data.js', './mamifers-data.js', './animals-data.js', './temps-data.js', './vocab2-data.js', './reptes.html', './reptes-quiz.html', './mapa-mon.js'];
 
 self.addEventListener('install', e => {
