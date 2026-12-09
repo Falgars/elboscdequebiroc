@@ -151,7 +151,10 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
         } catch { return; }
       }
       G.hidden = false; G._reset();
+      if (q._to) { const sl = G.querySelector('.qsl'), k = q._to; q._to = 0; requestAnimationFrame(() => { sl.scrollLeft = k * sl.clientWidth; }); }
     });
+    // 9-12-2026 (ella, opció b): tocar la fila dels 10 premis de la capçalera obre el «?» a la 2a diapositiva (monedes ➜ premi)
+    document.addEventListener('click', e => { const pr = e.target.closest('.prem'); if (!pr || typeof SEC !== 'number') return; q._to = 1; q.click(); });
   }
 }
 
@@ -169,7 +172,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
   else if (SEC === 'Reptes') { try { p = 25 * (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch {} }   // Reptes no carrega tema.js   // 9-12-2026: mateixos punts que casa (tema.js)
   const N = Math.min(10, Math.floor(p / 100));
   const st = document.createElement('style'); st.textContent = `.prem-h{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:4px}.prem{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 7px;border-radius:999px;background:rgba(0,0,0,.22);color:#ffd84a;font:800 22px/1.2 Quicksand,system-ui,sans-serif;vertical-align:middle;white-space:nowrap}.prem svg{width:28px;height:28px;display:block}@media(max-width:380px){.prem{font-size:19px}.prem svg{width:24px;height:24px}}`;
-  st.textContent += '.prem.pst{--z:clamp(24px,7.5vw,34px);display:inline-grid;grid-template-columns:repeat(10,var(--z));gap:4px clamp(2px,.8vw,6px);padding:8px 10px;flex:none;margin-top:10px;max-width:none;border-radius:18px;background:#fffaf0;box-shadow:0 2px 6px rgba(0,0,0,.18)}.prem.pst.nar{}.prem.pst i{position:relative;width:var(--z);height:var(--z);display:flex;align-items:center;justify-content:center}.prem.pst svg{width:var(--z)!important;height:var(--z)!important;display:block}.prem.pst i.off>svg{filter:grayscale(1) brightness(1.05) contrast(.7);opacity:.75}.prem.pst b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.prem-n{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding-left:9px;border-left:2px solid rgba(255,255,255,.35)}.prem-n svg{width:22px!important;height:22px!important}.prem-p{display:inline-flex;align-items:center;margin-left:4px;padding-left:9px;border-left:2px solid rgba(255,255,255,.35);height:30px}.prem-p svg{width:24px;height:30px}';
+  st.textContent += '.prem.pst{cursor:pointer;--z:clamp(24px,7.5vw,34px);display:inline-grid;grid-template-columns:repeat(10,var(--z));gap:4px clamp(2px,.8vw,6px);padding:8px 10px;flex:none;margin-top:10px;max-width:none;border-radius:18px;background:#fffaf0;box-shadow:0 2px 6px rgba(0,0,0,.18)}.prem.pst.nar{}.prem.pst i{position:relative;width:var(--z);height:var(--z);display:flex;align-items:center;justify-content:center}.prem.pst svg{width:var(--z)!important;height:var(--z)!important;display:block}.prem.pst i.off>svg{filter:grayscale(1) brightness(1.05) contrast(.7);opacity:.75}.prem.pst b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.prem-n{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding-left:9px;border-left:2px solid rgba(255,255,255,.35)}.prem-n svg{width:22px!important;height:22px!important}.prem-p{display:inline-flex;align-items:center;margin-left:4px;padding-left:9px;border-left:2px solid rgba(255,255,255,.35);height:30px}.prem-p svg{width:24px;height:30px}';
   document.head.appendChild(st);
   const h = document.querySelector('header h1'); if (!h) return;
   const put = () => { const top = SEC !== 'Vocabulari' || !location.hash.replace('#', ''); const b = h.querySelector('.prem');
