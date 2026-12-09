@@ -112,7 +112,7 @@ document.querySelectorAll('[data-all]').forEach(b => b.onclick = () => {
 const show = () => { const h = location.hash.slice(1); const v = h === 'text' || h === 'dialeg' ? h : '';
   $('menu').hidden = !!v; $('text').hidden = v !== 'text'; $('dialeg').hidden = v !== 'dialeg';
   $('ttl').textContent = v === 'dialeg' ? 'Diàleg' : v === 'text' ? 'Les meves aficions' : 'Aficions'; $('back').setAttribute('href', v ? '#' : 'comunicacio.html');
-  run++; try { speechSynthesis.cancel(); } catch {} mark(null); scrollTo(0, 0); };
+  run++; try { speechSynthesis.cancel(); } catch {} mark(null); scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 30); };
 addEventListener('hashchange', show); show();
 </script>
 <script src="tabbar.js"></script>
