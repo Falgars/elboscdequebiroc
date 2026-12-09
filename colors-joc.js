@@ -43,7 +43,7 @@
   };
   const wcls = w => w.length > 7 ? ' long' : '';
   // 3 respostes: paraules una sota l'altra (big1) o taques en fila (three); 6 respostes: 3 columnes
-  const oc = (k, words) => k === 3 ? (words ? ' big1' : ' three') : k === 6 ? ' six' : '';
+  const oc = (k, words) => (k === 2 || k === 3) && words ? ' big1' : k === 3 ? ' three' : k === 6 ? ' six' : '';   // 9-12-2026: també 2 (nivell fàcil 2/4/6)
   // one short riddle per colour (same order as COLORS)
   const RIDDLES = [
     'Soc el color de les maduixes i dels tomàquets madurs. Al semàfor, vol dir «atura\u2019t».',
@@ -211,7 +211,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
   const wordOpts = (a, k, pool) => shuffle([a, ...shuffle(pool.filter(x => x !== a)).slice(0, k - 1)]);
   const GAMES = [
     { id:'quin', how:'Mira el color i toca el seu nom.', name:'Mira i tria', desc:'Mira la taca i toca el nom del color.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'+3 s cada 5 encerts', ico:0,
-      levels: [{time:60, opts:3, penalty:0}, {time:40, opts:4, penalty:2}, {time:30, opts:6, penalty:3}],
+      levels: [{time:60, opts:2, penalty:0}, {time:40, opts:4, penalty:2}, {time:30, opts:6, penalty:3}],   // 9-12-2026 (ella): 2/4/6
       next() { const n = st.n = nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts${oc(G.opts, true)}">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
     { id:'tots', how:'Toca el color que llegeixes.', name:'Tots', desc:'Troba els ' + N + ' colors, un darrere l\u2019altre, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'', ico:1,
@@ -301,7 +301,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         else { [a, b].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); T(() => x.classList.remove('bad'), 400); }); sBad(); vib(80); if (this.pen) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d', true); } markKo(+(a.dataset.k === 'b' ? a : b).dataset.v); } },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
     { id:'falta', cat:'Memòria', how:'Mira bé els colors. Quin ha desaparegut?', name:'Què ha desaparegut?', desc:'Mira bé els 6 colors… quan se n’amagui un, digues quin falta!', c:'#6d597a', time:0, count:true, Q:5, T:10, tag:'5 rondes', ico:11,
-      levels: [{T:20, look:5000, opts:3}, {T:10, look:3200, opts:4}, {T:6, look:2000, opts:4}],
+      levels: [{T:20, look:5000, opts:2}, {T:10, look:3200, opts:4}, {T:6, look:2000, opts:6}],   // 9-12-2026 (ella): respostes 2/4/6
       start() { st.q = 0; $('slabel').textContent = 'encerts'; this.round(); },
       round() {
         st.wait = true; st.lock = true; $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
@@ -326,7 +326,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       tap(b) { if (st.wait) return; if (+b.dataset.v === st.n) { good(b, st.n); this.reveal(); this.after(1100); } else { bad(b); this.reveal(); this.after(1700); } },
       value() { return st.score; } },
     { id:'simon', cat:'Memòria', how:'Mira l\u2019ordre dels colors i repeteix-lo.', name:'Simon', desc:'Els colors s’encenen en ordre: repeteix la sèrie! Cada ronda, un color més.', c:'#118ab2', time:0, count:true, unit:'rondes', T:5, tag:'fins on arribaràs?', ico:4,
-      levels: [{T:10, k:4, gap:1100}, {T:5, k:6, gap:800}, {T:3, k:6, gap:550}],
+      levels: [{T:10, k:2, gap:1100}, {T:5, k:4, gap:800}, {T:3, k:6, gap:550}],   // 9-12-2026 (ella): 2/4/6 colors
       start() { $('slabel').textContent = 'rondes'; st.six = pickApart(this.k); st.seq = [];
         arena.innerHTML = `<p class="next" id="sm">Mira i escolta…</p><div class="grid6 simon${st.six.length > 4 ? ' s3' : ''}">${st.six.map(v => `<button class="opt sbtn" type="button" data-v="${v}" aria-label="${W[v]}">${blob(v)}<small>${W[v]}</small></button>`).join('')}</div>`; this.more(); },
       more() { st.seq.push(st.six[rnd(st.six.length)]); st.pos = 0; st.wait = true; st.lock = true; $('sm').textContent = 'Mira i escolta…'; $('tbar').style.transform = 'scaleX(1)';
@@ -363,7 +363,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         const wd = ok => it.num ? W[(ok ? it.o : it.k) - 1] : (ok ? it.o : it.k);
         return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(it.num ? `<span class="rem cnt">${x.map(e => e.startsWith('<b') ? e : `<i>${e}</i>`).join('')}</span>` : `<span class="rem">${x}</span>`, ok, 'opt emo', wd(ok))).join(''); } }),
     quiz({ id:'serie', cat:'Pensar', how:'Mira la sèrie. Quin color ve ara?', name:'La sèrie', desc:'Descobreix l’ordre dels colors i digues quin ve després.', c:'#1d3557', ico:1,
-      levels: [{T:40, opts:3, pat:['AB']}, {T:30, opts:4, pat:['ABC', 'AAB']}, {T:20, opts:4, pat:['ABC', 'AAB', 'ABB', 'ABCB', 'ABBA']}],
+      levels: [{T:40, opts:2, pat:['AB']}, {T:30, opts:4, pat:['ABC', 'AAB']}, {T:20, opts:6, pat:['ABC', 'AAB', 'ABB', 'ABCB', 'ABBA']}],   // 9-12-2026 (ella): respostes 2/4/6
       pick() { if (!TEMA.cols && !TEMA.dib) return this.pickN(); const pool = TEMA.dib ? [...Array(N).keys()] : ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0);   // roba: samarreta, pantalons, pantalons, samarreta…
         return [...Array(this.Q)].map(() => { const p = this.pat[rnd(this.pat.length)], cs = shuffle([...pool]).slice(0, 3), map = {A: cs[0], B: cs[1], C: cs[2]}, len = p.length * 2 + 1;
           const seq = [...Array(len)].map((_, i) => map[p[i % p.length]]); return {seq: seq.slice(0, -1), a: seq[seq.length - 1], cs}; }); },
