@@ -563,6 +563,8 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   function end() { document.body.classList.remove('playing'); clearInterval(tm); dots();
     // 9-12-2026 (ella): cada ronda acabada (qualsevol, a qualsevol nivell) dona una FLOR a casa; si és nova, la flor surt aquí amb el so
     let flor = false; { const fk = CK + ':' + RD.id + ':' + L; let F = []; try { F = JSON.parse(get('fets', '[]')) || []; } catch {} if (!F.includes(fk)) { F.push(fk); put('fets', JSON.stringify(F)); flor = true; } }
+    // 9-12-2026 (ella, opció a): 25 punts per ronda, com tot arreu; 4 rondes = una flor. Només va sola a casa quan la flor es completa (cada 4a ronda nova)
+    const casa = flor && (() => { try { return (JSON.parse(get('fets', '[]')) || []).length % 4 === 0; } catch { return false; } })();
     let extra = '';   // ⚡ 60 s: si les acaba totes abans del minut, el temps que li sobra és el seu rècord
     if (M === 't60') { const lft = Math.max(0, Math.round((tEnd - performance.now()) / 1000)), key = 'rec70-' + RD.id + '-' + L, old = +get(key, -1);
       if (k >= Q.length - 1 && ok === Q.length && lft > 0) { if (lft > old) put(key, lft); extra = `<div class="rec">⚡ Et sobren ${lft} s${old >= 0 && lft > old ? ' · Nou rècord!' : old >= 0 ? ` · Rècord: ${Math.max(old, lft)} s` : ''}</div>`; }
@@ -572,14 +574,14 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     const FLOR = '<svg viewBox="-17 -17 34 34" aria-hidden="true">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1" stroke="#c2456a" stroke-width=".8"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>';
     // 9-12-2026 (ella, 1a + 2b): moneda daurada «100» (una ronda = una flor sencera) + botó per anar a casa a veure la flor (la flor rosa d'abans, FLOR, queda sense ús)
     const MON100 = (typeof ESP !== 'undefined' && ESP.COIN ? ESP.COIN : '').replace('font-size="40" fill="#5c3500">25<', 'font-size="31" fill="#5c3500">100<');
-    main.innerHTML = `<div class="end"><div class="fox" aria-hidden="true">🦊</div><div class="bub">${t}</div>${ok ? `<div class="big">${ok} <small>de ${Q.length}</small></div>` : ''}${extra}${flor ? `<div class="flor">${MON100}</div>` : ''}
-      ${flor ? '' : `${up ? `<button class="again" type="button" id="up">Prova el ${LVN[L + 1]} ${LVI[L + 1]}</button>` : ''}
+    main.innerHTML = `<div class="end"><div class="fox" aria-hidden="true">🦊</div><div class="bub">${t}</div>${ok ? `<div class="big">${ok} <small>de ${Q.length}</small></div>` : ''}${extra}${flor ? `<div class="flor">${ESP.COIN}</div>` : ''}
+      ${casa ? '' : `${up ? `<button class="again" type="button" id="up">Prova el ${LVN[L + 1]} ${LVI[L + 1]}</button>` : ''}
       <button class="${up ? 'out' : 'again'}" type="button" id="again">Torna a jugar</button><button class="out" type="button" id="others">Altres rondes</button>`}</div>`;
     if (flor) setTimeout(() => { const f = main.querySelector('.flor'); if (f && typeof ESP !== 'undefined') { ESP.ding && ESP.ding(); ESP.burst(ESP.centre(f), {n: 30, r: 80}); } }, 450);
     // 9-12-2026 (ella): com a Vocabulari: amb una flor nova, cap a CASA de seguida (la moneda ~1,5 s i fosa); s'hi queda. El botó «Mira la teva flor» (v253) tret.
-    if (flor) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'paisatge.html'; }, 420); }, 1700);
+    if (casa) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'paisatge.html'; }, 420); }, 1700);
     say(t); if (ok >= 9) ESP.burst({x: innerWidth / 2, y: innerHeight / 3}, {n: 80, r: 200});
-    if (flor) return;   // va sola a casa
+    if (casa) return;   // va sola a casa
     $('again').onclick = choose; $('others').onclick = () => { document.querySelector('header h1').textContent = CR.nom; rounds(); }; if (up) $('up').onclick = () => { L++; choose(); }; }
   rounds();
 }

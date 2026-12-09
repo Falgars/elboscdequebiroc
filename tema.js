@@ -222,7 +222,7 @@ window.QPUNTS = (() => {
     if (nA(gran) >= 4) a.slice(0, -1).forEach(p => { if (nA(p) < 4 && !cobert(p)) try { localStorage.setItem('quebiroc-' + p + '-cobert', '1'); } catch {} }); }); };
   const sec = () => { marca(); const P = {Vocabulari: 0, 'Comunicació': 0, 'Gramàtica': 0, Reptes: 0};
     Object.keys(TEMES).forEach(id => { const T = TEMES[id], s = T.sec || 'Vocabulari'; if (cobert(id)) return; P[s] = (P[s] || 0) + 25 * nA(id); });
-    P.Reptes += 100 * reptes(); return P; };   // 9-12-2026 (ella): a Reptes, cada ronda acabada (qualsevol, a qualsevol nivell) = una flor sencera
+    P.Reptes += 25 * reptes(); return P; };   // 9-12-2026 (ella): a Reptes, cada ronda acabada (qualsevol, a qualsevol nivell) = una flor sencera
   const reptes = () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch { return 0; } };
   const fet = id => nA(id) >= 4 || cobert(id);
   let fetM = false; const ok = () => { if (!fetM) { fetM = true; marca(); } };
