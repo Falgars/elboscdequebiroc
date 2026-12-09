@@ -55,7 +55,7 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
 // INTERROGANT «?» (3-12-2026, ella): a Vocabulari, Comunicació i Gramàtica, a l'esquerra de la caseta.
 // Obre una explicació de l'apartat. PROVISIONAL: mostra la diapositiva de l'apartat de la guia de la portada (index.html), fins que ella decideixi el contingut.
 {
-  const SEC = {pres: 'tot', voc: 0, com: 1, gram: 2}[document.body.dataset.tab];   // Inici (cel dels estels): tota la guia (8-12-2026, ella)
+  const SEC = {pres: 'tot', voc: 0, com: 1, gram: 2, rep: 3}[document.body.dataset.tab];   // 9-12-2026 (ella): també a Reptes   // Inici (cel dels estels): tota la guia (8-12-2026, ella)
   if (SEC !== undefined && document.querySelector('.tabbar')) {
     const q = document.createElement('button'); q.type = 'button'; q.className = 'qbtn'; q.setAttribute('aria-label', 'Com funciona'); q.textContent = '?';
     document.body.appendChild(q);
