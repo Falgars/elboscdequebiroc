@@ -144,3 +144,29 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
     });
   }
 }
+
+// PREMI A LA CAPÇALERA DE CADA APARTAT (9-12-2026, ella, opció a): al costat del títol, el premi de l'apartat i quants en porta (de 10):
+// Vocabulari = estel, Comunicació = gla, Gramàtica = pedra, Reptes = flor. Els mateixos punts que a casa (25 per activitat, 100 = 1 premi).
+(() => {
+  const SEC = {voc: 'Vocabulari', com: 'Comunicació', gram: 'Gramàtica', rep: 'Reptes'}[document.body.dataset.tab]; if (!SEC) return;
+  const IC = {
+    Vocabulari: '<svg viewBox="0 0 100 100"><path d="M50 7L62 37L94 39L69 59L77 91L50 73L23 91L31 59L6 39L38 37Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="5" stroke-linejoin="round"/></svg>',
+    'Comunicació': '<svg viewBox="-10 -16 20 31"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>',
+    'Gramàtica': '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
+    Reptes: '<svg viewBox="-17 -17 34 34">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>'};
+  let p = 0;
+  if (SEC === 'Vocabulari' && typeof TEMES !== 'undefined') { const GP = {};
+    Object.keys(TEMES).forEach(id => { const K = 'quebiroc-' + id + '-'; let sd = [], fe = [];
+      try { sd = JSON.parse(localStorage.getItem(K + 'sender')) || []; } catch {} try { fe = JSON.parse(localStorage.getItem(K + 'fets')) || []; } catch {}
+      const n = [sd.includes(0), sd.includes(1), fe.length >= 1, fe.length >= 2].filter(Boolean).length, T = TEMES[id];
+      if ((T.sec || 'Vocabulari') !== SEC) return; const k = T.un ? 'g' + T.grup : id; GP[k] = Math.max(GP[k] || 0, 25 * n); });
+    p = Object.values(GP).reduce((a, b) => a + b, 0); }
+  const N = Math.min(10, Math.floor(p / 100));
+  const st = document.createElement('style'); st.textContent = `.prem-h{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:4px}.prem{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 7px;border-radius:999px;background:rgba(0,0,0,.22);color:#ffd84a;font:800 22px/1.2 Quicksand,system-ui,sans-serif;vertical-align:middle;white-space:nowrap}.prem svg{width:28px;height:28px;display:block}@media(max-width:380px){.prem{font-size:19px}.prem svg{width:24px;height:24px}}`;
+  document.head.appendChild(st);
+  const h = document.querySelector('header h1'); if (!h) return;
+  const put = () => { const top = SEC !== 'Vocabulari' || !location.hash.replace('#', ''); const b = h.querySelector('.prem');
+    if (!top) { if (b) b.remove(); return; } if (b) return;
+    const s = document.createElement('span'); s.className = 'prem'; s.setAttribute('aria-label', N + ' de 10'); s.innerHTML = IC[SEC] + N + '/10'; h.appendChild(s); h.classList.add('prem-h'); };
+  put(); new MutationObserver(put).observe(h, {childList: true}); addEventListener('hashchange', () => setTimeout(put, 0));
+})();
