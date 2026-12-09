@@ -102,12 +102,7 @@ for(let i=0;i<10;i++){ GR.push(['Comunicació','Comunicació '+(i+1),[]]); GR.pu
 // PROVA (9-12-2026, ella): PAISATGE DE 40 PREMIS. Vocabulari = 10 estels al cel; Comunicació = 10 glans al roure;
 // Gramàtica = 10 pedres de colors al riu; Reptes = 10 flors al prat. Mateixa regla a tot arreu: 25 punts per activitat, 100 = 1 premi.
 const SECS=['Vocabulari','Comunicació','Gramàtica','Reptes'];
-const PTS={Vocabulari:0,'Comunicació':0,'Gramàtica':0,Reptes:0}; const GP={};
-if(typeof TEMES!=='undefined') Object.keys(TEMES).forEach(id=>{ const K='quebiroc-'+id+'-'; let sd=[],fe=[];
-  try{sd=JSON.parse(localStorage.getItem(K+'sender'))||[]}catch{} try{fe=JSON.parse(localStorage.getItem(K+'fets'))||[]}catch{}
-  const n=[sd.includes(0),sd.includes(1),fe.length>=1,fe.length>=2].filter(Boolean).length;
-  const T=TEMES[id], k=T.un?'g'+T.grup:id; GP[k]=GP[k]||{s:T.sec||'Vocabulari',p:0}; GP[k].p=Math.max(GP[k].p,25*n); });
-Object.values(GP).forEach(g=>PTS[g.s]+=g.p);
+const PTS=(typeof QPUNTS!=='undefined')?QPUNTS.sec():{Vocabulari:0,'Comunicació':0,'Gramàtica':0,Reptes:0};   // 9-12-2026 (ella): cada versió compta (QPUNTS a tema.js)
 const DEMO=new URLSearchParams(location.search).get('demo'); if(DEMO){ const d=DEMO.split(',').map(Number); SECS.forEach((s,i)=>PTS[s]=(d[i]||0)*100); }
 const N=s=>Math.max(0,Math.min(10,Math.floor(PTS[s]/100)));
 const SP=[[12,28],[30,12],[48,40],[66,20],[22,62],[40,84],[60,66],[80,48],[12,96],[54,104]];   // % d'ample i % de l'alçada del cel

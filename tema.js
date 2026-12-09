@@ -206,3 +206,23 @@ if (TEMA.etiq) document.addEventListener('DOMContentLoaded', () => {
   s.style.cssText = 'display:inline-block;margin-left:10px;padding:2px 12px;border-radius:999px;background:#fff;color:#7a2f7a;border:2px solid #d65cd6;font:800 18px/1.3 Quicksand,system-ui,sans-serif;vertical-align:middle;white-space:nowrap;text-shadow:none';
   h.appendChild(s);
 });
+
+// PUNTS DE CASA (9-12-2026, ella, 1b + 2a): cada tema compta pel seu compte (25 per activitat, 100 = un premi), també les dues versions
+// d'una carpeta (10/20, 8/16). Però si la versió GRAN s'acaba abans que la petita, la petita queda «coberta»: s'encén el seu estel
+// a la carpeta i ja no dona més punts (`quebiroc-<petita>-cobert`). Ordre petita → gran = 200 punts; gran primer = 100.
+window.QPUNTS = (() => {
+  const nA = id => { const K = 'quebiroc-' + id + '-'; let sd = [], fe = [];
+    try { sd = JSON.parse(localStorage.getItem(K + 'sender')) || []; } catch {} try { fe = JSON.parse(localStorage.getItem(K + 'fets')) || []; } catch {}
+    return [sd.includes(0), sd.includes(1), fe.length >= 1, fe.length >= 2].filter(Boolean).length; };
+  const mida = T => parseInt((T.etiqOff || T.etiq || '0').match(/\d+/) || 0, 10);
+  const grups = () => { const G = {}; Object.keys(TEMES).forEach(id => { const T = TEMES[id]; if (!T.un) return; (G[T.grup] = G[T.grup] || []).push(id); });
+    Object.values(G).forEach(a => a.sort((x, y) => mida(TEMES[x]) - mida(TEMES[y]))); return G; };
+  const cobert = id => { try { return !!localStorage.getItem('quebiroc-' + id + '-cobert'); } catch { return false; } };
+  const marca = () => { Object.values(grups()).forEach(a => { if (a.length < 2) return; const gran = a[a.length - 1];
+    if (nA(gran) >= 4) a.slice(0, -1).forEach(p => { if (nA(p) < 4 && !cobert(p)) try { localStorage.setItem('quebiroc-' + p + '-cobert', '1'); } catch {} }); }); };
+  const sec = () => { marca(); const P = {Vocabulari: 0, 'Comunicació': 0, 'Gramàtica': 0, Reptes: 0};
+    Object.keys(TEMES).forEach(id => { const T = TEMES[id], s = T.sec || 'Vocabulari'; if (cobert(id)) return; P[s] = (P[s] || 0) + 25 * nA(id); }); return P; };
+  const fet = id => nA(id) >= 4 || cobert(id);
+  let fetM = false; const ok = () => { if (!fetM) { fetM = true; marca(); } };
+  return {sec, fet: id => (ok(), fet(id)), cobert: id => (ok(), cobert(id)), n: nA};
+})();

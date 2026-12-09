@@ -155,12 +155,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
     'Gramàtica': '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
     Reptes: '<svg viewBox="-17 -17 34 34">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>'};
   let p = 0;
-  if (SEC === 'Vocabulari' && typeof TEMES !== 'undefined') { const GP = {};
-    Object.keys(TEMES).forEach(id => { const K = 'quebiroc-' + id + '-'; let sd = [], fe = [];
-      try { sd = JSON.parse(localStorage.getItem(K + 'sender')) || []; } catch {} try { fe = JSON.parse(localStorage.getItem(K + 'fets')) || []; } catch {}
-      const n = [sd.includes(0), sd.includes(1), fe.length >= 1, fe.length >= 2].filter(Boolean).length, T = TEMES[id];
-      if ((T.sec || 'Vocabulari') !== SEC) return; const k = T.un ? 'g' + T.grup : id; GP[k] = Math.max(GP[k] || 0, 25 * n); });
-    p = Object.values(GP).reduce((a, b) => a + b, 0); }
+  if (typeof QPUNTS !== 'undefined') p = QPUNTS.sec()[SEC] || 0;   // 9-12-2026: mateixos punts que casa (tema.js)
   const N = Math.min(10, Math.floor(p / 100));
   const st = document.createElement('style'); st.textContent = `.prem-h{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:4px}.prem{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 7px;border-radius:999px;background:rgba(0,0,0,.22);color:#ffd84a;font:800 22px/1.2 Quicksand,system-ui,sans-serif;vertical-align:middle;white-space:nowrap}.prem svg{width:28px;height:28px;display:block}@media(max-width:380px){.prem{font-size:19px}.prem svg{width:24px;height:24px}}`;
   document.head.appendChild(st);
