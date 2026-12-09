@@ -133,6 +133,7 @@ if (TEMA.nou) (() => {
     ts.forEach(t => { const u = unit(t); if (seen.has(u)) return; seen.add(u); const ok = id => !t.jocs || t.jocs.includes(id), got = [];
       for (let n = 0; got.length < 2 && n < SEQ.length * 2; n++, k++) { const id = SEQ[k % SEQ.length]; if (ok(id) && !got.includes(id)) got.push(id); }
       P[u] = got; });
+    if (TEMA.parella) return TEMA.parella;   // Gramàtica (abecedari): parella pròpia
     const u = TEMA.un ? 'g' + TEMA.grup : TEMA.id; return P[u] && P[u].length === 2 ? P[u] : ['quin', 'lletres'];
   })();
   const J = PARELLA.map((id, i) => [id, JN[id], '', i + 1, i ? ' r' : '']);
@@ -188,7 +189,8 @@ if (TEMA.nou) (() => {
 <script src="tabbar.js"></script>
 <script>
 // 8-12-2026 (ella): sense la pantalla del tema a Colors, la fletxa del sender torna a la carpeta Colors (10 / 20)
-if (TEMA.nou) addEventListener('DOMContentLoaded', () => { const bk = document.querySelector('a.back'); if (bk) bk.setAttribute('href', TEMA.grup !== undefined ? 'vocabulari.html#g-' + TEMA.grup : 'vocabulari.html'); });   // la fletxa torna a la carpeta del tema
+if (TEMA.sec === 'Gramàtica') addEventListener('DOMContentLoaded', () => { document.querySelectorAll('.stop strong').forEach(e => { e.textContent = e.textContent.replace('de paraules', 'de lletres'); }); });   // abecedari: «El cofre de lletres»
+if (TEMA.nou) addEventListener('DOMContentLoaded', () => { const bk = document.querySelector('a.back'); if (bk) bk.setAttribute('href', TEMA.sec === 'Gramàtica' ? 'gramatica.html' : TEMA.grup !== undefined ? 'vocabulari.html#g-' + TEMA.grup : 'vocabulari.html'); });   // la fletxa torna a la carpeta del tema
 // CAMINS DE LA PRIMERA VEGADA, AL SENDER (8-12-2026, ella): primer brilla el COFRE (parada 1); quan s'hi ha entrat, brilla la parada 2 (Mira i escolta). Només a Colors (10 i 20 colors).
 (() => { if (!window.CAMI || !TEMA.cols) return;
   const st = document.querySelectorAll('.stop'), go = (i, k) => { const a = st[i], d = a && a.querySelector('.disc'); if (!d) return;
@@ -229,7 +231,7 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
   const nous = vs.filter(a => a.classList.contains('done') && !vist.includes(key(a)));
   vs.forEach(a => { const o = a.querySelector('.ok'); if (o) { o.className = 'ok p25'; o.innerHTML = '<span class="pt">25</span>'; } });
   nous.forEach(a => a.classList.add('pend'));   // es posen daurades quan arriba l'animació
-  const INS = [100, 65.9, 51.2, 41.9, 0], E = ESTRELLA;
+  const INS = [100, 65.9, 51.2, 41.9, 0], E = TEMA.sec === 'Gramàtica' ? {off: '<svg viewBox="-20 -14 40 28" aria-hidden="true"><ellipse rx="17" ry="11" fill="#c9d3dc" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', on: '<svg viewBox="-20 -14 40 28" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>'} : ESTRELLA;   // Gramàtica = pedra (9-12-2026)
   const hd = document.querySelector('header'); hd.insertAdjacentHTML('beforeend', `<div class="pcount" aria-live="polite"><span class="ps"><span class="off">${E.off}</span><span class="on">${E.on}</span></span><b>0</b><small>/100</small></div>`);
   { const mn = document.querySelector('main'), fit = () => { mn.style.minHeight = `calc(100svh - ${hd.offsetHeight}px - 98px - env(safe-area-inset-bottom))`; dispatchEvent(new Event('resize')); }; fit(); addEventListener('load', fit); }   // la franja és més alta (comptador): «Més jocs» no queda sota la barra
   const pc = hd.querySelector('.pcount'), num = pc.querySelector('b'), on = pc.querySelector('.on');

@@ -23,6 +23,19 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .soon h2{margin:12px 0 0;font:700 28px/1.1 Quicksand,sans-serif}
 .soon p{margin:0;color:#4a5c52;max-width:32ch}
 .soon ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+/* L'ABECEDARI (9-12-2026, ella): 1a carpeta de Gramàtica */
+.gfold{background:#fff;border-radius:26px;padding:18px 16px 18px;box-shadow:0 6px 0 rgba(31,169,214,.25);border:3px solid #9fdcf0}
+.gfold h2{margin:0 0 14px;font:700 clamp(26px,7vw,32px)/1.1 Quicksand,sans-serif;color:#0b5f7c;display:flex;align-items:center;gap:12px}
+.gfold h2 .abc{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#1fa9d6;color:#fff;font:800 24px/1 Quicksand,sans-serif;letter-spacing:-1px}
+.gtiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gt{position:relative;display:grid;justify-items:center;gap:8px;padding:18px 8px 16px;border-radius:22px;background:#e8f7fd;border:3px solid #7cc9e6;color:#0b5f7c;text-decoration:none;font:800 26px/1.1 Quicksand,sans-serif}
+.gt:active{transform:scale(.97)}
+.gt .lt{font:800 44px/1 Quicksand,sans-serif;color:#1fa9d6}
+.gt .pd{position:absolute;top:-14px;right:-10px;width:52px;height:38px}.gt .pd svg{width:100%;height:100%;display:block}
+.gt .pd:not(.on){opacity:.55;filter:grayscale(1)}.gt .pd.on{filter:drop-shadow(0 0 6px rgba(79,134,198,.9))}
+.soon[hidden]{display:none}
+.later{margin:26px 0 0;text-align:center;color:#3b4c44}.later ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.later li{background:#fff;border:2px solid #b8e3f3;border-radius:999px;padding:6px 14px;font-weight:700;font-size:16px}
 .soon li{background:#fff;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 </style>
 </head>
@@ -33,13 +46,29 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   <p>Com funciona la llengua.</p>
 </header>
 <main>
-  <div class="soon">
+  <section class="gfold" aria-label="L’abecedari">
+    <h2><span class="abc" aria-hidden="true">Aa</span>L’abecedari</h2>
+    <div class="gtiles">
+      <a class="gt" href="colors-apren.html?t=ab1" data-t="ab1"><span class="lt">A–M</span><span class="pd" aria-hidden="true"></span></a>
+      <a class="gt" href="colors-apren.html?t=ab2" data-t="ab2"><span class="lt">N–Z</span><span class="pd" aria-hidden="true"></span></a>
+    </div>
+  </section>
+  <div class="later"><ul><li>Els articles</li><li>Masculí i femení</li><li>Singular i plural</li><li>Els verbs</li></ul><p>🌱 Aviat</p></div>
+  <!-- 9-12-2026: el «Aviat» d'abans, amagat (no esborrat) -->
+  <div class="soon" hidden>
     <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M3 11h6M3 16h4"/><path d="M12 19l.8-3.2 6-6 2.4 2.4-6 6z"/></svg></div>
     <h2>Aviat</h2>
     <p>Aquí hi haurà explicacions curtes i exercicis.</p>
     <ul><li>Els articles</li><li>Masculí i femení</li><li>Singular i plural</li><li>Els verbs</li></ul>
   </div>
 </main>
+<script>window.TEMA_NOLINKS = true;</script>
+<script src="tema.js"></script>
+<script>
+// pedra de cada meitat: blava quan s'han fet les 4 activitats (com l'estel de les rajoles de Vocabulari)
+addEventListener('DOMContentLoaded', () => { const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>';
+  document.querySelectorAll('.gt').forEach(a => { const d = a.querySelector('.pd'); d.innerHTML = P; if (window.QPUNTS && QPUNTS.fet(a.dataset.t)) d.classList.add('on'); }); });
+</script>
 <script src="tabbar.js"></script>
 </body>
 </html>

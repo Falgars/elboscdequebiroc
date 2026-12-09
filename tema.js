@@ -141,6 +141,18 @@ const TEMES = {
   colors: {id: 'colors', nom: 'Colors', etiqOff: '20 colors', grup: 0, un: true, cols: true, data: 'colors-data.js', unit: 'colors', sing: 'color'},
   c10: {id: 'c10', nom: 'Colors', etiqOff: '10 colors', grup: 0, un: true, cols: true, data: 'colors10-data.js', unit: 'colors', sing: 'color',
     jocs: ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'intrus', 'serie', 'sopa', 'duel']},
+  // L'ABECEDARI (9-12-2026, ella): 1a carpeta de GRAMÀTICA (sec), amb el motlle. Dues meitats de 13 lletres; dins la bola, la lletra; la paraula, el seu nom.
+  // Sense Lletres boges, Sopa ni L'intrús (amb noms de lletres no tenen sentit). Al camí: parella pròpia (Mira i tria + La sèrie / Parelles ràpides + La sèrie).
+  ab1: {id: 'ab1', nom: 'Lletres A-M', sec: 'Gramàtica', data: 'lletres-data.js', unit: 'lletres', sing: 'lletra', quin: 'Quina lletra', els: 'les lletres', dels: 'de les lletres', ordre: 'num', parella: ['quin', 'serie'],
+    jocs: ['quin', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'serie', 'duel'], how: {quin: 'Mira la lletra i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: la lletra i el seu nom.',
+      tots: 'Toca la lletra que llegeixes.', bombolles: 'Rebenta les bombolles de la lletra que et diem.', parelles: 'Toca un nom i després la seva lletra.',
+      falta: 'Mira bé les lletres. Quina ha desaparegut?', simon: 'Mira l’ordre de les lletres i repeteix-lo.', serie: 'Mira la sèrie. Quina lletra ve ara?',
+      duel: 'Dues persones. Qui toca primer la lletra bona, guanya el punt.'}},
+  ab2: {id: 'ab2', nom: 'Lletres N-Z', sec: 'Gramàtica', data: 'lletres-data.js', unit: 'lletres', sing: 'lletra', quin: 'Quina lletra', els: 'les lletres', dels: 'de les lletres', ordre: 'num', parella: ['parelles', 'serie'],
+    jocs: ['quin', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'serie', 'duel'], how: {quin: 'Mira la lletra i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: la lletra i el seu nom.',
+      tots: 'Toca la lletra que llegeixes.', bombolles: 'Rebenta les bombolles de la lletra que et diem.', parelles: 'Toca un nom i després la seva lletra.',
+      falta: 'Mira bé les lletres. Quina ha desaparegut?', simon: 'Mira l’ordre de les lletres i repeteix-lo.', serie: 'Mira la sèrie. Quina lletra ve ara?',
+      duel: 'Dues persones. Qui toca primer la lletra bona, guanya el punt.'}},
   n10: {id: 'n10', nom: 'Nombres 1-10', grup: 1, data: 'nombres10-data.js', unit: 'nombres', sing: 'nombre', ordre: 'num',
     jocs: ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'intrus', 'serie', 'sopa', 'duel'],
     how: {quin: 'Mira el nombre i toca el seu nom.', lletres: 'Toca les lletres en ordre i escriu el nombre.', memory: 'Gira les cartes i troba les parelles: el nombre i el seu nom.',
