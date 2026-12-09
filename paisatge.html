@@ -112,7 +112,7 @@ const box=document.getElementById('stars'), nv=N('Vocabulari');
 box.innerHTML=SP.map(([x,y],k)=>`<span class="st ${k<nv?'on':'off'}" style="left:calc(${x}% - 19px);top:calc(${y}% - 19px);width:38px;height:38px">${k<nv?ON:OFF}</span>`).join('');
 const GLA=on=>`<path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="${on?'#d9963f':'#c9d6c4'}" stroke="${on?'#7a4f1c':'#93a68f'}" stroke-width="1.3"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="${on?'#7a5230':'#a9b8a5'}"/><path d="M0 -11v-4" stroke="${on?'#5a3818':'#93a68f'}" stroke-width="2" stroke-linecap="round"/>`;
 const GP2=[[60,68],[89,50],[118,68],[44,106],[74,94],[104,94],[134,106],[58,132],[89,120],[120,132]];
-const ng=N('Comunicació');
+const ng=N('Reptes');   // 9-12-2026 (ella, personatges): GLANS al roure = REPTES (la Queralt)
 document.getElementById('gGla').innerHTML=GP2.map(([x,y],k)=>`<g class="pz ${k<ng?'on':'off'}" transform="translate(${x} ${y}) scale(1.3)">${GLA(k<ng)}</g>`).join('');
 const PC=['#e76f51','#f4a261','#e9c46a','#2a9d8f','#8e7dbe','#d4577a','#4f86c6','#c97b3a','#6bb07a','#b5838d'];
 const PP=[[330,118],[356,142],[322,166],[350,190],[318,214],[346,240],[312,264],[342,290],[322,316],[354,338]];
@@ -121,7 +121,7 @@ document.getElementById('gPed').innerHTML=PP.map(([x,y],k)=>`<g class="pz ${k<np
 const FC=['#ffd23f','#ff8fb1','#ffffff','#e8322b','#b48cff','#ffb347','#7ec8ff','#ff6f91','#fff3a0','#f08a5d'];
 const FLO=(on,c)=>`<path d="M0 0v20" stroke="${on?'#2f6f3f':'#4d6b55'}" stroke-width="2.6"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-8" rx="5" ry="8" transform="rotate(${a})" fill="${on?c:'#9aa79c'}"/>`).join('')}<circle r="4.5" fill="${on?'#f2a900':'#7c8a7e'}"/>`;
 const FP=[[150,250],[185,240],[220,252],[255,244],[165,282],[200,276],[235,284],[150,318],[190,312],[230,320]];
-const nf=N('Reptes');
+const nf=N('Comunicació');   // 9-12-2026 (ella, personatges): FLORS al prat = COMUNICACIÓ (el Pau)
 document.getElementById('gFlo').innerHTML=FP.map(([x,y],k)=>`<g class="pz ${k<nf?'on':'off'}" transform="translate(${x} ${y}) scale(1.25)">${FLO(k<nf,FC[k])}</g>`).join('');
 document.getElementById('hcnt').textContent=`${nv+ng+np+nf}/40`;
 // PREMIS NOUS des de l'última visita: s'encenen davant teu, un darrere l'altre (espurnes des de la caseta + so)
@@ -131,7 +131,7 @@ if(!OLD||DEMO) OLD=CEL?{}:PTS;
 if(!DEMO) try{localStorage.setItem('quebiroc-cel-punts',JSON.stringify(PTS))}catch{}
 if(CEL) history.replaceState(null,'','paisatge.html');
 const ON0=s=>Math.max(0,Math.min(10,Math.floor((OLD[s]||0)/100)));
-const EL={Vocabulari:[...box.children],'Comunicació':[...document.getElementById('gGla').children],'Gramàtica':[...document.getElementById('gPed').children],Reptes:[...document.getElementById('gFlo').children]};
+const EL={Vocabulari:[...box.children],'Comunicació':[...document.getElementById('gFlo').children],'Gramàtica':[...document.getElementById('gPed').children],Reptes:[...document.getElementById('gGla').children]};
 const nous=[]; SECS.forEach(s=>{ for(let k=ON0(s);k<N(s);k++) nous.push(EL[s][k]); });
 nous.forEach(e=>{ e.dataset.on=e.innerHTML; e.classList.replace('on','off'); e.style.visibility='hidden'; });
 if(!nous.length) setTimeout(()=>GUIA(),700);

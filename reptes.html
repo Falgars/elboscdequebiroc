@@ -46,6 +46,9 @@ main{padding:24px 20px 32px;max-width:720px;margin:0 auto;display:grid;gap:38px}
     <div class="folder" style="--fc:#3d7bf0;--ft:#2a5cc0"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6M3 6h6M15 6h6M4 15l5 5M9 15l-5 5M15 16h6M15 20h6"/></svg></span><span><strong>Matemàtiques</strong><small>Aviat</small></span></div>
   </div>
 </main>
+<script src="simbols.js"></script>
+<script>/* 9-12-2026 (ella): GLA a cada carpeta de Reptes: gris → daurada quan totes les seves rondes s'han fet */
+document.querySelectorAll('.folder').forEach(f => { const h = f.getAttribute('href') || ''; const ck = h.startsWith('reptes-quiz') ? (new URLSearchParams(h.split('?')[1] || '').get('c') || 'animals') : null; SIMB.put(f, 'gla', ck && SIMB.carpeta(ck)); });</script>
 <script src="tabbar.js"></script>
 </body>
 </html>

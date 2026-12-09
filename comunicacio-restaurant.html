@@ -150,6 +150,8 @@ document.addEventListener('click', e => { const b = e.target.closest('.wd, .coin
   if (b.classList.contains('wd') && !b.classList.contains('done')) { b.classList.add('done'); FET.push(b.dataset.w); try { localStorage.setItem('quebiroc-rest-cofre', JSON.stringify(FET)); } catch {} } });
 addEventListener('hashchange', show); show();
 </script>
+<script src="simbols.js"></script>
+<script>/* 9-12-2026 (ella): FLOR grisa a cada carpeta de Comunicació; s’il·luminarà quan Comunicació doni punts */ document.querySelectorAll('.bub').forEach(b => SIMB.put(b, 'flor', false));</script>
 <script src="tabbar.js"></script>
 </body>
 </html>

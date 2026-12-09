@@ -104,6 +104,8 @@ const show = () => { const v = D[location.hash.slice(1)] ? location.hash.slice(1
   run++; try { speechSynthesis.cancel(); } catch {} mark(null); scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 30); };
 addEventListener('hashchange', show); show();
 </script>
+<script src="simbols.js"></script>
+<script>/* 9-12-2026 (ella): FLOR grisa a cada carpeta de Comunicació; s’il·luminarà quan Comunicació doni punts */ document.querySelectorAll('.bub').forEach(b => SIMB.put(b, 'flor', false));</script>
 <script src="tabbar.js"></script>
 </body>
 </html>

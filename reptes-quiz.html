@@ -37,7 +37,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 .map{width:calc(100% + 16px);margin:0 -8px;height:auto;display:block;border-radius:18px;box-shadow:0 4px 0 rgba(0,0,0,.1)}.map .oc{fill:#bfe3f5;stroke:none}.map .ct{fill:#8fcf7a;stroke:#4f8f45;stroke-width:1}.map .ct.hl{fill:#ff9f1c;stroke:#b25e00}.map .oc.hl{fill:#2f7fd0}.map.tap [data-z]{cursor:pointer}.map .good{fill:#2fbf71!important}.map .bad{fill:#ff5d5d!important}
 .opts.list.m2{grid-template-columns:1fr 1fr}.opts.m2 .opt.txt{min-height:58px;padding:8px 10px;font-size:clamp(20px,5.6vw,24px)}   /* amb mapa: respostes 2x2 perquè tot hi càpiga a 360x640 */
 .rounds{display:grid;gap:14px;align-content:start}
-.rd{display:flex;align-items:center;gap:16px;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:16px 18px;font:800 clamp(24px,7vw,30px)/1.1 Quicksand,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.rd{position:relative;display:flex;align-items:center;gap:16px;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:16px 18px;font:800 clamp(24px,7vw,30px)/1.1 Quicksand,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
 .rd b{font-size:48px;line-height:1}.rd small{display:block;font:700 15px Quicksand,sans-serif;color:#6b5a8a}.rd.soon{opacity:.6;cursor:default}
 .mode{flex:1;display:grid;align-content:center;gap:18px}
 .mode button{display:flex;align-items:center;gap:14px;border:3px solid transparent;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:14px 18px;font:800 clamp(22px,6.4vw,27px)/1.1 Quicksand,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
@@ -74,7 +74,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 </header>
 <main id="main"></main>
 <script src="colors-data.js"></script>
-<script src="espurnes.js"></script>
+<script src="espurnes.js"></script><script src="simbols.js"></script>
 <script src="mapa-mon.js"></script>
 <script>
 {
@@ -520,6 +520,9 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   // LLISTA DE RONDES (Al mar, A la granja…): només les que tenen preguntes es poden obrir
   function rounds() { document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm); RD = null;
     main.innerHTML = `<div class="rounds">${CR.r.map((r, i) => `<button type="button" class="rd${r.q ? '' : ' soon'}" data-r="${i}"${r.q ? '' : ' disabled'}><b>${r.ico}</b><span>${r.nom}${r.q ? '' : '<small>Aviat</small>'}</span></button>`).join('')}</div>`;
+    // 9-12-2026 (ella): GLA a cada ronda (gris → daurada quan s'ha fet a qualsevol nivell); la llista de rondes es guarda perquè la carpeta sàpiga quan és completa
+    try { localStorage.setItem('quebiroc-reptes-rondes-' + CK, JSON.stringify(CR.r.filter(r => r.q).map(r => r.id))); } catch {}
+    if (window.SIMB) main.querySelectorAll('.rd').forEach((b, i) => SIMB.put(b, 'gla', CR.r[i].q && SIMB.ronda(CK, CR.r[i].id)));
     main.querySelectorAll('.rd[data-r]').forEach(b => b.onclick = () => { RD = CR.r[+b.dataset.r]; R = RD.q; document.querySelector('header h1').textContent = RD.nom; choose(); }); }
   function choose() { document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm);
     const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<i class="ck">${i === L ? '✓' : ''}</i></button>`).join('')}</div>

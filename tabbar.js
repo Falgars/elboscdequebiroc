@@ -146,14 +146,14 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
 }
 
 // PREMI A LA CAPÇALERA DE CADA APARTAT (9-12-2026, ella, opció a): al costat del títol, el premi de l'apartat i quants en porta (de 10):
-// Vocabulari = estel, Comunicació = gla, Gramàtica = pedra, Reptes = flor. Els mateixos punts que a casa (25 per activitat, 100 = 1 premi).
+// Vocabulari = estel, Comunicació = flor, Gramàtica = pedra, Reptes = gla (9-12-2026, ella: personatges; abans Comunicació = gla, Reptes = flor). Els mateixos punts que a casa (25 per activitat, 100 = 1 premi).
 (() => {
   const SEC = {voc: 'Vocabulari', com: 'Comunicació', gram: 'Gramàtica', rep: 'Reptes'}[document.body.dataset.tab]; if (!SEC) return;
   const IC = {
     Vocabulari: '<svg viewBox="0 0 100 100"><path d="M50 7L62 37L94 39L69 59L77 91L50 73L23 91L31 59L6 39L38 37Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="5" stroke-linejoin="round"/></svg>',
-    'Comunicació': '<svg viewBox="-10 -16 20 31"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>',
+    'Comunicació': '<svg viewBox="-17 -17 34 34">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>',
     'Gramàtica': '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
-    Reptes: '<svg viewBox="-17 -17 34 34">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>'};
+    Reptes: '<svg viewBox="-10 -16 20 31"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>'};
   let p = 0;
   if (typeof QPUNTS !== 'undefined') p = QPUNTS.sec()[SEC] || 0;
   else if (SEC === 'Reptes') { try { p = 25 * (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch {} }   // Reptes no carrega tema.js   // 9-12-2026: mateixos punts que casa (tema.js)
