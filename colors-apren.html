@@ -85,7 +85,7 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 .txt{padding:12px 16px;flex:0 1 auto}
 @media (max-width:380px){.disc.nodisc .sq{width:84px;height:84px}.disc.nodisc,.disc{width:84px}}
 </style>
-<script>if (/[?&]gla=/.test(location.search)) document.documentElement.classList.add('fadein');</script>
+<script>if (/[?&]gla=/.test(location.search)) document.documentElement.classList.add('fadein'); try { if (sessionStorage.getItem('quebiroc-fadein')) { sessionStorage.removeItem('quebiroc-fadein'); document.documentElement.classList.add('fadein'); } } catch {}</script>
 <script src="tema.js"></script>
 <style>html.fadein body{animation:fadein .55s ease-out both}@keyframes fadein{from{opacity:0}}</style>
 </head>
@@ -237,6 +237,7 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
   const show = k => { num.textContent = k * 25; on.style.clipPath = `inset(${INS[Math.min(k, 4)]}% 0 0 0)`; };
   show(n);
   const cel = () => { try { if (MISSIO.celPending()) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { MISSIO.celSeen(); location.href = TEMA.u('paisatge.html?cel=colors'); }, 470); }, 900); } catch (e) {} };   /* directe al cel, sense la pantalla de les glans */
+  /* (ANTIC, 8-12-2026) +25 a la xapa i després vola al comptador:
   const one = (a, done) => { const o = a.querySelector('.ok'), r = o.getBoundingClientRect(), c = {x: r.left + r.width / 2, y: r.top + r.height / 2};
     const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+25'; document.body.appendChild(p);
     const w = p.offsetWidth, h = p.offsetHeight; p.style.left = (c.x - w / 2) + 'px'; p.style.top = (c.y - h / 2) + 'px';
@@ -246,9 +247,19 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
       ESP.fly(c, d, {n: 26, ms: 900});
       p.animate([{transform: 'translate(0,0) scale(1)', opacity: 1}, {transform: `translate(${d.x - c.x}px,${d.y - c.y}px) scale(.45)`, opacity: .2}], {duration: 900, easing: 'ease-in', fill: 'forwards'});
       setTimeout(() => { p.remove(); n++; show(n); if (n >= 4) ESP.estel(); pc.animate([{transform: 'scale(1)'}, {transform: 'scale(1.25)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'ease-out'}); ESP.burst(d, {n: 30, r: 70}); done(); }, 900); }, 1100); };
+  */
+  // 9-12-2026 (ella, opció a): VIATGE CURT. Del dibuix del pas surten espurnes ALHORA cap a la seva xapa «25» (es torna daurada) i cap al comptador (suma +25).
+  const one = (a, done) => { const src = ESP.centre(a.querySelector('.disc') || a), o = a.querySelector('.ok'), oc = ESP.centre(o), t = num.getBoundingClientRect(), d = {x: t.left + t.width / 2, y: t.top + t.height / 2};
+    ESP.ding(); ESP.burst(src, {n: 30, r: 80});
+    ESP.fly(src, oc, {n: 16, ms: 650}); ESP.fly(src, d, {n: 24, ms: 900});
+    setTimeout(() => { a.classList.remove('pend'); o.animate([{transform: 'scale(1)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}], {duration: 450, easing: 'ease-out'}); ESP.burst(oc, {n: 22, r: 55}); }, 650);
+    setTimeout(() => { n++; show(n); if (n >= 4) ESP.estel();
+      const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+25'; document.body.appendChild(p); const w = p.offsetWidth; p.style.left = (d.x - w / 2) + 'px'; p.style.top = (d.y + 14) + 'px';
+      p.animate([{transform: 'translateY(0) scale(.6)', opacity: 0}, {transform: 'translateY(-6px) scale(1)', opacity: 1, offset: .3}, {transform: 'translateY(-26px) scale(.9)', opacity: 0}], {duration: 1100, easing: 'ease-out', fill: 'forwards'}); setTimeout(() => p.remove(), 1150);
+      pc.animate([{transform: 'scale(1)'}, {transform: 'scale(1.25)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'ease-out'}); ESP.burst(d, {n: 30, r: 70}); done(); }, 900); };
   const go = () => { const a = nous.shift(); if (!a) { localStorage.setItem(KP, JSON.stringify(vs.filter(x => x.classList.contains('done')).map(key))); return cel(); }
-    a.scrollIntoView({block: 'nearest'}); one(a, () => setTimeout(go, 400)); };
-  if (nous.length) setTimeout(go, 500); else { localStorage.setItem(KP, JSON.stringify(fets)); cel(); }
+    a.scrollIntoView({block: 'nearest'}); one(a, () => setTimeout(go, 300)); };
+  if (nous.length) setTimeout(go, 250); else { localStorage.setItem(KP, JSON.stringify(fets)); cel(); }
 })();
 </script>
 </body>
