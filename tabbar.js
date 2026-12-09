@@ -164,6 +164,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
   const h = document.querySelector('header h1'); if (!h) return;
   const put = () => { const top = SEC !== 'Vocabulari' || !location.hash.replace('#', ''); const b = h.querySelector('.prem');
     if (!top) { if (b) b.remove(); return; } if (b) return;
-    const s = document.createElement('span'); s.className = 'prem'; s.setAttribute('aria-label', N + ' de 10'); s.innerHTML = IC[SEC] + N + '/10' + (SEC === 'Reptes' && window.SIMB && N < 10 && p % 100 ? `<span class="prem-p" aria-label="${p % 100} punts per a la gla següent">${SIMB.glaP((p % 100) / 100)}</span>` : ''); h.appendChild(s); h.classList.add('prem-h'); };   // 9-12-2026 (ella, c): Reptes, la gla següent que s'omple
+    const s = document.createElement('span'); s.className = 'prem'; const ND = String(Math.min(10, p / 100)).replace('.', ',');   /* 9-12-2026 (ella): amb decimals, «0,25/10» (25 punts = 0,25 de premi); la gla parcial de v270, treta */
+    s.setAttribute('aria-label', ND + ' de 10'); s.innerHTML = IC[SEC] + ND + '/10'; h.appendChild(s); h.classList.add('prem-h'); };   // 9-12-2026 (ella, c): Reptes, la gla següent que s'omple
   put(); new MutationObserver(put).observe(h, {childList: true}); addEventListener('hashchange', () => setTimeout(put, 0));
 })();
