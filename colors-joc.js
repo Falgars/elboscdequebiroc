@@ -211,8 +211,11 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
   const wordOpts = (a, k, pool) => shuffle([a, ...shuffle(pool.filter(x => x !== a)).slice(0, k - 1)]);
   const GAMES = [
     { id:'quin', how:'Mira el color i toca el seu nom.', name:'Mira i tria', desc:'Mira la taca i toca el nom del color.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'+3 s cada 5 encerts', ico:0,
-      levels: [{time:60, opts:2, penalty:0}, {time:40, opts:4, penalty:2}, {time:30, opts:6, penalty:3}],   // 9-12-2026 (ella): 2/4/6
-      next() { const n = st.n = nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts${oc(G.opts, true)}">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
+      // 9-12-2026 (ella): NOMÉS 10 PARAULES per partida (cada una un cop; es feia massa pesat). Tranquil SENSE temps; Mitjà 60 s; Ràpid 30 s amb els segons enrere al costat de la barra (emoció)
+      levels: [{time:0, count:true, calm:true, opts:2, penalty:0}, {time:60, opts:4, penalty:2}, {time:30, opts:6, penalty:3}],   // abans 60/40/30 s sense límit de paraules; respostes 2/4/6
+      start() { st.deck = shuffle([...Array(N).keys()]).slice(0, 10); if (this.lv === 2) { $('tsec').hidden = false; $('tsec').textContent = this.time; } },
+      frame() { if (this.lv === 2) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },
+      next() { if (st.deck && !st.deck.length) return finish(); const n = st.n = st.deck ? st.deck.pop() : nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts${oc(G.opts, true)}">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
     { id:'tots', how:'Toca el color que llegeixes.', name:'Tots', desc:'Troba els ' + N + ' colors, un darrere l\u2019altre, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'', ico:1,
       levels: [{k:9, pen:0, rk:'tots-0-9'}, {k:16, pen:1}, {k:N, pen:2, time:30, lower:false, unit:'colors', stars:[8, 14, 20], rk:'tots-2c'}],   // Difícil: compte enrere de 30 s
