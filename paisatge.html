@@ -142,7 +142,8 @@ if(nous.length) setTimeout(async()=>{ const tab=document.querySelector('.tabbar 
 // PRIMERA VEGADA (9-12-2026, ella, opció a): CERCLE TARONJA al primer estel + FLETXA corba fins a Vocabulari (barra de baix).
 // Desapareix per sempre quan s'ha tocat Vocabulari (`quebiroc-cami-voc`). El «?» ja no fa llum.
 // 9-12-2026 (ella): també per al 2n ESTEL: quan ja n'hi ha un d'encès, el cercle va al següent estel gris i la fletxa a Vocabulari, fins que es torna a tocar Vocabulari (`quebiroc-cami-voc2`). Surt DESPRÉS de l'animació del premi nou.
-const GUIA=()=>{ if(DEMO) return; const k=nv===0?'quebiroc-cami-voc':nv===1?'quebiroc-cami-voc2':null; if(!k) return; let fet=true; try{fet=!!localStorage.getItem(k)}catch{} if(fet) return;
+// 9-12-2026 (ella): cada fletxa (1r i 2n estel) surt NOMÉS UNA VEGADA, la primera que es veu casa (`<clau>-vist`), encara que no es toqui Vocabulari.
+const GUIA=()=>{ if(DEMO) return; const k=nv===0?'quebiroc-cami-voc':nv===1?'quebiroc-cami-voc2':null; if(!k) return; let fet=true; try{fet=!!localStorage.getItem(k)||!!localStorage.getItem(k+'-vist'); localStorage.setItem(k+'-vist','1')}catch{} if(fet) return;
   const st0=box.children[nv], tab=document.querySelector('.tabbar [data-k="voc"]'); if(!st0||!tab) return;
   const NS='http://www.w3.org/2000/svg', sv=document.createElementNS(NS,'svg'); sv.setAttribute('class','guia1'); sv.setAttribute('aria-hidden','true');
   const cs=document.createElement('style'); cs.textContent=`.guia1{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;overflow:visible}
