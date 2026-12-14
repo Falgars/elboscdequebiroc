@@ -245,7 +245,8 @@ if (TEMA.nou) (() => {
   const sv = tr.querySelector('.tsvg');
   // 15-12-2026 (ella): el tronc es veu només a MITGES (tallat per la vora esquerra). 3 models per triar (?ts=a|b|c): a natural, b dibuix animat, c lleuger
   const TS = (new URLSearchParams(location.search).get('ts') || window.TREE_TS || 'a'); tr.classList.add('ts-' + TS);
-  const draw = () => { const R = tr.getBoundingClientRect(), H = R.height, W = R.width, top = 0, bot = H + 4;
+  const draw = () => { { const tb = document.querySelector('.tabbar'), b = (tb ? tb.getBoundingClientRect().top : innerHeight) + scrollY, t = tr.getBoundingClientRect().top + scrollY; tr.style.minHeight = Math.max(0, Math.round(b - t - 24)) + "px"; }   // el tronc arriba fins a baix
+    const R = tr.getBoundingClientRect(), H = R.height, W = R.width, top = 0, bot = H + 4;
     const M = {a: {X: 4, w: 26, c1: '#5e3a1c', c2: '#9a6638', c3: '#4f3016', bw: 13, ln: '', lf: '#62b843', bark: true},
                b: {X: 4, w: 24, c1: '#a8692f', c2: '#d79a58', c3: '#8a5424', bw: 15, ln: '#6e4218', lf: '#6cc04a', bark: false},
                c: {X: 2, w: 12, c1: '#6d4524', c2: '#a87444', c3: '#5a381c', bw: 7, ln: '', lf: '#7cc25a', bark: false}}[TS] || {};
@@ -256,11 +257,11 @@ if (TEMA.nou) (() => {
     if (TS === 'a') o += `<path d="M${X - w - 4} ${bot} C${X - w} ${H * .7} ${X - w + 6} ${H * .45} ${X - w + 2} ${H * .2} C${X - w} ${top + 20} ${X - 6} ${top} ${X} ${top} C${X + 8} ${top} ${X + w - 6} ${top + 24} ${X + w - 4} ${H * .22} C${X + w - 8} ${H * .45} ${X + w + 2} ${H * .7} ${X + w + 8} ${bot}Z" fill="url(#tbk)"/>`;
     else o += `<path d="M${X - w} ${bot} L${X - w + 2} ${top + 10} Q${X} ${top - 6} ${X + w - 2} ${top + 10} L${X + w} ${bot}Z" fill="url(#tbk)"${st}/>`;
     // la copa (15-12-2026, ella: «el tronc de dalt hauria d'acabar amb la copa»), també tallada per la vora; a sota dels botons (l'SVG va al fons)
-    if (TS === 'a') { const cy = top + 34; o += `<defs><radialGradient id="tcp" cx="40%" cy="35%"><stop offset="0" stop-color="#8fd16a"/><stop offset=".6" stop-color="#5aa83c"/><stop offset="1" stop-color="#3f8a2a"/></radialGradient></defs>`;
+    if (TS === 'a') { const cy = top + 34;   /* copa (15-12-2026, ella: es queda; només fora l'herba) */ o += `<defs><radialGradient id="tcp" cx="40%" cy="35%"><stop offset="0" stop-color="#8fd16a"/><stop offset=".6" stop-color="#5aa83c"/><stop offset="1" stop-color="#3f8a2a"/></radialGradient></defs>`;
       [[X - 30, cy + 6, 40], [X + 18, cy - 8, 42], [X + 52, cy + 14, 30], [X - 4, cy + 34, 36], [X + 40, cy + 40, 28], [X - 36, cy + 44, 30]].forEach(([cx, yy, r]) => { o += `<circle cx="${cx}" cy="${yy}" r="${r}" fill="url(#tcp)"/>`; });
       [[X + 8, cy - 22, 16], [X + 46, cy + 2, 12], [X - 14, cy + 18, 14], [X + 30, cy + 34, 10]].forEach(([cx, yy, r]) => { o += `<circle cx="${cx}" cy="${yy}" r="${r}" fill="#a6dd7e" opacity=".55"/>`; });
       [[X + 74, cy + 20, 20], [X + 60, cy + 58, 60], [X + 70, cy - 4, -20]].forEach(([a, b, c]) => { o += fulla(a, b, c, 1.2); }); }
-    if (TS === 'a') o += `<ellipse cx="${X + 10}" cy="${bot - 2}" rx="${w + 34}" ry="12" fill="#6f9a3e"/><path d="M${X + 20} ${bot - 6} q4 -12 8 0 M${X + 44} ${bot - 4} q3 -10 6 0 M${X - 4} ${bot - 6} q3 -9 6 0" stroke="#5a8a2e" stroke-width="3" fill="none" stroke-linecap="round"/>`;   // herba al peu
+    if (false && TS === 'a') o += `<ellipse cx="${X + 10}" cy="${bot - 2}" rx="${w + 34}" ry="12" fill="#6f9a3e"/><path d="M${X + 20} ${bot - 6} q4 -12 8 0 M${X + 44} ${bot - 4} q3 -10 6 0 M${X - 4} ${bot - 6} q3 -9 6 0" stroke="#5a8a2e" stroke-width="3" fill="none" stroke-linecap="round"/>`;   // herba al peu
     if (M.bark) for (let i = 0; i < 10; i++) { const yy = top + 30 + i * (bot - top - 60) / 10, dx = (i % 3) * 4 + 2; o += `<path d="M${X + dx} ${yy} q3 14 -1 28" stroke="#3f2612" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>`; }
     if (TS === 'b') for (let i = 0; i < 6; i++) { const yy = top + 50 + i * (bot - top - 80) / 6; o += `<path d="M${X + 4} ${yy} q8 6 2 16" stroke="${M.ln}" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/>`; }
     // branques-prestatge sota cada fila
@@ -299,7 +300,8 @@ header .pcount.eq{gap:6px;padding:5px 14px}.pcount.eq i{font:900 26px/1 Quicksan
 .pcount.eq .hc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e4e6e4;border:3px solid #b9bdb9;color:#6c726c;font:900 16px/1 Quicksand,sans-serif;transition:all .4s}
 .pcount.eq .hc.on{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84a 45%,#e0a50a);border-color:#b87a06;color:#5c3500}
 .pcount.eq .ps{width:46px;height:46px}
-.tree.ts-a .br{margin-left:28px}.tree.ts-a .b1{margin-top:26px}.tree.ts-b .br{margin-left:26px}.tree.ts-c .br{margin-left:16px}
+.tree.ts-a .br{margin-left:28px}.tree.ts-a .b1{margin-top:26px}   /* 15-12-2026 (ella): amb la copa; sense l'herba del terra (la versió «tot més amunt i sense copa» no li va agradar) */
+@media (max-height:740px){.tree{padding-bottom:4px!important}.tree .b2{margin-bottom:12px}.tree.ts-a .b1{margin-top:6px}}.tree.ts-b .br{margin-left:26px}.tree.ts-c .br{margin-left:16px}
 /* 15-12-2026 (ella): «que jugar es vegi millor»: títols com a etiquetes de color (APRENDRE verda, JUGAR taronja) i els jocs amb fons taronja clar */
 .tree .lab{display:inline-block;color:#fff!important;border-radius:999px;padding:5px 16px 4px;font-size:21px;box-shadow:0 3px 0 rgba(0,0,0,.12)}.tree .lab.ap{background:#3f9b57}.tree .lab.jg{background:#f08a24;font-size:24px;padding:6px 20px 5px}
 .tree .tj{background:#fff4e6!important}.tree .tmore.jg{background:#fff4e6}
