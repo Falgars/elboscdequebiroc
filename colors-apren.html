@@ -346,7 +346,7 @@ header .pcount.eq{gap:6px;padding:5px 14px}.pcount.eq i{font:900 26px/1 Quicksan
       setTimeout(() => { p.remove(); n++; show(n); if (n >= 4) ESP.estel(); pc.animate([{transform: 'scale(1)'}, {transform: 'scale(1.25)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'ease-out'}); ESP.burst(d, {n: 30, r: 70}); done(); }, 900); }, 1100); };
   */
   // 9-12-2026 (ella, opció a): VIATGE CURT. Del dibuix del pas surten espurnes ALHORA cap a la seva xapa «25» (es torna daurada) i cap al comptador (suma +25).
-  const one = (a, done) => { const src = ESP.centre(a.querySelector('.disc') || a.querySelector('.dau') || a), o = a.querySelector('.ok'), oc = ESP.centre(o), t = num.getBoundingClientRect(), d = {x: t.left + t.width / 2, y: t.top + t.height / 2};
+  const one = (a, done) => { const src = ESP.centre(a.querySelector('.disc') || a.querySelector('.ok') || a)   /* 15-12-2026 (ella): a l'arbre, les espurnes surten de la moneda, no del dau */, o = a.querySelector('.ok'), oc = ESP.centre(o), t = num.getBoundingClientRect(), d = {x: t.left + t.width / 2, y: t.top + t.height / 2};
     ESP.ding(); ESP.burst(src, {n: 30, r: 80});
     ESP.fly(src, oc, {n: 16, ms: 650}); ESP.fly(src, d, {n: 24, ms: 900});
     setTimeout(() => { a.classList.remove('pend'); o.animate([{transform: 'scale(1)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}], {duration: 450, easing: 'ease-out'}); ESP.burst(oc, {n: 22, r: 55}); }, 650);
