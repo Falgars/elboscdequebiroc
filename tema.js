@@ -231,7 +231,9 @@ if (TEMA.etiq) document.addEventListener('DOMContentLoaded', () => {
 window.QPUNTS = (() => {
   const nA = id => { const K = 'quebiroc-' + id + '-'; let sd = [], fe = [];
     try { sd = JSON.parse(localStorage.getItem(K + 'sender')) || []; } catch {} try { fe = JSON.parse(localStorage.getItem(K + 'fets')) || []; } catch {}
-    return [sd.includes(0), sd.includes(1), fe.length >= 1, fe.length >= 2].filter(Boolean).length; };
+    // 15-12-2026 (ella, Cc): APRENDRE NO DONA PUNTS; cada joc = 50 (2 jocs = 100). nA continua en «quarts» (0, 2, 4). Abans: cofre, Mira i escolta i 2 jocs, 25 cadascun
+    return 2 * Math.min(2, fe.length); };
+  /* (ANTIC) return [sd.includes(0), sd.includes(1), fe.length >= 1, fe.length >= 2].filter(Boolean).length; */
   const mida = T => parseInt((T.etiqOff || T.etiq || '0').match(/\d+/) || 0, 10);
   const grups = () => { const G = {}; Object.keys(TEMES).forEach(id => { const T = TEMES[id]; if (!T.un) return; (G[T.grup] = G[T.grup] || []).push(id); });
     Object.values(G).forEach(a => a.sort((x, y) => mida(TEMES[x]) - mida(TEMES[y]))); return G; };
@@ -240,7 +242,7 @@ window.QPUNTS = (() => {
     if (nA(gran) >= 4) a.slice(0, -1).forEach(p => { if (nA(p) < 4 && !cobert(p)) try { localStorage.setItem('quebiroc-' + p + '-cobert', '1'); } catch {} }); }); };
   const sec = () => { marca(); const P = {Vocabulari: 0, 'Comunicació': 0, 'Gramàtica': 0, Reptes: 0};
     Object.keys(TEMES).forEach(id => { const T = TEMES[id], s = T.sec || 'Vocabulari'; if (cobert(id)) return; P[s] = (P[s] || 0) + 25 * nA(id); });
-    P.Reptes += 25 * reptes(); return P; };   // 9-12-2026 (ella): a Reptes, cada ronda acabada (qualsevol, a qualsevol nivell) = una flor sencera
+    P.Reptes += 50 * reptes(); return P; };   // 15-12-2026 (ella): 50 per ronda (abans 25)   // 9-12-2026 (ella): a Reptes, cada ronda acabada (qualsevol, a qualsevol nivell) = una flor sencera
   const reptes = () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch { return 0; } };
   const fet = id => nA(id) >= 4 || cobert(id);
   let fetM = false; const ok = () => { if (!fetM) { fetM = true; marca(); } };

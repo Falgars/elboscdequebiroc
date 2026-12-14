@@ -156,6 +156,7 @@ if (TEMA.nou) (() => {
   const draw = () => {
     const box = trail.getBoundingClientRect();
     const pts = [...trail.querySelectorAll('[data-dot]')].filter(el => el.offsetParent).map(el => { const r = el.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; });
+    if (!pts.length) return;   // 15-12-2026: el camí amagat (arbre)
     let d = `M${pts[0][0]},${pts[0][1]}`;
     for (let k = 1; k < pts.length; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], my = (y0 + y1) / 2; d += ` C${x0},${my} ${x1},${my} ${x1},${y1}`; }
     document.getElementById('pathBg').setAttribute('d', d); document.getElementById('pathFg').setAttribute('d', d);
@@ -220,23 +221,115 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
 .plus{position:fixed;z-index:9000;pointer-events:none;font:800 54px/1 Quicksand,sans-serif;color:#ffd84a;-webkit-text-stroke:2px #8a5200;text-shadow:0 3px 0 #8a5200,0 0 18px rgba(255,210,80,.9)}
 </style>
 <script>
+// L'ARBRE (15-12-2026, ella; teoria de la F, «uns amics no trobaven els jocs»): substitueix el camí en zig-zag (amagat, no esborrat: .trail hidden).
+// Tronc a l'esquerra i dues branques com a prestatges: APRENDRE (el cofre + «Més activitats +»: Mira i escolta, Ara tu!, Com es diu?) i
+// JUGAR (els 2 jocs del tema, 50 punts cadascun, + «Més jocs +»). Aprendre NO dona punts. Títol = tema + mida («Colors-10»).
+if (TEMA.nou) (() => {
+  const st = [...document.querySelectorAll('.stop:not(.jstop)')], js = [...document.querySelectorAll('.stop.jstop')], trail = document.getElementById('trail');
+  const mida = (TEMA.etiqOff || TEMA.etiq || '').match(/\d+/); document.querySelector('h1').textContent = TEMA.nom + (TEMA.un && mida ? '-' + mida[0] : '');
+  document.title = document.querySelector('h1').textContent + ' · Quebiroc';
+  const jocs = TEMA.u('colors-joc.html');
+  const CH = '<svg class="chest" viewBox="0 0 100 90" aria-hidden="true"><rect x="6" y="34" width="88" height="50" rx="8" fill="#a8652c" stroke="#5c3510" stroke-width="4"/><path d="M6 40 Q6 8 50 8 Q94 8 94 40 Z" fill="#c07a3a" stroke="#5c3510" stroke-width="4"/><rect x="6" y="36" width="88" height="8" fill="#e7b43a"/><rect x="42" y="38" width="16" height="22" rx="3" fill="#e7b43a" stroke="#5c3510" stroke-width="3"/><circle cx="50" cy="47" r="3" fill="#5c3510"/></svg>';
+  const tr = document.createElement('div'); tr.className = 'tree';
+  tr.innerHTML = `<svg class="tsvg" aria-hidden="true"></svg>
+    <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tcof${st[0].classList.contains('done') ? ' done' : ''}" href="${st[0].getAttribute('href')}">${CH}<span>El cofre</span></a><button class="tmore ap" type="button">Més pràctica</button></div></div>
+    <div class="br b2"><div class="lab jg">JUGAR</div><div class="games">${js.map(a => `<a class="tj${a.classList.contains('done') ? ' done' : ''}" data-j="${a.dataset.j}" href="${a.getAttribute('href')}"><span class="dau" aria-hidden="true">🎲</span><span class="nm">${a.querySelector('strong').textContent}</span><span class="ok" aria-hidden="true"><span class="pt">50</span></span></a>`).join('')}<a class="tmore jg" href="${jocs}"><span class="dau" aria-hidden="true">🎲</span> Més jocs</a></div></div>`;
+  trail.hidden = true; trail.style.display = 'none'; trail.after(tr);
+  // «Més activitats»: el full de baix d'abans (Ara tu!, Com es diu?) amb Mira i escolta al davant
+  const sh = document.querySelector('.psheet'), pb = sh && sh.querySelector('.pbox');
+  if (pb) pb.insertAdjacentHTML('afterbegin', `<a class="pitem" href="${st[1].getAttribute('href')}">${st[1].querySelector('.disc > svg').outerHTML}<strong>Mira i escolta</strong></a>`);
+  tr.querySelector('.tmore.ap').onclick = () => { if (sh) sh.hidden = false; };
+  // el que toca brilla: el cofre si no s'ha obert mai; si no, el primer joc per fer
+  const nx = !tr.querySelector('.tcof').classList.contains('done') ? tr.querySelector('.tcof') : tr.querySelector('.tj:not(.done)'); if (nx) nx.classList.add('next');
+  // dibuix: tronc, arrels, herba, fulles i dues branques-prestatge sota cada fila
+  const sv = tr.querySelector('.tsvg');
+  // 15-12-2026 (ella): el tronc es veu només a MITGES (tallat per la vora esquerra). 3 models per triar (?ts=a|b|c): a natural, b dibuix animat, c lleuger
+  const TS = (new URLSearchParams(location.search).get('ts') || window.TREE_TS || 'a'); tr.classList.add('ts-' + TS);
+  const draw = () => { const R = tr.getBoundingClientRect(), H = R.height, W = R.width, top = 0, bot = H + 4;
+    const M = {a: {X: 4, w: 26, c1: '#5e3a1c', c2: '#9a6638', c3: '#4f3016', bw: 13, ln: '', lf: '#62b843', bark: true},
+               b: {X: 4, w: 24, c1: '#a8692f', c2: '#d79a58', c3: '#8a5424', bw: 15, ln: '#6e4218', lf: '#6cc04a', bark: false},
+               c: {X: 2, w: 12, c1: '#6d4524', c2: '#a87444', c3: '#5a381c', bw: 7, ln: '', lf: '#7cc25a', bark: false}}[TS] || {};
+    const {X, w, bw} = M; let o = `<defs><linearGradient id="tbk" x1="0" x2="1"><stop offset="0" stop-color="${M.c1}"/><stop offset=".55" stop-color="${M.c2}"/><stop offset="1" stop-color="${M.c3}"/></linearGradient><linearGradient id="tbr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M.c2}"/><stop offset="1" stop-color="${M.c3}"/></linearGradient></defs>`;
+    const st = M.ln ? ` stroke="${M.ln}" stroke-width="3" stroke-linejoin="round"` : '';
+    const fulla = (x, y, r, sc = 1) => TS === 'b' ? `<g transform="translate(${x} ${y}) rotate(${r}) scale(${sc})"><ellipse cx="11" cy="0" rx="13" ry="8" fill="${M.lf}" stroke="#3f8a2a" stroke-width="2"/></g>` : `<g transform="translate(${x} ${y}) rotate(${r}) scale(${sc})"><path d="M0 0 C6 -9 18 -9 22 0 C18 9 6 9 0 0Z" fill="${M.lf}"/><path d="M1 0 L20 0" stroke="#3f7f2a" stroke-width="1.4"/></g>`;
+    // tronc: centrat a la vora (X ≈ 0), se'n veu la meitat
+    if (TS === 'a') o += `<path d="M${X - w - 4} ${bot} C${X - w} ${H * .7} ${X - w + 6} ${H * .45} ${X - w + 2} ${H * .2} C${X - w} ${top + 20} ${X - 6} ${top} ${X} ${top} C${X + 8} ${top} ${X + w - 6} ${top + 24} ${X + w - 4} ${H * .22} C${X + w - 8} ${H * .45} ${X + w + 2} ${H * .7} ${X + w + 8} ${bot}Z" fill="url(#tbk)"/>`;
+    else o += `<path d="M${X - w} ${bot} L${X - w + 2} ${top + 10} Q${X} ${top - 6} ${X + w - 2} ${top + 10} L${X + w} ${bot}Z" fill="url(#tbk)"${st}/>`;
+    // la copa (15-12-2026, ella: «el tronc de dalt hauria d'acabar amb la copa»), també tallada per la vora; a sota dels botons (l'SVG va al fons)
+    if (TS === 'a') { const cy = top + 34; o += `<defs><radialGradient id="tcp" cx="40%" cy="35%"><stop offset="0" stop-color="#8fd16a"/><stop offset=".6" stop-color="#5aa83c"/><stop offset="1" stop-color="#3f8a2a"/></radialGradient></defs>`;
+      [[X - 30, cy + 6, 40], [X + 18, cy - 8, 42], [X + 52, cy + 14, 30], [X - 4, cy + 34, 36], [X + 40, cy + 40, 28], [X - 36, cy + 44, 30]].forEach(([cx, yy, r]) => { o += `<circle cx="${cx}" cy="${yy}" r="${r}" fill="url(#tcp)"/>`; });
+      [[X + 8, cy - 22, 16], [X + 46, cy + 2, 12], [X - 14, cy + 18, 14], [X + 30, cy + 34, 10]].forEach(([cx, yy, r]) => { o += `<circle cx="${cx}" cy="${yy}" r="${r}" fill="#a6dd7e" opacity=".55"/>`; });
+      [[X + 74, cy + 20, 20], [X + 60, cy + 58, 60], [X + 70, cy - 4, -20]].forEach(([a, b, c]) => { o += fulla(a, b, c, 1.2); }); }
+    if (TS === 'a') o += `<ellipse cx="${X + 10}" cy="${bot - 2}" rx="${w + 34}" ry="12" fill="#6f9a3e"/><path d="M${X + 20} ${bot - 6} q4 -12 8 0 M${X + 44} ${bot - 4} q3 -10 6 0 M${X - 4} ${bot - 6} q3 -9 6 0" stroke="#5a8a2e" stroke-width="3" fill="none" stroke-linecap="round"/>`;   // herba al peu
+    if (M.bark) for (let i = 0; i < 10; i++) { const yy = top + 30 + i * (bot - top - 60) / 10, dx = (i % 3) * 4 + 2; o += `<path d="M${X + dx} ${yy} q3 14 -1 28" stroke="#3f2612" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>`; }
+    if (TS === 'b') for (let i = 0; i < 6; i++) { const yy = top + 50 + i * (bot - top - 80) / 6; o += `<path d="M${X + 4} ${yy} q8 6 2 16" stroke="${M.ln}" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/>`; }
+    // branques-prestatge sota cada fila
+    tr.querySelectorAll('.b1 .row, .b2 .games').forEach(el => { const r = el.getBoundingClientRect(), yb = r.bottom - R.top + 4 + bw / 2, xe = r.right - R.left - 4, x0 = X + w - 4;
+      if (TS === 'a') o += `<path d="M${x0} ${yb - bw - 6} C${x0 + 30} ${yb - bw / 2} ${x0 + 60} ${yb - bw / 2 + 2} ${xe} ${yb - 3} Q${xe + 6} ${yb} ${xe} ${yb + 3} C${x0 + 60} ${yb + bw / 2 + 2} ${x0 + 30} ${yb + bw / 2 + 4} ${x0} ${yb + bw}Z" fill="url(#tbr)"/>`
+        + `<path d="M${(x0 + xe) / 2} ${yb + 2} q14 4 22 16" stroke="${M.c3}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+      else o += `<path d="M${x0} ${yb - bw / 2} L${xe - bw / 2} ${yb - bw / 2 + 1} Q${xe + 2} ${yb} ${xe - bw / 2} ${yb + bw / 2 - 1} L${x0} ${yb + bw / 2}Z" fill="url(#tbr)"${st}/>`;
+      const L = TS === 'c' ? [[xe - 40, yb + 2, 25, .8], [xe - 6, yb - 2, -25, .8]] : TS === 'b' ? [[xe - 26, yb - 4, -30, 1.1], [xe - 6, yb + 6, 30, 1.1], [xe - 140, yb + 10, 160, .9], [(x0 + xe) / 2 + 30, yb + 12, 70, .9]] : [[xe - 30, yb + 8, 30, 1.25], [xe - 120, yb + 10, 150, 1.2], [xe - 4, yb - 2, -20, 1.3], [(x0 + xe) / 2 + 22, yb + 20, 60, 1.2]];
+      L.forEach(([a, b, c, k]) => { o += fulla(a, b, c, k); }); });
+    sv.setAttribute('viewBox', `0 0 ${W} ${H}`); sv.innerHTML = o; };
+  draw(); addEventListener('resize', draw); addEventListener('load', draw); document.fonts && document.fonts.ready.then(draw);
+  addEventListener('pageshow', () => { let f = []; try { f = JSON.parse(localStorage.getItem(TEMA.K + 'fets')) || []; } catch {} tr.querySelectorAll('.tj').forEach(a => a.classList.toggle('done', f.includes(a.dataset.j))); });
+})();
+</script>
+<style>
+.tree{position:relative;padding:18px 8px 34px 6px;flex:1;display:flex;flex-direction:column;justify-content:space-around;min-height:100%}
+.tree .tsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tree .br{position:relative;z-index:1;margin-left:58px;padding-left:10px;min-width:0;margin-bottom:34px}
+.tree .lab{font:900 22px/1.1 Quicksand,sans-serif;letter-spacing:1.5px;margin:0 0 8px 4px}.tree .lab.ap{color:#2f7d44}.tree .lab.jg{color:#c25e00}
+.tree .row{display:flex;align-items:center;gap:10px}
+.tree .tcof{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;background:#fff;border:3px solid #d9c7a6;border-radius:20px;padding:8px 10px 6px;box-shadow:0 4px 0 rgba(0,0,0,.08);color:#6a3d12;font:800 18px/1.1 Quicksand,sans-serif;flex:none}
+.tree .tcof .chest{width:clamp(70px,21vw,86px);height:auto;display:block}
+.tree .tmore{border:3px solid;border-radius:20px;background:#fff;font:800 clamp(19px,5.6vw,23px)/1.15 Quicksand,sans-serif;padding:14px 10px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.08);text-decoration:none;cursor:pointer;flex:1;min-width:0}
+.tree .tmore b{font-size:1.25em;line-height:1}.tree .tmore.ap{border-color:#3f9b57;color:#2f7d44}.tree .tmore.jg{border-color:#f08a24;color:#c25e00}
+.tree .games{display:flex;flex-direction:column;gap:14px}
+.tree .tj{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #d9c7a6;border-radius:20px;padding:10px;min-height:72px;box-shadow:0 4px 0 rgba(0,0,0,.08);text-decoration:none;color:#6a3d12;font:800 clamp(20px,6vw,23px)/1.15 Quicksand,sans-serif}
+.tree .dau{font-size:30px;line-height:1;flex:none}.tree .nm{flex:1;min-width:0}
+.tree .tj .ok{position:relative;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e4e6e4;border:3px solid #b9bdb9;color:#6c726c;font:900 17px/1 Quicksand,sans-serif}
+.tree .tj.done:not(.pend) .ok{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84a 45%,#e0a50a);border-color:#b87a06;color:#5c3500}
+.tree .tj.done:not(.pend) .ok::after{content:"✓";position:absolute;right:-8px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#2f9e44;border:2px solid #fff;color:#fff;font:900 13px/18px sans-serif;text-align:center}
+.tree .tcof.done::after{content:"✓";position:absolute;margin:-6px 0 0 62px;width:26px;height:26px;border-radius:50%;background:#2f9e44;border:2px solid #fff;color:#fff;font:900 15px/22px sans-serif;text-align:center}.tree .tcof{position:relative}
+.tree .next{animation:tnext 1.6s ease-in-out infinite}@keyframes tnext{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.08),0 0 0 0 rgba(255,200,40,0)}50%{box-shadow:0 4px 0 rgba(0,0,0,.08),0 0 0 5px #ffd84a,0 0 22px 6px rgba(255,200,40,.75)}}
+.tree .tj{font-size:clamp(19px,5.6vw,23px);gap:8px}.tree .dau{font-size:28px}
+@media (max-height:740px){.tree{padding-top:8px;padding-bottom:22px;justify-content:flex-start}.tree .br{margin-bottom:22px}.tree .lab{font-size:19px;margin-bottom:5px}.tree .tcof{padding:4px 8px 3px;font-size:16px}.tree .tcof .chest{width:58px}.tree .tmore{padding:10px 8px}.tree .games{gap:9px}.tree .tj{min-height:56px;padding:6px 10px}.tree .tj .ok{width:40px;height:40px;font-size:15px}.tree .tcof.done::after{margin-left:44px}}
+header .pcount.eq{gap:6px;padding:5px 14px}.pcount.eq i{font:900 26px/1 Quicksand,sans-serif;font-style:normal;color:#fff}
+.pcount.eq .hc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e4e6e4;border:3px solid #b9bdb9;color:#6c726c;font:900 16px/1 Quicksand,sans-serif;transition:all .4s}
+.pcount.eq .hc.on{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84a 45%,#e0a50a);border-color:#b87a06;color:#5c3500}
+.pcount.eq .ps{width:46px;height:46px}
+.tree.ts-a .br{margin-left:28px}.tree.ts-a .b1{margin-top:26px}.tree.ts-b .br{margin-left:26px}.tree.ts-c .br{margin-left:16px}
+/* 15-12-2026 (ella): «que jugar es vegi millor»: títols com a etiquetes de color (APRENDRE verda, JUGAR taronja) i els jocs amb fons taronja clar */
+.tree .lab{display:inline-block;color:#fff!important;border-radius:999px;padding:5px 16px 4px;font-size:21px;box-shadow:0 3px 0 rgba(0,0,0,.12)}.tree .lab.ap{background:#3f9b57}.tree .lab.jg{background:#f08a24;font-size:24px;padding:6px 20px 5px}
+.tree .tj{background:#fff4e6!important}.tree .tmore.jg{background:#fff4e6}
+/* 15-12-2026 (ella): sense ticks; Aprendre VERD i Jugar TARONJA; el dau només al títol JUGAR */
+.tree .tj.done:not(.pend) .ok::after,.tree .tcof.done::after{display:none}
+.tree .tcof{border-color:#3f9b57;color:#2f7d44}.tree .tj{border-color:#f08a24;color:#a34e00}   /* 15-12-2026 (ella): el dau als 3 botons de Jugar, no al títol */
+.tree .ldau{font-size:26px;vertical-align:-3px;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.tree .next{animation:none;box-shadow:0 0 0 4px #ffd84a}}
+</style>
+<script>
 (() => { if (!TEMA.nou) return;
   if (/[?&]gla=/.test(location.search)) history.replaceState(null, '', TEMA.u('colors-apren.html'));
-  const vs = [...document.querySelectorAll('.stop')].filter(a => a.style.display !== 'none');
+  const TREE = !!document.querySelector('.tree'), PV = TREE ? 50 : 25, MX = TREE ? 2 : 4;   // 15-12-2026: a l'arbre, només els 2 jocs, 50 punts cadascun
+  const vs = TREE ? [...document.querySelectorAll('.tree .tj')] : [...document.querySelectorAll('.stop')].filter(a => a.style.display !== 'none');
   const key = a => a.dataset.j || (a.classList.contains('r') ? 'mira' : 'cofre');
   const KP = TEMA.K + 'punts-vist';
   let vist; try { vist = JSON.parse(localStorage.getItem(KP)); } catch {}
   const fets = vs.filter(a => a.classList.contains('done')).map(key);
   if (!Array.isArray(vist)) vist = fets.slice();   // el progrés d'abans no fa animació
   const nous = vs.filter(a => a.classList.contains('done') && !vist.includes(key(a)));
-  vs.forEach(a => { const o = a.querySelector('.ok'); if (o) { o.className = 'ok p25'; o.innerHTML = '<span class="pt">25</span>'; } });
+  if (!TREE) vs.forEach(a => { const o = a.querySelector('.ok'); if (o) { o.className = 'ok p25'; o.innerHTML = '<span class="pt">25</span>'; } });
   nous.forEach(a => a.classList.add('pend'));   // es posen daurades quan arriba l'animació
   const INS = [100, 65.9, 51.2, 41.9, 0], E = TEMA.sec === 'Gramàtica' ? {off: '<svg viewBox="-20 -14 40 28" aria-hidden="true"><ellipse rx="17" ry="11" fill="#c9d3dc" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', on: '<svg viewBox="-20 -14 40 28" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>'} : ESTRELLA;   // Gramàtica = pedra (9-12-2026)
   const hd = document.querySelector('header'); hd.insertAdjacentHTML('beforeend', `<div class="pcount" aria-live="polite"><span class="ps"><span class="off">${E.off}</span><span class="on">${E.on}</span></span><b>0</b><small>/100</small></div>`);
   { const mn = document.querySelector('main'), fit = () => { mn.style.minHeight = `calc(100svh - ${hd.offsetHeight}px - 98px - env(safe-area-inset-bottom))`; dispatchEvent(new Event('resize')); }; fit(); addEventListener('load', fit); }   // la franja és més alta (comptador): «Més jocs» no queda sota la barra
-  const pc = hd.querySelector('.pcount'), num = pc.querySelector('b'), on = pc.querySelector('.on');
+  // 15-12-2026 (ella): a l'arbre, a dalt «(50) + (50) = estel»: monedes grises que es tornen daurades i l'estel que s'omple
+  if (TREE) { const pc0 = hd.querySelector('.pcount'); pc0.classList.add('eq'); pc0.innerHTML = `<span class="hc">50</span><i>+</i><span class="hc">50</span><i>=</i><span class="ps"><span class="off">${E.off}</span><span class="on">${E.on}</span></span><b hidden>0</b>`; }
+  const pc = hd.querySelector('.pcount'), num = TREE ? pc.querySelector('.ps') : pc.querySelector('b'), on = pc.querySelector('.on');
   let n = vs.filter(a => a.classList.contains('done') && !a.classList.contains('pend')).length;
-  const show = k => { num.textContent = k * 25; on.style.clipPath = `inset(${INS[Math.min(k, 4)]}% 0 0 0)`; };
+  const show = k => { if (TREE) pc.querySelectorAll('.hc').forEach((c, i) => c.classList.toggle('on', i < k)); else num.textContent = k * PV; on.style.clipPath = `inset(${INS[Math.min(k * 4 / MX, 4)]}% 0 0 0)`; };
   show(n);
   const cel = () => { try { if (MISSIO.celPending()) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { MISSIO.celSeen(); location.href = TEMA.u('paisatge.html?cel=colors'); }, 470); }, 900); } catch (e) {} };   /* directe al cel, sense la pantalla de les glans */
   /* (ANTIC, 8-12-2026) +25 a la xapa i després vola al comptador:
@@ -251,15 +344,18 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
       setTimeout(() => { p.remove(); n++; show(n); if (n >= 4) ESP.estel(); pc.animate([{transform: 'scale(1)'}, {transform: 'scale(1.25)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'ease-out'}); ESP.burst(d, {n: 30, r: 70}); done(); }, 900); }, 1100); };
   */
   // 9-12-2026 (ella, opció a): VIATGE CURT. Del dibuix del pas surten espurnes ALHORA cap a la seva xapa «25» (es torna daurada) i cap al comptador (suma +25).
-  const one = (a, done) => { const src = ESP.centre(a.querySelector('.disc') || a), o = a.querySelector('.ok'), oc = ESP.centre(o), t = num.getBoundingClientRect(), d = {x: t.left + t.width / 2, y: t.top + t.height / 2};
+  const one = (a, done) => { const src = ESP.centre(a.querySelector('.disc') || a.querySelector('.dau') || a), o = a.querySelector('.ok'), oc = ESP.centre(o), t = num.getBoundingClientRect(), d = {x: t.left + t.width / 2, y: t.top + t.height / 2};
     ESP.ding(); ESP.burst(src, {n: 30, r: 80});
     ESP.fly(src, oc, {n: 16, ms: 650}); ESP.fly(src, d, {n: 24, ms: 900});
     setTimeout(() => { a.classList.remove('pend'); o.animate([{transform: 'scale(1)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}], {duration: 450, easing: 'ease-out'}); ESP.burst(oc, {n: 22, r: 55}); }, 650);
-    setTimeout(() => { n++; show(n); if (n >= 4) ESP.estel();
-      const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+25'; document.body.appendChild(p); const w = p.offsetWidth; p.style.left = (d.x - w / 2) + 'px'; p.style.top = (d.y + 14) + 'px';
+    setTimeout(() => { n++; show(n); if (n >= MX) ESP.estel();
+      const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+' + PV; document.body.appendChild(p); const w = p.offsetWidth; p.style.left = (d.x - w / 2) + 'px'; p.style.top = (d.y + 14) + 'px';
       p.animate([{transform: 'translateY(0) scale(.6)', opacity: 0}, {transform: 'translateY(-6px) scale(1)', opacity: 1, offset: .3}, {transform: 'translateY(-26px) scale(.9)', opacity: 0}], {duration: 1100, easing: 'ease-out', fill: 'forwards'}); setTimeout(() => p.remove(), 1150);
       pc.animate([{transform: 'scale(1)'}, {transform: 'scale(1.25)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'ease-out'}); ESP.burst(d, {n: 30, r: 70}); done(); }, 900); };
-  const go = () => { const a = nous.shift(); if (!a) { localStorage.setItem(KP, JSON.stringify(vs.filter(x => x.classList.contains('done')).map(key))); return cel(); }
+  const HAD = nous.length;
+  const go = () => { const a = nous.shift(); if (!a) { localStorage.setItem(KP, JSON.stringify(vs.filter(x => x.classList.contains('done')).map(key)));
+      if (TREE && HAD && n >= MX) return setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { try { MISSIO.celSeen(); } catch {} location.href = 'paisatge.html'; }, 470); }, 1400);   // 15-12-2026: amb els 2 jocs (100), cap a casa, on s'encén el premi
+      return cel(); }
     a.scrollIntoView({block: 'nearest'}); one(a, () => setTimeout(go, 300)); };
   if (nous.length) setTimeout(go, 250); else { localStorage.setItem(KP, JSON.stringify(fets)); cel(); }
 })();

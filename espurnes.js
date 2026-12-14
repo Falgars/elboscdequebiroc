@@ -33,12 +33,12 @@ const ESP = (() => {
   // Premi d'una parada del sender (2-12-2026, ella): la gla apareix de petit a gran al mig, amb espurnes, i vola cap a la fletxa de tornar; després es va a href
   // 8-12-2026 (ella): «Ja no posis glans a Colors» → moneda daurada «25» (punts nous) o ✓ (repassar)
   const NOGLA = () => typeof TEMA !== 'undefined' && TEMA.nou;
-  const COIN = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cg25" cx="35%" cy="30%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffd84a"/><stop offset="1" stop-color="#e0a114"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#cg25)" stroke="#b87a06" stroke-width="6"/><text x="50" y="64" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="800" font-size="40" fill="#5c3500">25</text></svg>';
+  const COIN = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cg25" cx="35%" cy="30%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffd84a"/><stop offset="1" stop-color="#e0a114"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#cg25)" stroke="#b87a06" stroke-width="6"/><text x="50" y="64" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="800" font-size="40" fill="#5c3500">50</text></svg>';   // 15-12-2026 (ella): 50 punts per joc (abans 25)
   const CHECK = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#2f9e44" stroke="#1d6b2d" stroke-width="6"/><path d="M29 52l14 14 28-30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const prize = (svg, href, target, opt = {}) => {
     // VIATGE CURT (9-12-2026, ella, opció a): la moneda de 25 surt al mig amb el so (~1 s), NO vola enlloc, la pantalla s'esvaeix i es torna al camí,
     // on les espurnes van alhora a la xapa del pas i al comptador (colors-apren.html). Abans: arc fins al cofre/esquirol (guardat a sota, sense ús amb monedes).
-    if (NOGLA()) { const k = document.createElement('div'); k.innerHTML = COIN;
+    if (NOGLA()) { const k = document.createElement('div'); k.innerHTML = CHECK;   /* 15-12-2026 (ella): aprendre no dona punts: ✓ verd (abans la moneda) */
       k.style.cssText = 'position:fixed;z-index:9000;left:50%;top:44%;width:170px;height:170px;margin:-85px 0 0 -85px;pointer-events:none';
       k.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(k);
       k.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.2)', opacity: 1, offset: .6, filter: 'drop-shadow(0 0 30px rgba(255,214,90,1))'}, {transform: 'scale(1)', filter: 'drop-shadow(0 0 18px rgba(255,214,90,.9))'}], {duration: 700, easing: 'ease-out', fill: 'forwards'});
