@@ -236,21 +236,22 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); T(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.tried = true; st.wrong = true; if (this.pen) { if (this.lower) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d', true); } else addTime(-this.pen); } } },
       frame() { if (!this.lower) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },   // segons que queden, de 30 cap a 0
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
-    { id:'bombolles', how:'Rebenta les bombolles del color que et diem.', name:'Bombolles', desc:'Rebenta les bombolles del color que et demanen abans que s\u2019escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'', ico:16,
+    { id:'bombolles', how:'Toca les bombolles del color que et diem.', name:'Bombolles', desc:'Rebenta les bombolles del color que et demanen abans que s\u2019escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'', ico:16,
       levels: [{vides:5, spd:.55, ten:true, time:0, count:true, calm:true}, {vides:3, spd:.8}, {vides:3, spd:1.1}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
       start() { st.lives = this.vides; st.bubs = []; st.spawn = 0; arena.className = 'arena bub';
-        arena.innerHTML = `<div class="target">${TEMA.cols ? 'Caça el' : 'Caça:'} <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
-      newTarget() { if (this.ten) { st.maxv = 10; if ((st.tn || 0) >= 10) return finish(); st.tn = (st.tn || 0) + 1; /* 15-12-2026 (ella): al Tranquil, el color que es diu ja és a la pantalla (o hi surt de seguida) */ const H = arena.clientHeight, vis = (st.bubs || []).filter(b => !b.gone && b.y > 0 && b.y < H * .8 && b.n !== st.n); if (vis.length) st.n = vis[rnd(vis.length)].n; else { st.n = nextN(); st.force = true; } } else st.n = nextN(); $('tg').textContent = W[st.n]; say(W[st.n]); },
-      lives() { if (this.ten) { $('lv').textContent = `${st.tn || 1}/10`; return; } $('lv').textContent = '♥'.repeat(st.lives) + '♡'.repeat(Math.max(0, this.vides - st.lives)); },
+        arena.innerHTML = `<div class="target">${TEMA.cols ? 'Toca el' : 'Toca:'} <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
+      newTarget() { if (this.ten) { st.maxv = 10; if ((st.tn || 0) >= 10) return finish(); st.tn = (st.tn || 0) + 1; /* 15-12-2026 (ella): al Tranquil, el color que es diu ja és a la pantalla (o hi surt de seguida) */ /* 15-12-2026 (ella, 2a): entremig: un color qualsevol; si no n'hi ha cap a la pantalla, en surt un de baix després d'una espera curta (1-2,5 s) */ st.n = nextN(); st.tw = 1 + Math.random() * 1.5; } else st.n = nextN(); $('tg').textContent = W[st.n]; say(W[st.n]); },
+      lives() { if (this.ten) { $('lv').textContent = ''; return; }   /* 15-12-2026 (ella): sense «1/10» damunt del joc */ $('lv').textContent = '♥'.repeat(st.lives) + '♡'.repeat(Math.max(0, this.vides - st.lives)); },
       hurt() { if (this.ten) { sBad(); vib(120); this.newTarget(); this.lives(); return; } st.lives--; this.lives(); sBad(); vib(120); if (st.lives <= 0) finish(); },
       frame(dt) {
         const H = arena.clientHeight, Wd = arena.clientWidth, size = Math.min(this.lv === 0 ? 112 : 100, Wd / (this.lv === 0 ? 3.3 : 3.8)), speed = (70 + st.score * 6) * this.spd;
         st.spawn -= dt;
+        if (this.ten && st.tw !== undefined) { st.tw -= dt; if (st.tw <= 0) { st.tw = undefined; if (!st.bubs.some(b => !b.gone && b.n === st.n && b.y > -size)) st.force = true; } }   // Tranquil: espera curta i, si cal, en surt una
         if (st.spawn <= 0 || st.force) { const forced = st.force; st.force = false;
           st.spawn = Math.max(.45, .95 - st.score * .03) / this.spd;
           let n = st.n; if (!forced && Math.random() >= .42) { do n = rnd(N); while (n === st.n || clash(n, st.n)); }
           const el = document.createElement('button'); el.type = 'button'; el.className = 'bubble'; el.style.setProperty('--s', size + 'px'); el.innerHTML = blob(n) + '<i></i>'; el.setAttribute('aria-label', 'Bombolla'); el.dataset.w = W[n];
-          const b = {el, n, x: rnd(Math.max(1, Wd - size)), y: forced ? H - size * .9 : H + 10, v: speed * (.85 + Math.random() * .4), w: Math.random() * 6};
+          const b = {el, n, x: rnd(Math.max(1, Wd - size)), y: H + 10, v: speed * (.85 + Math.random() * .4), w: Math.random() * 6};
           el.addEventListener('pointerdown', e => { e.preventDefault(); this.hit(b); });
           arena.appendChild(el); st.bubs.push(b);
         }
@@ -271,7 +272,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       start() { st.pen = 0; st.found = 0; st.first = null; st.fails = 0; $('slabel').textContent = this.ten ? 'punts' : 'segons'; if (this.ten) st.maxv = 10;
         const six = pickApart(this.pairs); st.np = six.length;   // temes curts (dies, estacions): tantes parelles com paraules
         const cards = shuffle(six.flatMap(v => [{v, k:'b'}, {v, k:'w'}]));
-        arena.innerHTML = `<div class="mgrid${six.length >= 7 ? ' m4' : ''}">${cards.map(c => `<button class="mcard" type="button" data-v="${c.v}" data-k="${c.k}" aria-label="Carta tapada">?</button>`).join('')}</div>`; },
+        arena.innerHTML = `<div class="mgrid${six.length >= 7 ? ' m4' : this.lv === 0 ? ' m2' : ''}">${cards.map(c => `<button class="mcard" type="button" data-v="${c.v}" data-k="${c.k}" aria-label="Carta tapada">?</button>`).join('')}</div>`; },
       tap() {},
       flip(c) {
         if (st.lock || c.classList.contains('up') || c.classList.contains('done')) return;
@@ -295,9 +296,9 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
           if (st.pos >= st.chars.length) { const s0 = st.score; good(arena.querySelector('.slots'), st.n); if (false && this.ten && st.werr) { st.score = s0; setScore(s0); } /* 15-12-2026 (ella): al Tranquil els errors no penalitzen */ later(() => this.next(), 800); } }
         else { st.werr = true; bad(b); T(() => b.classList.remove('bad'), 400); } } },
     { id:'parelles', cat:'Paraules', how:'Toca un nom i després el seu color.', name:'Parelles ràpides', desc:'Uneix cada nom amb el seu color: toca el nom i després el color.', c:'#577590', time:0, lower:true, tag:'cronòmetre', ico:2,
-      levels: [{pairs:5, pen:0, lower:false, time:0, count:true, calm:true, ten:true, rk:'parelles-0-p'}, {pairs:5, pen:1}, {pairs:6, pen:2}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
+      levels: [{pairs:4, pen:0, lower:false, time:0, count:true, calm:true, ten:true, rk:'parelles-0-p4'}, {pairs:5, pen:1}, {pairs:6, pen:2}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
       start() { st.pen = 0; st.done = 0; st.sel = null; st.errs = 0; $('slabel').textContent = this.ten ? 'punts' : 'segons'; if (this.ten) st.maxv = 10; const six = pickApart(this.pairs); st.np = six.length;
-        arena.innerHTML = `<div class="pairs"><div class="col">${shuffle([...six]).map(v => `<button class="opt pw${wcls(W[v])}" type="button" data-v="${v}" data-k="w">${W[v]}</button>`).join('')}</div><div class="col">${shuffle([...six]).map(v => `<button class="opt pb" type="button" data-v="${v}" data-k="b" aria-label="Color">${blob(v)}</button>`).join('')}</div></div>`; },
+        arena.innerHTML = `<div class="pairs${this.lv === 0 ? ' p4' : ''}"><div class="col">${shuffle([...six]).map(v => `<button class="opt pw${wcls(W[v])}" type="button" data-v="${v}" data-k="w">${W[v]}</button>`).join('')}</div><div class="col">${shuffle([...six]).map(v => `<button class="opt pb" type="button" data-v="${v}" data-k="b" aria-label="Color">${blob(v)}</button>`).join('')}</div></div>`; },
       tap(b) { if (b.classList.contains('done')) return;
         if (!st.sel || st.sel.dataset.k === b.dataset.k) { if (st.sel) st.sel.classList.remove('sel'); st.sel = b; b.classList.add('sel'); tone([500], 'sine', .06, .06); return; }
         const a = st.sel; st.sel = null; a.classList.remove('sel');
@@ -305,17 +306,17 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         else { [a, b].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); T(() => x.classList.remove('bad'), 400); }); sBad(); vib(80); st.errs = (st.errs || 0) + 1; if (this.pen) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d', true); } markKo(+(a.dataset.k === 'b' ? a : b).dataset.v); } },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
     { id:'falta', cat:'Memòria', how:'Mira bé els colors. Quin ha desaparegut?', name:'Què ha desaparegut?', desc:'Mira bé els 6 colors… quan se n’amagui un, digues quin falta!', c:'#6d597a', time:0, count:true, Q:5, T:10, tag:'5 rondes', ico:11,
-      levels: [{T:20, look:5000, opts:2}, {T:10, look:3200, opts:4}, {T:6, look:2000, opts:6}],   // 9-12-2026 (ella): respostes 2/4/6
+      levels: [{T:20, look:5000, opts:2, k3:true}, {T:10, look:3200, opts:4}, {T:6, look:2000, opts:6}],   // 9-12-2026 (ella): respostes 2/4/6
       start() { st.q = 0; $('slabel').textContent = 'encerts'; this.round(); },
       round() {
         st.wait = true; st.lock = true; $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
-        const six = sixApart(); st.six = six; st.n = six[rnd(6)];
-        arena.innerHTML = `<div class="riddle compact"><small>Ronda ${st.q + 1} de ${this.Q}</small>${this.lv === 2 && st.q === this.Q - 1 ? (rb => ` <small class="rec">🏆 ${rb === null ? 'Encara no tens rècord' : `Últim rècord: ${rb} de ${this.Q}`}</small>`)(store.get(recKey(G, G.lv))) : ''}<p>Mira bé aquests ${TEMA.unit}!</p></div><div class="grid6 big ask">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts fopts${oc(this.opts, true)}" id="fopts">${'<button class="opt" type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">·</button>'.repeat(this.opts)}</div><button class="restart small" id="rst" type="button">↻ Torna a començar</button>`;   // espai reservat: res es mou quan surten les respostes
+        const six = this.k3 ? pickApart(3) : sixApart(); st.six = six; st.n = six[rnd(six.length)];   // 15-12-2026 (ella): Fàcil, només 3
+        arena.innerHTML = `<div class="riddle compact"><small>Ronda ${st.q + 1} de ${this.Q}</small>${this.lv === 2 && st.q === this.Q - 1 ? (rb => ` <small class="rec">🏆 ${rb === null ? 'Encara no tens rècord' : `Últim rècord: ${rb} de ${this.Q}`}</small>`)(store.get(recKey(G, G.lv))) : ''}<p>Mira bé aquests ${TEMA.unit}!</p></div><div class="grid6 big ask${this.k3 ? ' g3' : ''}">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts fopts${oc(this.opts, true)}" id="fopts">${'<button class="opt" type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">·</button>'.repeat(this.opts)}</div><button class="restart small" id="rst" type="button">↻ Torna a començar</button>`;   // espai reservat: res es mou quan surten les respostes
         $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); };
         const me = st; T(() => { if (st.end || st !== me) return;
           const c = arena.querySelector(`.cell[data-v="${st.n}"]`); c.classList.add('gone'); c.innerHTML = '<b>?</b>'; arena.querySelector('.riddle p').textContent = TEMA.cols ? 'Quin color ha desaparegut?' : (TEMA.quin || 'Quin ' + TEMA.sing) + ' ha desaparegut?';
           const opts = shuffle(apart([st.n, ...shuffle(six.filter(v => v !== st.n)).slice(0, 1), ...shuffle([...Array(N).keys()].filter(v => !six.includes(v)))], this.opts));
-          $('fopts').className = 'opts fopts' + oc(this.opts, true); $('fopts').innerHTML = opts.map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('');
+          $('fopts').className = 'opts fopts' + oc(this.opts, true); $('fopts').innerHTML = opts.map(v => this.k3 ? `<button class="opt wb" type="button" data-v="${v}">${blob(v)}<span>${W[v]}</span></button>` : `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('');   // Fàcil: el nom i la bola
           st.qleft = this.T; st.wait = false; st.lock = false; }, this.look);
       },
       reveal() { const ok = arena.querySelector(`.opt[data-v="${st.n}"]`); if (ok) ok.classList.add('good'); const c = arena.querySelector('.cell.gone'); if (c) { c.classList.remove('gone'); c.innerHTML = blob(st.n); } },
@@ -344,8 +345,8 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = TEMA.cols ? `Era el ${W[st.seq[st.pos]]}!` : `Era: ${W[st.seq[st.pos]]}`; T(() => this.light(st.seq[st.pos]), 300); T(finish, 1500); } },
       value() { return st.score; } },
     quiz({ id:'intrus', sayFirst: true, cat:'Pensar', how:'Totes són del mateix color menys una. Toca la que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
-      levels: [{T:40}, {T:30}, {T:20}],
-      pick() { if (TEMA.dib) return this.pickD(); if (!TEMA.cols) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
+      levels: [{T:40, e16:true}, {T:30}, {T:20}],
+      pick() { if (this.e16) return this.pickE(); if (TEMA.dib) return this.pickD(); if (!TEMA.cols) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
         const CL = {vermell: ['rosa'], rosa: ['vermell'], groc: ['taronja'], taronja: ['groc', 'marró'], blanc: ['gris'], gris: ['blanc', 'negre'], negre: ['gris', 'marró'], marró: ['negre', 'taronja']};
         return shuffle([...PK]).slice(0, this.Q).map(k => { const near = this.lv > 0 ? CL[k] : PK.filter(x => x !== k && !CL[k].includes(x)), o = shuffle([...near])[0]; return {k, o, odd: PENSA[o][rnd(PENSA[o].length)], set: shuffle([...PENSA[k]]).slice(0, this.lv === 2 ? 5 : 3)}; }); },   // Difícil: 6 caselles (5 + l'intrús)
       // NOMBRES (7-12-2026): tres grups amb la mateixa quantitat i un amb una altra (es compta: la quantitat, no la xifra)
@@ -359,11 +360,17 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         const AL = window.ALTRES || []; for (let i = EX.length - 1; i >= 0; i--) if ((TEMA.exNo || []).includes(EX[i][0])) EX.splice(i, 1);   // la ciutat: sense casa, monument, cotxe…
         return [...Array(this.Q)].map(() => { const set = shuffle([...Array(N).keys()]).slice(0, this.lv === 2 ? 5 : 3), alt = false;   // ella (8-12-2026): no barrejar roba i complements; l'intrús sempre és d'un altre món
           const o = alt ? AL[rnd(AL.length)] : EX[rnd(EX.length)]; return {d: true, k: set[0], set, odd: alt ? blob(o) : blob({t: o[0], e: 1, c: '#fff'}), ow: alt ? o.w : o[1]}; }); },
-      color(it) { return it.d ? it.k : it.num ? it.k - 1 : ci(it.k); },
+      // 15-12-2026 (ella): FÀCIL = 16 caselles (4 x 4), 15 iguals i 1 de diferent (vermell/taronja, blau/verd, negre/gris…)
+      pickE() { const PR = [['vermell', 'taronja'], ['blau', 'verd'], ['negre', 'gris'], ['groc', 'taronja'], ['rosa', 'vermell'], ['marró', 'negre'], ['blanc', 'gris'], ['verd', 'blau']]
+          .map(([a, b]) => [ci(a), ci(b)]).filter(([a, b]) => a >= 0 && b >= 0);
+        const pr = TEMA.cols && PR.length >= 3 ? shuffle(PR) : [...Array(this.Q)].map(() => { const a = rnd(N); let b; do b = rnd(N); while (b === a); return [a, b]; });
+        return [...Array(this.Q)].map((_, i) => { const [a, b] = pr[i % pr.length]; return {e: true, k: a, o: b}; }); },
+      color(it) { return it.e ? it.o : it.d ? it.k : it.num ? it.k - 1 : ci(it.k); },
       prompt() { return ''; },
-      ocls() { return ' emo'; },
+      ocls() { return this.e16 ? ' emo g16' : ' emo'; },
       // la veu diu el color (o el nombre) de la casella que toques (ella, 8-12-2026, opció b)
-      options(it) { if (it.d) return shuffle([...it.set.map(v => [blob(v), false, W[v]]), [it.odd, true, it.ow]]).map(([x, ok, w]) => btn(x, ok, 'opt emo picopt', w)).join('');
+      options(it) { if (it.e) { const pos = rnd(16); return [...Array(16)].map((_, i) => i === pos ? btn(blob(it.o), true, 'opt emo picopt', W[it.o]) : btn(blob(it.k), false, 'opt emo picopt', W[it.k])).join(''); }
+        if (it.d) return shuffle([...it.set.map(v => [blob(v), false, W[v]]), [it.odd, true, it.ow]]).map(([x, ok, w]) => btn(x, ok, 'opt emo picopt', w)).join('');
         const wd = ok => it.num ? W[(ok ? it.o : it.k) - 1] : (ok ? it.o : it.k);
         return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(it.num ? `<span class="rem cnt">${x.map(e => e.startsWith('<b') ? e : `<i>${e}</i>`).join('')}</span>` : `<span class="rem">${x}</span>`, ok, 'opt emo', wd(ok))).join(''); } }),
     quiz({ id:'serie', cat:'Pensar', how:'Mira la sèrie. Quin color ve ara?', name:'La sèrie', desc:'Descobreix l’ordre dels colors i digues quin ve després.', c:'#1d3557', ico:1,
@@ -384,7 +391,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         const pool = (TEMA.dib ? [...Array(N).keys()] : ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0)).filter(x => !it.cs.includes(x));
         const set = shuffle([...new Set([it.a, ...shuffle(it.cs.filter(x => x !== it.a)), ...shuffle(pool)])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); } }),
     { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Passa el dit per sobre de cada color, o toca’n les lletres una per una.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
-      levels: [{n:6, Q:5, T:150, dirs:[[0,1]], ls:'nom'}, {n:7, Q:5, T:60, cd:5, dirs:[[0,1],[1,0]], ls:'dib', calm:false, nocalm:true}, {n:8, Q:5, T:30, cd:5, dirs:[[0,1],[1,0],[1,1]], ls:'res', calm:false, nocalm:true}],   /* 15-12-2026 (ella): Fàcil sense rellotge i amb els noms; Mitjà 180 s i només els dibuixos; Difícil 150 s i 5 caselles buides */
+      levels: [{n:6, Q:5, T:150, dirs:[[0,1]], ls:'nom'}, {n:7, Q:5, T:60, cd:5, dirs:[[0,1],[1,0]], ls:'dib', calm:false, nocalm:true}, {n:8, Q:5, T:45, cd:5, dirs:[[0,1],[1,0],[1,1]], ls:'res', calm:false, nocalm:true}],   /* 15-12-2026 (ella): Fàcil sense rellotge i amb els noms; Mitjà 180 s i només els dibuixos; Difícil 150 s i 5 caselles buides */
       // SOPA DE LLETRES (3-12-2026, ella): arrossegar el dit per la paraula; Tranquil només en horitzontal
       start() { $('slabel').textContent = TEMA.unit; const Q = Math.min(this.Q, N), L = WS.filter(w => !/[\s\-·]/.test(w)).map(w => w.length).sort((a, b) => a - b), n = Math.max(this.n, L[Math.min(Q, L.length) - 1] || 0), words = shuffle([...Array(N).keys()].filter(v => !/[\s\-·]/.test(WS[v]) && WS[v].length <= n)).slice(0, Q);   // dies, mesos, estacions: la graella creix si les paraules són llargues
         let g, placed; for (let tries = 0; tries < 200; tries++) { g = [...Array(n * n)].fill(''); placed = [];
@@ -396,7 +403,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       draw() { const S = st.sopa;
         arena.innerHTML = `<div class="sopa" style="--n:${S.n}">${S.g.map((ch, i) => { const f = S.placed.find(p => S.found.includes(p.v) && p.cells.includes(i)); return `<button class="sl${f ? ' found' : ''}" type="button" data-i="${i}"${f ? ` style="--fc:${COLORS[f.v].c}"` : ''}>${ch}</button>`; }).join('')}</div>
           <div class="sopaw${this.ls === 'res' ? ' res' : ''}">${this.ls === 'res' ? S.placed.map((p, k) => { const v = S.found[k]; return v === undefined ? '<span class="sw emp"></span>' : (TEMA.cols ? `<span class="sw emp got full" style="background:${COLORS[v].c}"></span>` : `<span class="sw emp got">${blob(v)}</span>`);   /* 15-12-2026 (ella): cercle gris que s'omple amb el color/dibuix */ }).join('')
-            : S.placed.map(p => { const d = S.found.includes(p.v); return this.ls === 'dib' ? `<span class="sw pic${d ? ' got' : ''}">${blob(p.v)}${d ? `<i class="swok">${window.ESP && ESP.CHECK || '✓'}</i>` : ''}</span>` : `<span class="sw${d ? ' done' : ''}">${blob(p.v)}<b>${W[p.v]}</b></span>`; }   /* 15-12-2026 (ella): Mitjà, en trobar-la, el dibuix amb un tic verd (sense la paraula) */).join('')}</div>`; this.bind(); },   /* nom: bola + nom; dib: només el dibuix (el nom surt en trobar-lo); res: caselles buides */
+            : S.placed.map(p => { const d = S.found.includes(p.v); return this.ls === 'dib' ? `<span class="sw pic${d ? ' got' : ''}">${blob(p.v)}${d ? `<i class="swok">${window.ESP && ESP.CHECK || '✓'}</i>` : ''}</span>` : `<span class="sw${d ? ' done' : ''}">${blob(p.v)}<b>${W[p.v]}</b>${d ? `<i class="swok">${window.ESP && ESP.CHECK || '✓'}</i>` : ''}</span>`; }   /* 15-12-2026 (ella): Fàcil, sense ratllar: tic verd */   /* 15-12-2026 (ella): Mitjà, en trobar-la, el dibuix amb un tic verd (sense la paraula) */).join('')}</div>`; this.bind(); },   /* nom: bola + nom; dib: només el dibuix (el nom surt en trobar-lo); res: caselles buides */
       frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt; if (!this.calm) $('tsec').textContent = Math.max(0, Math.ceil(st.qleft));
         if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
         $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 5);
@@ -428,12 +435,12 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       value() { return st.sopa ? st.sopa.found.length : 0; } },
     { id:'duel', cat:'Per a dos', duel:true, how:'Dues persones. Qui toca primer el color bo, guanya el punt.', name:'Duel', desc:'Dos jugadors, un mòbil. Qui toca primer el color bo guanya el punt. El primer a 5 guanya!', c:'#ef476f', time:0, count:true, tag:'2 jugadors · el primer a 5', ico:19,
       levels: [{opts:3, espera:700}, {opts:4, espera:1200}, {opts:4, espera:2000}],
-      start() { st.pts = [0, 0]; arena.className = 'arena duel'; $('slabel').textContent = 'dalt – baix'; $('tbar').style.transform = 'scaleX(0)'; this.round(); },
+      start() { st.pts = [0, 0]; arena.className = 'arena duel'; $('slabel').textContent = 'A – B'; $('tbar').style.transform = 'scaleX(0)'; this.round(); },
       round() { st.wait = false; const n = st.n = nextN(), set = near(n, this.opts);
-        const half = p => `<div class="half${p ? '' : ' top'}"><p class="dtarget">${TEMA.cols ? 'Toca el' : 'Toca:'} <b>${W[n]}</b></p><div class="opts ${this.opts === 6 ? 'six' : this.opts === 3 ? 'three' : 'four'}">${shuffle([...set]).map(v => `<button class="opt picopt" type="button" data-v="${v}" data-p="${p}" aria-label="Color">${blob(v)}</button>`).join('')}</div><b class="dpts">${st.pts[p]}</b></div>`;
-        arena.innerHTML = half(0) + half(1); setScore(`${st.pts[0]}–${st.pts[1]}`); },
+        const half = p => `<div class="half${p ? '' : ' top'}"><p class="dtarget">${TEMA.cols ? 'Toca el' : 'Toca:'} <b>${W[n]}</b></p><div class="opts ${this.opts === 6 ? 'six' : this.opts === 3 ? 'three' : 'four'}">${shuffle([...set]).map(v => `<button class="opt picopt" type="button" data-v="${v}" data-p="${p}" aria-label="Color">${blob(v)}</button>`).join('')}</div><b class="dpts">${st.pts[p]}</b><b class="dwho">Persona ${p ? 'A' : 'B'}</b></div>`;   /* 15-12-2026 (ella): persona A (baix) i persona B (dalt), escrit */
+        arena.innerHTML = half(0) + half(1); setScore(`${st.pts[1]}–${st.pts[0]}`); },
       tap(b) { if (st.wait) return; const p = +b.dataset.p, h = b.closest('.half'); if (h.classList.contains('locked')) return;
-        if (+b.dataset.v === st.n) { st.wait = true; st.pts[p]++; b.classList.add('good'); burst(b); sGood(); say(W[st.n]); setScore(`${st.pts[0]}–${st.pts[1]}`); flash(p ? 'Punt per a baix!' : 'Punt per a dalt!', '#2fbf71');
+        if (+b.dataset.v === st.n) { st.wait = true; st.pts[p]++; b.classList.add('good'); burst(b); sGood(); say(W[st.n]); setScore(`${st.pts[1]}–${st.pts[0]}`); flash(p ? 'Punt per a la persona A!' : 'Punt per a la persona B!', '#2fbf71');
           if (st.pts[p] >= 5) { st.winner = p; T(finish, 800); } else T(() => { if (!st.end) this.round(); }, 900); }
         else { b.classList.add('bad'); sBad(); vib(80); h.classList.add('locked'); T(() => { h.classList.remove('locked'); b.classList.remove('bad'); }, this.espera); } },
       value() { return 0; } }
@@ -508,7 +515,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     clearConfetti();
     if (window.TEMA_REGEN && lv !== undefined) { TEMA_REGEN(); COLORS.forEach((k, j) => { W[j] = k.w; WS[j] = k.w.replace(/^(el|la|els|les) |^l[’']/, ''); }); }   // professions: cada partida, masculí o femení a l'atzar
     if (GAMES[i].levels && lv === undefined) return pickLevel(i, daily);
-    G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; cancelAnimationFrame(raf); $('album').hidden = true; $('gscore').hidden = false; $('tsec').hidden = true;
+    G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; document.body.classList.toggle('lv0', G.lv === 0);   /* 15-12-2026 (ella): al Tranquil/Fàcil, sense comptadors damunt del joc */ cancelAnimationFrame(raf); $('album').hidden = true; $('gscore').hidden = false; $('tsec').hidden = true;
     document.body.style.setProperty('--gc', G.c); document.body.style.setProperty('--gt', G.t || '#fff');
     $('menu').hidden = true; $('game').hidden = false; $('res').hidden = true;
     $('gname').textContent = G.name; $('slabel').textContent = 'punts'; setScore(0);
@@ -521,7 +528,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     const TC = G.lv !== undefined, gap = TC ? 1000 : 650;
     let k = G.cd || (TC ? 5 - G.lv : 3);   /* cd: compte enrere propi (Sopa Mitjà i Difícil: 5) */ const cn = $('countn'); $('count').hidden = false; $('grst').hidden = true;
     $('counthow').textContent = G.how || ''; if (G.how) say(G.how);   // què s'ha de fer, escrit i dit per la veu
-    { const cr = $('countrec'), rb = !G.duel && G.lv < 2 ? store.get(recKey(G, G.lv)) : null; cr.hidden = rb === null;
+    { const cr = $('countrec'), rb = !G.duel && G.lv === 1 ? store.get(recKey(G, G.lv)) : null; cr.hidden = rb === null;
       if (rb !== null) cr.textContent = `🏆 El teu rècord: ${G.lower ? dec(rb) : rb}${G.Q ? ' de ' + G.Q : ''}`;
       if (G.lv === 2 && G.time && !G.duel) { cr.hidden = false; cr.textContent = `Tens ${G.time} segons`; } }   // Fàcil i Mitjà: el rècord; Difícil: avís del temps
     const step = () => {
@@ -558,8 +565,8 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       // Duel: mateix model que la resta (esquirol a dalt que diu qui guanya, resultat gran, pluja daurada i so)
       $('rt').hidden = true; $('rstars').hidden = true; $('rsticker').hidden = true; $('rb').hidden = true;
       { const rg = document.querySelector('.rguide'); rg.classList.add('big'); $('rs').before(rg); }
-      $('rgtxt').textContent = st.winner ? 'Guanya el jugador de baix!' : 'Guanya el jugador de dalt!';
-      $('rs').textContent = `${st.pts[0]} – ${st.pts[1]}`; $('rs').classList.remove('huge'); $('rs').hidden = false; $('ru').textContent = 'dalt – baix'; $('ru').hidden = false;
+      $('rgtxt').textContent = st.winner ? 'Guanya la persona A!' : 'Guanya la persona B!';
+      $('rs').textContent = `${st.pts[1]} – ${st.pts[0]}`; $('rs').classList.remove('huge'); $('rs').hidden = false; $('ru').textContent = 'A – B'; $('ru').hidden = false;
       giveGla(1); const mo = typeof MISSIO !== 'undefined' && MISSIO.mark('joc', {quiet: true}); glaPrize(mo);
       setTimeout(() => confetti(true), 600); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }

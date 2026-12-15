@@ -355,11 +355,15 @@ header .pcount.eq{gap:6px;padding:5px 14px}.pcount.eq i{font:900 26px/1 Quicksan
       p.animate([{transform: 'translateY(0) scale(.6)', opacity: 0}, {transform: 'translateY(-6px) scale(1)', opacity: 1, offset: .3}, {transform: 'translateY(-26px) scale(.9)', opacity: 0}], {duration: 1100, easing: 'ease-out', fill: 'forwards'}); setTimeout(() => p.remove(), 1150);
       pc.animate([{transform: 'scale(1)'}, {transform: 'scale(1.25)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'ease-out'}); ESP.burst(d, {n: 30, r: 70}); done(); }, 900); };
   const HAD = nous.length;
+  // 15-12-2026 (ella: «tenia dues monedes i no ha fet el camí»): amb els 2 jocs fets, el viatge a casa es fa una vegada per tema, encara que les monedes fossin d'abans o s'hagués anat a casa per la caseta
+  const KC = TEMA.K + 'casa-vist', casaVist = () => { try { return !!localStorage.getItem(KC); } catch { return true; } };
+  const casa = () => { try { localStorage.setItem(KC, '1'); } catch {} setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { try { MISSIO.celSeen(); } catch {} location.href = 'paisatge.html'; }, 470); }, 1400); };
   const go = () => { const a = nous.shift(); if (!a) { localStorage.setItem(KP, JSON.stringify(vs.filter(x => x.classList.contains('done')).map(key)));
+      if (TREE && n >= MX && !casaVist()) return casa();
       if (TREE && HAD && n >= MX) return setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { try { MISSIO.celSeen(); } catch {} location.href = 'paisatge.html'; }, 470); }, 1400);   // 15-12-2026: amb els 2 jocs (100), cap a casa, on s'encén el premi
       return cel(); }
     a.scrollIntoView({block: 'nearest'}); one(a, () => setTimeout(go, 300)); };
-  if (nous.length) setTimeout(go, 250); else { localStorage.setItem(KP, JSON.stringify(fets)); cel(); }
+  if (nous.length) setTimeout(go, 250); else { localStorage.setItem(KP, JSON.stringify(fets)); if (TREE && n >= MX && !casaVist()) casa(); else cel(); }
 })();
 </script>
 </body>

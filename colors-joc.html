@@ -346,6 +346,33 @@ h3.cat::after{content:"";flex:1;height:2px;background:#ead9c4;border-radius:2px}
 /* 15-12-2026 (ella): lletres i número daurats, ben llegibles */
 .rguide.big #rgtxt .oro,.box .big.oro{background:linear-gradient(180deg,#f7c21a 0%,#d99a00 40%,#a86f00 75%,#c98a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.3px #4d3200;font-weight:800;filter:drop-shadow(0 2px 0 rgba(77,50,0,.25))}
 .box .big.oro{-webkit-text-stroke:2.5px #4d3200}
+
+/* 15-12-2026 (ella): TRANQUIL / FÀCIL, tot més gran i sense comptadors damunt del joc */
+body.lv0 #gscore{visibility:hidden}
+body.lv0 .riddle small{display:none}
+.sopaw .sw{position:relative}
+.sopaw .sw.done{opacity:1}
+.sopaw .sw.done b{text-decoration:none}
+body.lv0 .sopaw .sw{font-size:23px!important;padding:4px 14px 4px 4px!important}
+body.lv0 .sopaw .sw .blob,body.lv0 .sopaw .sw svg.pic{width:34px!important;height:34px!important}
+body.lv0 .sopa{max-width:min(440px,calc(100svh - 330px))}
+.grid6.big.ask.g3{max-width:min(440px,94vw)!important}
+body.lv0 .riddle.compact:has(> small:only-child){display:none}
+.mgrid.m2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:min(400px,calc((100svh - 200px) / 3 * 2 + 12px))}
+.mgrid.m2 .mcard{font-size:52px;padding:8px}
+.mgrid.m2 .mcard span{font-size:clamp(24px,7.5vw,34px)}
+.pairs.p4 .opt{min-height:clamp(84px,15svh,120px)}
+.pairs.p4 .pw{font-size:clamp(26px,8vw,36px)!important}
+.pairs.p4 .pb .blob,.pairs.p4 .pb svg.pic{width:clamp(78px,15svh,112px)!important;height:clamp(78px,15svh,112px)!important;max-height:none!important}
+.grid6.g3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.opt.wb{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(24px,7vw,30px)}
+.opt.wb .blob,.opt.wb svg.pic{width:52px!important;height:52px!important;flex:none}
+body.lv0 .simon .sbtn small{font-size:clamp(26px,7.5vw,32px)!important}
+body.lv0 #sm{font-size:28px}
+.opts.g16{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;max-width:min(420px,calc(100svh - 230px))!important;margin:0 auto}
+.opts.g16 .opt{aspect-ratio:1;min-height:0!important;padding:6px!important}
+.opts.g16 .opt .blob,.opts.g16 .opt svg.pic{width:100%!important;height:100%!important}
+.dwho{position:absolute;left:16px;top:12px;font:700 20px Quicksand,sans-serif;color:var(--ink,#2a1a0e);background:#fff;border-radius:999px;padding:2px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1)}
 </style>
 </head>
 <body>
