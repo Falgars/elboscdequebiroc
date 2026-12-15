@@ -78,6 +78,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
 .gcnt{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font:800 18px/1 Quicksand,sans-serif;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 12px 4px 6px}
 .gcnt i{width:24px;height:24px;display:block}.gcnt i svg{width:100%;height:100%;display:block}
 .aviat{margin:40px 0;text-align:center;font:800 28px/1.2 Quicksand,sans-serif;color:#2b7a42}.aviat span{display:block;font-size:72px;margin-bottom:8px}
+.tstar{width:48px!important;height:48px!important;top:-14px!important;right:-10px!important}.tstar:not(.on){opacity:1}.tstar.on{filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}  /* 15-12-2026: bola amb tic */
 </style>
 <script>if (/[?&](gla|cel)=/.test(location.search)) document.documentElement.classList.add('fadein');</script>
 <style>html.fadein body{animation:fadein .55s ease-out both}@keyframes fadein{from{opacity:0}}</style>
@@ -116,6 +117,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
 <script src="granja-data.js"></script>
 <script src="colors-missio.js"></script>
 <script src="espurnes.js"></script>
+<script src="simbols.js"></script>
 <script>
 // 8-12-2026 (ella: «tota la pantalla… al sender»): la PANTALLA DEL TEMA de Colors (10 i 20) ja no es mostra: s'entra directament al SENDER.
 // No s'esborra res: només la cerimònia de l'estel (?cel=) hi passa encara. Si l'estel és guanyat i no s'ha vist la cerimònia, hi va sola.
@@ -194,12 +196,13 @@ addEventListener('hashchange', () => { if (colSalt()) document.documentElement.s
   // 8-12-2026 (ella, Cc): cada tema s'encén amb les seves 4 activitats; la carpeta de 10/20 (o 8/16) NOMÉS amb la versió gran (fer «10 colors» encén «10 colors», no «Colors»);
   // una carpeta amb temes diferents, quan tots els de dins estan encesos. Totes les carpetes i rajoles tenen el seu estel (gris si no està fet).
   // 9-12-2026 (ella, 2a): una versió petita «coberta» (s'ha fet la gran primer) també s'encén: fer «20 colors» encén «20 colors», «10 colors» i «Colors»
-  const lit = t => t.go ? ((t.go === 'colors' ? colorsDone() : glN(t.go)) || (typeof QPUNTS !== 'undefined' && QPUNTS.cobert(t.go))) : t.un ? lit(t.sub[t.sub.length - 1]) : t.sub ? t.sub.every(lit) : false;
-  const STAR = (t, on) => `<span class="tstar${on ? ' on' : ''}" data-t="${esc(t.n)}" aria-hidden="true">${on ? ESTRELLA.on : ESTRELLA.off}</span>`;
+  const lit = t => t.go ? ((typeof QPUNTS !== 'undefined' ? QPUNTS.fet(t.go) : (t.go === 'colors' ? colorsDone() : glN(t.go)))   /* 15-12-2026: des de v284, fet = els 2 jocs (QPUNTS) */ || (typeof QPUNTS !== 'undefined' && QPUNTS.cobert(t.go))) : t.un ? lit(t.sub[t.sub.length - 1]) : t.sub ? (t.sub.some(dbl) && t.sub.filter(dbl).every(lit)) : false;
+  const dbl = t => !!(t.go || (t.sub && t.sub.some(dbl)));   /* 15-12-2026: es pot fer (no és «Aviat») */
+  const STAR = (t, on) => !dbl(t) ? '' : `<span class="tstar${on ? ' on' : ''}" data-t="${esc(t.n)}" aria-hidden="true">${SIMB.tick(on)}</span>`;   /* 15-12-2026: bola amb tic (abans ESTRELLA.on/off) */
   // un tema: rajola; una carpeta gran: carpeta allargada amb el seu estel i «N/M» estels de dins
   const tile = (t, href, i, wide) => `<a class="topic${wide ? ' wide' : ''}" href="${href}" style="--t:${cols[i % cols.length]}">${STAR(t, lit(t) && !(CEL && t.n === TEMA.nom))}<strong>${esc(t.s || t.n)}</strong></a>`;
-  const groupTile = (g, gi, k) => { const on = g.sub.filter(lit).length, [fc, ft] = FC[k % FC.length];
-    return `<a class="folder grp" href="#g-${gi}" style="--fc:${fc};--ft:${ft}">${g.un ? STAR(g, lit(g) && !(CEL && g.n === TEMA.nom)) : STAR(g, on === g.sub.length)}<span><strong>${esc(g.n)}</strong>${g.un ? '' : `<small class="gcnt"><i>${on === g.sub.length ? ESTRELLA.on : ESTRELLA.off}</i>${on}/${g.sub.length}</small>`}</span></a>`; };
+  const groupTile = (g, gi, k) => { const on = g.sub.filter(lit).length, nd = g.sub.filter(dbl).length, [fc, ft] = FC[k % FC.length];
+    return `<a class="folder grp" href="#g-${gi}" style="--fc:${fc};--ft:${ft}">${g.un ? STAR(g, lit(g) && !(CEL && g.n === TEMA.nom)) : STAR(g, nd > 0 && on === nd)}<span><strong>${esc(g.n)}</strong>${g.un || !nd ? '' : `<small class="gcnt"><i>${SIMB.tick(on === nd)}</i>${on}/${nd}</small>`}</span></a>`; };
   const hrefOf = (t, path) => t.go ? '#' + t.go : '#t-' + path;
   // un tema que quedaria sol a la seva fila (entre dues carpetes grans) ocupa tota l'amplada: sense forats
   const lone = i => { let a = i, b = i; while (a > 0 && !VOC[a - 1].sub) a--; while (b < VOC.length - 1 && !VOC[b + 1].sub) b++; return (b - a) % 2 === 0 && i === b; };
@@ -347,7 +350,7 @@ addEventListener('hashchange', () => { if (colSalt()) document.documentElement.s
       history.replaceState(null, '', 'vocabulari.html?cel=' + TEMA.id + (TEMA.un ? (TEMA.cer || '') : TEMA.grup !== undefined ? '#g-' + TEMA.grup : '')); render(); scrollTo(0, 0);
       const st = colorsStar(); st.scrollIntoView({block: 'center'}); await wait(350);
       await ESP.fly({x: innerWidth / 2, y: -10}, ESP.centre(st), {n: 22, ms: 1100});
-      st.innerHTML = ESTRELLA.on; st.classList.add('on', 'pop'); ESP.burst(ESP.centre(st)); await wait(900);
+      st.innerHTML = SIMB.tick(true); st.classList.add('on', 'pop'); ESP.burst(ESP.centre(st)); await wait(900);
       const tab = document.querySelector('.tabbar a'); await ESP.fly(ESP.centre(st), tab ? ESP.centre(tab) : {x: 40, y: innerHeight - 40}, {n: 22, ms: 1100});
       fi();
     })(); } addEventListener('pageshow', e => { if (e.persisted) render(); });

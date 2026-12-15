@@ -59,6 +59,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .later{margin:26px 0 0;text-align:center;color:#3b4c44}.later ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .later li{background:#fff;border:2px solid #b8e3f3;border-radius:999px;padding:6px 14px;font-weight:700;font-size:16px}
 .soon li{background:#fff;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.gt .pd,.nb .gpd,.nb .gt .pd{width:44px!important;height:44px!important;opacity:1!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))!important}  /* 15-12-2026: bola amb tic */
 </style>
 </head>
 <body data-tab="gram" class="toplevel">
@@ -118,10 +119,11 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 </main>
 <script>window.TEMA_NOLINKS = true;</script>
 <script src="tema.js"></script>
+<script src="simbols.js"></script>
 <script>
 // pedra de cada meitat: blava quan s'han fet les 4 activitats (com l'estel de les rajoles de Vocabulari)
 addEventListener('DOMContentLoaded', () => { const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>';
-  document.querySelectorAll('.gt, .gpd').forEach(a => { const d = a.classList.contains('gpd') ? a : a.querySelector('.pd'); d.innerHTML = P; if (window.QPUNTS && QPUNTS.fet(a.dataset.t)) d.classList.add('on'); }); });
+  document.querySelectorAll('.gt, .gpd').forEach(a => { const d = a.classList.contains('gpd') ? a : a.querySelector('.pd'); d.innerHTML = SIMB.tick(false); /* 15-12-2026: bola amb tic (abans la pedra P) */ if (window.QPUNTS && QPUNTS.fet(a.dataset.t)) { d.classList.add('on'); d.innerHTML = SIMB.tick(true); } }); });
 </script>
 <script src="tabbar.js"></script>
 </body>
