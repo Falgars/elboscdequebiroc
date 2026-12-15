@@ -527,7 +527,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     if (window.TEMA_REGEN && lv !== undefined) { TEMA_REGEN(); COLORS.forEach((k, j) => { W[j] = k.w; WS[j] = k.w.replace(/^(el|la|els|les) |^l[’']/, ''); }); }   // professions: cada partida, masculí o femení a l'atzar
     if (GAMES[i].levels && lv === undefined) return pickLevel(i, daily);
     G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; { /* 15-12-2026 (ella): TOT CONTRARELLOTGE als nivells Mitjà i Ràpid (menys el Duel): temps per a tota la partida, segons i últims 5 s trepidants */
-      const CT = {bombolles: [45, 35], memory: [30, 60], parelles: [25, 25], falta: [45, 35], simon: [60, 50], intrus: [60, 30] /* 10 rondes (ella, 15-12-2026: Mitjà 60 s, Difícil 30 s) */, serie: [40, 30]};
+      const CT = {bombolles: [45, 35], memory: [30, 60], parelles: [25, 25], falta: [45, 35], simon: [60, 50], intrus: [40, 30] /* 10 rondes (ella, 15-12-2026: Mitjà 40 s, Difícil 30 s) */, serie: [40, 30]};
       if (G.lv >= 1 && CT[G.id]) { G.time = CT[G.id][G.lv - 1]; G.gt = true; G.calm = false; G.lower = false; G.count = true; G.trep = true; }
       if (G.lv >= 1 && G.id === 'sopa') G.trep = true; } document.body.classList.toggle('lv0', G.lv === 0);   /* 15-12-2026 (ella): al Tranquil/Fàcil, sense comptadors damunt del joc */ cancelAnimationFrame(raf); $('album').hidden = true; $('gscore').hidden = false; $('tsec').hidden = true;
     document.body.style.setProperty('--gc', G.c); document.body.style.setProperty('--gt', G.t || '#fff');

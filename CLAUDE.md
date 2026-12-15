@@ -371,3 +371,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - L'INTRÚS, 10 RONDES AL MITJÀ I DIFÍCIL (15-12-2026, ella, Cc; PUBLICAT v342): Mitjà i Difícil = 10 rondes (abans 5), amb el temps doblat: 80 s i 60 s (`CT.intrus`). Al 3-2-1: «Tens 80 segons per fer 10 rondes.» El Fàcil continua amb 5 rondes i sense rellotge.
 - L'INTRÚS FÀCIL, TAMBÉ 10 RONDES (15-12-2026, ella: «és un exercici molt fàcil», Cc; PUBLICAT v343): els 3 nivells = 10 rondes. El Fàcil continua sense rellotge i sobre 10.
 - L'INTRÚS: MITJÀ 60 s, DIFÍCIL 30 s (15-12-2026, ella, Cc; PUBLICAT v344; substitueix 80/60 de v342): 10 rondes cada nivell.
+- L'INTRÚS MITJÀ 40 s (15-12-2026, ella, publica; PUBLICAT v345; substitueix 60 s de v344): Mitjà 40 s, Difícil 30 s, 10 rondes.
