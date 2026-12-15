@@ -164,8 +164,8 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     if (gold) { playFanfare(); const box = document.querySelector('#res .box'); box.appendChild(c); c.classList.add('inbox'); c.width = box.clientWidth; c.height = box.clientHeight; }   // daurat: dins del requadre
     else { document.body.appendChild(c); c.classList.remove('inbox'); c.width = innerWidth; c.height = innerHeight; }
     const GOLD = ['#fff3b0', '#f7cf45', '#e8b41e', '#d99a0e', '#c98508', '#ffe680'], FUN = ['#ff7a45', '#f4b400', '#2fbf71', '#1fa9d6', '#e2557a', '#8b5cf6'];
-    const DUR = gold ? 8000 : 3000;
-    const ps = [...Array(gold ? 520 : 150)].map(() => ({x: Math.random() * c.width, y: gold ? -20 : -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6.28,
+    const DUR = gold ? 4500 : 3000;   /* 15-12-2026 (ella): pluja d'or més curta (abans 8000 i 520 trossets) */
+    const ps = [...Array(gold ? 340 : 150)].map(() => ({x: Math.random() * c.width, y: gold ? -20 : -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6.28,
       s: 6 + Math.random() * 6, c: gold ? GOLD[Math.floor(Math.random() * GOLD.length)] : FUN[Math.floor(Math.random() * FUN.length)],
       d: gold ? Math.random() * (DUR - 2500) : 0, floor: c.height - 3 - Math.random() * 16, land: false}));
     const t0 = performance.now();

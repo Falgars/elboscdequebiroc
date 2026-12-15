@@ -324,3 +324,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - ADJECTIUS: «fred» = GLAÇÓ amb flocs de neu, dibuix meu (15-12-2026, ella, Cc; PUBLICAT v310; abans 🥶), parella de l'olla de «calent».
 - 4 ESTELS = 2 A DALT I 2 A BAIX (15-12-2026, ella, Cc; PUBLICAT v311): a les carpetes grans de Vocabulari amb 4 temes, els estels de la dreta van en 2x2 i a 30 px (`.gst.four`); amb 5 o més, com abans (petits, files de fins a 5).
 - CASETA A LA PANTALLA FINAL DELS JOCS (15-12-2026, ella, Cc; PUBLICAT v312): botó blanc rodó a la cantonada de dalt a la dreta del requadre final (`#reshome`, colors-joc.html) → casa (paisatge.html). Amagat als jocs del camí amb punts nous (va sol al camí).
+- PLUJA D'OR MÉS CURTA (15-12-2026, ella, Cc; PUBLICAT v313): a la pantalla final dels jocs, la pluja daurada dura uns 4,5 s (abans 8) i té menys trossets (340, abans 520); es continua quedant a terra al peu del requadre. El so de celebració no s'ha tocat (8 s).
