@@ -525,7 +525,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     if (window.TEMA_REGEN && lv !== undefined) { TEMA_REGEN(); COLORS.forEach((k, j) => { W[j] = k.w; WS[j] = k.w.replace(/^(el|la|els|les) |^l[’']/, ''); }); }   // professions: cada partida, masculí o femení a l'atzar
     if (GAMES[i].levels && lv === undefined) return pickLevel(i, daily);
     G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; { /* 15-12-2026 (ella): TOT CONTRARELLOTGE als nivells Mitjà i Ràpid (menys el Duel): temps per a tota la partida, segons i últims 5 s trepidants */
-      const CT = {bombolles: [45, 35], memory: [60, 60], parelles: [25, 25], falta: [45, 35], simon: [60, 50], intrus: [40, 30], serie: [40, 30]};
+      const CT = {bombolles: [45, 35], memory: [30, 60], parelles: [25, 25], falta: [45, 35], simon: [60, 50], intrus: [40, 30], serie: [40, 30]};
       if (G.lv >= 1 && CT[G.id]) { G.time = CT[G.id][G.lv - 1]; G.gt = true; G.calm = false; G.lower = false; G.count = true; G.trep = true; }
       if (G.lv >= 1 && G.id === 'sopa') G.trep = true; } document.body.classList.toggle('lv0', G.lv === 0);   /* 15-12-2026 (ella): al Tranquil/Fàcil, sense comptadors damunt del joc */ cancelAnimationFrame(raf); $('album').hidden = true; $('gscore').hidden = false; $('tsec').hidden = true;
     document.body.style.setProperty('--gc', G.c); document.body.style.setProperty('--gt', G.t || '#fff');
@@ -542,7 +542,10 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     $('counthow').textContent = G.how || ''; if (G.how) say(G.how);   // què s'ha de fer, escrit i dit per la veu
     { const cr = $('countrec'), rb = !G.duel && G.lv === 1 ? store.get(recKey(G, G.lv)) : null; cr.hidden = rb === null;
       if (rb !== null) cr.textContent = `🏆 El teu rècord: ${G.lower ? dec(rb) : rb}${G.Q ? ' de ' + G.Q : ''}`;
-      if (G.lv === 2 && G.time && !G.duel) { cr.hidden = false; cr.textContent = `Tens ${G.time} segons`; } }   // Fàcil i Mitjà: el rècord; Difícil: avís del temps
+      /* 15-12-2026 (ella): a TOTS els jocs amb temps (Mitjà i Ràpid), al 3-2-1: «Tens N segons per…» (abans només al Ràpid i sense l'objectiu) */
+      const secs = G.duel ? 0 : G.time || (G.id === 'sopa' && !G.calm ? G.T : 0);
+      if (G.lv >= 1 && secs) { const GOAL = {quin: `per encertar ${Math.min(10, N)} ${TEMA.unit || 'paraules'}`, memory: 'per fer totes les parelles', parelles: 'per fer totes les parelles', lletres: `per escriure ${Math.min(G.nw || 5, N)} paraules`, tots: 'per trobar-los tots', falta: 'per fer 5 rondes', intrus: 'per fer 5 rondes', serie: 'per fer 5 rondes', sopa: 'per trobar-les totes', simon: 'per fer la sèrie més llarga', bombolles: 'per tocar-ne tantes com puguis'};
+        cr.hidden = false; cr.textContent = `Tens ${secs} segons ${GOAL[G.id] || ''}`.trim(); } }   // Fàcil i Mitjà: el rècord; Difícil: avís del temps
     const step = () => {
       if (G === null) return;
       cn.className = ''; void cn.offsetWidth;
