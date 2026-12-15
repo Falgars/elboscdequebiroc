@@ -219,10 +219,10 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       next() { if (st.deck && !st.deck.length) return finish(); const n = st.n = st.deck ? st.deck.pop() : nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts${oc(G.opts, true)}">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
     { id:'tots', how:'Toca el color que llegeixes.', name:'Tots', desc:'Troba els ' + N + ' colors, un darrere l\u2019altre, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'', ico:1,
-      levels: [{k:9, pen:0, rk:'tots-0-p', lower:false, time:0, count:true, calm:true, first:true}, {k:16, pen:1},   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */  {k:N, pen:2, time:30, lower:false, unit:'colors', stars:[8, 14, 20], rk:'tots-2c'}],   // Difícil: compte enrere de 30 s
+      levels: [{k:9, pen:0, rk:'tots-0-p', lower:false, time:0, count:true, calm:true, first:true}, {k:16, pen:1},   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */  {k:N, pen:2, time:Math.max(15, N * 2), trep:true, lower:false, unit:'colors', stars:[8, 14, 20], rk:'tots-2c'}]   /* 15-12-2026 (ella): Difícil = 2 s per bola (10 → 20 s, 20 → 40 s) i últims segons trepidants (abans 30 s) */,   // Difícil: compte enrere de 30 s
       start() { const set = this.k >= N ? [...Array(N).keys()] : this.k === 9 ? pickEasy9() : pickApart(this.k); st.total = set.length; st.left16 = shuffle([...set]); st.pen = 0; $('slabel').textContent = this.first ? 'punts' : 'segons'; if (this.first) st.maxv = 10; /* 15-12-2026 (ella): al Tranquil, acabar = 10 */
         if (this.lv === 2) { $('gscore').hidden = true; $('tsec').hidden = false; $('tsec').textContent = this.time; }   // Difícil: els segons al costat de la barra, sense el requadre de punts
-        arena.innerHTML = `<p class="bigname" id="nx"></p><div class="grid16">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
+        arena.innerHTML = `<p class="bigname" id="nx"></p><div class="grid16${set.length === 10 ? ' g5' : ''}">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
         st.n = st.left16.pop(); $('nx').textContent = W[st.n]; say(W[st.n]); if (this.lv === 2) { $('slabel').textContent = TEMA.unit;   // la veu diu el color quan surt escrit
           // Difícil: botó per tornar a començar, a baix de tot
           arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a començar</button>');
@@ -545,7 +545,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     step();
   }
   function go() {
-    st.lock = false; st.t0 = last = performance.now(); st.left = G.time;
+    st.lock = false; st.t0 = last = performance.now(); st.left = G.time; $('gh').classList.remove('trep', 'last');
     if (G.start) G.start(); if (G.next) G.next();
     raf = requestAnimationFrame(loop);
   }
@@ -555,6 +555,8 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     if (G.time) {
       const before = Math.ceil(st.left); st.left -= dt;
       if (Math.ceil(st.left) < before && before <= 5 && st.left > 0) sTick();
+      else if (G.trep && st.left > 0 && st.left <= 3 && Math.ceil(st.left * 2) < Math.ceil((st.left + dt) * 2)) sTick();   // 15-12-2026 (ella): últims 3 s, tic-tac el doble de ràpid
+      if (G.trep) { $('gh').classList.add('trep'); $('gh').classList.toggle('last', st.left <= 1.5); }
       $('tbar').style.transform = `scaleX(${Math.max(0, st.left / G.time)})`;
       $('gh').classList.toggle('low', st.left <= 5);
       if (st.left <= 0) return finish();
@@ -563,7 +565,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     if (!st.end) raf = requestAnimationFrame(loop);
   }
   function finish() {
-    if (st.end) return; st.end = true; cancelAnimationFrame(raf); $('gh').classList.remove('low');
+    if (st.end) return; st.end = true; cancelAnimationFrame(raf); $('gh').classList.remove('low', 'trep', 'last');
     { const f = ls.get('fets', []); if (!f.includes(G.id)) { f.push(G.id); ls.set('fets', f); } }   // estrella de «fet»: es queda encesa
     if (G.duel) {
       sEnd(); vib([60, 40, 60]);

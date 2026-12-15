@@ -380,6 +380,13 @@ body.lv0 #sm{font-size:28px}
 .opts.dg .dgt{font:800 clamp(30px,10vw,48px)/1 Quicksand,Arial,sans-serif}
 .opts.dg.g25 .dgt{font-size:clamp(24px,8vw,40px)}
 .opts.dg .dgt{letter-spacing:-1px}
+/* 15-12-2026 (ella): DIFÍCIL, últims segons TREPIDANTS (G.trep): número gros que batega cada cop més de pressa, barra vermella */
+.gh.trep.low .tsec{animation:trep .5s ease-in-out infinite}   /* sense canviar la mida de la capçalera: res es mou */
+.gh.trep.low.last .tsec{animation-duration:.25s}
+.gh.trep.low .bar i{background:#ff2b2b;animation:none}
+@keyframes trep{0%,100%{transform:scale(1.25)}40%{transform:scale(1.6)}}
+/* Tots amb 10 boles: 5 + 5 */
+.grid16.g5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:460px}
 </style>
 </head>
 <body>
