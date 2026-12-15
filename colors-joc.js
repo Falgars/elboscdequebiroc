@@ -178,7 +178,9 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       if (t < DUR) confRaf = requestAnimationFrame(tick); else if (!gold) g.clearRect(0, 0, c.width, c.height); };   // el daurat es queda a terra fins que surts
     confRaf = requestAnimationFrame(tick); };
   const flash = (txt, col, soft = false) => { const f = $('flash'); f.classList.toggle('soft', soft); f.textContent = txt; f.style.setProperty('--fc', col); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
-  const addTime = s => { if (!G.time) return; st.left = Math.min(G.time, st.left + s); flash((s > 0 ? '+' : '−') + Math.abs(s) + ' s', s > 0 ? '#2fbf71' : '#ff5d5d', s < 0); };
+  /* 15-12-2026 (ella, opció b): cap penalització de temps; en equivocar-se, la casella tremola i mig segon no es pot tocar res */
+  const frz = () => { if (!st) return; st.frz = true; arena.classList.add('frz'); T(() => { st.frz = false; arena.classList.remove('frz'); }, 500); };
+  const addTime = s => { if (s < 0) { frz(); return; } if (!G.time) return; st.left = Math.min(G.time, st.left + s); flash((s > 0 ? '+' : '−') + Math.abs(s) + ' s', s > 0 ? '#2fbf71' : '#ff5d5d', s < 0); };
   const setScore = v => { $('score').textContent = v; };
   const good = (el, n) => { st.tried = true;
     st.score += st.streak >= 5 && G.combo ? 2 : 1; st.streak++; setScore(st.score);
@@ -233,7 +235,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
           { arena.querySelector('.grid16').classList.add(G.lv === 0 ? 'easy' : 'mid'); $('nx').classList.add('easy');
             arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a començar</button>'); $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; } } },
       tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); st.tried = true; if (this.first) { st.score++; if (!st.left16.length) st.score = 10; setScore(st.score); st.wrong = false; } /* 15-12-2026 (ella): els errors no penalitzen */ else if (!this.lower) { st.score++; setScore(st.score); } if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; say(W[st.n]); if (this.lower) $('tbar').style.transform = `scaleX(${st.left16.length / st.total})`; }
-        else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); T(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.tried = true; st.wrong = true; if (this.pen) { if (this.lower) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d', true); } else addTime(-this.pen); } } },
+        else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); T(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.tried = true; st.wrong = true; if (this.pen) frz(); /* abans: restava o sumava segons */ } },
       frame() { if (!this.lower) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },   // segons que queden, de 30 cap a 0
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
     { id:'bombolles', how:'Toca les bombolles del color que et diem.', name:'Bombolles', desc:'Rebenta les bombolles del color que et demanen abans que s\u2019escapin!', c:'#f4b400', t:'#2a1a0e', time:45, tag:'', ico:16,
@@ -264,8 +266,8 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         st.bubs = st.bubs.filter(b => !b.gone);
       },
       hit(b) {
-        if (b.gone || st.end) return; b.gone = true; b.el.classList.add('pop'); T(() => b.el.remove(), 260);
-        if (b.n === st.n) { good(null, b.n); this.newTarget(); if (this.ten) this.lives(); } else { flash('Ai!', '#ff5d5d'); this.hurt(); }
+        if (b.gone || st.end || st.frz) return; if (b.n !== st.n && !this.ten) { b.el.classList.remove('bad'); void b.el.offsetWidth; b.el.classList.add('bad'); T(() => b.el.classList.remove('bad'), 400); sBad(); vib(80); frz(); return; } b.gone = true; b.el.classList.add('pop'); T(() => b.el.remove(), 260);
+        if (b.n === st.n) { good(null, b.n); this.newTarget(); if (this.ten) this.lives(); } else if (this.ten) { flash('Ai!', '#ff5d5d'); this.hurt(); } else { sBad(); vib(80); frz(); }
       } },
     { id:'memory', how:'Gira les cartes i troba les parelles: el color i el seu nom.', name:'Cartes amagades', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'cronòmetre', ico:7,
       levels: [{pairs:3, lower:false, time:0, count:true, calm:true, ten:true, rk:'memory-0-p3'}, {pairs:5}, {pairs:8}]   /* 15-12-2026 (ella): Mitjà 5 parelles en files 2-3-3-2 (abans 6) */,   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
@@ -305,7 +307,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         if (!st.sel || st.sel.dataset.k === b.dataset.k) { if (st.sel) st.sel.classList.remove('sel'); st.sel = b; b.classList.add('sel'); tone([500], 'sine', .06, .06); return; }
         const a = st.sel; st.sel = null; a.classList.remove('sel');
         if (a.dataset.v === b.dataset.v) { [a, b].forEach(x => x.classList.add('done')); burst(b); sGood(); markOk(+b.dataset.v); say(W[+b.dataset.v]); st.done++; if (this.gt) { st.score = st.done; st.maxv = st.np; setScore(st.score); } $('tbar').style.transform = `scaleX(${1 - st.done / st.np})`; if (st.done === st.np) { if (this.ten) { st.score = 10; /* 15-12-2026 (ella): els errors no penalitzen (abans 10 − 2 per error) */ setScore(st.score); } T(finish, 400); } }
-        else { [a, b].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); T(() => x.classList.remove('bad'), 400); }); sBad(); vib(80); st.errs = (st.errs || 0) + 1; if (this.pen) { st.pen += this.pen; flash(`+${this.pen} s`, '#ff5d5d', true); } markKo(+(a.dataset.k === 'b' ? a : b).dataset.v); } },
+        else { [a, b].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); T(() => x.classList.remove('bad'), 400); }); sBad(); vib(80); st.errs = (st.errs || 0) + 1; if (this.pen) frz(); /* abans: +N s */ markKo(+(a.dataset.k === 'b' ? a : b).dataset.v); } },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
     { id:'falta', cat:'Memòria', how:'Mira bé els colors. Quin ha desaparegut?', name:'Què ha desaparegut?', desc:'Mira bé els 6 colors… quan se n’amagui un, digues quin falta!', c:'#6d597a', time:0, count:true, Q:5, T:10, tag:'5 rondes', ico:11,
       levels: [{T:20, look:5000, opts:2, k3:true}, {T:10, look:3200, opts:4}, {T:6, look:2000, opts:6}],   // 9-12-2026 (ella): respostes 2/4/6
@@ -431,7 +433,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
           if (!single) { S.taps = []; paint(); bad(arena.querySelector(`[data-i="${sel[sel.length - 1]}"]`)); return true; }
           if (sel.length >= Math.max(...S.placed.map(p => p.cells.length))) { S.taps = []; paint(); bad(arena.querySelector(`[data-i="${sel[sel.length - 1]}"]`)); return true; }
           return false; };
-        box.addEventListener('pointerdown', e => { if (st.wait || st.end) return; const i = cell(e); if (i === null) return; e.preventDefault(); a = i; cur = [i]; paint(); try { box.setPointerCapture(e.pointerId); } catch (_) {} });
+        box.addEventListener('pointerdown', e => { if (st.wait || st.end || st.frz) return; const i = cell(e); if (i === null) return; e.preventDefault(); a = i; cur = [i]; paint(); try { box.setPointerCapture(e.pointerId); } catch (_) {} });
         box.addEventListener('pointermove', e => { if (a === null) return; const i = cell(e); if (i === null) return; const l = this.line(a, i); if (l.join() !== cur.join()) { cur = l; paint(); if (l.length > 1) tone([480 + l.length * 40], 'triangle', .05, .05); } });
         const up = () => { if (a === null) return; const sel = cur; a = null; cur = [];
           if (sel.length >= 2) { check(sel, false); return; }
@@ -641,7 +643,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
   // Tocar fora del requadre de «Tria el teu ritme» torna a la llista de jocs (sense botó extra)
   $('lvl').addEventListener('click', e => { if (e.target === $('lvl')) { $('lvl').hidden = true; $('menu').hidden = false; } });
   const toMenu = () => { clearConfetti(); $('grst').hidden = true; $('lvl').hidden = true; if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; hud(); scrollTo(0, 0); };
-  arena.addEventListener('click', e => { const m = e.target.closest('.mcard'); if (m && st && !st.end && G && G.flip) { G.flip(m); return; } const b = e.target.closest('.opt, .sl'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
+  arena.addEventListener('click', e => { if (st && st.frz) return; const m = e.target.closest('.mcard'); if (m && st && !st.end && G && G.flip) { G.flip(m); return; } const b = e.target.closest('.opt, .sl'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
   $('again').addEventListener('click', () => start(G.idx, false, G.lv));
   $('grst').addEventListener('click', () => { if (!st || !G) return; st.end = true; cancelAnimationFrame(raf); start(G.idx, false, G.lv); });   // «Torna a començar» durant el joc
   $('tomenu').addEventListener('click', toMenu);
