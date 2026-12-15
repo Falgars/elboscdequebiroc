@@ -447,5 +447,8 @@ body.lv0 #sm{font-size:28px}
 <script src="colors-missio.js"></script>
 <script src="espurnes.js"></script>
 <script src="colors-joc.js"></script>
+<script>/* 15-12-2026 (ella): el títol de la llista de jocs = el nom del tema, com a l'arbre («Nombres 1-10», «Colors-10», «Mamífers-20») */
+(() => { const f = () => { const h = document.querySelector('.mh h1'); if (!h || typeof TEMA === 'undefined') return; const mida = (TEMA.etiqOff || TEMA.etiq || '').match(/\d+/); h.textContent = TEMA.nom + (TEMA.un && mida ? '-' + mida[0] : ''); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(f, 0)); else f(); })();</script>
 </body>
 </html>
