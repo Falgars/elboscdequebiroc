@@ -596,7 +596,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         txt = n10 >= 9 ? 'Excel·lent! Felicitats!' : n10 >= 7 ? 'Molt bé! Segueix així!' : n10 >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
         party = n10 >= 9; $('rs').hidden = false; if (!G.Q && MX !== 10) $('ru').textContent = `de ${MX}`; $('ru').hidden = !G.Q && MX === 10; $('rb').hidden = true; } }
     $('rgtxt').textContent = txt;
-    if (txt === 'Excel·lent! Felicitats!') $('rgtxt').innerHTML = '<span class="oro">' + txt + '</span>';   /* 15-12-2026 (ella): lletres daurades */
+    if (txt === 'Excel·lent! Felicitats!') $('rgtxt').innerHTML = '<span class="oro">' + txt + '</span>'; $('rs').classList.toggle('oro', txt === 'Excel·lent! Felicitats!');   /* 15-12-2026 (ella): lletres daurades */
     glaPrize(misOk);   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
     if (party) setTimeout(() => confetti(true), 600);   // pluja daurada dins del requadre + so de celebració
     setTimeout(() => { $('res').hidden = false; }, 350);

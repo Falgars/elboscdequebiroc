@@ -315,3 +315,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - TOTS AL TRANQUIL = 10 (15-12-2026, ella, Cc; PUBLICAT v301): en trobar tots els colors surt un 10 (abans «9 de 9»).
 - «EXCEL·LENT! FELICITATS!» EN LLETRES DAURADES (15-12-2026, ella, Cc; PUBLICAT v302): a la pantalla final dels jocs, aquesta frase surt en or (degradat daurat amb vora fosca fina, `.oro` a colors-joc.html; finish() a colors-joc.js).
 - BOMBOLLES TRANQUIL, EL COLOR JA ÉS A LA PANTALLA (15-12-2026, ella, Cc; PUBLICAT v303): al Tranquil, el color que es demana s'escull entre les bombolles que ja es veuen; si no n'hi ha cap, en surt una d'aquest color de seguida, ja mig visible a baix (`st.force` a newTarget/frame de colors-joc.js).
+- DAURAT MÉS LLEGIBLE + NÚMERO DAURAT (15-12-2026, ella, Cc; PUBLICAT v304): «Excel·lent! Felicitats!» en or més fosc amb vora marró més gruixuda (abans no s'acabava de veure bé), i el número (9 o 10) també daurat (`.box .big.oro`).
