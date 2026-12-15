@@ -286,11 +286,11 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     { id:'lletres', cat:'Paraules', how:'Toca les lletres en ordre i escriu el color.', name:'Lletres boges', desc:'Les lletres s’han barrejat! Toca-les en ordre per escriure el color.', c:'#e76f51', time:45, penalty:2, tag:'', ico:9,
       levels: [{time:0, count:true, calm:true, penalty:0, ten:true}, {time:60, penalty:2}, {time:45, penalty:3}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
       next() { /* 15-12-2026 (ella): 5 paraules, sense repetir, a tots els nivells */ if (!st.deck) { st.deck = shuffle([...Array(N).keys()]).slice(0, 5); if (this.ten) st.maxv = st.deck.length; } if (!st.deck.length) return finish(); st.werr = false; const n = st.n = st.deck.pop(); st.chars = [...WS[n]]; st.pos = 0;
-        const letters = shuffle(st.chars.map(ch => ch).filter(ch => ch !== ' '));
-        arena.innerHTML = `<div class="q qs">${blob(n)}</div><div class="slots">${st.chars.map((ch, i) => ch === ' ' ? '<span class="gap"></span>' : `<span class="slot${i === 0 ? ' cur' : ''}" data-i="${i}"></span>`).join('')}</div><div class="letters">${letters.map(ch => `<button class="opt let" type="button" data-ch="${ch}">${ch}</button>`).join('')}</div>`; },
+        const letters = shuffle(st.chars.map(ch => ch).filter(ch => ch !== ' ' && ch !== '-'));   /* 15-12-2026: el guionet ja hi és (vint-i-u) */
+        arena.innerHTML = `<div class="q qs">${blob(n)}</div><div class="slots">${st.chars.map((ch, i) => ch === ' ' ? '<span class="gap"></span>' : ch === '-' ? '<span class="gap dash">-</span>' : `<span class="slot${i === 0 ? ' cur' : ''}" data-i="${i}"></span>`).join('')}</div><div class="letters">${letters.map(ch => `<button class="opt let" type="button" data-ch="${ch}">${ch}</button>`).join('')}</div>`; },
       tap(b) { if (b.disabled) return; const want = st.chars[st.pos];
         if (b.dataset.ch === want) { b.disabled = true; b.classList.add('used'); const sl = arena.querySelector(`.slot[data-i="${st.pos}"]`); sl.textContent = want; sl.classList.remove('cur'); sl.classList.add('on'); tone([520 + st.pos * 45], 'triangle', .12, .1);
-          st.pos++; while (st.chars[st.pos] === ' ') st.pos++;
+          st.pos++; while (st.chars[st.pos] === ' ' || st.chars[st.pos] === '-') st.pos++;
           const nx = arena.querySelector(`.slot[data-i="${st.pos}"]`); if (nx) nx.classList.add('cur');
           if (st.pos >= st.chars.length) { const s0 = st.score; good(arena.querySelector('.slots'), st.n); if (false && this.ten && st.werr) { st.score = s0; setScore(s0); } /* 15-12-2026 (ella): al Tranquil els errors no penalitzen */ later(() => this.next(), 800); } }
         else { st.werr = true; bad(b); T(() => b.classList.remove('bad'), 400); } } },

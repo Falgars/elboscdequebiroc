@@ -128,7 +128,7 @@ if (TEMA.nou) (() => {
   const JN = {quin: 'Mira i tria', lletres: 'Lletres boges', memory: 'Cartes amagades', tots: 'Tots', bombolles: 'Bombolles', parelles: 'Parelles ràpides', falta: 'Què ha desaparegut?', simon: 'Simon', intrus: 'L’intrús', serie: 'La sèrie', sopa: 'Sopa de lletres'};
   const PARELLA = (() => {
     const SEQ = Object.keys(JN), gk = t => String(t.grup ?? 99).split('-').map(Number), cmp = (a, b) => { const x = gk(a), y = gk(b); for (let i = 0; i < 3; i++) { const d = (x[i] ?? -1) - (y[i] ?? -1); if (d) return d; } return 0; };
-    const ts = Object.values(TEMES).filter(t => !t.sec || t.sec === 'Vocabulari').sort(cmp), unit = t => t.un ? 'g' + t.grup : t.id, seen = new Set(), P = {};
+    const ts = Object.values(TEMES).filter(t => (!t.sec || t.sec === 'Vocabulari') && !t.parella).sort(cmp), unit = t => t.un ? 'g' + t.grup : t.id, seen = new Set(), P = {};
     let k = 0;
     ts.forEach(t => { const u = unit(t); if (seen.has(u)) return; seen.add(u); const ok = id => !t.jocs || t.jocs.includes(id), got = [];
       for (let n = 0; got.length < 2 && n < SEQ.length * 2; n++, k++) { const id = SEQ[k % SEQ.length]; if (ok(id) && !got.includes(id)) got.push(id); }

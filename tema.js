@@ -177,6 +177,14 @@ const TEMES = {
       falta: 'Mira bé els nombres. Quin ha desaparegut?', simon: 'Mira l’ordre dels nombres i repeteix-lo.', intrus: 'Tres grups tenen les mateixes coses. Toca el que en té una altra quantitat.',
       serie: 'Mira la sèrie. Quin nombre ve ara?', sopa: 'Busca els nombres amagats. Passa el dit per sobre de cada nombre, o toca’n les lletres una per una.',
       duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}},
+  // NOMBRES 20-100 (15-12-2026, ella, opció a): 20 paraules en 3 grups al cofre (grups); sense L'intrús ni La sèrie (no són seguits); parella pròpia (no mou la dels altres temes)
+  n100: {id: 'n100', nom: 'Nombres 20-100', grup: 1, data: 'nombres100-data.js', base: 20, unit: 'nombres', sing: 'nombre', ordre: 'num', grups: [10, 3, 7], parella: ['quin', 'simon'],
+    jocs: ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'sopa', 'duel'],
+    how: {quin: 'Mira el nombre i toca el seu nom.', lletres: 'Toca les lletres en ordre i escriu el nombre.', memory: 'Gira les cartes i troba les parelles: el nombre i el seu nom.',
+      tots: 'Toca el nombre que llegeixes.', bombolles: 'Rebenta les bombolles del nombre que et diem.', parelles: 'Toca un nom i després el seu nombre.',
+      falta: 'Mira bé els nombres. Quin ha desaparegut?', simon: 'Mira l’ordre dels nombres i repeteix-lo.',
+      sopa: 'Busca els nombres amagats. Passa el dit per sobre de cada nombre, o toca’n les lletres una per una.',
+      duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}},
   // DIES, MESOS I ESTACIONS (8-12-2026, ella): tres temes separats amb el motlle. Bola: dies = abreviatura, mesos = número, estacions = dibuix.
   // Sense L'intrús (no té sentit); La sèrie fa la volta (cicle: diumenge → dilluns, desembre → gener, hivern → primavera). Estacions (4 paraules) sense Què ha desaparegut?.
   dies: {id: 'dies', nom: 'Dies', grup: 2, cicle: true, data: 'dies-data.js', unit: 'dies', sing: 'dia', ordre: 'num',
