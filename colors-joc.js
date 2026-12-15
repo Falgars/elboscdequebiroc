@@ -332,7 +332,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       value() { return st.score; } },
     { id:'simon', cat:'Memòria', how:'Mira l\u2019ordre dels colors i repeteix-lo.', name:'Simon', desc:'Els colors s’encenen en ordre: repeteix la sèrie! Cada ronda, un color més.', c:'#118ab2', time:0, count:true, unit:'rondes', T:5, tag:'fins on arribaràs?', ico:4,
       levels: [{T:10, k:2, gap:1100, ten:true}, {T:5, k:4, gap:800}, {T:3, k:6, gap:550}],   // 9-12-2026 (ella): 2/4/6 colors
-      start() { $('slabel').textContent = 'rondes'; st.six = pickApart(this.k); st.seq = []; if (this.ten) st.maxv = 10;
+      start() { $('slabel').textContent = 'rondes'; st.six = pickApart(this.k); st.seq = []; if (this.ten) st.maxv = 5;   /* 15-12-2026 (ella): al Fàcil, arribar a 5 ja és un 10 */
         arena.innerHTML = `<p class="next" id="sm">Mira i escolta…</p><div class="grid6 simon${st.six.length > 4 ? ' s3' : ''}">${st.six.map(v => `<button class="opt sbtn" type="button" data-v="${v}" aria-label="${W[v]}">${blob(v)}<small>${W[v]}</small></button>`).join('')}</div>`; this.more(); },
       more() { st.seq.push(st.six[rnd(st.six.length)]); st.pos = 0; st.wait = true; st.lock = true; $('sm').textContent = 'Mira i escolta…'; $('tbar').style.transform = 'scaleX(1)';
         st.seq.forEach((v, k) => T(() => { if (!st.end) this.light(v, true); }, 700 + k * this.gap));
@@ -341,7 +341,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       frame(dt) { if (st.wait) return; st.qleft -= dt; $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; if (st.qleft <= 0) { flash('Temps!', '#ff5d5d'); sBad(); st.wait = true; T(finish, 700); } },
       tap(b) { if (st.wait) return; const v = +b.dataset.v; this.light(v);
         if (v === st.seq[st.pos]) { st.pos++; st.qleft = this.T; markOk(v);
-          if (st.pos === st.seq.length) { st.score = st.seq.length; setScore(st.score); burst(b); sGood(); st.wait = true; $('sm').textContent = 'Molt bé!'; if (this.ten && st.score >= 10) { T(finish, 900); return; } T(() => { if (!st.end) this.more(); }, 900); } }
+          if (st.pos === st.seq.length) { st.score = st.seq.length; setScore(st.score); burst(b); sGood(); st.wait = true; $('sm').textContent = 'Molt bé!'; if (this.ten && st.score >= 5) { T(finish, 900); return; } T(() => { if (!st.end) this.more(); }, 900); } }
         else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = TEMA.cols ? `Era el ${W[st.seq[st.pos]]}!` : `Era: ${W[st.seq[st.pos]]}`; T(() => this.light(st.seq[st.pos]), 300); T(finish, 1500); } },
       value() { return st.score; } },
     quiz({ id:'intrus', sayFirst: true, cat:'Pensar', how:'Totes són del mateix color menys una. Toca la que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,

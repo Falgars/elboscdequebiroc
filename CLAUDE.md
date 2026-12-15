@@ -346,3 +346,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
   - DUEL (tots els nivells): «Persona A» (baix) i «Persona B» (dalt), escrit a cada meitat; «Punt per a la persona A!», «Guanya la persona A!», resultat «A – B».
   - DIBUIXOS SENCERS (tots els jocs): les icones (emoji) i els dibuixos meus tenien les vores tallades → més marge dins el quadre (icones 84 → 74, dibuixos .98 → .92, colors-data.js).
   - CAMÍ A CASA (colors-apren.html): amb els 2 jocs fets, el viatge a casa es fa UNA vegada per tema (`quebiroc-<tema>-casa-vist`), encara que les monedes fossin d'abans o s'hagués anat a casa per la caseta (ella: «tenia dues monedes i no ha fet el camí»; era progrés antic ja «vist»).
+- SIMON FÀCIL, 5 = 10 (15-12-2026, ella, Cc; PUBLICAT v322): al nivell 0 el joc s'acaba en arribar a una sèrie de 5 i surt un 10 (Excel·lent); 3 → 6, 4 → 8 (`st.maxv = 5`; abans màxim 10 rondes).
