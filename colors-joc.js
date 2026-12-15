@@ -361,7 +361,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         return [...Array(this.Q)].map(() => { const set = shuffle([...Array(N).keys()]).slice(0, this.lv === 2 ? 5 : 3), alt = false;   // ella (8-12-2026): no barrejar roba i complements; l'intrús sempre és d'un altre món
           const o = alt ? AL[rnd(AL.length)] : EX[rnd(EX.length)]; return {d: true, k: set[0], set, odd: alt ? blob(o) : blob({t: o[0], e: 1, c: '#fff'}), ow: alt ? o.w : o[1]}; }); },
       // 15-12-2026 (ella): NOMBRES: xifres soles (sense bola), totes del mateix color, i una de diferent amb forma semblant (6/9, 3/8, 1/7…). Fàcil 16 (4x4), Mitjà 20 (4x5), Difícil 25 (5x5)
-      pickS() { const B = TEMA.base || 0, P = (B ? [[16, 19], [13, 18], [11, 17], [12, 15], [15, 16], [14, 19], [18, 19], [11, 14]] : [[6, 9], [3, 8], [1, 7], [5, 6], [2, 5], [8, 9], [4, 9], [1, 4]]).filter(([a, b]) => a > B && b > B && a <= B + N && b <= B + N);
+      pickS() { const B = TEMA.base || 0, P = (B === 20 ? [[26, 29], [23, 28], [21, 27], [66, 69], [63, 68], [86, 89], [60, 90], [30, 80], [56, 59], [96, 99], [61, 67], [22, 25], [35, 36], [48, 43]] : B ? [[16, 19], [13, 18], [11, 17], [12, 15], [15, 16], [14, 19], [18, 19], [11, 14]] : [[6, 9], [3, 8], [1, 7], [5, 6], [2, 5], [8, 9], [4, 9], [1, 4]]).filter(([a, b]) => B === 20 || (a > B && b > B && a <= B + N && b <= B + N));   // 20-100 (ella, 15-12-2026): també nombres que no són al cofre
         const CC = ['#1d4fa8', '#b3261e', '#1f7a3a', '#6a2fb0', '#a0520f', '#0f6f7a'];
         return shuffle([...P]).slice(0, this.Q).map((p, i) => { const [k, o] = rnd(2) ? p : [p[1], p[0]]; return {s: true, k, o, cells: [16, 20, 25][this.lv] || 16, cc: CC[i % CC.length]}; }); },
       // 15-12-2026 (ella): FÀCIL = 16 caselles (4 x 4), 15 iguals i 1 de diferent (vermell/taronja, blau/verd, negre/gris…)
@@ -369,11 +369,11 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
           .map(([a, b]) => [ci(a), ci(b)]).filter(([a, b]) => a >= 0 && b >= 0);
         const pr = TEMA.cols && PR.length >= 3 ? shuffle(PR) : [...Array(this.Q)].map(() => { const a = rnd(N); let b; do b = rnd(N); while (b === a); return [a, b]; });
         return [...Array(this.Q)].map((_, i) => { const [a, b] = pr[i % pr.length]; return {e: true, k: a, o: b}; }); },
-      color(it) { return it.s ? it.o - (TEMA.base || 0) - 1 : it.e ? it.o : it.d ? it.k : it.num ? it.k - 1 : ci(it.k); },
+      color(it) { return it.s ? (TEMA.base === 20 ? Math.max(0, COLORS.findIndex(c => +c.t === it.o)) : it.o - (TEMA.base || 0) - 1) : it.e ? it.o : it.d ? it.k : it.num ? it.k - 1 : ci(it.k); },
       prompt() { return ''; },
       ocls() { if (!TEMA.cols && !TEMA.dib) return ' dg g16 g' + ([16, 20, 25][this.lv] || 16); return this.e16 ? ' emo g16' : ' emo'; },
       // la veu diu el color (o el nombre) de la casella que toques (ella, 8-12-2026, opció b)
-      options(it) { if (it.s) { const pos = rnd(it.cells), B = TEMA.base || 0, c = n => `<span class="dgt" style="color:${it.cc}">${n}</span>`; return [...Array(it.cells)].map((_, i) => i === pos ? btn(c(it.o), true, 'opt dgo', W[it.o - B - 1]) : btn(c(it.k), false, 'opt dgo', W[it.k - B - 1])).join(''); }
+      options(it) { if (it.s) { const NW = n => { const U = ['', 'u', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou'], D = ['', '', 'vint', 'trenta', 'quaranta', 'cinquanta', 'seixanta', 'setanta', 'vuitanta', 'noranta'], d = Math.floor(n / 10), u = n % 10; return n === 100 ? 'cent' : D[d] + (u ? (d === 2 ? '-i-' : '-') + U[u] : ''); }, nw = n => (TEMA.base || 0) === 20 ? NW(n) : W[n - (TEMA.base || 0) - 1]; const pos = rnd(it.cells), B = TEMA.base || 0, c = n => `<span class="dgt" style="color:${it.cc}">${n}</span>`; return [...Array(it.cells)].map((_, i) => i === pos ? btn(c(it.o), true, 'opt dgo', nw(it.o)) : btn(c(it.k), false, 'opt dgo', nw(it.k))).join(''); }
         if (it.e) { const pos = rnd(16); return [...Array(16)].map((_, i) => i === pos ? btn(blob(it.o), true, 'opt emo picopt', W[it.o]) : btn(blob(it.k), false, 'opt emo picopt', W[it.k])).join(''); }
         if (it.d) return shuffle([...it.set.map(v => [blob(v), false, W[v]]), [it.odd, true, it.ow]]).map(([x, ok, w]) => btn(x, ok, 'opt emo picopt', w)).join('');
         const wd = ok => it.num ? W[(ok ? it.o : it.k) - 1] : (ok ? it.o : it.k);
