@@ -239,17 +239,17 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       levels: [{vides:5, spd:.55, ten:true, time:0, count:true, calm:true}, {vides:3, spd:.8}, {vides:3, spd:1.1}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
       start() { st.lives = this.vides; st.bubs = []; st.spawn = 0; arena.className = 'arena bub';
         arena.innerHTML = `<div class="target">${TEMA.cols ? 'Caça el' : 'Caça:'} <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
-      newTarget() { if (this.ten) { st.maxv = 10; if ((st.tn || 0) >= 10) return finish(); st.tn = (st.tn || 0) + 1; } st.n = nextN(); $('tg').textContent = W[st.n]; say(W[st.n]); },
+      newTarget() { if (this.ten) { st.maxv = 10; if ((st.tn || 0) >= 10) return finish(); st.tn = (st.tn || 0) + 1; /* 15-12-2026 (ella): al Tranquil, el color que es diu ja és a la pantalla (o hi surt de seguida) */ const H = arena.clientHeight, vis = (st.bubs || []).filter(b => !b.gone && b.y > 0 && b.y < H * .8 && b.n !== st.n); if (vis.length) st.n = vis[rnd(vis.length)].n; else { st.n = nextN(); st.force = true; } } else st.n = nextN(); $('tg').textContent = W[st.n]; say(W[st.n]); },
       lives() { if (this.ten) { $('lv').textContent = `${st.tn || 1}/10`; return; } $('lv').textContent = '♥'.repeat(st.lives) + '♡'.repeat(Math.max(0, this.vides - st.lives)); },
       hurt() { if (this.ten) { sBad(); vib(120); this.newTarget(); this.lives(); return; } st.lives--; this.lives(); sBad(); vib(120); if (st.lives <= 0) finish(); },
       frame(dt) {
         const H = arena.clientHeight, Wd = arena.clientWidth, size = Math.min(this.lv === 0 ? 112 : 100, Wd / (this.lv === 0 ? 3.3 : 3.8)), speed = (70 + st.score * 6) * this.spd;
         st.spawn -= dt;
-        if (st.spawn <= 0) {
+        if (st.spawn <= 0 || st.force) { const forced = st.force; st.force = false;
           st.spawn = Math.max(.45, .95 - st.score * .03) / this.spd;
-          let n = st.n; if (Math.random() >= .42) { do n = rnd(N); while (n === st.n || clash(n, st.n)); }
-          const el = document.createElement('button'); el.type = 'button'; el.className = 'bubble'; el.style.setProperty('--s', size + 'px'); el.innerHTML = blob(n) + '<i></i>'; el.setAttribute('aria-label', 'Bombolla');
-          const b = {el, n, x: rnd(Math.max(1, Wd - size)), y: H + 10, v: speed * (.85 + Math.random() * .4), w: Math.random() * 6};
+          let n = st.n; if (!forced && Math.random() >= .42) { do n = rnd(N); while (n === st.n || clash(n, st.n)); }
+          const el = document.createElement('button'); el.type = 'button'; el.className = 'bubble'; el.style.setProperty('--s', size + 'px'); el.innerHTML = blob(n) + '<i></i>'; el.setAttribute('aria-label', 'Bombolla'); el.dataset.w = W[n];
+          const b = {el, n, x: rnd(Math.max(1, Wd - size)), y: forced ? H - size * .9 : H + 10, v: speed * (.85 + Math.random() * .4), w: Math.random() * 6};
           el.addEventListener('pointerdown', e => { e.preventDefault(); this.hit(b); });
           arena.appendChild(el); st.bubs.push(b);
         }
