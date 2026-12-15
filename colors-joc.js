@@ -203,7 +203,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       arena.innerHTML = `<div class="riddle compact"><small>${st.q + 1} de ${this.Q}</small>${this.prompt(it)}</div><div class="opts${this.ocls ? this.ocls() : ''}">${this.options(it)}</div>`; },
     reveal() { const ok = arena.querySelector('[data-ok]'); if (ok) ok.classList.add('good'); },
     after(ms) { st.wait = true; st.lock = true; const me = st; T(() => { if (st.end || st !== me) return; st.q++; if (st.q >= this.Q) finish(); else this.ask(); }, ms); },
-    frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt;
+    frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt; if (!this.calm) $('tsec').textContent = Math.max(0, Math.ceil(st.qleft));
       if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
       $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 5);
       if (st.qleft <= 0) { markKo(st.n); sBad(); flash('Temps!', '#ff5d5d'); this.reveal(); $('gh').classList.remove('low'); this.after(1500); } },
@@ -384,7 +384,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         const pool = (TEMA.dib ? [...Array(N).keys()] : ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0)).filter(x => !it.cs.includes(x));
         const set = shuffle([...new Set([it.a, ...shuffle(it.cs.filter(x => x !== it.a)), ...shuffle(pool)])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); } }),
     { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Passa el dit per sobre de cada color, o toca’n les lletres una per una.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
-      levels: [{n:6, Q:5, T:150, dirs:[[0,1]]}, {n:7, Q:4, T:120, dirs:[[0,1],[1,0]]}, {n:8, Q:5, T:100, dirs:[[0,1],[1,0],[1,1]]}],
+      levels: [{n:6, Q:5, T:150, dirs:[[0,1]], ls:'nom'}, {n:7, Q:5, T:180, dirs:[[0,1],[1,0]], ls:'dib', calm:false, nocalm:true}, {n:8, Q:5, T:150, dirs:[[0,1],[1,0],[1,1]], ls:'res', calm:false, nocalm:true}],   /* 15-12-2026 (ella): Fàcil sense rellotge i amb els noms; Mitjà 180 s i només els dibuixos; Difícil 150 s i 5 caselles buides */
       // SOPA DE LLETRES (3-12-2026, ella): arrossegar el dit per la paraula; Tranquil només en horitzontal
       start() { $('slabel').textContent = TEMA.unit; const Q = Math.min(this.Q, N), L = WS.filter(w => !/[\s\-·]/.test(w)).map(w => w.length).sort((a, b) => a - b), n = Math.max(this.n, L[Math.min(Q, L.length) - 1] || 0), words = shuffle([...Array(N).keys()].filter(v => !/[\s\-·]/.test(WS[v]) && WS[v].length <= n)).slice(0, Q);   // dies, mesos, estacions: la graella creix si les paraules són llargues
         let g, placed; for (let tries = 0; tries < 200; tries++) { g = [...Array(n * n)].fill(''); placed = [];
@@ -392,10 +392,11 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
             const cells = [...w].map((ch, i) => (r + dr * i) * n + c + dc * i); if (cells.every((x, i) => !g[x] || g[x] === w[i])) { cells.forEach((x, i) => g[x] = w[i]); placed.push({v, cells}); return true; } } return false; });
           if (ok) break; }
         const AB = 'AABCDEEEFGIILLMNNOOPRRSSTTU'; g = g.map(x => x || AB[rnd(AB.length)]);
-        st.sopa = {n, g, placed, found: [], first: null}; st.qleft = this.T; st.wait = false; this.draw(); },
+        st.sopa = {n, g, placed, found: [], first: null}; st.qleft = this.T; st.wait = false; if (!this.calm) { $('tsec').hidden = false; $('tsec').textContent = this.T; } this.draw(); },
       draw() { const S = st.sopa;
         arena.innerHTML = `<div class="sopa" style="--n:${S.n}">${S.g.map((ch, i) => { const f = S.placed.find(p => S.found.includes(p.v) && p.cells.includes(i)); return `<button class="sl${f ? ' found' : ''}" type="button" data-i="${i}"${f ? ` style="--fc:${COLORS[f.v].c}"` : ''}>${ch}</button>`; }).join('')}</div>
-          <div class="sopaw">${S.placed.map(p => `<span class="sw${S.found.includes(p.v) ? ' done' : ''}">${blob(p.v)}<b>${W[p.v]}</b></span>`).join('')}</div>`; this.bind(); },
+          <div class="sopaw${this.ls === 'res' ? ' res' : ''}">${this.ls === 'res' ? S.placed.map((p, k) => { const v = S.found[k]; return v === undefined ? '<span class="sw emp"></span>' : `<span class="sw done">${blob(v)}<b>${W[v]}</b></span>`; }).join('')
+            : S.placed.map(p => { const d = S.found.includes(p.v); return `<span class="sw${d ? ' done' : ''}${this.ls === 'dib' && !d ? ' pic' : ''}">${blob(p.v)}${this.ls === 'dib' && !d ? '' : `<b>${W[p.v]}</b>`}</span>`; }).join('')}</div>`; this.bind(); },   /* nom: bola + nom; dib: només el dibuix (el nom surt en trobar-lo); res: caselles buides */
       frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt;
         if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
         $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 10);
@@ -444,7 +445,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
   // Els de pensar van sense pressa: cap compte enrere (la dificultat és més cartes, més colors, sèries més llargues…); Cartes amagades conserva el cronòmetre.
   const PENSAR = ['memory', 'falta', 'simon', 'intrus', 'serie', 'sopa'];
   GAMES.forEach(g => { g.kind = PENSAR.includes(g.id) ? 'pensar' : 'temps';
-    if (g.kind === 'pensar' && !g.lower) { g.calm = true; (g.levels || []).forEach(L => { if ('T' in L) L.T = 1e6; }); if ('T' in g) g.T = 1e6; } });
+    if (g.kind === 'pensar' && !g.lower) { g.calm = true; (g.levels || []).forEach(L => { if ('T' in L && !L.nocalm) L.T = 1e6; }); if ('T' in g) g.T = 1e6; } });
 
   // ---------- stars, stickers, daily challenge, streak ----------
   const STARS = {lletres:[3, 6, 9], parelles:[40, 28, 20], falta:[3, 4, 5], simon:[4, 6, 8], pluja:[5, 10, 15], barreja:[5, 9, 13], classifica:[8, 13, 18], trampa:[6, 12, 18], endevinalles:[3, 4, 5], quin:[5, 10, 16], busca:[5, 10, 16], cert:[6, 12, 20], bombolles:[4, 8, 13], tots:[75, 50, 34], memory:[55, 35, 24]};
