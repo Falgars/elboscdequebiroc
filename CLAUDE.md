@@ -373,3 +373,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - L'INTRÚS: MITJÀ 60 s, DIFÍCIL 30 s (15-12-2026, ella, Cc; PUBLICAT v344; substitueix 80/60 de v342): 10 rondes cada nivell.
 - L'INTRÚS MITJÀ 40 s (15-12-2026, ella, publica; PUBLICAT v345; substitueix 60 s de v344): Mitjà 40 s, Difícil 30 s, 10 rondes.
 - L'INTRÚS S'ENCALLAVA (15-12-2026, ella, publica; PUBLICAT v346): als temes de NOMBRES (1-10, 11-20, 20-100) hi havia menys parelles de xifres semblants (8) que rondes (10) i el joc s'aturava a la 8a, a tots els nivells. Ara les parelles es tornen a fer servir (`pickS`, colors-joc.js). Provat fins al final: Nombres 1-10, 11-20, 20-100, Colors-10 i Roba-10.
+- PARELLES RÀPIDES: LA PARELLA FETA DESAPAREIX (15-12-2026, ella, Cc; PUBLICAT v347): abans quedava transparent (opacitat .25); ara no es veu gens (`.pairs .opt.done{visibility:hidden}`), i el lloc es queda buit perquè res es mogui.
