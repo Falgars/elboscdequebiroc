@@ -83,6 +83,7 @@
     ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
     stopFanfare(); const D = ac.createGain(); D.gain.value = .9; D.connect(ac.destination); fanfare = D;
     const t = ac.currentTime + .05;
+    D.gain.setValueAtTime(.9, t + 3.6); D.gain.linearRampToValueAtTime(0, t + 4.6);   // 15-12-2026 (ella): so més curt, com la pluja (abans 8 s)
     const nb = (() => { const n = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return n; })();
     const crash = (s, len, vol, freq) => { const b = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); b.buffer = nb; f.type = 'highpass'; f.frequency.value = freq;
       g.gain.setValueAtTime(vol, s); g.gain.exponentialRampToValueAtTime(.001, s + len); b.connect(f).connect(g).connect(D); b.start(s); b.stop(s + len); };
@@ -383,7 +384,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         const pool = (TEMA.dib ? [...Array(N).keys()] : ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0)).filter(x => !it.cs.includes(x));
         const set = shuffle([...new Set([it.a, ...shuffle(it.cs.filter(x => x !== it.a)), ...shuffle(pool)])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); } }),
     { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Passa el dit per sobre de cada color, o toca’n les lletres una per una.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
-      levels: [{n:6, Q:3, T:150, dirs:[[0,1]]}, {n:7, Q:4, T:120, dirs:[[0,1],[1,0]]}, {n:8, Q:5, T:100, dirs:[[0,1],[1,0],[1,1]]}],
+      levels: [{n:6, Q:5, T:150, dirs:[[0,1]]}, {n:7, Q:4, T:120, dirs:[[0,1],[1,0]]}, {n:8, Q:5, T:100, dirs:[[0,1],[1,0],[1,1]]}],
       // SOPA DE LLETRES (3-12-2026, ella): arrossegar el dit per la paraula; Tranquil només en horitzontal
       start() { $('slabel').textContent = TEMA.unit; const Q = Math.min(this.Q, N), L = WS.filter(w => !/[\s\-·]/.test(w)).map(w => w.length).sort((a, b) => a - b), n = Math.max(this.n, L[Math.min(Q, L.length) - 1] || 0), words = shuffle([...Array(N).keys()].filter(v => !/[\s\-·]/.test(WS[v]) && WS[v].length <= n)).slice(0, Q);   // dies, mesos, estacions: la graella creix si les paraules són llargues
         let g, placed; for (let tries = 0; tries < 200; tries++) { g = [...Array(n * n)].fill(''); placed = [];
