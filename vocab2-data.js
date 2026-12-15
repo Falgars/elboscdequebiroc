@@ -151,7 +151,7 @@
       D('sortir', door + '<path d="M46 54H12M22 44L10 54L22 64" fill="none" stroke="#e63946" stroke-width="6"/>')]
   };
   // ADJECTIUS (15-12-2026, ella: «omple Adjectius amb 10 i 20»): com estem (cares de les icones del mòbil, neutres); forma masculina
-  G.adjectius = [E('content', '😊'), E('trist', '😢'), E('cansat', '😴'), E('enfadat', '😠'), E('malalt', '🤒'), E('sorprès', '😮'), E('espantat', '😨'), E('tranquil', '😌'), E('calent', '🥵'), E('fred', '🥶'),
+  G.adjectius = [E('content', '😊'), E('trist', '😢'), E('cansat', '😴'), E('enfadat', '😠'), E('malalt', '🤒'), E('sorprès', '😮'), E('espantat', '😨'), E('tranquil', '😌'), D('calent', '<path d="M34 30Q28 22 34 14M50 28Q44 20 50 10M66 30Q60 22 66 14" fill="none" stroke="#9aa7b4" stroke-width="4" stroke-linecap="round"/><rect x="18" y="38" width="64" height="8" rx="4" fill="#6b7a88"/><rect x="44" y="32" width="12" height="7" rx="3" fill="#4b5864"/><path d="M22 46H78V74Q78 84 68 84H32Q22 84 22 74Z" fill="#8c9aa8"/><path d="M22 52H10M78 52H90" stroke="#4b5864" stroke-width="6" stroke-linecap="round"/><path d="M30 92Q34 86 38 92Q42 86 46 92Q50 86 54 92Q58 86 62 92Q66 86 70 92" fill="#ff7a1a" stroke="#e2470f" stroke-width="2"/>')   /* 15-12-2026 (ella): olla bullint (abans 🥵) */, E('fred', '🥶'),
     E('feliç', '😁'), E('preocupat', '😟'), E('pensatiu', '🤔'), E('avergonyit', '😳'), E('enamorat', '😍'), E('avorrit', '😑'), E('nerviós', '😬'), E('marejat', '😵'), E('confós', '😕'), E('afamat', '🤤')];
   const L = (G[TEMA.grp] || []).slice(0, TEMA.qt || 99);
   const key = w => w.replace(/^(el|la|els|les) |^l’/, '').replace(/-se$/, '').split(' ')[0].normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[·’]/g, '');
