@@ -285,8 +285,10 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       },
       value() { return Math.round(((performance.now() - st.t0) / 1000 + st.pen) * 10) / 10; } },
     { id:'lletres', cat:'Paraules', how:'Toca les lletres en ordre i escriu el color.', name:'Lletres boges', desc:'Les lletres s’han barrejat! Toca-les en ordre per escriure el color.', c:'#e76f51', time:45, penalty:2, tag:'', ico:9,
-      levels: [{time:0, count:true, calm:true, penalty:0, ten:true}, {time:60, penalty:2}, {time:45, penalty:3}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
-      next() { /* 15-12-2026 (ella): 5 paraules, sense repetir, a tots els nivells */ if (!st.deck) { st.deck = shuffle([...Array(N).keys()]).slice(0, 5); if (this.ten) st.maxv = st.deck.length; } if (!st.deck.length) return finish(); st.werr = false; const n = st.n = st.deck.pop(); st.chars = [...WS[n]]; st.pos = 0;
+      levels: [{time:0, count:true, calm:true, penalty:0, ten:true}, {time:30, penalty:2, trep:true, nw:5}, {time:45, penalty:3, trep:true, nw:10}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10; Mitjà 5 paraules en 30 s, Ràpid 10 paraules en 45 s, contrarellotge trepidant (abans 60 i 45 s, 5 paraules) */
+      start() { if (this.lv >= 1) { $('tsec').hidden = false; $('tsec').textContent = this.time; } },
+      frame() { if (this.lv >= 1) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },
+      next() { /* 15-12-2026 (ella): 5 paraules, sense repetir, a tots els nivells */ if (!st.deck) { st.deck = shuffle([...Array(N).keys()]).slice(0, this.nw || 5); st.maxv = st.deck.length; } if (!st.deck.length) return finish(); st.werr = false; const n = st.n = st.deck.pop(); st.chars = [...WS[n]]; st.pos = 0;
         const letters = shuffle(st.chars.map(ch => ch).filter(ch => ch !== ' ' && ch !== '-'));   /* 15-12-2026: el guionet ja hi és (vint-i-u) */
         arena.innerHTML = `<div class="q qs">${blob(n)}</div><div class="slots">${st.chars.map((ch, i) => ch === ' ' ? '<span class="gap"></span>' : ch === '-' ? '<span class="gap dash">-</span>' : `<span class="slot${i === 0 ? ' cur' : ''}" data-i="${i}"></span>`).join('')}</div><div class="letters">${letters.map(ch => `<button class="opt let" type="button" data-ch="${ch}">${ch}</button>`).join('')}</div>`; },
       tap(b) { if (b.disabled) return; const want = st.chars[st.pos];
