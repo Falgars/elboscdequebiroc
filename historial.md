@@ -387,3 +387,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## NETEJA, PAS 1 (15-12-2026, ella: «Sí»)
 - Notes separades: CLAUDE.md curt «Com és ara» (82 línies) i tota la història, sencera, a `historial.md`. L app no canvia (no publicat; sw.js igual, v352).
+- NETEJA, PAS 2 (15-12-2026, ella: «B cc»; PUBLICAT v353): el camí en zig-zag NO es treu (l arbre en llegeix els enllaços i els fets; caldria refer l arbre). Tret de colors-apren.html: el full de sota «Més pràctica» (`.psheet`, `.pbox`, `.pitem`, `.pclose`, `.goal.prac`), el botó amagat «Més pràctica» i la prova dels 3 quadrats (`PRA`, `.tpra`, `.tp`). Prova: 75 temes × arbre i Practicar × 360x640 i 390x844 = 300 captures idèntiques píxel a píxel a les d abans, sense errors.
