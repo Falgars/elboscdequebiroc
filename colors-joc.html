@@ -391,6 +391,10 @@ body.lv0 #sm{font-size:28px}
 .brow{position:relative}
 .brow .tsec{position:absolute;top:50%;left:clamp(20px,calc(var(--f,1) * 100%),calc(100% - 20px));translate:-50% -50%;min-width:0;text-align:center;background:#fff;color:#2b2118;border-radius:999px;padding:2px 9px;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
 .gh.low .brow .tsec{padding:2px 9px;color:#e63946}
+/* 15-12-2026 (ella): Cartes amagades Mitjà, 5 parelles en files 2-3-3-2 */
+.mgrid.m5{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:min(420px,calc((100svh - 240px) / 4 * 3))}
+.mgrid.m5 .mcard{grid-column:span 2}
+.mgrid.m5 .mcard:nth-child(1),.mgrid.m5 .mcard:nth-child(9){grid-column:2 / span 2}
 </style>
 </head>
 <body>

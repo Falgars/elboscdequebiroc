@@ -268,11 +268,11 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         if (b.n === st.n) { good(null, b.n); this.newTarget(); if (this.ten) this.lives(); } else { flash('Ai!', '#ff5d5d'); this.hurt(); }
       } },
     { id:'memory', how:'Gira les cartes i troba les parelles: el color i el seu nom.', name:'Cartes amagades', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'cronòmetre', ico:7,
-      levels: [{pairs:3, lower:false, time:0, count:true, calm:true, ten:true, rk:'memory-0-p3'}, {pairs:6}, {pairs:8}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
+      levels: [{pairs:3, lower:false, time:0, count:true, calm:true, ten:true, rk:'memory-0-p3'}, {pairs:5}, {pairs:8}]   /* 15-12-2026 (ella): Mitjà 5 parelles en files 2-3-3-2 (abans 6) */,   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
       start() { st.pen = 0; st.found = 0; st.first = null; st.fails = 0; $('slabel').textContent = this.ten ? 'punts' : this.gt ? 'parelles' : 'segons'; if (this.ten) st.maxv = 10;
         const six = pickApart(this.pairs); st.np = six.length;   // temes curts (dies, estacions): tantes parelles com paraules
         const cards = shuffle(six.flatMap(v => [{v, k:'b'}, {v, k:'w'}]));
-        arena.innerHTML = `<div class="mgrid${six.length >= 7 ? ' m4' : this.lv === 0 ? ' m2' : ''}">${cards.map(c => `<button class="mcard" type="button" data-v="${c.v}" data-k="${c.k}" aria-label="Carta tapada">?</button>`).join('')}</div>`; },
+        arena.innerHTML = `<div class="mgrid${six.length >= 7 ? ' m4' : this.lv === 0 ? ' m2' : six.length === 5 ? ' m5' : ''}">${cards.map(c => `<button class="mcard" type="button" data-v="${c.v}" data-k="${c.k}" aria-label="Carta tapada">?</button>`).join('')}</div>`; },
       tap() {},
       flip(c) {
         if (st.lock || c.classList.contains('up') || c.classList.contains('done')) return;
