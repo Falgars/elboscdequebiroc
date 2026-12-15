@@ -346,7 +346,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       value() { return st.score; } },
     quiz({ id:'intrus', sayFirst: true, cat:'Pensar', how:'Totes són del mateix color menys una. Toca la que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
       levels: [{T:40, e16:true}, {T:30}, {T:20}],
-      pick() { if (this.e16) return this.pickE(); if (TEMA.dib) return this.pickD(); if (!TEMA.cols) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
+      pick() { if (!TEMA.cols && !TEMA.dib) return this.pickS(); /* 15-12-2026 (ella): NOMBRES = només xifres del mateix color, una de forma semblant (abans pickN, grups de coses) */ if (this.e16) return this.pickE(); if (TEMA.dib) return this.pickD(); if (!TEMA.cols) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
         const CL = {vermell: ['rosa'], rosa: ['vermell'], groc: ['taronja'], taronja: ['groc', 'marró'], blanc: ['gris'], gris: ['blanc', 'negre'], negre: ['gris', 'marró'], marró: ['negre', 'taronja']};
         return shuffle([...PK]).slice(0, this.Q).map(k => { const near = this.lv > 0 ? CL[k] : PK.filter(x => x !== k && !CL[k].includes(x)), o = shuffle([...near])[0]; return {k, o, odd: PENSA[o][rnd(PENSA[o].length)], set: shuffle([...PENSA[k]]).slice(0, this.lv === 2 ? 5 : 3)}; }); },   // Difícil: 6 caselles (5 + l'intrús)
       // NOMBRES (7-12-2026): tres grups amb la mateixa quantitat i un amb una altra (es compta: la quantitat, no la xifra)
@@ -360,16 +360,21 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         const AL = window.ALTRES || []; for (let i = EX.length - 1; i >= 0; i--) if ((TEMA.exNo || []).includes(EX[i][0])) EX.splice(i, 1);   // la ciutat: sense casa, monument, cotxe…
         return [...Array(this.Q)].map(() => { const set = shuffle([...Array(N).keys()]).slice(0, this.lv === 2 ? 5 : 3), alt = false;   // ella (8-12-2026): no barrejar roba i complements; l'intrús sempre és d'un altre món
           const o = alt ? AL[rnd(AL.length)] : EX[rnd(EX.length)]; return {d: true, k: set[0], set, odd: alt ? blob(o) : blob({t: o[0], e: 1, c: '#fff'}), ow: alt ? o.w : o[1]}; }); },
+      // 15-12-2026 (ella): NOMBRES: xifres soles (sense bola), totes del mateix color, i una de diferent amb forma semblant (6/9, 3/8, 1/7…). Fàcil 16 (4x4), Mitjà 20 (4x5), Difícil 25 (5x5)
+      pickS() { const B = TEMA.base || 0, P = (B ? [[16, 19], [13, 18], [11, 17], [12, 15], [15, 16], [14, 19], [18, 19], [11, 14]] : [[6, 9], [3, 8], [1, 7], [5, 6], [2, 5], [8, 9], [4, 9], [1, 4]]).filter(([a, b]) => a > B && b > B && a <= B + N && b <= B + N);
+        const CC = ['#1d4fa8', '#b3261e', '#1f7a3a', '#6a2fb0', '#a0520f', '#0f6f7a'];
+        return shuffle([...P]).slice(0, this.Q).map((p, i) => { const [k, o] = rnd(2) ? p : [p[1], p[0]]; return {s: true, k, o, cells: [16, 20, 25][this.lv] || 16, cc: CC[i % CC.length]}; }); },
       // 15-12-2026 (ella): FÀCIL = 16 caselles (4 x 4), 15 iguals i 1 de diferent (vermell/taronja, blau/verd, negre/gris…)
       pickE() { const PR = [['vermell', 'taronja'], ['blau', 'verd'], ['negre', 'gris'], ['groc', 'taronja'], ['rosa', 'vermell'], ['marró', 'negre'], ['blanc', 'gris'], ['verd', 'blau']]
           .map(([a, b]) => [ci(a), ci(b)]).filter(([a, b]) => a >= 0 && b >= 0);
         const pr = TEMA.cols && PR.length >= 3 ? shuffle(PR) : [...Array(this.Q)].map(() => { const a = rnd(N); let b; do b = rnd(N); while (b === a); return [a, b]; });
         return [...Array(this.Q)].map((_, i) => { const [a, b] = pr[i % pr.length]; return {e: true, k: a, o: b}; }); },
-      color(it) { return it.e ? it.o : it.d ? it.k : it.num ? it.k - 1 : ci(it.k); },
+      color(it) { return it.s ? it.o - (TEMA.base || 0) - 1 : it.e ? it.o : it.d ? it.k : it.num ? it.k - 1 : ci(it.k); },
       prompt() { return ''; },
-      ocls() { return this.e16 ? ' emo g16' : ' emo'; },
+      ocls() { if (!TEMA.cols && !TEMA.dib) return ' dg g16 g' + ([16, 20, 25][this.lv] || 16); return this.e16 ? ' emo g16' : ' emo'; },
       // la veu diu el color (o el nombre) de la casella que toques (ella, 8-12-2026, opció b)
-      options(it) { if (it.e) { const pos = rnd(16); return [...Array(16)].map((_, i) => i === pos ? btn(blob(it.o), true, 'opt emo picopt', W[it.o]) : btn(blob(it.k), false, 'opt emo picopt', W[it.k])).join(''); }
+      options(it) { if (it.s) { const pos = rnd(it.cells), B = TEMA.base || 0, c = n => `<span class="dgt" style="color:${it.cc}">${n}</span>`; return [...Array(it.cells)].map((_, i) => i === pos ? btn(c(it.o), true, 'opt dgo', W[it.o - B - 1]) : btn(c(it.k), false, 'opt dgo', W[it.k - B - 1])).join(''); }
+        if (it.e) { const pos = rnd(16); return [...Array(16)].map((_, i) => i === pos ? btn(blob(it.o), true, 'opt emo picopt', W[it.o]) : btn(blob(it.k), false, 'opt emo picopt', W[it.k])).join(''); }
         if (it.d) return shuffle([...it.set.map(v => [blob(v), false, W[v]]), [it.odd, true, it.ow]]).map(([x, ok, w]) => btn(x, ok, 'opt emo picopt', w)).join('');
         const wd = ok => it.num ? W[(ok ? it.o : it.k) - 1] : (ok ? it.o : it.k);
         return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(it.num ? `<span class="rem cnt">${x.map(e => e.startsWith('<b') ? e : `<i>${e}</i>`).join('')}</span>` : `<span class="rem">${x}</span>`, ok, 'opt emo', wd(ok))).join(''); } }),
