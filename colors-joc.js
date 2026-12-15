@@ -545,7 +545,10 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       /* 15-12-2026 (ella): a TOTS els jocs amb temps (Mitjà i Ràpid), al 3-2-1: «Tens N segons per…» (abans només al Ràpid i sense l'objectiu) */
       const secs = G.duel ? 0 : G.time || (G.id === 'sopa' && !G.calm ? G.T : 0);
       if (G.lv >= 1 && secs) { const GOAL = {quin: `per encertar ${Math.min(10, N)} ${TEMA.unit || 'paraules'}`, memory: 'per fer totes les parelles', parelles: 'per fer totes les parelles', lletres: `per escriure ${Math.min(G.nw || 5, N)} paraules`, tots: 'per trobar-los tots', falta: 'per fer 5 rondes', intrus: 'per fer 5 rondes', serie: 'per fer 5 rondes', sopa: 'per trobar-les totes', simon: 'per fer la sèrie més llarga', bombolles: 'per tocar-ne tantes com puguis'};
-        cr.hidden = false; cr.textContent = `Tens ${secs} segons ${GOAL[G.id] || ''}`.trim(); } }   // Fàcil i Mitjà: el rècord; Difícil: avís del temps
+        let ph = `Tens ${secs} segons ${GOAL[G.id] || ''}`.trim();
+        if (G.id === 'memory' || G.id === 'parelles') { const mh = (GAMES.find(g => g.id === 'memory') || {}).how || '', m = /:\s*(.+?)\.?$/.exec(mh); if (m) ph += ', ' + m[1].replace(' i el seu ', ' amb el seu '); }   // «…, el color amb el seu nom»
+        /* 15-12-2026 (ella, opció a): al Mitjà i al Ràpid NOMÉS aquesta frase, gran, al lloc de la instrucció, i la veu la diu */
+        $('counthow').textContent = ph + '.'; say(ph); cr.hidden = true; } }   // Fàcil i Mitjà: el rècord; Difícil: avís del temps
     const step = () => {
       if (G === null) return;
       cn.className = ''; void cn.offsetWidth;
