@@ -245,7 +245,6 @@ window.QPUNTS = (() => {
     try { sd = JSON.parse(localStorage.getItem(K + 'sender')) || []; } catch {} try { fe = JSON.parse(localStorage.getItem(K + 'fets')) || []; } catch {}
     // 15-12-2026 (ella, Cc): APRENDRE NO DONA PUNTS; cada joc = 50 (2 jocs = 100). nA continua en «quarts» (0, 2, 4). Abans: cofre, Mira i escolta i 2 jocs, 25 cadascun
     return 2 * Math.min(2, fe.length); };
-  /* (ANTIC) return [sd.includes(0), sd.includes(1), fe.length >= 1, fe.length >= 2].filter(Boolean).length; */
   const mida = T => parseInt((T.etiqOff || T.etiq || '0').match(/\d+/) || 0, 10);
   const grups = () => { const G = {}; Object.keys(TEMES).forEach(id => { const T = TEMES[id]; if (!T.un) return; (G[T.grup] = G[T.grup] || []).push(id); });
     Object.values(G).forEach(a => a.sort((x, y) => mida(TEMES[x]) - mida(TEMES[y]))); return G; };
