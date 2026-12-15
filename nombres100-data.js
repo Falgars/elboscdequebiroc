@@ -10,3 +10,16 @@ COLORS.splice(0, COLORS.length, ...[
 COLOR_SAY.splice(0, COLOR_SAY.length, ...COLORS.map(k => [k.w, k.w.replace(/-/g, ' '), k.w.replace(/-/g, ''), k.t]));
 COLOR_SAY[1].push('vint-i-un', 'vint i un'); COLOR_SAY[11].push('trenta-un', 'trenta un'); COLOR_SAY[19].push('sent', 'cien');
 Object.keys(METAL).forEach(k => delete METAL[k]);
+// ALS JOCS, TAMBÉ NOMBRES QUE NO SÓN AL COFRE (15-12-2026, ella): cada partida = 10 del cofre + 10 nous a l'atzar
+// (33-39, 41-49 … 91-99), amb el mateix color de bola per a cada desena. Al cofre i a Mira i escolta, només els 20 de sempre.
+(() => {
+  if (!/colors-joc\.html/.test(location.pathname)) return;
+  const BASE = COLORS.map(k => ({...k})), U = ['', 'u', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou'],
+    D = {3: ['trenta', '#c2410c'], 4: ['quaranta', '#b91c1c'], 5: ['cinquanta', '#15803d'], 6: ['seixanta', '#1e40af'], 7: ['setanta', '#a16207'], 8: ['vuitanta', '#be185d'], 9: ['noranta', '#4d7c0f']},
+    EXTRA = [];
+  for (let d = 3; d <= 9; d++) for (let u = 1; u <= 9; u++) { const n = d * 10 + u; if (n === 31 || n === 32) continue; EXTRA.push({w: D[d][0] + '-' + U[u], t: String(n), c: D[d][1]}); }
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const make = () => [...mix(BASE).slice(0, 10), ...mix(EXTRA).slice(0, 10)].sort((a, b) => a.t - b.t);
+  window.TEMA_REGEN = () => { make().forEach((k, i) => Object.assign(COLORS[i], k)); };
+  TEMA_REGEN();
+})();
