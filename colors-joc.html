@@ -382,6 +382,11 @@ body.lv0 #sm{font-size:28px}
 .opts.dg .dgt{font:800 clamp(30px,10vw,48px)/1 Quicksand,Arial,sans-serif}
 .opts.dg.g25 .dgt{font-size:clamp(24px,8vw,40px)}
 .opts.dg .dgt{letter-spacing:-1px}
+/* 15-12-2026 (ella): L'intrús Mitjà 5x5 i Difícil 6x6 (també als nombres) */
+.opts.g16.g25{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;max-width:min(440px,calc(100svh - 220px))!important}
+.opts.g16.g36{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important;max-width:min(460px,calc(100svh - 210px))!important}
+.opts.g16.g25 .opt,.opts.g16.g36 .opt{padding:3px!important;border-radius:10px!important}
+.opts.dg.g36 .dgt{font-size:clamp(20px,6.6vw,34px)}
 /* 15-12-2026 (ella): DIFÍCIL, últims segons TREPIDANTS (G.trep): número gros que batega cada cop més de pressa, barra vermella */
 .gh.trep.low .tsec{animation:trep .5s ease-in-out infinite}   /* sense canviar la mida de la capçalera: res es mou */
 .gh.trep.low.last .tsec{animation-duration:.25s}

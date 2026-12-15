@@ -10,7 +10,7 @@ Estimació a la baixa feta a partir dels canvis guardats: compta les estones de 
 | dimarts 8-12-2026 | 7 h 55 min | 115 |
 | dimecres 9-12-2026 | 5 h 41 min | 43 |
 | dilluns 14-12-2026 | 0 h 18 min | 2 |
-| dimarts 15-12-2026 | 7 h 35 min | 56 |
-| **Total** | **27 h 59 min** | **264** |
+| dimarts 15-12-2026 | 7 h 41 min | 57 |
+| **Total** | **28 h 05 min** | **265** |
 
-Última actualització: 15-12-2026 15:24
+Última actualització: 15-12-2026 17:44

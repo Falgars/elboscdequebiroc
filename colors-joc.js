@@ -242,9 +242,9 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       levels: [{vides:5, spd:.55, ten:true, time:0, count:true, calm:true}, {vides:3, spd:.8}, {vides:3, spd:1.1}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
       start() { st.lives = this.vides; st.bubs = []; st.spawn = 0; arena.className = 'arena bub';
         arena.innerHTML = `<div class="target">${TEMA.cols ? 'Toca el' : 'Toca:'} <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
-      newTarget() { if (this.ten) { st.maxv = 10; if ((st.tn || 0) >= 10) return finish(); st.tn = (st.tn || 0) + 1; /* 15-12-2026 (ella): al Tranquil, el color que es diu ja és a la pantalla (o hi surt de seguida) */ /* 15-12-2026 (ella, 2a): entremig: un color qualsevol; si no n'hi ha cap a la pantalla, en surt un de baix després d'una espera curta (1-2,5 s) */ st.n = nextN(); st.tw = 1 + Math.random() * 1.5; } else st.n = nextN(); $('tg').textContent = W[st.n]; say(W[st.n]); },
-      lives() { if (this.ten) { $('lv').textContent = ''; return; }   /* 15-12-2026 (ella): sense «1/10» damunt del joc */ $('lv').textContent = '♥'.repeat(st.lives) + '♡'.repeat(Math.max(0, this.vides - st.lives)); },
-      hurt() { if (this.ten) { sBad(); vib(120); this.newTarget(); this.lives(); return; } st.lives--; this.lives(); sBad(); vib(120); if (st.lives <= 0) finish(); },
+      newTarget() { if (this.ten) { st.maxv = 10; if ((st.tn || 0) >= 10) return finish(); st.tn = (st.tn || 0) + 1; /* 15-12-2026 (ella): al Tranquil, el color que es diu ja és a la pantalla (o hi surt de seguida) */ /* 15-12-2026 (ella, 2a): entremig: un color qualsevol; si no n'hi ha cap a la pantalla, en surt un de baix després d'una espera curta (1-2,5 s) */ st.n = nextN(); st.tw = 1 + Math.random() * 1.5; } else { /* 15-12-2026 (ella, opció a): Mitjà i Ràpid, el color que es diu sempre és d'una bombolla que ja es veu; si no n'hi ha cap, en surt una de seguida */ const vis = (st.bubs || []).filter(b => !b.gone && b.y < arena.clientHeight - 40 && b.y > 40).map(b => b.n); st.n = vis.length ? vis[rnd(vis.length)] : nextN(); if (!vis.length) st.force = true; } $('tg').textContent = W[st.n]; say(W[st.n]); },
+      lives() { if (this.ten || this.gt) {   /* 15-12-2026 (ella): Mitjà i Ràpid sense vides (ja hi ha rellotge) */ $('lv').textContent = ''; return; }   /* 15-12-2026 (ella): sense «1/10» damunt del joc */ $('lv').textContent = '♥'.repeat(st.lives) + '♡'.repeat(Math.max(0, this.vides - st.lives)); },
+      hurt() { if (this.ten || this.gt) { sBad(); vib(120); this.newTarget(); this.lives(); return; } st.lives--; this.lives(); sBad(); vib(120); if (st.lives <= 0) finish(); },
       frame(dt) {
         const H = arena.clientHeight, Wd = arena.clientWidth, size = Math.min(this.lv === 0 ? 112 : 100, Wd / (this.lv === 0 ? 3.3 : 3.8)), speed = (70 + st.score * 6) * this.spd;
         st.spawn -= dt;
@@ -349,7 +349,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         else { markKo(st.seq[st.pos]); b.classList.add('bad'); sBad(); vib(120); st.wait = true; $('sm').textContent = TEMA.cols ? `Era el ${W[st.seq[st.pos]]}!` : `Era: ${W[st.seq[st.pos]]}`; T(() => this.light(st.seq[st.pos]), 300); T(finish, 1500); } },
       value() { return st.score; } },
     quiz({ id:'intrus', sayFirst: true, cat:'Pensar', how:'Totes són del mateix color menys una. Toca la que no ho és.', name:'L’intrús', desc:'Troba la cosa que no és del mateix color que les altres.', c:'#386641', ico:5,
-      levels: [{T:40, e16:true}, {T:30}, {T:20}],
+      levels: [{T:40, e16:true}, {T:30, e16:true}, {T:20, e16:true}],   /* 15-12-2026 (ella): els 3 nivells com el Fàcil: 4x4, 5x5 i 6x6 */
       pick() { if (!TEMA.cols && !TEMA.dib) return this.pickS(); /* 15-12-2026 (ella): NOMBRES = només xifres del mateix color, una de forma semblant (abans pickN, grups de coses) */ if (this.e16) return this.pickE(); if (TEMA.dib) return this.pickD(); if (!TEMA.cols) return this.pickN(); // Fàcil: l'intrús és d'un color ben diferent; Mitjà i Difícil: d'un color semblant (vermell-rosa, groc-taronja, blanc-gris…)
         const CL = {vermell: ['rosa'], rosa: ['vermell'], groc: ['taronja'], taronja: ['groc', 'marró'], blanc: ['gris'], gris: ['blanc', 'negre'], negre: ['gris', 'marró'], marró: ['negre', 'taronja']};
         return shuffle([...PK]).slice(0, this.Q).map(k => { const near = this.lv > 0 ? CL[k] : PK.filter(x => x !== k && !CL[k].includes(x)), o = shuffle([...near])[0]; return {k, o, odd: PENSA[o][rnd(PENSA[o].length)], set: shuffle([...PENSA[k]]).slice(0, this.lv === 2 ? 5 : 3)}; }); },   // Difícil: 6 caselles (5 + l'intrús)
@@ -367,18 +367,18 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       // 15-12-2026 (ella): NOMBRES: xifres soles (sense bola), totes del mateix color, i una de diferent amb forma semblant (6/9, 3/8, 1/7…). Fàcil 16 (4x4), Mitjà 20 (4x5), Difícil 25 (5x5)
       pickS() { const B = TEMA.base || 0, P = (B === 20 ? [[26, 29], [23, 28], [21, 27], [66, 69], [63, 68], [86, 89], [60, 90], [30, 80], [56, 59], [96, 99], [61, 67], [22, 25], [35, 36], [48, 43]] : B ? [[16, 19], [13, 18], [11, 17], [12, 15], [15, 16], [14, 19], [18, 19], [11, 14]] : [[6, 9], [3, 8], [1, 7], [5, 6], [2, 5], [8, 9], [4, 9], [1, 4]]).filter(([a, b]) => B === 20 || (a > B && b > B && a <= B + N && b <= B + N));   // 20-100 (ella, 15-12-2026): també nombres que no són al cofre
         const CC = ['#1d4fa8', '#b3261e', '#1f7a3a', '#6a2fb0', '#a0520f', '#0f6f7a'];
-        return shuffle([...P]).slice(0, this.Q).map((p, i) => { const [k, o] = rnd(2) ? p : [p[1], p[0]]; return {s: true, k, o, cells: [16, 20, 25][this.lv] || 16, cc: CC[i % CC.length]}; }); },
+        return shuffle([...P]).slice(0, this.Q).map((p, i) => { const [k, o] = rnd(2) ? p : [p[1], p[0]]; return {s: true, k, o, cells: [16, 25, 36][this.lv] || 16, cc: CC[i % CC.length]}; }); },
       // 15-12-2026 (ella): FÀCIL = 16 caselles (4 x 4), 15 iguals i 1 de diferent (vermell/taronja, blau/verd, negre/gris…)
       pickE() { const PR = [['vermell', 'taronja'], ['blau', 'verd'], ['negre', 'gris'], ['groc', 'taronja'], ['rosa', 'vermell'], ['marró', 'negre'], ['blanc', 'gris'], ['verd', 'blau']]
           .map(([a, b]) => [ci(a), ci(b)]).filter(([a, b]) => a >= 0 && b >= 0);
         const pr = TEMA.cols && PR.length >= 3 ? shuffle(PR) : [...Array(this.Q)].map(() => { const a = rnd(N); let b; do b = rnd(N); while (b === a); return [a, b]; });
-        return [...Array(this.Q)].map((_, i) => { const [a, b] = pr[i % pr.length]; return {e: true, k: a, o: b}; }); },
+        return [...Array(this.Q)].map((_, i) => { const [a, b] = pr[i % pr.length]; return {e: true, k: a, o: b, cells: [16, 25, 36][this.lv] || 16}; }); },
       color(it) { return it.s ? (TEMA.base === 20 ? Math.max(0, COLORS.findIndex(c => +c.t === it.o)) : it.o - (TEMA.base || 0) - 1) : it.e ? it.o : it.d ? it.k : it.num ? it.k - 1 : ci(it.k); },
       prompt() { return ''; },
-      ocls() { if (!TEMA.cols && !TEMA.dib) return ' dg g16 g' + ([16, 20, 25][this.lv] || 16); return this.e16 ? ' emo g16' : ' emo'; },
+      ocls() { if (!TEMA.cols && !TEMA.dib) return ' dg g16 g' + ([16, 25, 36][this.lv] || 16); return this.e16 ? ' emo g16 g' + ([16, 25, 36][this.lv] || 16) : ' emo'; },
       // la veu diu el color (o el nombre) de la casella que toques (ella, 8-12-2026, opció b)
       options(it) { if (it.s) { const NW = n => { const U = ['', 'u', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou'], D = ['', '', 'vint', 'trenta', 'quaranta', 'cinquanta', 'seixanta', 'setanta', 'vuitanta', 'noranta'], d = Math.floor(n / 10), u = n % 10; return n === 100 ? 'cent' : D[d] + (u ? (d === 2 ? '-i-' : '-') + U[u] : ''); }, nw = n => (TEMA.base || 0) === 20 ? NW(n) : W[n - (TEMA.base || 0) - 1]; const pos = rnd(it.cells), B = TEMA.base || 0, c = n => `<span class="dgt" style="color:${it.cc}">${n}</span>`; return [...Array(it.cells)].map((_, i) => i === pos ? btn(c(it.o), true, 'opt dgo', nw(it.o)) : btn(c(it.k), false, 'opt dgo', nw(it.k))).join(''); }
-        if (it.e) { const pos = rnd(16); return [...Array(16)].map((_, i) => i === pos ? btn(blob(it.o), true, 'opt emo picopt', W[it.o]) : btn(blob(it.k), false, 'opt emo picopt', W[it.k])).join(''); }
+        if (it.e) { const NC = it.cells || 16, pos = rnd(NC); return [...Array(NC)].map((_, i) => i === pos ? btn(blob(it.o), true, 'opt emo picopt', W[it.o]) : btn(blob(it.k), false, 'opt emo picopt', W[it.k])).join(''); }
         if (it.d) return shuffle([...it.set.map(v => [blob(v), false, W[v]]), [it.odd, true, it.ow]]).map(([x, ok, w]) => btn(x, ok, 'opt emo picopt', w)).join('');
         const wd = ok => it.num ? W[(ok ? it.o : it.k) - 1] : (ok ? it.o : it.k);
         return shuffle([...it.set.map(x => [x, false]), [it.odd, true]]).map(([x, ok]) => btn(it.num ? `<span class="rem cnt">${x.map(e => e.startsWith('<b') ? e : `<i>${e}</i>`).join('')}</span>` : `<span class="rem">${x}</span>`, ok, 'opt emo', wd(ok))).join(''); } }),
@@ -445,7 +445,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); },
       value() { return st.sopa ? st.sopa.found.length : 0; } },
     { id:'duel', cat:'Per a dos', duel:true, how:'Dues persones. Qui toca primer el color bo, guanya el punt.', name:'Duel', desc:'Dos jugadors, un mòbil. Qui toca primer el color bo guanya el punt. El primer a 5 guanya!', c:'#ef476f', time:0, count:true, tag:'2 jugadors · el primer a 5', ico:19,
-      levels: [{opts:3, espera:700}, {opts:4, espera:1200}, {opts:4, espera:2000}],
+      levels: [{opts:3, espera:700}, {opts:4, espera:1200}, {opts:6, espera:2000}],   /* 15-12-2026 (ella): Difícil, 6 respostes per persona */
       start() { st.pts = [0, 0]; arena.className = 'arena duel'; $('slabel').textContent = 'A – B'; $('tbar').style.transform = 'scaleX(0)'; this.round(); },
       round() { st.wait = false; const n = st.n = nextN(), set = near(n, this.opts);
         const half = p => `<div class="half${p ? '' : ' top'}"><p class="dtarget">${TEMA.cols ? 'Toca el' : 'Toca:'} <b>${W[n]}</b></p><div class="opts ${this.opts === 6 ? 'six' : this.opts === 3 ? 'three' : 'four'}">${shuffle([...set]).map(v => `<button class="opt picopt" type="button" data-v="${v}" data-p="${p}" aria-label="Color">${blob(v)}</button>`).join('')}</div><b class="dpts">${st.pts[p]}</b><b class="dwho">Persona ${p ? 'A' : 'B'}</b></div>`;   /* 15-12-2026 (ella): persona A (baix) i persona B (dalt), escrit */
@@ -513,7 +513,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
   $('cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) start(+c.dataset.i); });
   hud();
   function pickLevel(i, daily) {
-    const g = GAMES[i]; let sel = lvNow(g); const NM = g.kind === 'pensar' ? LVP : LVN;
+    const g = GAMES[i]; let sel = lvNow(g); const NM = g.kind === 'pensar' || g.id === 'duel' ? LVP : LVN;   /* 15-12-2026 (ella): el Duel, Fàcil/Mitjà/Difícil */
     document.body.style.setProperty('--gc', g.c); document.body.style.setProperty('--gt', g.t || '#fff');
     $('album').hidden = true;
     const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv${k === sel ? ' on' : ''}" data-l="${k}" aria-pressed="${k === sel}"><b>${LVI[k]}</b><span><strong>${NM[k]}</strong></span><i>${k === sel ? '✓' : ''}</i></button>`).join(''); };
