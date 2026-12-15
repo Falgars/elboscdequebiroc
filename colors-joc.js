@@ -213,7 +213,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     { id:'quin', how:'Mira el color i toca el seu nom.', name:'Mira i tria', desc:'Mira la taca i toca el nom del color.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'+3 s cada 5 encerts', ico:0,
       // 9-12-2026 (ella): NOMÉS 10 PARAULES per partida (cada una un cop; es feia massa pesat). Tranquil SENSE temps; Mitjà 60 s; Ràpid 30 s amb els segons enrere al costat de la barra (emoció)
       levels: [{time:0, count:true, calm:true, opts:2, penalty:0}, {time:60, opts:4, penalty:2}, {time:30, opts:6, penalty:3}],   // abans 60/40/30 s sense límit de paraules; respostes 2/4/6
-      start() { st.deck = shuffle([...Array(N).keys()]).slice(0, 10); if (this.lv === 2) { $('tsec').hidden = false; $('tsec').textContent = this.time; } },
+      start() { st.deck = shuffle([...Array(N).keys()]).slice(0, 10); st.maxv = st.deck.length; if (this.lv === 2) { $('tsec').hidden = false; $('tsec').textContent = this.time; } },
       frame() { if (this.lv === 2) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },
       next() { if (st.deck && !st.deck.length) return finish(); const n = st.n = st.deck ? st.deck.pop() : nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts${oc(G.opts, true)}">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
@@ -589,7 +589,12 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     else { // la primera vegada, vagi com vagi: «Fantàstic! Molt bé!» i festa; després, festa només si millora el seu rècord
       txt = zero ? 'Ànims! Estàs millorant!' : best === null ? 'Fantàstic! Molt bé!' : rec ? 'Fantàstic! Nou rècord!' : 'Molt bé!'; party = !zero && rec;
       $('rs').hidden = zero; $('ru').hidden = zero || !G.Q;
-      $('rb').hidden = !(rec && best !== null); if (best !== null) $('rb').textContent = `Rècord anterior: ${fmt(best)}${G.Q ? ' de ' + G.Q : ''}`; }
+      $('rb').hidden = !(rec && best !== null); if (best !== null) $('rb').textContent = `Rècord anterior: ${fmt(best)}${G.Q ? ' de ' + G.Q : ''}`;
+      // 15-12-2026 (ella): nivell FÀCIL/TRANQUIL dels jocs amb un màxim d'encerts (Mira i tria 10, jocs de rondes, Sopa): frase segons la nota sobre 10 i SEMPRE el número a sota
+      const MX = G.lv === 0 && !G.lower ? (st.maxv || G.Q || 0) : 0;
+      if (MX) { const n10 = v / MX * 10;
+        txt = n10 >= 9 ? 'Excel·lent! Felicitats!' : n10 >= 7 ? 'Molt bé! Segueix així!' : n10 >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
+        party = n10 >= 9; $('rs').hidden = false; $('ru').hidden = !G.Q; $('rb').hidden = true; } }
     $('rgtxt').textContent = txt;
     glaPrize(misOk);   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
     if (party) setTimeout(() => confetti(true), 600);   // pluja daurada dins del requadre + so de celebració
