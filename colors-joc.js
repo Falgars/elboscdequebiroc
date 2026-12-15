@@ -384,7 +384,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         const pool = (TEMA.dib ? [...Array(N).keys()] : ['vermell', 'groc', 'blau cel', 'blau', 'verd clar', 'verd', 'taronja', 'rosa', 'negre', 'blanc', 'marró', 'violeta'].map(ci).filter(x => x >= 0)).filter(x => !it.cs.includes(x));
         const set = shuffle([...new Set([it.a, ...shuffle(it.cs.filter(x => x !== it.a)), ...shuffle(pool)])].slice(0, this.opts)); return set.map(v => btn(blob(v), v === it.a, 'opt picopt')).join(''); } }),
     { id:'sopa', cat:'Pensar', how:'Busca els colors amagats. Passa el dit per sobre de cada color, o toca’n les lletres una per una.', name:'Sopa de lletres', desc:'Troba els noms dels colors amagats entre les lletres.', c:'#7b2cbf', ico:9, time:0, count:true,
-      levels: [{n:6, Q:5, T:150, dirs:[[0,1]], ls:'nom'}, {n:7, Q:5, T:180, dirs:[[0,1],[1,0]], ls:'dib', calm:false, nocalm:true}, {n:8, Q:5, T:150, dirs:[[0,1],[1,0],[1,1]], ls:'res', calm:false, nocalm:true}],   /* 15-12-2026 (ella): Fàcil sense rellotge i amb els noms; Mitjà 180 s i només els dibuixos; Difícil 150 s i 5 caselles buides */
+      levels: [{n:6, Q:5, T:150, dirs:[[0,1]], ls:'nom'}, {n:7, Q:5, T:60, cd:5, dirs:[[0,1],[1,0]], ls:'dib', calm:false, nocalm:true}, {n:8, Q:5, T:30, cd:5, dirs:[[0,1],[1,0],[1,1]], ls:'res', calm:false, nocalm:true}],   /* 15-12-2026 (ella): Fàcil sense rellotge i amb els noms; Mitjà 180 s i només els dibuixos; Difícil 150 s i 5 caselles buides */
       // SOPA DE LLETRES (3-12-2026, ella): arrossegar el dit per la paraula; Tranquil només en horitzontal
       start() { $('slabel').textContent = TEMA.unit; const Q = Math.min(this.Q, N), L = WS.filter(w => !/[\s\-·]/.test(w)).map(w => w.length).sort((a, b) => a - b), n = Math.max(this.n, L[Math.min(Q, L.length) - 1] || 0), words = shuffle([...Array(N).keys()].filter(v => !/[\s\-·]/.test(WS[v]) && WS[v].length <= n)).slice(0, Q);   // dies, mesos, estacions: la graella creix si les paraules són llargues
         let g, placed; for (let tries = 0; tries < 200; tries++) { g = [...Array(n * n)].fill(''); placed = [];
@@ -395,11 +395,11 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         st.sopa = {n, g, placed, found: [], first: null}; st.qleft = this.T; st.wait = false; if (!this.calm) { $('tsec').hidden = false; $('tsec').textContent = this.T; } this.draw(); },
       draw() { const S = st.sopa;
         arena.innerHTML = `<div class="sopa" style="--n:${S.n}">${S.g.map((ch, i) => { const f = S.placed.find(p => S.found.includes(p.v) && p.cells.includes(i)); return `<button class="sl${f ? ' found' : ''}" type="button" data-i="${i}"${f ? ` style="--fc:${COLORS[f.v].c}"` : ''}>${ch}</button>`; }).join('')}</div>
-          <div class="sopaw${this.ls === 'res' ? ' res' : ''}">${this.ls === 'res' ? S.placed.map((p, k) => { const v = S.found[k]; return v === undefined ? '<span class="sw emp"></span>' : `<span class="sw done">${blob(v)}<b>${W[v]}</b></span>`; }).join('')
+          <div class="sopaw${this.ls === 'res' ? ' res' : ''}">${this.ls === 'res' ? S.placed.map((p, k) => { const v = S.found[k]; return v === undefined ? '<span class="sw emp"></span>' : (TEMA.cols ? `<span class="sw emp got full" style="background:${COLORS[v].c}"></span>` : `<span class="sw emp got">${blob(v)}</span>`);   /* 15-12-2026 (ella): cercle gris que s'omple amb el color/dibuix */ }).join('')
             : S.placed.map(p => { const d = S.found.includes(p.v); return this.ls === 'dib' ? `<span class="sw pic${d ? ' got' : ''}">${blob(p.v)}${d ? `<i class="swok">${window.ESP && ESP.CHECK || '✓'}</i>` : ''}</span>` : `<span class="sw${d ? ' done' : ''}">${blob(p.v)}<b>${W[p.v]}</b></span>`; }   /* 15-12-2026 (ella): Mitjà, en trobar-la, el dibuix amb un tic verd (sense la paraula) */).join('')}</div>`; this.bind(); },   /* nom: bola + nom; dib: només el dibuix (el nom surt en trobar-lo); res: caselles buides */
       frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt; if (!this.calm) $('tsec').textContent = Math.max(0, Math.ceil(st.qleft));
         if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
-        $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 10);
+        $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 5);
         if (st.qleft <= 0) { st.wait = true; $('gh').classList.remove('low'); finish(); } },
       // ARROSSEGAR o TOCAR LLETRA A LLETRA (3-12-2026, ella, opció c): es passa el dit per tota la paraula; la línia es marca mentre s'arrossega (recta: horitzontal, vertical o diagonal)
       line(a, b) { const n = st.sopa.n, r0 = Math.floor(a / n), c0 = a % n; let dr = Math.floor(b / n) - r0, dc = b % n - c0;
@@ -519,7 +519,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     // Tots els jocs: compte enrere segons el ritme (Fàcil 5-4-3-2-1, Mitjà 4-3-2-1, Difícil 3-2-1), un número per segon com un rellotge de veritat
     // botó comú «Torna a començar»: no a tots ni falta (en tenen un de propi), ni al duel (dos jugadors), ni a pluja (el dit hi passa per moure la cistella)
     const TC = G.lv !== undefined, gap = TC ? 1000 : 650;
-    let k = TC ? 5 - G.lv : 3; const cn = $('countn'); $('count').hidden = false; $('grst').hidden = true;
+    let k = G.cd || (TC ? 5 - G.lv : 3);   /* cd: compte enrere propi (Sopa Mitjà i Difícil: 5) */ const cn = $('countn'); $('count').hidden = false; $('grst').hidden = true;
     $('counthow').textContent = G.how || ''; if (G.how) say(G.how);   // què s'ha de fer, escrit i dit per la veu
     { const cr = $('countrec'), rb = !G.duel && G.lv < 2 ? store.get(recKey(G, G.lv)) : null; cr.hidden = rb === null;
       if (rb !== null) cr.textContent = `🏆 El teu rècord: ${G.lower ? dec(rb) : rb}${G.Q ? ' de ' + G.Q : ''}`;
