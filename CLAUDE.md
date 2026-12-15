@@ -313,3 +313,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - CARTES AMAGADES FÀCIL SENSE PENALITZAR (15-12-2026, ella, Cc; PUBLICAT v299): els errors no penalitzen; trobar les 3 parelles = 10 («Excel·lent! Felicitats!» + pluja). Substitueix la regla d'errors de v298.
 - TRANQUIL SENSE PENALITZAR ERRORS (15-12-2026, ella, opció a, Cc; PUBLICAT v300): al nivell Fàcil/Tranquil, Lletres boges (cada paraula feta = 1 punt, «5 de 5»), Parelles ràpides (acabar = 10) i Tots (cada color trobat = 1 punt, «9 de 9») ja no resten per errors. Mitjà i Ràpid, com abans. Motiu (ella): «imagina't un avi, no el podem desanimar».
 - TOTS AL TRANQUIL = 10 (15-12-2026, ella, Cc; PUBLICAT v301): en trobar tots els colors surt un 10 (abans «9 de 9»).
+- «EXCEL·LENT! FELICITATS!» EN LLETRES DAURADES (15-12-2026, ella, Cc; PUBLICAT v302): a la pantalla final dels jocs, aquesta frase surt en or (degradat daurat amb vora fosca fina, `.oro` a colors-joc.html; finish() a colors-joc.js).
