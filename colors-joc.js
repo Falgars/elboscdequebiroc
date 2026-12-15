@@ -266,7 +266,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         if (b.n === st.n) { good(null, b.n); this.newTarget(); if (this.ten) this.lives(); } else { flash('Ai!', '#ff5d5d'); this.hurt(); }
       } },
     { id:'memory', how:'Gira les cartes i troba les parelles: el color i el seu nom.', name:'Cartes amagades', desc:'Troba les parelles: la taca i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'cronòmetre', ico:7,
-      levels: [{pairs:5, lower:false, time:0, count:true, calm:true, ten:true, rk:'memory-0-p'}, {pairs:6}, {pairs:8}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
+      levels: [{pairs:3, lower:false, time:0, count:true, calm:true, ten:true, rk:'memory-0-p3'}, {pairs:6}, {pairs:8}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
       start() { st.pen = 0; st.found = 0; st.first = null; st.fails = 0; $('slabel').textContent = this.ten ? 'punts' : 'segons'; if (this.ten) st.maxv = 10;
         const six = pickApart(this.pairs); st.np = six.length;   // temes curts (dies, estacions): tantes parelles com paraules
         const cards = shuffle(six.flatMap(v => [{v, k:'b'}, {v, k:'w'}]));
@@ -277,7 +277,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
         const v = +c.dataset.v; c.classList.add('up'); c.innerHTML = c.dataset.k === 'b' ? blob(v) : `<span>${W[v]}</span>`; tone([700], 'sine', .08, .08);
         if (!st.first) { st.first = c; return; }
         const a = st.first; st.first = null;
-        if (a.dataset.v === c.dataset.v) { [a, c].forEach(x => { x.classList.remove('up'); x.classList.add('done'); }); st.found++; sGood(); markOk(v); burst(c); say(W[v]); $('tbar').style.transform = `scaleX(${1 - st.found / st.np})`; if (st.found === st.np) { if (this.ten) { st.score = Math.max(0, 10 - Math.max(0, st.fails - st.np)); setScore(st.score); } T(finish, 400); } }
+        if (a.dataset.v === c.dataset.v) { [a, c].forEach(x => { x.classList.remove('up'); x.classList.add('done'); }); st.found++; sGood(); markOk(v); burst(c); say(W[v]); $('tbar').style.transform = `scaleX(${1 - st.found / st.np})`; if (st.found === st.np) { if (this.ten) { /* 15-12-2026 (ella): 3 parelles → 10, 2 → 6, 1 → 3; parelles bones = 3 − errors per sobre de 3 */ const ok = Math.max(0, st.np - Math.max(0, st.fails - st.np)); st.score = [0, 3, 6, 10][ok]; setScore(st.score); } T(finish, 400); } }
         else { st.fails++; st.lock = true; T(() => { [a, c].forEach(x => x.classList.add('no')); sBad(); }, 450);
           T(() => { [a, c].forEach(x => { x.classList.remove('up', 'no'); x.textContent = '?'; }); st.lock = false; }, 1100); }
       },
