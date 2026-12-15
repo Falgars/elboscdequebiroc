@@ -387,6 +387,10 @@ body.lv0 #sm{font-size:28px}
 @keyframes trep{0%,100%{transform:scale(1.25)}40%{transform:scale(1.6)}}
 /* Tots amb 10 boles: 5 + 5 */
 .grid16.g5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:460px}
+/* 15-12-2026 (ella): ELS SEGONS A L'EXTREM DE LA BARRA: el número va enganxat a la punta de la barra i baixa amb ella */
+.brow{position:relative}
+.brow .tsec{position:absolute;top:50%;left:clamp(20px,calc(var(--f,1) * 100%),calc(100% - 20px));translate:-50% -50%;min-width:0;text-align:center;background:#fff;color:#2b2118;border-radius:999px;padding:2px 9px;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
+.gh.low .brow .tsec{padding:2px 9px;color:#e63946}
 </style>
 </head>
 <body>
@@ -457,5 +461,8 @@ body.lv0 #sm{font-size:28px}
 <script>/* 15-12-2026 (ella): el títol de la llista de jocs = el nom del tema, com a l'arbre («Nombres 1-10», «Colors-10», «Mamífers-20») */
 (() => { const f = () => { const h = document.querySelector('.mh h1'); if (!h || typeof TEMA === 'undefined') return; const mida = (TEMA.etiqOff || TEMA.etiq || '').match(/\d+/); h.textContent = TEMA.nom + (TEMA.un && mida ? '-' + mida[0] : ''); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(f, 0)); else f(); })();</script>
+<script>/* 15-12-2026: el número segueix la punta de la barra */
+(() => { const b = document.getElementById('tbar'); if (!b) return; const row = b.closest('.brow');
+  new MutationObserver(() => { const m = /scaleX\(([\d.]+)/.exec(b.style.transform); row.style.setProperty('--f', m ? Math.max(0, Math.min(1, +m[1])) : 1); }).observe(b, {attributes: true, attributeFilter: ['style']}); })();</script>
 </body>
 </html>
