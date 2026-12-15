@@ -149,7 +149,7 @@ const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = f
   if (TEMA.nou) { const me0 = st; setTimeout(() => { if (st !== me0 || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return; tgt.style.visibility = 'visible';
     tgt.animate([{transform: 'scale(.1)', opacity: 0}, {transform: 'scale(1.3)', opacity: 1, offset: .6}, {transform: 'scale(1)'}], {duration: 600, easing: 'ease-out'}); if (typeof ESP !== 'undefined') setTimeout(() => ESP.burst(ESP.centre(tgt), {n: 26, r: 70}), 250); }, 500);
     // 9-12-2026 (ella): jocs del CAMÍ (?s=1) com el cofre i l'esquirol: moneda (~1,5 s), fosa i tornada sola al camí, on les espurnes van a la xapa i al comptador
-    if (big && new URLSearchParams(location.search).get('s') === '1') { ['again', 'tomenu'].forEach(k => { const b = $(k); if (b) b.style.visibility = 'hidden'; }); $('grst').hidden = true; }   // botons amagats: va sol al camí (ella)
+    if (big && new URLSearchParams(location.search).get('s') === '1') { ['again', 'tomenu', 'reshome'].forEach(k => { const b = $(k); if (b) b.style.visibility = 'hidden'; }); $('grst').hidden = true; }   // botons amagats: va sol al camí (ella)
     if (big && new URLSearchParams(location.search).get('s') === '1') setTimeout(() => { if (st !== me0 || $('res').hidden) return; document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { try { sessionStorage.setItem('quebiroc-fadein', '1'); } catch {} location.href = TEMA.u('colors-apren.html'); }, 400); }, 2100);
     return; }
   const me = st; setTimeout(() => { if (st !== me || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return;
