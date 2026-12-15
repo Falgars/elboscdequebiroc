@@ -63,3 +63,23 @@ const sayCa = (w, done, rate = .9) => {
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(w).replace(/ \/ /g, ', ')); u.voice = CA.voice; u.lang = CA.voice.lang; u.rate = rate; u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 2500); }
   catch { end(); }
 };
+
+/* 15-12-2026 (ella): alguns dibuixos sortien de la casella → si un dibuix passa de la vora del quadre (0-100),
+   el quadre (viewBox) s'eixampla perquè hi càpiga sencer; els que ja hi caben no canvien. */
+(function () {
+  if (typeof document === 'undefined' || window.__fitPic) return; window.__fitPic = true;
+  const fit = s => {
+    if (s.__fit) return; let b;
+    if (!s.querySelector(':scope > g')) { s.__fit = true; return; }   // només els dibuixos meus; les icones (text) no es toquen
+    try { b = s.getBBox(); } catch (e) { return; }
+    if (!b || (!b.width && !b.height)) return;
+    s.__fit = true;
+    const p = 3, x0 = Math.min(0, b.x - p), y0 = Math.min(0, b.y - p), x1 = Math.max(100, b.x + b.width + p), y1 = Math.max(100, b.y + b.height + p);
+    if (x0 === 0 && y0 === 0 && x1 === 100 && y1 === 100) return;
+    const side = Math.max(x1 - x0, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    s.setAttribute('viewBox', `${(cx - side / 2).toFixed(1)} ${(cy - side / 2).toFixed(1)} ${side.toFixed(1)} ${side.toFixed(1)}`);
+  };
+  const run = () => document.querySelectorAll('svg.pic').forEach(fit);
+  let q = 0; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; run(); }); }).observe(document.documentElement, {childList: true, subtree: true});
+  document.addEventListener('DOMContentLoaded', run);
+})();
