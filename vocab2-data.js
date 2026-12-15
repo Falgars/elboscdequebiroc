@@ -150,6 +150,9 @@
       D('entrar', door + '<path d="M10 54H44M34 44L46 54L34 64" fill="none" stroke="#22a55a" stroke-width="6"/>'),
       D('sortir', door + '<path d="M46 54H12M22 44L10 54L22 64" fill="none" stroke="#e63946" stroke-width="6"/>')]
   };
+  // ADJECTIUS (15-12-2026, ella: «omple Adjectius amb 10 i 20»): com estem (cares de les icones del mòbil, neutres); forma masculina
+  G.adjectius = [E('content', '😊'), E('trist', '😢'), E('cansat', '😴'), E('enfadat', '😠'), E('malalt', '🤒'), E('sorprès', '😮'), E('espantat', '😨'), E('tranquil', '😌'), E('calent', '🥵'), E('fred', '🥶'),
+    E('feliç', '😁'), E('preocupat', '😟'), E('pensatiu', '🤔'), E('avergonyit', '😳'), E('enamorat', '😍'), E('avorrit', '😑'), E('nerviós', '😬'), E('marejat', '😵'), E('confós', '😕'), E('afamat', '🤤')];
   const L = (G[TEMA.grp] || []).slice(0, TEMA.qt || 99);
   const key = w => w.replace(/^(el|la|els|les) |^l’/, '').replace(/-se$/, '').split(' ')[0].normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[·’]/g, '');
   COLORS.splice(0, COLORS.length, ...L);

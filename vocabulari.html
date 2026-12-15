@@ -182,7 +182,7 @@ addEventListener('hashchange', () => { if (colSalt()) document.documentElement.s
     T('Natura', {un: true, sub: [T('10 paraules', {go: 'nat10', c: 1}), T('20 paraules', {go: 'nat20', c: 1})]}), T('Temps atmosfèric', {un: true, sub: [T('10 paraules', {go: 'tm10', c: 1}), T('20 paraules', {go: 'tm20', c: 1})]}),
     T("El món de l'esport", {sub: [T('Esports', {un: true, sub: [T('10 paraules', {go: 'esp10', c: 1}), T('20 paraules', {go: 'esp20', c: 1})]}), T('Material esportiu', {un: true, sub: [T('10 paraules', {go: 'mes10', c: 1}), T('20 paraules', {go: 'mes20', c: 1})]})]}),
     T('Aficions', {un: true, sub: [T('10 paraules', {go: 'afi10', c: 1}), T('20 paraules', {go: 'afi20', c: 1})]}),
-    T('Adjectius', {sub: [T('Adjectius'), T('Contraris', {w: O('Contraris')})]}),
+    T('Adjectius', {sub: [T('Adjectius', {un: true, sub: [T('10 paraules', {go: 'adj10', c: 1}), T('20 paraules', {go: 'adj20', c: 1})]}), T('Contraris', {w: O('Contraris')})]}),   // 15-12-2026 (ella): Adjectius 10/20
     T('Verbs', {sub: [T('Verbs del dia a dia', {un: true, sub: [T('10 paraules', {go: 'vdi10', c: 1}), T('20 paraules', {go: 'vdi20', c: 1})]}), T('Verbs de moviment', {un: true, sub: [T('10 paraules', {go: 'vmo10', c: 1}), T('20 paraules', {go: 'vmo20', c: 1})]})]})
   ];
   const NUMS = ['un', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou', 'deu'];
