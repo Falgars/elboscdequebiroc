@@ -203,7 +203,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       arena.innerHTML = `<div class="riddle compact"><small>${st.q + 1} de ${this.Q}</small>${this.prompt(it)}</div><div class="opts${this.ocls ? this.ocls() : ''}">${this.options(it)}</div>`; },
     reveal() { const ok = arena.querySelector('[data-ok]'); if (ok) ok.classList.add('good'); },
     after(ms) { st.wait = true; st.lock = true; const me = st; T(() => { if (st.end || st !== me) return; st.q++; if (st.q >= this.Q) finish(); else this.ask(); }, ms); },
-    frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt; if (!this.calm) $('tsec').textContent = Math.max(0, Math.ceil(st.qleft));
+    frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt;
       if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
       $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 5);
       if (st.qleft <= 0) { markKo(st.n); sBad(); flash('Temps!', '#ff5d5d'); this.reveal(); $('gh').classList.remove('low'); this.after(1500); } },
@@ -396,8 +396,8 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       draw() { const S = st.sopa;
         arena.innerHTML = `<div class="sopa" style="--n:${S.n}">${S.g.map((ch, i) => { const f = S.placed.find(p => S.found.includes(p.v) && p.cells.includes(i)); return `<button class="sl${f ? ' found' : ''}" type="button" data-i="${i}"${f ? ` style="--fc:${COLORS[f.v].c}"` : ''}>${ch}</button>`; }).join('')}</div>
           <div class="sopaw${this.ls === 'res' ? ' res' : ''}">${this.ls === 'res' ? S.placed.map((p, k) => { const v = S.found[k]; return v === undefined ? '<span class="sw emp"></span>' : `<span class="sw done">${blob(v)}<b>${W[v]}</b></span>`; }).join('')
-            : S.placed.map(p => { const d = S.found.includes(p.v); return `<span class="sw${d ? ' done' : ''}${this.ls === 'dib' && !d ? ' pic' : ''}">${blob(p.v)}${this.ls === 'dib' && !d ? '' : `<b>${W[p.v]}</b>`}</span>`; }).join('')}</div>`; this.bind(); },   /* nom: bola + nom; dib: només el dibuix (el nom surt en trobar-lo); res: caselles buides */
-      frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt;
+            : S.placed.map(p => { const d = S.found.includes(p.v); return this.ls === 'dib' ? `<span class="sw pic${d ? ' got' : ''}">${blob(p.v)}${d ? `<i class="swok">${window.ESP && ESP.CHECK || '✓'}</i>` : ''}</span>` : `<span class="sw${d ? ' done' : ''}">${blob(p.v)}<b>${W[p.v]}</b></span>`; }   /* 15-12-2026 (ella): Mitjà, en trobar-la, el dibuix amb un tic verd (sense la paraula) */).join('')}</div>`; this.bind(); },   /* nom: bola + nom; dib: només el dibuix (el nom surt en trobar-lo); res: caselles buides */
+      frame(dt) { if (st.wait) return; const before = Math.ceil(st.qleft); st.qleft -= dt; if (!this.calm) $('tsec').textContent = Math.max(0, Math.ceil(st.qleft));
         if (Math.ceil(st.qleft) < before && before <= 5 && st.qleft > 0) sTick();
         $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 10);
         if (st.qleft <= 0) { st.wait = true; $('gh').classList.remove('low'); finish(); } },
