@@ -35,11 +35,17 @@ const metal = (m, cls, id) => {
     + `<ellipse cx="34" cy="28" rx="14" ry="7" fill="#fff" opacity=".95" transform="rotate(-30 34 28)"/>`
     + spark(70, 30, 9) + spark(30, 66, 5.5) + spark(80, 62, 4) + `</svg>`;
 };
+// 15-12-2026 (ella): dibuixos sense cercle, sense ombra ni fons
+try { const st = document.createElement('style'); st.textContent = 'svg.pic{box-shadow:none!important;background:none!important;border-radius:0!important;overflow:visible}'; (document.head || document.documentElement).appendChild(st); } catch {}
 // a shiny ball of the colour, lit from the top left, with a reflection
 const blob = (i, cls = 'blob', bare) => {   // bare: sense el número (motlle de nombres)
   let k = typeof i === 'object' ? i : COLORS[i]; const id = 'cg' + (++blobId);   // també un objecte {w, c, d} (l'intrús de la roba)
   if (typeof i !== 'object' && METAL[i]) return metal(METAL[i], cls, id);
-  if (k.d && bare) k = {c: shade(k.c, -.42)};   // llista de jocs: bola de color (el número blanc s'hi llegeix)
+  if (k.d && bare) k = {c: shade(k.c, -.42)};
+  // 15-12-2026 (ella): els DIBUIXOS de Vocabulari (tots menys colors i nombres) van SENSE CERCLE, més grans i amb colors definits i contrastats
+  if (!bare && (k.d || k.e)) return `<svg class="${cls} pic" viewBox="0 0 100 100" role="img" aria-label="Dibuix">`
+    + (k.d ? `<g transform="translate(1 0) scale(.98)" stroke="#1d130b" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" style="filter:saturate(1.3) contrast(1.12)">${k.d}</g>`
+           : `<text x="50" y="54" text-anchor="middle" dominant-baseline="central" font-size="84" style="filter:saturate(1.35) contrast(1.15) drop-shadow(0 0 .7px #3a3f4a) drop-shadow(0 0 .7px #3a3f4a) drop-shadow(0 1.5px 0 rgba(0,0,0,.3))">${k.t}</text>`) + `</svg>`;   // llista de jocs: bola de color (el número blanc s'hi llegeix)
   const light = k.d ? '#ffffff' : k.g ? k.g[0] : shade(k.c, k.c === '#ffffff' ? 0 : .45), mid = k.g ? k.g[1] : k.c, dark = k.d ? shade(k.c, -.16) : k.g ? k.g[2] : shade(k.c, k.c === '#ffffff' ? -.22 : -.45);   // k.d: bola clara amb un dibuix (roba, complements)
   return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="Color"><defs><radialGradient id="${id}" cx=".36" cy=".32" r=".75">${k.g && k.g.length > 3 ? [0, .14, .4, .72, .92, 1].map((o, j) => `<stop offset="${o}" stop-color="${k.g[j]}"/>`).join('') : `<stop offset="0" stop-color="${light}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/>`}</radialGradient></defs>`
     + `<ellipse cx="50" cy="93" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><circle cx="50" cy="48" r="42" fill="url(#${id})" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>`
