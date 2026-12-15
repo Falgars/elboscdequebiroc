@@ -610,7 +610,8 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       const MX = G.lv === 0 && !G.lower ? (st.maxv || G.Q || 0) : 0;
       if (MX) { const n10 = v / MX * 10;
         txt = n10 >= 9 ? 'Excel·lent! Felicitats!' : n10 >= 7 ? 'Molt bé! Segueix així!' : n10 >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
-        party = n10 >= 9; $('rs').hidden = false; $('rs').textContent = Math.round(n10); $('ru').hidden = true; $('rb').hidden = true; } }   /* 15-12-2026 (ella): al Tranquil, TOT sobre 10 (un avi: «on és el 10???») */
+        party = n10 >= 9; $('rs').hidden = false; $('rs').textContent = Math.round(n10); $('ru').hidden = true; $('rb').hidden = true; }
+      else if (!G.lower && !zero && (st.maxv || G.Q) && v >= (st.maxv || G.Q)) { txt = 'Excel·lent! Felicitats!'; party = true; $('rb').hidden = true; } }   /* 15-12-2026 (ella): Mitjà i Ràpid, tot bé (10 de 10, 5 de 5…) = «Excel·lent! Felicitats!» daurat, número daurat, pluja i so */   /* 15-12-2026 (ella): al Tranquil, TOT sobre 10 (un avi: «on és el 10???») */
     $('rgtxt').textContent = txt;
     if (txt === 'Excel·lent! Felicitats!') $('rgtxt').innerHTML = '<span class="oro">' + txt + '</span>'; $('rs').classList.toggle('oro', txt === 'Excel·lent! Felicitats!');   /* 15-12-2026 (ella): lletres daurades */
     glaPrize(misOk);   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
