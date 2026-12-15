@@ -213,9 +213,9 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
   const GAMES = [
     { id:'quin', how:'Mira el color i toca el seu nom.', name:'Mira i tria', desc:'Mira la taca i toca el nom del color.', c:'#ff7a45', time:30, bonus:3, penalty:3, tag:'+3 s cada 5 encerts', ico:0,
       // 9-12-2026 (ella): NOMÉS 10 PARAULES per partida (cada una un cop; es feia massa pesat). Tranquil SENSE temps; Mitjà 60 s; Ràpid 30 s amb els segons enrere al costat de la barra (emoció)
-      levels: [{time:0, count:true, calm:true, opts:2, penalty:0}, {time:60, opts:4, penalty:2}, {time:30, opts:6, penalty:3}],   // abans 60/40/30 s sense límit de paraules; respostes 2/4/6
-      start() { st.deck = shuffle([...Array(N).keys()]).slice(0, 10); st.maxv = st.deck.length; if (this.lv === 2) { $('tsec').hidden = false; $('tsec').textContent = this.time; } },
-      frame() { if (this.lv === 2) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },
+      levels: [{time:0, count:true, calm:true, opts:2, penalty:0}, {time:30, opts:4, penalty:2, trep:true}, {time:20, opts:6, penalty:3, trep:true}]   /* 15-12-2026 (ella): Mitjà 30 s i Ràpid 20 s, contrarellotge amb els segons i últims 5 s trepidants (abans 60 i 30) */,   // abans 60/40/30 s sense límit de paraules; respostes 2/4/6
+      start() { st.deck = shuffle([...Array(N).keys()]).slice(0, 10); st.maxv = st.deck.length; if (this.lv >= 1) { $('tsec').hidden = false; $('tsec').textContent = this.time; } },
+      frame() { if (this.lv >= 1) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },
       next() { if (st.deck && !st.deck.length) return finish(); const n = st.n = st.deck ? st.deck.pop() : nextN(); arena.innerHTML = `<div class="q">${blob(n)}</div><div class="opts${oc(G.opts, true)}">${near(n, G.opts || 4).map(v => `<button class="opt${wcls(W[v])}" type="button" data-v="${v}">${W[v]}</button>`).join('')}</div>`; },
       tap(b) { if (+b.dataset.v === st.n) { good(b, st.n); later(() => this.next()); } else bad(b); } },
     { id:'tots', how:'Toca el color que llegeixes.', name:'Tots', desc:'Troba els ' + N + ' colors, un darrere l\u2019altre, tan ràpid com puguis.', c:'#1fa9d6', time:0, lower:true, tag:'', ico:1,
