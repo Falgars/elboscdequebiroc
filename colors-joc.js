@@ -144,7 +144,7 @@ const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = f
   if (TEMA.nou && !big) { re.hidden = true; return; }   // Colors sense glans (ella, 8-12-2026): sense punts nous, res
   // gla de l'estel (3a o 4a; ella, 2-12-2026): també VIATJA, com les d'Aprendre: apareix gran, vola a la fletxa i es va a Colors, on s'encén a la carpeta Jugar
   if (big && TEMA.nou && typeof ESP !== 'undefined') setTimeout(() => ESP.ding(), 650);   // 9-12-2026 (ella, opció a): als jocs, la moneda es queda al requadre final (sense viatge); les espurnes surten en tornar al camí
-  if (big && !TEMA.nou && typeof ESP !== 'undefined') { re.hidden = true; const me = st, n = MISSIO.stars()[3] ? 4 : 3;   /* 3-12-2026: el lloc de la carpeta Jugar (3 o 4), no el total de glans */ setTimeout(() => { if (st === me && !$('res').hidden) ESP.prize(STAR_ON, 'vocabulari.html?gla=' + n + '#colors', '#guide2 svg', {arc: true, fade: true});   /* 3-12-2026 (ella, opció a): la gla vola cap a l'ESQUIROL del requadre, que fa un saltet */ }, 1200); return; }   // a TOTS els finals (ella): gla de l'estel (mo) gran; si no, gla de «fet» més petita
+  // (Neteja 15-12-2026: tret el viatge antic de la gla de l'estel cap a Colors)
   re.innerHTML = `<span class="pgla${big ? '' : ' small'}" style="visibility:hidden">${TEMA.nou ? ESP.COIN : STAR_ON}</span>`;
   // 9-12-2026 (ella, Cc): amb monedes, la moneda surt DIRECTAMENT petita dins del requadre, sota la frase (sense la moneda gran al mig que la tapava)
   if (TEMA.nou) { const me0 = st; setTimeout(() => { if (st !== me0 || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return; tgt.style.visibility = 'visible';
@@ -153,13 +153,7 @@ const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = f
     if (big && new URLSearchParams(location.search).get('s') === '1') { ['again', 'tomenu', 'reshome'].forEach(k => { const b = $(k); if (b) b.style.visibility = 'hidden'; }); $('grst').hidden = true; }   // botons amagats: va sol al camí (ella)
     if (big && new URLSearchParams(location.search).get('s') === '1') setTimeout(() => { if (st !== me0 || $('res').hidden) return; document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { try { sessionStorage.setItem('quebiroc-fadein', '1'); } catch {} location.href = TEMA.u('colors-apren.html'); }, 400); }, 2100);
     return; }
-  const me = st; setTimeout(() => { if (st !== me || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return;
-    const g = document.createElement('div'); g.className = 'gfly' + (big ? '' : ' small'); g.innerHTML = TEMA.nou ? ESP.COIN : STAR_ON; document.body.appendChild(g);
-    g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1000, easing: 'ease-out', fill: 'forwards'});
-    if (typeof ESP !== 'undefined') setTimeout(() => ESP.burst(ESP.centre(g), big ? {n: 30, r: 110} : {n: 16, r: 70}), 700);
-    setTimeout(() => { const a = g.getBoundingClientRect(), b = tgt.getBoundingClientRect(), k = b.height / a.height;
-      g.animate([{transform: 'translate(0,0) scale(1)'}, {transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px,${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(${k})`}], {duration: 800, easing: 'ease-in-out', fill: 'forwards'})
-        .onfinish = () => { g.remove(); tgt.style.visibility = 'visible'; tgt.animate([{transform: 'scale(1)'}, {transform: 'scale(1.3)'}, {transform: 'scale(1)'}], {duration: 450}); if (typeof ESP !== 'undefined') ESP.burst(ESP.centre(tgt), {n: 16, r: 50}); }; }, 1900); }, 900); };
+  };   // (Neteja 15-12-2026: tret el vol antic de la gla al requadre; és a la branca abans-de-la-neteja)
 const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = document.getElementById(k); if (b) b.style.visibility = ''; }); document.getElementById('celbtn')?.remove(); document.querySelectorAll('.gfly').forEach(e => e.remove()); stopFanfare(); cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); c.classList.remove('inbox'); document.body.appendChild(c); };
   const confetti = (gold = false) => { cancelAnimationFrame(confRaf); const c = $('confetti'), g = c.getContext('2d');
     if (gold) { playFanfare(); const box = document.querySelector('#res .box'); box.appendChild(c); c.classList.add('inbox'); c.width = box.clientWidth; c.height = box.clientHeight; }   // daurat: dins del requadre

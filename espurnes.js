@@ -45,39 +45,7 @@ const ESP = (() => {
       setTimeout(() => { ding(); burst(centre(k), {n: 46, r: 150}); }, 300);
       setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { try { sessionStorage.setItem('quebiroc-fadein', '1'); } catch {} location.href = (typeof TEMA !== 'undefined' ? TEMA.u('colors-apren.html') : 'colors-apren.html'); }, 400); }, 1150);
       return; }
-    const g = document.createElement('div'); g.innerHTML = svg;
-    // més imponent (2-12-2026, ella): neix molt petita, creix a poc a poc fins a ben gran, amb resplendor i moltes espurnes
-    g.style.cssText = 'position:fixed;z-index:9000;left:50%;top:44%;width:200px;height:200px;margin:-100px 0 0 -100px;pointer-events:none';
-    g.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
-    g.animate([{transform: 'scale(.02) rotate(-25deg)', opacity: 0, filter: 'drop-shadow(0 0 0 rgba(255,214,90,0))'},
-      {transform: 'scale(.5) rotate(10deg)', opacity: 1, offset: .35},
-      {transform: 'scale(1.25) rotate(-4deg)', filter: 'drop-shadow(0 0 40px rgba(255,214,90,1)) brightness(1.2)', offset: .8},
-      {transform: 'scale(1.1) rotate(0)', filter: 'drop-shadow(0 0 28px rgba(255,214,90,1))'}], {duration: 1700, easing: 'ease-out', fill: 'forwards'});
-    const c0 = () => centre(g);
-    setTimeout(() => burst(c0(), {n: 40, r: 120}), 500);
-    setTimeout(() => burst(c0(), {n: 70, r: 190, ms: 1200}), 1250);
-    setTimeout(() => burst(c0(), {n: 50, r: 150, ms: 1000}), 1900);
-    // VIATGE AMB GRÀCIA (3-12-2026, ella; de moment, el cofre): la gla fa un arc suau girant a poc a poc i frenant, el cofre obre la tapa,
-    // la gla hi cau, la tapa es tanca amb un rebot, i la pantalla s'esvaeix abans de canviar (opt.arc, opt.lid, opt.fade)
-    if (opt.arc) { setTimeout(() => { const bk = document.querySelector(target), b0 = centre(bk), c = centre(g), N = 40, D = 2100;
-      const R = b0.x < c.x - 20 ? 1 : b0.x > c.x + 20 ? -1 : (c.x < innerWidth / 2 ? 1 : -1), cl = x => Math.min(innerWidth - 24, Math.max(24, x)), p1 = {x: cl(c.x + R * 150), y: c.y - 20}, p2 = {x: cl(b0.x + R * 110), y: Math.max(10, b0.y - 150)};   // l'arc fa la volta pel costat contrari a on va, i no surt mai de la pantalla
-      const fr = []; for (let i = 0; i <= N; i++) { const t = i / N, e = t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2, u = 1 - e;
-        const x = u ** 3 * c.x + 3 * u * u * e * p1.x + 3 * u * e * e * p2.x + e ** 3 * b0.x, y = u ** 3 * c.y + 3 * u * u * e * p1.y + 3 * u * e * e * p2.y + e ** 3 * (b0.y - 4);
-        fr.push({transform: `translate(${x - c.x}px,${y - c.y}px) rotate(${R * 360 * e}deg) scale(${1.1 - .9 * e})`, opacity: t > .93 ? (1 - t) / .07 : 1}); }
-      g.animate(fr, {duration: D, easing: 'linear', fill: 'forwards'});
-      const t0 = performance.now(), tr = setInterval(() => { if (performance.now() - t0 > D - 150) return clearInterval(tr); burst(centre(g), {n: 4, r: 22, ms: 600}); }, 80);
-      const lid = opt.lid && document.querySelector(opt.lid); if (lid) { lid.style.transformBox = 'view-box'; lid.style.transformOrigin = '6px 24px'; }
-      setTimeout(() => { if (lid) lid.animate([{transform: 'rotate(0)'}, {transform: 'rotate(-40deg)'}], {duration: 380, easing: 'ease-out', fill: 'forwards'}); }, D - 650);
-      setTimeout(() => { g.remove();
-        if (lid) lid.animate([{transform: 'rotate(-40deg)'}, {transform: 'rotate(5deg)', offset: .55}, {transform: 'rotate(-3deg)', offset: .8}, {transform: 'rotate(0)'}], {duration: 520, easing: 'ease-in', fill: 'forwards'});
-        setTimeout(() => { bk.animate([{transform: 'translateY(0)'}, {transform: 'translateY(-12px) scale(1.15)'}, {transform: 'translateY(0) scale(1)'}], {duration: 520, easing: 'ease-out'}); burst(centre(bk), {n: 34, r: 70}); }, 260);
-        setTimeout(() => { if (opt.fade) document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = (typeof TEMA !== 'undefined' ? TEMA.u(href) : href); }, opt.fade ? 470 : 0); }, 1300); }, D); }, 3000); return; }
-    setTimeout(() => { const bk = (target && document.querySelector(target)) || document.querySelector('.back'), b0 = bk ? centre(bk) : {x: 30, y: 30}, back = {x: b0.x, y: Math.max(b0.y, 34)}, c = centre(g);
-      g.animate([{transform: 'translate(0,0) scale(1.1)'}, {transform: `translate(${(back.x - c.x) * .3}px,${(back.y - c.y) * .3 - 50}px) scale(1.2)`, offset: .3},
-        {transform: `translate(${back.x - c.x}px,${back.y - c.y}px) scale(.15)`, opacity: .3}], {duration: 1300, easing: 'ease-in', fill: 'forwards'});
-      fly(c, back, {n: 28, ms: 1300});
-      setTimeout(() => { if (bk && target) { bk.animate([{transform: 'translateY(0)'}, {transform: 'translateY(-14px) scale(1.15)'}, {transform: 'translateY(0)'}], {duration: 500}); burst(centre(bk), {n: 22, r: 60}); } }, 1250);
-      setTimeout(() => { location.href = (typeof TEMA !== 'undefined' ? TEMA.u(href) : href); }, target ? 2000 : 1450); }, 3000); };
+    };   // (Neteja 15-12-2026: tret el viatge antic de la gla en arc; és a la branca abans-de-la-neteja)
   // Gla de «fet» (2-12-2026, ella): més petita que la de l'estel; apareix amb espurnes i es queda a la pantalla (tocar-la la treu). No viatja.
   const done = (svg, size = 120) => { if (NOGLA()) svg = CHECK; const g = document.createElement('div'); g.className = 'espgla'; g.innerHTML = svg;
     g.style.cssText = `position:fixed;z-index:9000;left:50%;top:42%;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;filter:drop-shadow(0 0 16px rgba(255,214,90,.9));cursor:pointer`;
