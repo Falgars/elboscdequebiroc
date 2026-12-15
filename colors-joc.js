@@ -615,7 +615,10 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     $('ru').textContent = G.Q ? `de ${G.Q}` : '';
     let txt, party;
     if (D) { txt = v >= st.total ? 'Fantàstic! Ho has aconseguit!' : v <= Math.round(st.total / 4) ? 'Ànims! Estàs millorant!' : v <= Math.round(st.total * .65) ? 'Bé!' : 'Molt bé!'; party = v >= st.total;
-      $('rs').hidden = v <= 5; $('ru').hidden = true; $('rb').hidden = true; }
+      $('rs').hidden = v <= 5; $('ru').hidden = true; $('rb').hidden = true;
+      { const n10 = st.total ? v / st.total * 10 : 0;   /* 15-12-2026 (ella): Tots Mitjà i Ràpid, també SOBRE 10 (20 de 20 = 10, «Excel·lent! Felicitats!») */
+        txt = n10 >= 9 ? 'Excel·lent! Felicitats!' : n10 >= 7 ? 'Molt bé! Segueix així!' : n10 >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
+        party = n10 >= 9; $('rs').textContent = Math.round(n10); $('rs').hidden = v === 0; $('rs').classList.add('huge'); } }
     else { // la primera vegada, vagi com vagi: «Fantàstic! Molt bé!» i festa; després, festa només si millora el seu rècord
       txt = zero ? 'Ànims! Estàs millorant!' : best === null ? 'Fantàstic! Molt bé!' : rec ? 'Fantàstic! Nou rècord!' : 'Molt bé!'; party = !zero && rec;
       $('rs').hidden = zero; $('ru').hidden = zero || !G.Q;
@@ -629,7 +632,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
       { const M2 = G.lv >= 1 && !G.lower ? (st.maxv || G.Q || 0) : 0;   /* 15-12-2026 (ella): Mitjà i Ràpid, també SOBRE 10 (5 de 5 = 10) */
         if (M2 && M2 !== 10) { $('rs').textContent = Math.round(v / M2 * 10); $('ru').hidden = true; if (best !== null) $('rb').textContent = `Rècord anterior: ${Math.round(best / M2 * 10)}`; } } }   /* 15-12-2026 (ella): Mitjà i Ràpid, tot bé (10 de 10, 5 de 5…) = «Excel·lent! Felicitats!» daurat, número daurat, pluja i so */   /* 15-12-2026 (ella): al Tranquil, TOT sobre 10 (un avi: «on és el 10???») */
     $('rgtxt').textContent = txt;
-    if (txt === 'Excel·lent! Felicitats!') $('rgtxt').innerHTML = '<span class="oro">' + txt + '</span>'; $('rs').classList.toggle('oro', txt === 'Excel·lent! Felicitats!');   /* 15-12-2026 (ella): lletres daurades */
+    if (txt === 'Excel·lent! Felicitats!') $('rgtxt').innerHTML = '<span class="oro">Excel·lent!<br>Felicitats!</span>';   /* 15-12-2026 (ella): sempre en dues ratlles */ $('rs').classList.toggle('oro', txt === 'Excel·lent! Felicitats!');   /* 15-12-2026 (ella): lletres daurades */
     glaPrize(misOk);   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
     if (party) setTimeout(() => confetti(true), 600);   // pluja daurada dins del requadre + so de celebració
     setTimeout(() => { $('res').hidden = false; }, 350);
