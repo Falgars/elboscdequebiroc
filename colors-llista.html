@@ -110,5 +110,52 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
   go(); addEventListener('load', () => setTimeout(go, 0));
   document.addEventListener('click', e => { if (e.target.closest('.back')) { e.preventDefault(); e.stopPropagation(); location.href = t; } }, true); })();
 </script>
+<script>/* FAMÍLIA (16-12-2026, ella): al cofre, UN SOL ARBRE gran amb «JO»; en tocar cada paraula, s'hi encén el parent (i el nom queda escrit). */
+(() => { if (TEMA.grp !== 'familia') return;
+  const list = document.getElementById('list'); if (!list) return;
+  const KEY = {'el pare': 'pare', 'la mare': 'mare', 'el fill': 'fill', 'la filla': 'filla', 'el germà': 'germa', 'la germana': 'germana', 'l’avi': 'avi', 'l’àvia': 'avia',
+    'l’oncle': 'oncle', 'la tia': 'tia', 'el cosí': 'cosi', 'la cosina': 'cosina', 'el nebot': 'nebot', 'la neboda': 'neboda', 'el nadó': 'nado', 'la família': 'familia'};
+  const NOM = {avi: 'avi', avia: 'àvia', pare: 'pare', mare: 'mare', tia: 'tia', oncle: 'oncle', jo: 'JO', germa: 'germà', germana: 'germana', cosi: 'cosí', cosina: 'cosina', fill: 'fill', filla: 'filla', nebot: 'nebot', neboda: 'neboda', nado: 'nadó'};
+  // posicions [x, y, dona?]
+  const N = {avi: [130, 34, 0], avia: [230, 34, 1], pare: [90, 122, 0], mare: [160, 122, 1], tia: [250, 122, 1], oncle: [320, 122, 0],
+    jo: [55, 212, 0], germa: [125, 212, 0], germana: [190, 212, 1], cosi: [265, 212, 0], cosina: [330, 212, 1], fill: [30, 300, 0], filla: [90, 300, 1], nebot: [160, 300, 0], neboda: [222, 300, 1], nado: [300, 300, 0]};
+  const has = new Set(['jo', ...COLORS.map(k => KEY[k.w]).filter(k => k && N[k])]);
+  const H = has.has('fill') || has.has('nebot') ? 345 : 262;
+  const ln = [];   // línies: parelles (horitzontal) i fills (baixen)
+  const pair = (a, b) => has.has(a) && has.has(b) && ln.push(`M${N[a][0] + 18} ${N[a][1]}H${N[b][0] - 18}`);
+  const kids = (a, b, ks) => { ks = ks.filter(k => has.has(k)); if (!ks.length || !has.has(a)) return; const mx = has.has(b) ? (N[a][0] + N[b][0]) / 2 : N[a][0], y0 = N[a][1] + (has.has(b) ? 0 : 30), yb = N[ks[0]][1] - 42;
+    ln.push(`M${mx} ${y0}V${yb}`); const xs = ks.map(k => N[k][0]); ln.push(`M${Math.min(mx, ...xs)} ${yb}H${Math.max(mx, ...xs)}`); ks.forEach(k => ln.push(`M${N[k][0]} ${yb}V${N[k][1] - 22}`)); };
+  pair('avi', 'avia'); pair('pare', 'mare'); pair('tia', 'oncle');
+  kids('avi', 'avia', ['pare', 'tia']); kids('pare', 'mare', ['jo', 'germa', 'germana']); kids('tia', 'oncle', ['cosi', 'cosina']); kids('jo', null, ['fill', 'filla']); kids('germa', null, ['nebot', 'neboda']);
+  const person = (k) => { const [x, y, f] = N[k]; if (k === 'nado') return `<g class="fp" data-k="nado"><text x="${x}" y="${y + 9}" font-size="34" text-anchor="middle">👶</text><text class="fn" x="${x}" y="${y + 40}" text-anchor="middle">nadó</text></g>`;
+    return `<g class="fp${k === 'jo' ? ' jo on' : ''}" data-k="${k}">${f ? `<path d="M${x - 15} ${y + 2}Q${x - 17} ${y - 21} ${x} ${y - 21}Q${x + 17} ${y - 21} ${x + 15} ${y + 2}Z" class="fh"/>` : ''}
+      <circle cx="${x}" cy="${y - 8}" r="12" class="fb"/><path d="M${x - 17} ${y + 22}Q${x} ${y} ${x + 17} ${y + 22}Z" class="fb"/><text class="fn" x="${x}" y="${y + 42}" text-anchor="middle">${NOM[k]}</text></g>`; };
+  const box = document.createElement('div'); box.className = 'famtree';
+  const XS = [...has].map(k => N[k][0]), X0 = Math.min(...XS) - 38, XW = Math.max(...XS) + 38 - X0;
+  box.innerHTML = `<svg viewBox="${X0} -4 ${XW} ${H}" role="img" aria-label="L’arbre de la família"><path d="${ln.join('')}" fill="none" stroke="#b9a07e" stroke-width="3" stroke-linecap="round"/>${[...has].map(person).join('')}</svg><p class="famcap" aria-live="polite"></p>`;
+  list.before(box); list.classList.add('famw');
+  let vist = []; try { vist = JSON.parse(localStorage.getItem(TEMA.K + 'famvist')) || []; } catch {}
+  const paint = (cur) => box.querySelectorAll('.fp').forEach(g => { const k = g.dataset.k; g.classList.toggle('on', k === 'jo' || vist.includes(k) || cur === 'familia'); g.classList.toggle('cur', k === cur || (cur === 'familia' && k !== 'jo')); });
+  paint();
+  list.querySelectorAll('.col').forEach(b => { const sv = b.querySelector('svg'); if (sv) sv.remove(); });   // sense dibuixos petits: ja hi ha l'arbre gran
+  list.addEventListener('click', e => { const b = e.target.closest('.col'); if (!b) return; const k = KEY[COLORS[+b.dataset.i].w]; if (!k) return;
+    if (!vist.includes(k)) { vist.push(k); try { localStorage.setItem(TEMA.K + 'famvist', JSON.stringify(vist)); } catch {} }
+    paint(k); const cp = box.querySelector('.famcap'); cp.textContent = COLORS[+b.dataset.i].w; cp.classList.remove('pop'); void cp.offsetWidth; cp.classList.add('pop'); });
+})();
+</script>
+<style>
+.famtree{background:#fff;border-radius:22px;box-shadow:0 5px 0 rgba(0,0,0,.08);padding:10px 8px 4px;margin:0 0 14px;position:sticky;top:6px;z-index:4}
+.famtree svg{width:100%;height:auto;display:block;max-height:34vh}
+.famtree .fb{fill:#d7d7d7;stroke:#a9a9a9;stroke-width:2;transition:fill .3s}.famtree .fh{fill:#bdbdbd;transition:fill .3s}
+.famtree .fn{font:800 19px Quicksand,sans-serif;fill:#2a1a0e;opacity:0;transition:opacity .3s}
+.famtree .fp.on .fb{fill:#ffd9b0;stroke:#8a5a2b}.famtree .fp.on .fh{fill:#6b4a2a}.famtree .fp.jo .fn{opacity:1;font-size:24px}
+.famcap{margin:2px 0 6px;min-height:1.2em;text-align:center;font:800 26px/1.2 Quicksand,sans-serif;color:#c2410c}.famcap.pop{animation:fpop .5s}
+.famtree .fp.jo .fb{fill:#7bd389;stroke:#2f7d44}.famtree .fp.jo .fn{fill:#1f6b35}
+.famtree .fp.cur .fb{fill:#f97316;stroke:#9a3d06}.famtree .fp.cur .fn{fill:#c2410c}
+.famtree .fp.cur{animation:fpop .6s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;transform-origin:center}
+@keyframes fpop{40%{transform:scale(1.25)}}
+.famtree .fp[data-k="nado"]{opacity:.25}.famtree .fp[data-k="nado"].on{opacity:1}
+.list.famw{grid-template-columns:1fr 1fr;gap:10px}.list.famw .col{padding:14px 8px}.list.famw .col strong{font-size:20px}
+</style>
 </body>
 </html>
