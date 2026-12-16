@@ -43,7 +43,7 @@ const ESP = (() => {
       k.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(k);
       k.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.2)', opacity: 1, offset: .6, filter: 'drop-shadow(0 0 30px rgba(255,214,90,1))'}, {transform: 'scale(1)', filter: 'drop-shadow(0 0 18px rgba(255,214,90,.9))'}], {duration: 700, easing: 'ease-out', fill: 'forwards'});
       setTimeout(() => { ding(); burst(centre(k), {n: 46, r: 150}); }, 300);
-      setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { try { sessionStorage.setItem('quebiroc-fadein', '1'); } catch {} location.href = (typeof TEMA !== 'undefined' ? TEMA.u('colors-apren.html') : 'colors-apren.html'); }, 400); }, 1150);
+      setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { try { sessionStorage.setItem('quebiroc-fadein', '1'); } catch {} location.href = window.TORNA || (typeof TEMA !== 'undefined' ? TEMA.u('colors-apren.html') : 'colors-apren.html'); }, 400); }, 1150);
       return; }
     };   // (Neteja 15-12-2026: tret el viatge antic de la gla en arc; és a la branca abans-de-la-neteja)
   // Gla de «fet» (2-12-2026, ella): més petita que la de l'estel; apareix amb espurnes i es queda a la pantalla (tocar-la la treu). No viatja.

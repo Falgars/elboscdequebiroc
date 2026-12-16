@@ -448,7 +448,7 @@ body.lv0 #sm{font-size:28px}
 <div class="over" id="lvl" hidden>
   <div class="box">
     <div class="lvls" id="lvls" role="group" aria-label="Nivell de dificultat"></div>
-    <div class="acts"><button type="button" id="lgo">Som-hi!</button></div>
+    <div class="acts"><button type="button" id="lgo">Som-hi!</button><a class="cofrebtn" id="lcofre" href="colors-llista.html" hidden><svg viewBox="0 0 100 90" aria-hidden="true"><rect x="6" y="34" width="88" height="50" rx="8" fill="#a8652c" stroke="#5c3510" stroke-width="4"/><path d="M6 40 Q6 8 50 8 Q94 8 94 40 Z" fill="#c07a3a" stroke="#5c3510" stroke-width="4"/><rect x="6" y="36" width="88" height="8" fill="#e7b43a"/><rect x="42" y="38" width="16" height="22" rx="3" fill="#e7b43a" stroke="#5c3510" stroke-width="3"/><circle cx="50" cy="47" r="3" fill="#5c3510"/></svg><span>Repassa</span></a></div>
   </div>
 </div>
 <div class="over" id="count" hidden><p id="counthow"></p><b id="countn">3</b><p id="countrec" hidden></p></div>
@@ -463,7 +463,7 @@ body.lv0 #sm{font-size:28px}
     <div class="newsticker" id="rsticker" hidden></div>
     <div class="rguide"><span id="guide2"></span><span id="rgtxt"></span></div>
     <p class="best" id="rb"></p>
-    <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" class="ghost" id="tomenu">Altres jocs</button></div>
+    <div class="acts"><div class="duo"><a class="cofrebtn" id="rcofre" href="colors-llista.html"><svg viewBox="0 0 100 90" aria-hidden="true"><rect x="6" y="34" width="88" height="50" rx="8" fill="#a8652c" stroke="#5c3510" stroke-width="4"/><path d="M6 40 Q6 8 50 8 Q94 8 94 40 Z" fill="#c07a3a" stroke="#5c3510" stroke-width="4"/><rect x="6" y="36" width="88" height="8" fill="#e7b43a"/><rect x="42" y="38" width="16" height="22" rx="3" fill="#e7b43a" stroke="#5c3510" stroke-width="3"/><circle cx="50" cy="47" r="3" fill="#5c3510"/></svg><span>Repassa</span></a><button type="button" id="again">Torna a jugar</button></div><button type="button" class="ghost" id="tomenu">Altres jocs</button></div>
   </div>
 </div>
 
@@ -477,5 +477,27 @@ body.lv0 #sm{font-size:28px}
 <script>/* 15-12-2026: el número segueix la punta de la barra */
 (() => { const b = document.getElementById('tbar'); if (!b) return; const row = b.closest('.brow');
   new MutationObserver(() => { const m = /scaleX\(([\d.]+)/.exec(b.style.transform); row.style.setProperty('--f', m ? Math.max(0, Math.min(1, +m[1])) : 1); }).observe(b, {attributes: true, attributeFilter: ['style']}); })();</script>
+<style>/* 16-12-2026 (ella, PROVA a + b): «Repassa» = el cofre del tema, des de la finestra de nivell i la pantalla final; el cofre torna al joc */
+.cofrebtn[hidden]{display:none!important}
+.cofrebtn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;border-radius:16px;background:#fff7e8;border:3px solid #c07a3a;color:#5c3510;font-size:20px;font-weight:800;text-decoration:none}
+.cofrebtn svg{width:46px;height:42px;flex:none}
+.cofrebtn:active{transform:scale(.97)}
+.cofrebtn.bat{animation:cofbat 1.3s ease-in-out infinite}
+@keyframes cofbat{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(231,180,58,0)}50%{transform:scale(1.05);box-shadow:0 0 0 8px rgba(231,180,58,.45)}}
+.acts .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts .duo>*{min-height:76px;margin:0;border-radius:22px}
+.duo .cofrebtn{flex-direction:column;gap:2px;font-size:19px;padding:6px 4px}
+.duo .cofrebtn svg{width:40px;height:36px}
+.duo #again{font-size:19px;line-height:1.15;padding:6px 8px}
+@media (prefers-reduced-motion:reduce){.cofrebtn.bat{animation:none;box-shadow:0 0 0 5px rgba(231,180,58,.6)}}
+</style>
+<script>/* 16-12-2026 (ella, PROVA): enllaç «Repassa» → cofre del tema amb ?torna= (el cofre hi torna) */
+(() => { const $ = id => document.getElementById(id);
+  const href = gid => { const u = TEMA.u('colors-llista.html'); return u + (u.includes('?') ? '&' : '?') + 'torna=' + encodeURIComponent('colors-joc.html' + location.search + '#' + gid); };
+  const set = () => { const g = window.QGID; if (!g) return; $('lcofre').href = href(g); $('rcofre').href = href(g); };
+  ['lcofre', 'rcofre'].forEach(k => $(k) && $(k).addEventListener('click', set, true));   /* l'adreça es fa en el moment de tocar */
+  new MutationObserver(() => { set(); const r = $('rcofre'); r.classList.remove('bat'); if (!$('res').hidden) setTimeout(() => { if (/Ànims/.test($('rgtxt').textContent)) r.classList.add('bat'); }, 700); }).observe($('res'), {attributes: true, attributeFilter: ['hidden']});
+})();
+</script>
 </body>
 </html>

@@ -150,11 +150,11 @@ const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = f
   if (TEMA.nou) { const me0 = st; setTimeout(() => { if (st !== me0 || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return; tgt.style.visibility = 'visible';
     tgt.animate([{transform: 'scale(.1)', opacity: 0}, {transform: 'scale(1.3)', opacity: 1, offset: .6}, {transform: 'scale(1)'}], {duration: 600, easing: 'ease-out'}); if (typeof ESP !== 'undefined') setTimeout(() => ESP.burst(ESP.centre(tgt), {n: 26, r: 70}), 250); }, 500);
     // 9-12-2026 (ella): jocs del CAMÍ (?s=1) com el cofre i l'esquirol: moneda (~1,5 s), fosa i tornada sola al camí, on les espurnes van a la xapa i al comptador
-    if (big && new URLSearchParams(location.search).get('s') === '1') { ['again', 'tomenu', 'reshome'].forEach(k => { const b = $(k); if (b) b.style.visibility = 'hidden'; }); $('grst').hidden = true; }   // botons amagats: va sol al camí (ella)
+    if (big && new URLSearchParams(location.search).get('s') === '1') { ['again', 'tomenu', 'rcofre', 'reshome'].forEach(k => { const b = $(k); if (b) b.style.visibility = 'hidden'; }); $('grst').hidden = true; }   // botons amagats: va sol al camí (ella)
     if (big && new URLSearchParams(location.search).get('s') === '1') setTimeout(() => { if (st !== me0 || $('res').hidden) return; document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { try { sessionStorage.setItem('quebiroc-fadein', '1'); } catch {} location.href = TEMA.u('colors-apren.html'); }, 400); }, 2100);
     return; }
   };   // (Neteja 15-12-2026: tret el vol antic de la gla al requadre; és a la branca abans-de-la-neteja)
-const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = document.getElementById(k); if (b) b.style.visibility = ''; }); document.getElementById('celbtn')?.remove(); document.querySelectorAll('.gfly').forEach(e => e.remove()); stopFanfare(); cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); c.classList.remove('inbox'); document.body.appendChild(c); };
+const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const b = document.getElementById(k); if (b) b.style.visibility = ''; }); document.getElementById('celbtn')?.remove(); document.querySelectorAll('.gfly').forEach(e => e.remove()); stopFanfare(); cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); c.classList.remove('inbox'); document.body.appendChild(c); };
   const confetti = (gold = false) => { cancelAnimationFrame(confRaf); const c = $('confetti'), g = c.getContext('2d');
     if (gold) { playFanfare(); const box = document.querySelector('#res .box'); box.appendChild(c); c.classList.add('inbox'); c.width = box.clientWidth; c.height = box.clientHeight; }   // daurat: dins del requadre
     else { document.body.appendChild(c); c.classList.remove('inbox'); c.width = innerWidth; c.height = innerHeight; }
@@ -509,7 +509,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
   $('cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) start(+c.dataset.i); });
   hud();
   function pickLevel(i, daily) {
-    const g = GAMES[i]; let sel = lvNow(g); const NM = g.kind === 'pensar' || g.id === 'duel' ? LVP : LVN;   /* 15-12-2026 (ella): el Duel, Fàcil/Mitjà/Difícil */
+    const g = GAMES[i]; window.QGID = g.id; let sel = lvNow(g); const NM = g.kind === 'pensar' || g.id === 'duel' ? LVP : LVN;   /* 15-12-2026 (ella): el Duel, Fàcil/Mitjà/Difícil */
     document.body.style.setProperty('--gc', g.c); document.body.style.setProperty('--gt', g.t || '#fff');
     $('album').hidden = true;
     const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv${k === sel ? ' on' : ''}" data-l="${k}" aria-pressed="${k === sel}"><b>${LVI[k]}</b><span><strong>${NM[k]}</strong></span><i>${k === sel ? '✓' : ''}</i></button>`).join(''); };
@@ -522,7 +522,7 @@ const clearConfetti = () => { ['again', 'tomenu'].forEach(k => { const b = docum
     clearConfetti();
     if (window.TEMA_REGEN && lv !== undefined) { TEMA_REGEN(); COLORS.forEach((k, j) => { W[j] = k.w; WS[j] = k.w.replace(/^(el|la|els|les) |^l[’']/, ''); }); }   // professions: cada partida, masculí o femení a l'atzar
     if (GAMES[i].levels && lv === undefined) return pickLevel(i, daily);
-    G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; { /* 15-12-2026 (ella): TOT CONTRARELLOTGE als nivells Mitjà i Ràpid (menys el Duel): temps per a tota la partida, segons i últims 5 s trepidants */
+    G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; window.QGID = GAMES[i].id; { /* 15-12-2026 (ella): TOT CONTRARELLOTGE als nivells Mitjà i Ràpid (menys el Duel): temps per a tota la partida, segons i últims 5 s trepidants */
       const CT = {bombolles: [45, 35], memory: [30, 60], parelles: [15, 12] /* Mitjà 15 s, Difícil 12 s (ella, 15-12-2026) */, falta: [45, 35], simon: [60, 50], intrus: [40, 30] /* 10 rondes (ella, 15-12-2026: Mitjà 40 s, Difícil 30 s) */, serie: [40, 30]};
       if (G.lv >= 1 && CT[G.id]) { G.time = CT[G.id][G.lv - 1]; G.gt = true; G.calm = false; G.lower = false; G.count = true; G.trep = true; }
       if (G.lv >= 1 && G.id === 'sopa') G.trep = true; } document.body.classList.toggle('lv0', G.lv === 0);   /* 15-12-2026 (ella): al Tranquil/Fàcil, sense comptadors damunt del joc */ cancelAnimationFrame(raf); $('album').hidden = true; $('gscore').hidden = false; $('tsec').hidden = true;

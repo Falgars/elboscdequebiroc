@@ -64,6 +64,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 - Nivells: jocs de temps Tranquil 🌱 / Mitjà 🌿 / Ràpid 🌳; jocs de pensar i Duel Fàcil / Mitjà / Difícil. Es guarden dues tries (`nivell`, `nivell-p`).
 - NIVELL 0 (Tranquil/Fàcil): sense rellotge, sense comptadors damunt del joc, errors sense penalitzar, nota final sempre sobre 10.
 - MITJÀ I RÀPID: tot contrarellotge de partida sencera (`CT` a colors-joc.js; menys el Duel), segons enganxats a la punta de la barra, últims 5 s trepidants. Al 3-2-1 només «Tens N segons per…». Nota sobre 10.
+- Pantalla final: a dalt, de costat, «Repassa» (cofre del tema; la fletxa i el final del cofre tornen al mateix joc, `?torna=`; batega si la nota és baixa) i «Torna a jugar»; a sota «Altres jocs». A la finestra de nivell NO (la gent hi va a jugar).
 - Equivocar-se: cap penalització de temps; la casella tremola i mig segon sense poder tocar (`frz()`).
 - Pantalla final: sense títol; personatge de l'apartat (Biel o Roc) a dalt amb bombolla + número gran. 9-10 «Excel·lent! / Felicitats!» en or + número daurat + pluja d'or (~4,5 s) i so · 7-8 «Molt bé! Segueix així!» · 5-6 «Bé! Segueix així!» · <5 «Ànims! Estàs millorant!». Jocs sense màxim: rècord propi («Fantàstic! Nou rècord!», «Rècord anterior: X»).
 - Detalls de cada joc i nivell (temps, mides de graella, quantes paraules): a `historial.md`, mirant les darreres notes.
