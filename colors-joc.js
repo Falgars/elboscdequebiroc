@@ -650,6 +650,8 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     ['quit', 'tomenu'].forEach(k => { const b = $(k), c = b.cloneNode(true); b.replaceWith(c); c.addEventListener('click', back); });
     $('lvl').addEventListener('click', e => { if (e.target === $('lvl')) back(); }); }
   // 16-12-2026 (ella, opció a): en tornar de «Repassa» (el cofre), es torna a veure la PANTALLA FINAL tal com era (sense pluja ni so)
+  // 16-12-2026 (ella): foto esquemàtica, petita, de la pantalla de l'arbre (capçalera verda, tronc i copa, Aprendre a dalt, Jugar a sota)
+  const MINIARBRE = '<svg class="miniarbre" viewBox="0 0 64 76" aria-label="l\'arbre del tema" role="img"><rect x="1" y="1" width="62" height="74" rx="7" fill="#fff5e6" stroke="#8a6a4a" stroke-width="2"/><path d="M1 8a7 7 0 0 1 7-7h48a7 7 0 0 1 7 7v6H1z" fill="#2f9e44"/><rect x="1" y="18" width="8" height="56" fill="#8a5a2b"/><circle cx="5" cy="21" r="9" fill="#3f9b3a"/><path d="M9 37h52M9 73h52" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><rect x="13" y="20" width="14" height="14" rx="3" fill="#fff" stroke="#2f9e44" stroke-width="2"/><rect x="16" y="25" width="8" height="6" rx="1.5" fill="#a8652c"/><rect x="30" y="20" width="29" height="14" rx="3" fill="#fff" stroke="#2f9e44" stroke-width="2"/><rect x="13" y="41" width="46" height="8" rx="3" fill="#ffe9d6" stroke="#ff7b3a" stroke-width="2"/><rect x="13" y="52" width="46" height="8" rx="3" fill="#ffe9d6" stroke="#ff7b3a" stroke-width="2"/><rect x="13" y="63" width="46" height="7" rx="3" fill="#fff" stroke="#ff7b3a" stroke-width="2"/></svg>';
   const REPAS = i => { let R = null; try { R = JSON.parse(sessionStorage.getItem('quebiroc-repassa') || 'null'); sessionStorage.removeItem('quebiroc-repassa'); } catch {}
     if (!R || R.id !== GAMES[i].id || R.t !== location.search) return false;
     const g = GAMES[i]; G = R.lv === undefined || R.lv === null ? g : Object.assign(Object.create(g), g.levels[R.lv], {lv: R.lv}); G.idx = i; window.QGID = g.id; window.QLV = G.lv;
@@ -658,6 +660,6 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     $('again').addEventListener('click', () => start(G.idx, false, G.lv));
     $('tomenu').addEventListener('click', fromS ? () => { location.href = TEMA.u('colors-apren.html'); } : toMenu);
     $('game').hidden = true; $('res').hidden = false; return true; };
-  if (direct >= 0) { $('menu').hidden = true; $('tomenu').textContent = fromS ? 'Torna al camí' : 'Altres jocs'; if (!REPAS(direct)) start(direct); }
+  if (direct >= 0) { $('menu').hidden = true; if (fromS) $('tomenu').innerHTML = '<span>Torna a</span>' + MINIARBRE; else $('tomenu').textContent = 'Altres jocs';   /* 16-12-2026 (ella): «Torna al camí» → «Torna a» + foto esquemàtica de l'arbre */ if (!REPAS(direct)) start(direct); }
   addEventListener('visibilitychange', () => { if (document.hidden && st && !st.end && G) toMenu(); });
 }
