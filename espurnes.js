@@ -95,10 +95,11 @@ const ESP = (() => {
       ${g(6, [0, 72, 144, 216, 288].map(a => `<ellipse cx="100" cy="58" rx="15" ry="28" fill="#ffb3c1" stroke="#c2185b" stroke-width="3.5" transform="rotate(${a} 100 86)"/>`).join('') + '<circle cx="100" cy="86" r="16" fill="#ffd54f" stroke="#b07b00" stroke-width="4"/>')}
     </svg>`; };
   // 16-12-2026 (ella): «el so es menja l'última paraula» → el final espera que la veu acabi de dir la paraula (màxim 3 s)
-  const apren = (txt, go, act) => { const t0 = Date.now(); const wait = () => { let sp = false; try { sp = speechSynthesis.speaking || speechSynthesis.pending; } catch {} if (sp && Date.now() - t0 < 3000) return setTimeout(wait, 150); setTimeout(() => apren0(txt, go, act), 250); }; wait(); };
-  const apren0 = (txt, go, act) => { const o = document.createElement('div'); o.className = 'aprfin';
+  const apren = (txt, go, act) => { const t0 = Date.now(); const B0 = (typeof TEMA !== 'undefined' && act) ? brotFet(act) : null;   /* 17-12-2026: es desa de seguida (abans, si sorties abans que acabés la veu, no quedava el tic) */
+    const wait = () => { let sp = false; try { sp = speechSynthesis.speaking || speechSynthesis.pending; } catch {} if (sp && Date.now() - t0 < 3000) return setTimeout(wait, 150); setTimeout(() => apren0(txt, go, act, B0), 250); }; wait(); };
+  const apren0 = (txt, go, act, B0) => { const o = document.createElement('div'); o.className = 'aprfin';
     o.style.cssText = 'position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:radial-gradient(circle at 50% 42%,rgba(232,247,234,.97),rgba(255,248,236,.9) 70%);pointer-events:' + (go ? 'auto' : 'none');
-    const B = (typeof TEMA !== 'undefined' && act) ? brotFet(act) : null;
+    const B = B0 || null;
     if (!document.getElementById('bnwcss')) { const st = document.createElement('style'); st.id = 'bnwcss'; st.textContent = '.aprfin .bnw{animation:bnw 1.1s .35s cubic-bezier(.2,1.3,.4,1) both}@keyframes bnw{from{transform:scale(0)}}@media (prefers-reduced-motion:reduce){.aprfin .bnw{animation:none}}'; document.head.appendChild(st); }
     o.innerHTML = (B && B.n ? '<div style="width:min(50vw,30vh,210px);height:min(64vw,38vh,270px)">' + brotSvg(B.n, B.nou) + '</div>' : '<div style="width:min(44vw,180px);height:min(44vw,180px)">' + CHECK.replace('<svg ', '<svg style="width:100%;height:100%;display:block" ') + '</div>') + '<p style="margin:0;text-align:center;font:800 clamp(28px,8vw,40px)/1.18 Quicksand,sans-serif;color:#1f6b35">' + txt + '</p>';
     document.body.appendChild(o); if (!(B && B.n)) o.firstElementChild.animate([{transform: 'scale(.1)', opacity: 0}, {transform: 'scale(1.12)', opacity: 1, offset: .65}, {transform: 'scale(1)'}], {duration: 650, easing: 'ease-out', fill: 'forwards'});
