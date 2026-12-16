@@ -94,14 +94,16 @@ const ESP = (() => {
       ${g(5, '<path d="M100 98c-14-6-14-30 0-40 14 10 14 34 0 40z" fill="#ff8a65" stroke="#b5452a" stroke-width="4"/>')}
       ${g(6, [0, 72, 144, 216, 288].map(a => `<ellipse cx="100" cy="58" rx="15" ry="28" fill="#ffb3c1" stroke="#c2185b" stroke-width="3.5" transform="rotate(${a} 100 86)"/>`).join('') + '<circle cx="100" cy="86" r="16" fill="#ffd54f" stroke="#b07b00" stroke-width="4"/>')}
     </svg>`; };
-  const apren = (txt, go, act) => { const o = document.createElement('div'); o.className = 'aprfin';
+  // 16-12-2026 (ella): «el so es menja l'última paraula» → el final espera que la veu acabi de dir la paraula (màxim 3 s)
+  const apren = (txt, go, act) => { const t0 = Date.now(); const wait = () => { let sp = false; try { sp = speechSynthesis.speaking || speechSynthesis.pending; } catch {} if (sp && Date.now() - t0 < 3000) return setTimeout(wait, 150); setTimeout(() => apren0(txt, go, act), 250); }; wait(); };
+  const apren0 = (txt, go, act) => { const o = document.createElement('div'); o.className = 'aprfin';
     o.style.cssText = 'position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:radial-gradient(circle at 50% 42%,rgba(232,247,234,.97),rgba(255,248,236,.9) 70%);pointer-events:' + (go ? 'auto' : 'none');
     const B = (typeof TEMA !== 'undefined' && act) ? brotFet(act) : null;
     if (!document.getElementById('bnwcss')) { const st = document.createElement('style'); st.id = 'bnwcss'; st.textContent = '.aprfin .bnw{animation:bnw 1.1s .35s cubic-bezier(.2,1.3,.4,1) both}@keyframes bnw{from{transform:scale(0)}}@media (prefers-reduced-motion:reduce){.aprfin .bnw{animation:none}}'; document.head.appendChild(st); }
     o.innerHTML = (B && B.n ? '<div style="width:min(50vw,30vh,210px);height:min(64vw,38vh,270px)">' + brotSvg(B.n, B.nou) + '</div>' : '<div style="width:min(44vw,180px);height:min(44vw,180px)">' + CHECK.replace('<svg ', '<svg style="width:100%;height:100%;display:block" ') + '</div>') + '<p style="margin:0;text-align:center;font:800 clamp(28px,8vw,40px)/1.18 Quicksand,sans-serif;color:#1f6b35">' + txt + '</p>';
     document.body.appendChild(o); if (!(B && B.n)) o.firstElementChild.animate([{transform: 'scale(.1)', opacity: 0}, {transform: 'scale(1.12)', opacity: 1, offset: .65}, {transform: 'scale(1)'}], {duration: 650, easing: 'ease-out', fill: 'forwards'});
     o.lastElementChild.animate([{transform: 'translateY(16px)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 500, delay: 300, easing: 'ease-out', fill: 'both'});
-    suau(); fulles(); setTimeout(() => { try { typeof sayCa === 'function' && sayCa(txt.replace(/<br>/g, ' ').replace(/<[^>]+>/g, ''), null, 1); } catch {} }, 500);
+    suau(); /* fulles(); 16-12-2026 (ella): sense fulles caient */ setTimeout(() => { try { typeof sayCa === 'function' && sayCa(txt.replace(/<br>/g, ' ').replace(/<[^>]+>/g, ''), null, 1); } catch {} }, 500);
     if (go) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { try { sessionStorage.setItem('quebiroc-fadein', '1'); } catch {} location.href = go; }, 400); }, 3400);
     else { o.style.pointerEvents = 'none'; setTimeout(() => o.animate([{opacity: 1}, {opacity: 0}], {duration: 600, fill: 'forwards'}).onfinish = () => o.remove(), 4200); }
     return o; };
