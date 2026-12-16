@@ -51,7 +51,7 @@ const blob = (i, cls = 'blob', bare) => {   // bare: sense el número (motlle de
   return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="Color"><defs><radialGradient id="${id}" cx=".36" cy=".32" r=".75">${k.g && k.g.length > 3 ? [0, .14, .4, .72, .92, 1].map((o, j) => `<stop offset="${o}" stop-color="${k.g[j]}"/>`).join('') : `<stop offset="0" stop-color="${light}"/><stop offset=".5" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/>`}</radialGradient></defs>`
     + `<ellipse cx="50" cy="93" rx="30" ry="5" fill="rgba(0,0,0,.15)"/><circle cx="50" cy="48" r="42" fill="url(#${id})" stroke="rgba(0,0,0,.12)" stroke-width="1.5"/>`
     + (k.d && !bare ? `<g transform="translate(15 13) scale(.7)" stroke="#3b2a1e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${k.d}</g>` : (typeof TEMA !== 'undefined' && /^n\d/.test(TEMA.id) ? '' : `<ellipse cx="35" cy="30" rx="13" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 35 30)"/><circle cx="52" cy="22" r="3" fill="#fff" opacity=".7"/>`))   /* 15-12-2026 (ella): les boles dels NOMBRES, sense reflex */
-    + (k.t && !bare ? `<text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="Quicksand,Arial,sans-serif" font-weight="700" font-size="${k.e ? 50 : k.t.length > 2 ? 40 : k.t.length > 1 ? 44 : 56}" fill="#fff" stroke="${k.e ? 'none' : 'rgba(0,0,0,.35)'}" stroke-width="2" paint-order="stroke">${k.t}</text>` : '') + `</svg>`;
+    + (k.t && !bare ? `<text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="Quicksand,Arial,sans-serif" font-weight="700" font-size="${k.e ? 50 : k.t.length > 4 ? Math.max(11, Math.round(150 / k.t.length)) : k.t.length > 3 ? 32 : k.t.length > 2 ? 40 : k.t.length > 1 ? 44 : 56}" fill="#fff" stroke="${k.e ? 'none' : 'rgba(0,0,0,.35)'}" stroke-width="2" paint-order="stroke">${k.t}</text>` : '') + `</svg>`;
 };
 // Catalan voice, when the device has one
 const CA = {voice: null};
@@ -60,7 +60,7 @@ try { pickCa(); speechSynthesis.addEventListener('voiceschanged', pickCa); } cat
 const sayCa = (w, done, rate = .9) => {
   let fin = false; const end = () => { if (fin) return; fin = true; if (done) done(); };
   if (!CA.voice) { setTimeout(end, 700); return; }
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(w).replace(/ \/ /g, ', ')); u.voice = CA.voice; u.lang = CA.voice.lang; u.rate = rate; u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 2500); }
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(w).replace(/ \/ /g, ', ').replace(/\u2011/g, '-')); u.voice = CA.voice; u.lang = CA.voice.lang; u.rate = rate; u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 2500); }
   catch { end(); }
 };
 

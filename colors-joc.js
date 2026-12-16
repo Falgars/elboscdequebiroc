@@ -111,7 +111,7 @@
   const sTick = () => tone([1200], 'square', .05, .05);
   const sGo = () => tone([523, 659, 784, 1047], 'triangle', .3, .16, .1);
   const sEnd = () => tone([784, 659, 523, 392], 'triangle', .35, .14, .13);
-  const say = w => { if (CA.voice) sayCa(w, null, 1.05); };
+  const say = w => { if (CA.voice) sayCa(String(w).replace(/\u2011/g, '-'), null, 1.05); };
   const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
 
   // ---------- engine ----------

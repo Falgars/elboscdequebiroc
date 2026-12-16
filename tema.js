@@ -185,6 +185,15 @@ const TEMES = {
       falta: 'Mira bé els nombres. Quin ha desaparegut?', simon: 'Mira l’ordre dels nombres i repeteix-lo.', intrus: 'Tots els nombres són iguals menys un. Toca el que és diferent.',
       sopa: 'Busca els nombres amagats. Passa el dit per sobre de cada nombre, o toca’n les lletres una per una.',
       duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}},
+  // ALTRES NOMBRES (16-12-2026, ella, opció a): cofre = regla del D-U-C + 10 exemples (centenes, milers, milions; 3 grups);
+  // als jocs, centenes i milers a l'atzar. Sense Lletres boges ni Sopa (paraules amb espais i guionets), ni L'intrús ni La sèrie.
+  nalt: {id: 'nalt', nom: 'Altres nombres', grup: 1, data: 'nombresalt-data.js', unit: 'nombres', sing: 'nombre', ordre: 'num', grups: [3, 4, 3], xifres: true, parella: ['quin', 'parelles'],
+    regla: '<h2>Quan es posa guionet?</h2><p>Regla del <b>D<i class="gt">-</i>U<i class="gt">-</i>C</b>: entre les <b>D</b>esenes i les <b>U</b>nitats, i entre les <b>U</b>nitats i les <b>C</b>entenes.</p>',
+    jocs: ['quin', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon'],   /* sense Duel: els noms llargs no hi caben */
+    how: {quin: 'Mira el nombre i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: el nombre i el seu nom.',
+      tots: 'Toca el nombre que llegeixes.', bombolles: 'Toca les bombolles del nombre que et diem.', parelles: 'Toca un nom i després el seu nombre.',
+      falta: 'Mira bé els nombres. Quin ha desaparegut?', simon: 'Mira l’ordre dels nombres i repeteix-lo.',
+      duel: 'Dues persones. Qui toca primer el nombre bo, guanya el punt.'}},
   // DIES, MESOS I ESTACIONS (8-12-2026, ella): tres temes separats amb el motlle. Bola: dies = abreviatura, mesos = número, estacions = dibuix.
   // Sense L'intrús (no té sentit); La sèrie fa la volta (cicle: diumenge → dilluns, desembre → gener, hivern → primavera). Estacions (4 paraules) sense Què ha desaparegut?.
   dies: {id: 'dies', nom: 'Dies', grup: 2, cicle: true, data: 'dies-data.js', unit: 'dies', sing: 'dia', ordre: 'num',

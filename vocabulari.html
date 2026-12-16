@@ -168,7 +168,7 @@ addEventListener('hashchange', () => { if (colSalt()) document.documentElement.s
   const T = (n, o = {}) => ({n, ...o}), O = k => OLD[k];
   const VOC = [
     T('Colors', {un: true, sub: [T('10 colors', {go: 'c10', c: 1}), T('20 colors', {go: 'colors', c: 1})]}),   // 8-12-2026 (ella): bàsic i avançat, UN SOL ESTEL
-    T('Nombres', {sub: [T('Nombres 1-10', {go: 'n10', s: '1-10'}), T('Nombres 11-20', {go: 'n20', s: '11-20'}), T('Nombres 20-100', {go: 'n100', s: '20-100'})   /* 15-12-2026 (ella): abans «Nombres 1-100» (Aviat) */, T('Altres nombres')]}),
+    T('Nombres', {sub: [T('Nombres 1-10', {go: 'n10', s: '1-10'}), T('Nombres 11-20', {go: 'n20', s: '11-20'}), T('Nombres 20-100', {go: 'n100', s: '20-100'})   /* 15-12-2026 (ella): abans «Nombres 1-100» (Aviat) */, T('Altres nombres', {go: 'nalt'})   /* 16-12-2026 (ella) */]}),
     T('Dies, mesos i estacions', {sub: [T('Dies', {go: 'dies'}), T('Mesos', {go: 'mesos'}), T('Estacions', {go: 'est'})]}),   // 8-12-2026: motlle (ella)
     T('El cos', {un: true, sub: [T('10 paraules', {go: 'cos10', c: 1}), T('20 paraules', {go: 'cos20', c: 1})]}), T('La salut', {un: true, sub: [T('10 paraules', {go: 'sal10', c: 1}), T('20 paraules', {go: 'sal20', c: 1})]}),
     T('Roba i complements', {sub: [T('Roba', {un: true, sub: [T('10 paraules', {go: 'r10', c: 1}), T('20 paraules', {go: 'r20', c: 1})]}), T('Complements', {un: true, sub: [T('10 paraules', {go: 'k10', c: 1}), T('20 paraules', {go: 'k20', c: 1})]})]}),   // 8-12-2026 (ella): carpetes dins de carpeta
