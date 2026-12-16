@@ -56,7 +56,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 
 ## El motlle dels temes (Vocabulari i Gramàtica)
 - `tema.js`: objecte `TEMES` + `TEMA`. Les mateixes pàgines colors-*.html serveixen per a tots els temes (`?t=<id>`; sense res = Colors-20). Claus `quebiroc-<tema>-…` (Colors-20 conserva `quebiroc-colors-…`). Un tema nou = entrada a TEMES + fitxer de dades + `go:` a VOC (vocabulari.html).
-- Tocar un tema → directe a l'ARBRE (colors-apren.html): tronc a l'esquerra amb branques. APRENDRE: el Cofre + «Practicar» (pantalla `&pr=1`: Mira i escolta, Ara tu!, Com es diu?). JUGAR: els 2 jocs del tema (moneda 50) + «🎲 Més jocs». Títol «Colors-10», «Mamífers-20»… (també al cofre i a la llista de jocs). Amb els 2 jocs, viatge sol a casa una vegada per tema.
+- Tocar un tema → directe a l'ARBRE (colors-apren.html): tronc a l'esquerra amb branques. APRENDRE: el Cofre + «Practicar» (pantalla `&pr=1`: Mira i escolta, Ara tu!, Com es diu?, Dictat, Escriu-ho; les dues últimes a colors-escriu.html amb el NOSTRE TECLAT de tecles grans). JUGAR: els 2 jocs del tema (moneda 50) + «🎲 Més jocs». Títol «Colors-10», «Mamífers-20»… (també al cofre i a la llista de jocs). Amb els 2 jocs, viatge sol a casa una vegada per tema.
 - Dibuixos sense cercle (icones del mòbil `k.e` o dibuixos meus `k.d`); colors, nombres, dies, mesos i lletres dins la bola. Un vigilant a colors-data.js eixampla el viewBox si un dibuix surt de la casella.
 
 ## Els 12 jocs (mateix nom i número a tots els temes)

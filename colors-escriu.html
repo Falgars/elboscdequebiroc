@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escriu-ho · Quebiroc</title>
+<meta name="theme-color" content="#fff8ec"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ESCRIU-HO (16-12-2026, ella): activitat de PRÀCTICA (sense punts ni rellotge). La veu diu la paraula, surt el dibuix
+   i l'alumne l'escriu amb un TECLAT NOSTRE de tecles grans (lletres, lletres amb accent, ç, punt volat). */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#fff8ec;touch-action:manipulation;display:flex;flex-direction:column;height:100svh;overflow:hidden}
+button{font:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 6px;flex:none}
+.back{width:48px;height:48px;border-radius:50%;background:#3f9b57;display:grid;place-items:center;flex:none}
+header h1{margin:0;font-size:24px;line-height:1.1;flex:1;white-space:nowrap}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:52%}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.15)}.dots i.ok{background:#2fbf71}.dots i.now{background:#2a1a0e;transform:scale(1.25)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:8px;padding:4px 12px;min-height:0}
+.pic{display:flex;align-items:center;gap:14px}
+.pic .blob{width:min(34vw,22vh,150px);height:min(34vw,22vh,150px)}
+.spk{width:64px;height:64px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.14);display:grid;place-items:center;flex:none}
+.spk svg{width:34px;height:34px}.spk:active{transform:translateY(2px)}
+body.m-escriu .spk{display:none}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:100%}
+.sl{width:clamp(28px,8.6vw,40px);height:clamp(40px,11vw,52px);border-radius:10px;background:#fff;border:3px solid #d9c9b3;display:grid;place-items:center;font:800 clamp(22px,6.6vw,30px)/1 Quicksand,sans-serif;color:#2a1a0e}
+.sl.cur{border-color:#3f9b57;box-shadow:0 0 0 3px rgba(63,155,87,.25)}
+.sl.fix{border-color:transparent;background:transparent;width:auto;min-width:12px}
+.sl.bad{border-color:#d62828;background:#ffe1e1;color:#b01818;animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slots.done .sl:not(.fix){border-color:#2fbf71;background:#dcf6e5;color:#14401a}
+.help{display:flex;gap:10px}
+.help button{min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.14);font-weight:700;font-size:18px;color:#2a1a0e}
+.kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#e9dfd0;width:100%}
+.kr{display:flex;justify-content:center;gap:4px}
+.k{flex:1 1 0;max-width:46px;height:clamp(44px,7.2vh,56px);border:0;border-radius:9px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);font:700 clamp(20px,6vw,26px)/1 Quicksand,sans-serif;color:#2a1a0e;padding:0}
+.k.acc{background:#fff6dc}
+.k:active,.k.hit{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18);background:#d7f0dc}
+.k.del{flex:1.6 1 0;max-width:76px;background:#f4e3d0}
+.fin{display:none;flex-direction:column;align-items:center;gap:14px;margin-top:38vh}
+body.end main>*:not(.fin){display:none}body.end .fin{display:flex}body.end .kb{display:none}
+.fin p{margin:0;font-size:24px;font-weight:700}
+.fin button{min-height:56px;padding:0 26px;border-radius:999px;border:0;background:#3f9b57;color:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 0 #2a6e3d}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" id="back" href="colors-apren.html" aria-label="Torna a Practicar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1 id="ttl">Escriu-ho</h1>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</header>
+<main>
+  <div class="pic"><div id="pic"></div><button class="spk" id="spk" type="button" aria-label="Escolta-ho una altra vegada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#3f9b57"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#3f9b57" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button></div>
+  <div class="slots" id="slots" aria-live="polite"></div>
+  <div class="help"><button type="button" id="pista">💡 Una lletra</button></div>
+  <div class="fin"><p id="fintxt"></p><button type="button" id="again">Torna a començar</button></div>
+</main>
+<div class="kb" id="kb" aria-label="Teclat"></div>
+<script src="tema.js"></script>
+<script src="colors-missio.js"></script>
+<script src="espurnes.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const MODE = new URLSearchParams(location.search).get('m') === 'escriu' ? 'escriu' : 'dictat';   /* 16-12-2026 (ella): DICTAT = so + dibuix; ESCRIU-HO = només dibuix, el so surt quan l'encerta */
+  if (MODE === 'escriu') document.body.classList.add('m-escriu');
+  const back = TEMA.u('colors-apren.html'); $('back').href = back + (back.includes('?') ? '&' : '?') + 'pr=1';
+  { const m = TEMA.un && TEMA.mida ? '‑' + TEMA.mida : ''; $('ttl').textContent = MODE === 'escriu' ? 'Escriu\u2011ho' : 'Dictat'; document.title = $('ttl').textContent + ' · Quebiroc'; document.title = 'Escriu-ho · ' + (TEMA.nom || '') + m; }
+  // la paraula que s'escriu: sense l'article (la samarreta → samarreta); la veu diu la paraula sencera
+  const WR = w => w.replace(/‑/g, '-').replace(/^(el|la|els|les) |^l[’']/, '');
+  const LET = /[a-zàèéíïòóúüç·]/i;
+  const ROWS = [['q','w','e','r','t','y','u','i','o','p'], ['a','s','d','f','g','h','j','k','l','ç'], ['z','x','c','v','b','n','m','·','⌫'], ['à','è','é','í','ï','ò','ó','ú','ü']];
+  $('kb').innerHTML = ROWS.map((r, i) => `<div class="kr">${r.map(k => `<button type="button" class="k${k === '⌫' ? ' del' : ''}${i === 3 ? ' acc' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'Esborra' : k}">${k}</button>`).join('')}</div>`).join('');
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let order = [], pos = 0, word = '', typed = [], lock = false, okN = 0;
+  const say = () => sayCa(COLORS[order[pos]].w.replace(/‑/g, '-'), null, 0.9);
+  const slots = () => { const s = $('slots'); s.classList.remove('done'); let cur = typed.length;
+    // casella per a cada lletra; espais, guionets i apòstrofs ja hi són
+    s.innerHTML = [...word].map((ch, i) => LET.test(ch) ? `<span class="sl${i === nextIdx() ? ' cur' : ''}">${typed[i] || ''}</span>` : `<span class="sl fix">${ch === ' ' ? '&nbsp;' : ch}</span>`).join(''); };
+  const nextIdx = () => { for (let i = 0; i < word.length; i++) if (LET.test(word[i]) && !typed[i]) return i; return -1; };
+  const show = () => { const v = order[pos]; word = WR(COLORS[v].w); typed = []; lock = false;
+    $('pic').innerHTML = blob(v); $('dots').innerHTML = order.map((_, i) => `<i class="${i < pos ? 'ok' : i === pos ? 'now' : ''}"></i>`).join('');
+    slots(); if (MODE === 'dictat') setTimeout(say, 250); };
+  const done = () => { lock = true; $('slots').classList.add('done'); try { ESP.ding && ESP.ding(); } catch {} say();
+    setTimeout(() => { pos++; if (pos < order.length) show(); else end(); }, 1500); };
+  const key = k => { if (lock) return; const i = nextIdx();
+    if (k === '⌫') { let last = -1; typed.forEach((c, j) => { if (c) last = j; }); if (last >= 0) { typed[last] = ''; slots(); } return; }
+    if (i < 0) return;
+    if (k === word[i].toLowerCase()) { typed[i] = word[i]; slots(); if (nextIdx() < 0) done(); }
+    else { // lletra dolenta: es veu en vermell un moment i es treu sola (es pot tornar a provar)
+      const el = $('slots').querySelectorAll('.sl')[i]; el.textContent = k; el.classList.add('bad'); lock = true;
+      setTimeout(() => { el.classList.remove('bad'); el.textContent = ''; lock = false; }, 700); } };
+  $('kb').addEventListener('click', e => { const b = e.target.closest('.k'); if (!b) return; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 120); key(b.dataset.k); });
+  addEventListener('keydown', e => { if (e.key === 'Backspace') key('⌫'); else if (e.key.length === 1) key(e.key.toLowerCase()); });
+  $('spk').addEventListener('click', say);
+  $('pista').addEventListener('click', () => { const i = nextIdx(); if (i < 0 || lock) return; key(word[i].toLowerCase()); });
+  const end = () => { document.body.classList.add('end'); $('fintxt').textContent = '';   /* sense frase: el ✓ gran ja ho diu */ try { ESP.done(ESP.CHECK); } catch {} };
+  const start = () => { document.body.classList.remove('end'); order = mix([...COLORS.keys()]).slice(0, Math.min(10, COLORS.length)); pos = 0; show(); };
+  $('again').addEventListener('click', start);
+  start();
+})();
+</script>
+</body>
+</html>
