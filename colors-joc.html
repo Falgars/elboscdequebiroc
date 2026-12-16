@@ -396,6 +396,8 @@ body.lv0 #sm{font-size:28px}
 @keyframes trep{0%,100%{transform:scale(1.25)}40%{transform:scale(1.6)}}
 /* Tots amb 10 boles: 5 + 5 */
 .grid16.g5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:460px}
+/* 16-12-2026 (ella): dibuixos més grans a Tots amb 10: 4 + 4 + 2 (al mig), en lloc de 5 + 5 */
+.grid16.g5{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;max-width:460px}.grid16.g5>.opt{grid-column:span 2}.grid16.g5>.opt:nth-child(9){grid-column:3/5}.grid16.g5>.opt:nth-child(10){grid-column:5/7}
 /* 15-12-2026 (ella): ELS SEGONS A L'EXTREM DE LA BARRA: el número va enganxat a la punta de la barra i baixa amb ella */
 .brow{position:relative}
 .brow .tsec{position:absolute;top:50%;left:clamp(20px,calc(var(--f,1) * 100%),calc(100% - 20px));translate:-50% -50%;min-width:0;text-align:center;background:#fff;color:#2b2118;border-radius:999px;padding:2px 9px;font-size:22px;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
