@@ -415,7 +415,12 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
         $('tbar').style.transform = `scaleX(${Math.max(0, st.qleft / this.T)})`; $('gh').classList.toggle('low', st.qleft <= 5);
         if (this.trep && st.qleft > 0 && st.qleft <= 3 && Math.ceil(st.qleft * 2) < Math.ceil((st.qleft + dt) * 2) && Math.ceil(st.qleft) === before) sTick();   // últims 3 s, tic-tac el doble
         if (this.trep) { $('gh').classList.add('trep'); $('gh').classList.toggle('last', st.qleft <= 1.5); }
-        if (st.qleft <= 0) { st.wait = true; $('gh').classList.remove('low'); finish(); } },
+        if (st.qleft <= 0) { st.wait = true; $('gh').classList.remove('low'); this.miss(); T(() => finish(), 2600); } },
+      // 16-12-2026 (ella): quan s'acaba el temps, les paraules que falten s'encerclen en vermell uns moments abans de la puntuació
+      miss() { const S = st.sopa, box = arena.querySelector('.sopa'); if (!S || !box) return; const B = box.getBoundingClientRect();
+        S.placed.filter(p => !S.found.includes(p.v)).forEach(p => { const a = box.querySelector(`[data-i="${p.cells[0]}"]`).getBoundingClientRect(), z = box.querySelector(`[data-i="${p.cells[p.cells.length - 1]}"]`).getBoundingClientRect();
+          const x1 = a.left + a.width / 2 - B.left, y1 = a.top + a.height / 2 - B.top, x2 = z.left + z.width / 2 - B.left, y2 = z.top + z.height / 2 - B.top, len = Math.hypot(x2 - x1, y2 - y1), h = a.height * .92;
+          const o = document.createElement('i'); o.className = 'smiss'; o.style.cssText = `left:${(x1 + x2) / 2 - (len + h) / 2}px;top:${(y1 + y2) / 2 - h / 2}px;width:${len + h}px;height:${h}px;transform:rotate(${Math.atan2(y2 - y1, x2 - x1)}rad)`; box.appendChild(o); }); },
       // ARROSSEGAR o TOCAR LLETRA A LLETRA (3-12-2026, ella, opció c): es passa el dit per tota la paraula; la línia es marca mentre s'arrossega (recta: horitzontal, vertical o diagonal)
       line(a, b) { const n = st.sopa.n, r0 = Math.floor(a / n), c0 = a % n; let dr = Math.floor(b / n) - r0, dc = b % n - c0;
         const ar = Math.abs(dr), ac = Math.abs(dc); if (ar >= 2 * ac) dc = 0; else if (ac >= 2 * ar) dr = 0; else { const m = Math.max(ar, ac); dr = Math.sign(dr) * m; dc = Math.sign(dc) * m; }
