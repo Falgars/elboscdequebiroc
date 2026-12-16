@@ -17,8 +17,8 @@ const NALT_T = n => n.toLocaleString('de-DE');   // punt dels milers: 1.343
 COLORS.splice(0, COLORS.length, ...[
   [100, '#7a5230'], [234, '#e63946'], [352, '#f77f00'],
   [1000, '#2a9d8f'], [1343, '#1d6fd6'], [3524, '#5a3fd0'], [11989, '#a03ab8'],
-  [1310469, '#d6336c'], [12852632, '#15803d'], [1e9, '#334155']
-].map(([n, c]) => ({w: n === 1e9 ? 'mil milions' : NALT_W(n), t: NALT_T(n), c})));
+  [1310469, '#d6336c'], [12852632, '#15803d'], [1e9, '#334155'], [1e12, '#0e7490']   /* 16-12-2026 (ella): + un bilió */
+].map(([n, c]) => ({w: n === 1e9 ? 'mil milions' : n === 1e12 ? 'un bilió' : NALT_W(n), t: NALT_T(n), c})));
 // el que pot sentir el micròfon: el nom (amb o sense guionets) i la xifra (amb o sense punts)
 COLOR_SAY.splice(0, COLOR_SAY.length, ...COLORS.map(k => [k.w, k.w.replace(/-/g, ' '), k.t, k.t.replace(/\./g, '')]));
 Object.keys(METAL).forEach(k => delete METAL[k]);
