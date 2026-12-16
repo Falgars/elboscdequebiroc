@@ -37,6 +37,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 - Contingut científicament correcte i en català senzill. Textos originals (mai copiats).
 
 ## Noms dels llocs
+- NOMS (ella, 16-12-2026): a APRENDRE es diuen ACTIVITATS: el Cofre i les Activitats 1 Mira i escolta, 2 Ara tu!, 3 Com es diu?, 4 Dictat, 5 Escriu-ho. A JUGAR es diuen JOCS.
 - PORTADA = index.html (bosc, títol «El bosc de Quebiroc», lema, «Entra al bosc»; sense barra).
 - CASA = paisatge.html, «El teu bosc». BARRA = barra de baix (tabbar.js).
 - Noms només per a mi: ARBRE (pàgina del tema, colors-apren.html), COFRE, LLISTA DE JOCS, FINESTRA DE NIVELL, PANTALLA FINAL.
@@ -57,6 +58,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 ## El motlle dels temes (Vocabulari i Gramàtica)
 - `tema.js`: objecte `TEMES` + `TEMA`. Les mateixes pàgines colors-*.html serveixen per a tots els temes (`?t=<id>`; sense res = Colors-20). Claus `quebiroc-<tema>-…` (Colors-20 conserva `quebiroc-colors-…`). Un tema nou = entrada a TEMES + fitxer de dades + `go:` a VOC (vocabulari.html).
 - Tocar un tema → directe a l'ARBRE (colors-apren.html): tronc a l'esquerra amb branques. APRENDRE: el Cofre + «Practicar» (pantalla `&pr=1`: Mira i escolta, Ara tu!, Com es diu?, Dictat, Escriu-ho; les dues últimes a colors-escriu.html amb el NOSTRE TECLAT de tecles grans). JUGAR: els 2 jocs del tema (moneda 50) + «🎲 Més jocs». Títol «Colors-10», «Mamífers-20»… (també al cofre i a la llista de jocs). Amb els 2 jocs, viatge sol a casa una vegada per tema.
+- FINAL D'APRENDRE (verd, diferent dels jocs taronja/daurat): `ESP.apren(frase, anar, activitat)` a espurnes.js: el BROT del tema (6 etapes: Cofre + Activitats 1-5, `quebiroc-<tema>-brot`) que creix + frase d'esforç (veu) + fulles verdes + so suau. Frases (ella): Cofre «Molt bé! Endavant!», 1 «Fantàstic!», 2 «T'has esforçat molt! Segueix així!», 3 «Molt bé! Segueix així!», 4 «Fantàstic! Has practicat molt!», 5 «Estàs avançant molt!». Tic verd a cada paraula feta. Tics grisos/verds (fet) al Cofre i a les 5 activitats de Practicar. OBERT (ella): l'element del final i el so, «no ho sé».
 - Dibuixos sense cercle (icones del mòbil `k.e` o dibuixos meus `k.d`); colors, nombres, dies, mesos i lletres dins la bola. Un vigilant a colors-data.js eixampla el viewBox si un dibuix surt de la casella.
 
 ## Els 12 jocs (mateix nom i número a tots els temes)

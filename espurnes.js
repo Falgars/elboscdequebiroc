@@ -38,6 +38,7 @@ const ESP = (() => {
   const prize = (svg, href, target, opt = {}) => {
     // VIATGE CURT (9-12-2026, ella, opció a): la moneda de 25 surt al mig amb el so (~1 s), NO vola enlloc, la pantalla s'esvaeix i es torna al camí,
     // on les espurnes van alhora a la xapa del pas i al comptador (colors-apren.html). Abans: arc fins al cofre/esquirol (guardat a sota, sense ús amb monedes).
+    if (NOGLA() && window.APREN_TXT) { apren(window.APREN_TXT, window.TORNA || (typeof TEMA !== 'undefined' ? TEMA.u('colors-apren.html') : 'colors-apren.html'), window.APREN_ACT); return; }   /* 16-12-2026 (ella): final verd d'Aprendre */
     if (NOGLA()) { const k = document.createElement('div'); k.innerHTML = CHECK;   /* 15-12-2026 (ella): aprendre no dona punts: ✓ verd (abans la moneda) */
       k.style.cssText = 'position:fixed;z-index:9000;left:50%;top:44%;width:170px;height:170px;margin:-85px 0 0 -85px;pointer-events:none';
       k.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(k);
@@ -47,7 +48,7 @@ const ESP = (() => {
       return; }
     };   // (Neteja 15-12-2026: tret el viatge antic de la gla en arc; és a la branca abans-de-la-neteja)
   // Gla de «fet» (2-12-2026, ella): més petita que la de l'estel; apareix amb espurnes i es queda a la pantalla (tocar-la la treu). No viatja.
-  const done = (svg, size = 120) => { if (NOGLA()) svg = CHECK; const g = document.createElement('div'); g.className = 'espgla'; g.innerHTML = svg;
+  const done = (svg, size = 120) => { if (NOGLA() && window.APREN_TXT) { apren(window.APREN_TXT, null, window.APREN_ACT); return; } if (NOGLA()) svg = CHECK; const g = document.createElement('div'); g.className = 'espgla'; g.innerHTML = svg;
     g.style.cssText = `position:fixed;z-index:9000;left:50%;top:42%;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;filter:drop-shadow(0 0 16px rgba(255,214,90,.9));cursor:pointer`;
     g.firstElementChild.style.cssText = 'width:100%;height:100%;display:block'; document.body.appendChild(g);
     g.animate([{transform: 'scale(.05)', opacity: 0}, {transform: 'scale(1.15)', opacity: 1, offset: .7}, {transform: 'scale(1)'}], {duration: 1000, easing: 'ease-out', fill: 'forwards'});
@@ -66,7 +67,45 @@ const ESP = (() => {
   const ding = () => { tone(1318.5, 0, .35, .16, 'triangle'); tone(1975.5, .09, .55, .14, 'triangle'); tone(3951, .09, .3, .03); };
   const estel = () => { [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093].forEach((f, i) => { tone(f, i * .11, 1.1, .12, 'triangle'); tone(f * 2, i * .11, .5, .025); });
     [261.63, 329.63, 392].forEach(f => tone(f, .8, 2.2, .07)); [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, 1.05 + i * .06, 1.6, .05, 'triangle')); };
-  return {fly, burst, centre, calm, prize, done, COIN, CHECK, NOGLA, ding, estel};
+  // FINAL D'APRENDRE (16-12-2026, ella): estil propi, VERD i tranquil (els jocs són taronja i daurat). ✓ verd gran + frase d'esforç
+  // (la diu la veu) + pluja suau de fulles verdes + so tranquil. Sense número ni nota. Si hi ha `go`, després va a aquella adreça.
+  const suau = () => { [392, 493.88, 587.33, 783.99].forEach((f, i) => tone(f, i * .22, 1.6, .09)); [196, 293.66].forEach(f => tone(f, .7, 2.2, .05)); };
+  const fulles = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;inset:0;z-index:8999;pointer-events:none'; document.body.appendChild(c);
+    const x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, C = ['#3f9b57', '#66bb6a', '#8bc34a', '#2e7d32', '#a5d6a7'];
+    const P = [...Array(46)].map(() => ({x: Math.random() * W, y: -20 - Math.random() * H * .8, v: .8 + Math.random() * 1.3, a: Math.random() * 6, w: .02 + Math.random() * .03, s: 9 + Math.random() * 9, c: C[Math.floor(Math.random() * C.length)]}));
+    const t0 = performance.now(); const f = t => { x.clearRect(0, 0, W, H); const k = Math.min(1, Math.max(0, (5200 - (t - t0)) / 900)); x.globalAlpha = k;
+      P.forEach(p => { p.y += p.v; p.a += p.w; p.x += Math.sin(p.a) * 1.1; x.save(); x.translate(p.x, p.y); x.rotate(Math.sin(p.a) * .9); x.fillStyle = p.c;
+        x.beginPath(); x.ellipse(0, 0, p.s, p.s * .45, 0, 0, Math.PI * 2); x.fill(); x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 1; x.beginPath(); x.moveTo(-p.s, 0); x.lineTo(p.s, 0); x.stroke(); x.restore(); });
+      if (t - t0 < 5200) requestAnimationFrame(f); else c.remove(); }; requestAnimationFrame(f); };
+  // EL BROT D'APRENDRE (16-12-2026, ella): un sol brot per tema que creix amb cada activitat d'Aprendre (cofre + 5 pràctiques = 6 etapes).
+  // Etapes: 1 brot · 2 tija i 2 fulles · 3 més fulles · 4 més alta · 5 poncella · 6 flor. La part nova creix davant teu.
+  const BROT = ['cofre', 'mira', 'repeteix', 'pensa', 'dictat', 'escriu'];
+  const brotFet = act => { let L = []; try { L = JSON.parse(localStorage.getItem(TEMA.K + 'brot')) || []; } catch {} const nou = act && !L.includes(act); if (nou) { L.push(act); try { localStorage.setItem(TEMA.K + 'brot', JSON.stringify(L)); } catch {} } return {n: Math.min(6, L.length), nou}; };
+  const brotSvg = (n, nou) => { const g = (k, svg) => k > n ? '' : `<g class="${k === n && nou ? 'bnw' : ''}" style="transform-origin:100px 250px">${svg}</g>`;
+    const L = (x, y, r, flip) => `<path d="M${x} ${y} Q${x + (flip ? -30 : 30)} ${y - 34} ${x + (flip ? -62 : 62)} ${y - 18} Q${x + (flip ? -34 : 34)} ${y + 8} ${x} ${y}z" fill="#4caf50" stroke="#1f6b35" stroke-width="4" stroke-linejoin="round" transform="rotate(${r} ${x} ${y})"/><path d="M${x} ${y} Q${x + (flip ? -30 : 30)} ${y - 14} ${x + (flip ? -56 : 56)} ${y - 17}" fill="none" stroke="#1f6b35" stroke-width="2.5" transform="rotate(${r} ${x} ${y})"/>`;
+    const h = [0, 205, 178, 148, 118, 95, 95][n];
+    return `<svg viewBox="0 0 200 270" aria-hidden="true" style="width:100%;height:100%;display:block;overflow:visible">
+      <ellipse cx="100" cy="252" rx="78" ry="16" fill="#8d5a2b"/><ellipse cx="100" cy="246" rx="64" ry="10" fill="#a86d36"/>
+      <path d="M100 248 V${h}" stroke="#2e7d32" stroke-width="8" stroke-linecap="round" fill="none" style="transition:all .8s"/>
+      ${g(1, L(100, 222, -10, true) + L(100, 222, 10))}
+      ${g(2, L(100, 192, -25, true) + L(100, 186, 25))}
+      ${g(3, L(100, 160, -15, true) + L(100, 154, 15))}
+      ${g(4, L(100, 130, -20, true) + L(100, 124, 20))}
+      ${g(5, '<path d="M100 98c-14-6-14-30 0-40 14 10 14 34 0 40z" fill="#ff8a65" stroke="#b5452a" stroke-width="4"/>')}
+      ${g(6, [0, 72, 144, 216, 288].map(a => `<ellipse cx="100" cy="58" rx="15" ry="28" fill="#ffb3c1" stroke="#c2185b" stroke-width="3.5" transform="rotate(${a} 100 86)"/>`).join('') + '<circle cx="100" cy="86" r="16" fill="#ffd54f" stroke="#b07b00" stroke-width="4"/>')}
+    </svg>`; };
+  const apren = (txt, go, act) => { const o = document.createElement('div'); o.className = 'aprfin';
+    o.style.cssText = 'position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:radial-gradient(circle at 50% 42%,rgba(232,247,234,.97),rgba(255,248,236,.9) 70%);pointer-events:' + (go ? 'auto' : 'none');
+    const B = (typeof TEMA !== 'undefined' && act) ? brotFet(act) : null;
+    if (!document.getElementById('bnwcss')) { const st = document.createElement('style'); st.id = 'bnwcss'; st.textContent = '.aprfin .bnw{animation:bnw 1.1s .35s cubic-bezier(.2,1.3,.4,1) both}@keyframes bnw{from{transform:scale(0)}}@media (prefers-reduced-motion:reduce){.aprfin .bnw{animation:none}}'; document.head.appendChild(st); }
+    o.innerHTML = (B && B.n ? '<div style="width:min(50vw,30vh,210px);height:min(64vw,38vh,270px)">' + brotSvg(B.n, B.nou) + '</div>' : '<div style="width:min(44vw,180px);height:min(44vw,180px)">' + CHECK.replace('<svg ', '<svg style="width:100%;height:100%;display:block" ') + '</div>') + '<p style="margin:0;text-align:center;font:800 clamp(28px,8vw,40px)/1.18 Quicksand,sans-serif;color:#1f6b35">' + txt + '</p>';
+    document.body.appendChild(o); if (!(B && B.n)) o.firstElementChild.animate([{transform: 'scale(.1)', opacity: 0}, {transform: 'scale(1.12)', opacity: 1, offset: .65}, {transform: 'scale(1)'}], {duration: 650, easing: 'ease-out', fill: 'forwards'});
+    o.lastElementChild.animate([{transform: 'translateY(16px)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 500, delay: 300, easing: 'ease-out', fill: 'both'});
+    suau(); fulles(); setTimeout(() => { try { typeof sayCa === 'function' && sayCa(txt.replace(/<br>/g, ' ').replace(/<[^>]+>/g, ''), null, 1); } catch {} }, 500);
+    if (go) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { try { sessionStorage.setItem('quebiroc-fadein', '1'); } catch {} location.href = go; }, 400); }, 3400);
+    else { o.style.pointerEvents = 'none'; setTimeout(() => o.animate([{opacity: 1}, {opacity: 0}], {duration: 600, fill: 'forwards'}).onfinish = () => o.remove(), 4200); }
+    return o; };
+  return {fly, burst, centre, calm, prize, done, COIN, CHECK, NOGLA, ding, estel, apren, brotSvg, brotFet};
 })();
 
 // PERSONATGES DEL BOSC (9-12-2026, ella): el BIEL (pit-roig) a Vocabulari, el ROC (tritó) a Gramàtica, la QUERALT (esquirol) a Reptes.

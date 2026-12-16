@@ -26,7 +26,9 @@ button{font:inherit;cursor:pointer}
 .big.say{animation:pop .6s ease}
 @keyframes pop{40%{transform:scale(1.1) rotate(-4deg)}}
 .word{margin:0;font:700 clamp(48px,10vh,88px)/1 Quicksand,sans-serif;color:#2a1a0e}
-.slide.done .word::after{content:" ✓";color:#2fbf71}
+.slide.done .word::after{content:"";display:inline-block;vertical-align:middle;width:.62em;height:.62em;margin-left:.25em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%232f9e44' stroke='%231d6b2d' stroke-width='6'/%3E%3Cpath d='M29 52l14 14 28-30' fill='none' stroke='%23fff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:tkp .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tkp{from{transform:scale(0)}}
+body.pensa .slide.done .word{visibility:visible}
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:14px 16px max(16px,env(safe-area-inset-bottom));z-index:5}
 .bar button{font-weight:700;font-size:18px;min-height:56px;min-width:56px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:#2a1a0e;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .bar button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
@@ -91,6 +93,7 @@ body.auto.paused .paused-tag{display:block}
 <script src="tema.js"></script>
 <script src="colors-missio.js"></script>
 <script src="espurnes.js"></script>
+<script>{ const m = new URLSearchParams(location.search).get('mode'); window.APREN_TXT = m === 'repeteix' ? 'T’has esforçat molt!<br>Segueix així!' : m === 'pensa' ? 'Molt bé!<br>Segueix així!' : 'Fantàstic!'; window.APREN_ACT = m === 'repeteix' ? 'repeteix' : m === 'pensa' ? 'pensa' : 'mira';   /* frases d'ella (16-12-2026) */ }   /* 16-12-2026: final verd d'Aprendre */</script>
 <script>/* 9-12-2026 (ella): a dalt de Mira i escolta, el personatge de l'apartat (Biel / Roc), no l'esquirol */ (() => { const t = document.getElementById('topsq'); if (t && ESP.guia) { t.innerHTML = ESP.guia().replace('<svg ', '<svg class="tsq" '); } })();</script>
 <script>
 {
@@ -116,7 +119,7 @@ body.auto.paused .paused-tag{display:block}
 
   // ---------- Mira i escolta: passes by itself ----------
   const autoNext = () => { clearTimeout(autoT); if (!auto || paused) return;
-    autoT = setTimeout(() => { if (!auto || paused) return; if (cur < COLORS.length - 1) go(cur + 1); else { auto = false; document.body.classList.remove('auto', 'paused'); senderDone(mode === 'pensa' ? 3 : 1); if (mode === 'mira') { const mis = MISSIO.mark('apren', {quiet: true}); hide(); if (!mis) { ESP.done(GLAF); return; }   /* en repassar (sense gla nova): només una gla amb espurnes (ella, 3-12-2026) */ ESP.prize(GLA2, MISSIO.curt() ? 'vocabulari.html?gla=2#colors' : 'colors-apren.html?gla=2' + (mis === 'done' ? '&cel=1' : ''), '#topsq', {arc: true, fade: true}); return; } MISSIO.mark('apren', {quiet: true}); hide(); ESP.done(GLAF); } }, gap); };
+    autoT = setTimeout(() => { if (!auto || paused) return; deck.children[cur].classList.add('done');   /* 16-12-2026 (ella): tic verd a cada paraula */ if (cur < COLORS.length - 1) { const c0 = cur; setTimeout(() => { if (auto && !paused && cur === c0) go(cur + 1); }, 550); } else { auto = false; document.body.classList.remove('auto', 'paused'); senderDone(mode === 'pensa' ? 3 : 1); if (mode === 'mira') { const mis = MISSIO.mark('apren', {quiet: true}); hide(); if (!mis) { ESP.done(GLAF); return; }   /* en repassar (sense gla nova): només una gla amb espurnes (ella, 3-12-2026) */ ESP.prize(GLA2, MISSIO.curt() ? 'vocabulari.html?gla=2#colors' : 'colors-apren.html?gla=2' + (mis === 'done' ? '&cel=1' : ''), '#topsq', {arc: true, fade: true}); return; } MISSIO.mark('apren', {quiet: true}); hide(); ESP.done(GLAF); } }, gap); };
   // three speeds: Tranquil, Mitjà, Ràpid (Ràpid by default)
   document.querySelector('.speed').addEventListener('click', e => { const b = e.target.closest('button'); e.stopPropagation(); if (!b) return;
     gap = +b.dataset.gap; document.querySelectorAll('.speed button').forEach(x => x.setAttribute('aria-pressed', x === b)); });

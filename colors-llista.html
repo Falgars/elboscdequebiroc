@@ -67,6 +67,7 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
 <script src="tema.js"></script>
 <script src="colors-missio.js"></script>
 <script src="espurnes.js"></script>
+<script>window.APREN_TXT = 'Molt bé!<br>Endavant!'; window.APREN_ACT = 'cofre';   /* 16-12-2026: final verd d'Aprendre */</script>
 <script>
 {
   const senderDone = n => { try { const k = (TEMA.K + 'sender'), s = JSON.parse(localStorage.getItem(k)) || []; if (!s.includes(n)) { s.push(n); localStorage.setItem(k, JSON.stringify(s)); } } catch {} };
