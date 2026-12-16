@@ -495,7 +495,10 @@ body.lv0 #sm{font-size:28px}
 (() => { const $ = id => document.getElementById(id);
   const href = gid => { const u = TEMA.u('colors-llista.html'); return u + (u.includes('?') ? '&' : '?') + 'torna=' + encodeURIComponent('colors-joc.html' + location.search + '#' + gid); };
   const set = () => { const g = window.QGID; if (!g) return; $('lcofre').href = href(g); $('rcofre').href = href(g); };
-  ['lcofre', 'rcofre'].forEach(k => $(k) && $(k).addEventListener('click', set, true));   /* l'adreça es fa en el moment de tocar */
+  /* 16-12-2026 (ella, opció a): es guarda la pantalla final perquè, en tornar del cofre, es vegi igual */
+  document.addEventListener('click', e => { if (!e.target.closest('#rcofre')) return; try { const b = $('res').querySelector('.box').cloneNode(true); b.querySelectorAll('canvas').forEach(c => c.remove());
+    sessionStorage.setItem('quebiroc-repassa', JSON.stringify({id: window.QGID, lv: window.QLV === undefined ? null : window.QLV, t: location.search, html: b.innerHTML})); } catch {} }, true);
+  document.addEventListener('click', e => { if (e.target.closest('#lcofre, #rcofre')) set(); }, true);   /* l'adreça es fa en el moment de tocar (també després de refer la pantalla final) */
   new MutationObserver(() => { set(); const r = $('rcofre'); r.classList.remove('bat'); if (!$('res').hidden) setTimeout(() => { if (/Ànims/.test($('rgtxt').textContent)) r.classList.add('bat'); }, 700); }).observe($('res'), {attributes: true, attributeFilter: ['hidden']});
 })();
 </script>

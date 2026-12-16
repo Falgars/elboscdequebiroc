@@ -522,7 +522,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     clearConfetti();
     if (window.TEMA_REGEN && lv !== undefined) { TEMA_REGEN(); COLORS.forEach((k, j) => { W[j] = k.w; WS[j] = k.w.replace(/^(el|la|els|les) |^l[’']/, ''); }); }   // professions: cada partida, masculí o femení a l'atzar
     if (GAMES[i].levels && lv === undefined) return pickLevel(i, daily);
-    G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; window.QGID = GAMES[i].id; { /* 15-12-2026 (ella): TOT CONTRARELLOTGE als nivells Mitjà i Ràpid (menys el Duel): temps per a tota la partida, segons i últims 5 s trepidants */
+    G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; window.QGID = GAMES[i].id; window.QLV = lv; { /* 15-12-2026 (ella): TOT CONTRARELLOTGE als nivells Mitjà i Ràpid (menys el Duel): temps per a tota la partida, segons i últims 5 s trepidants */
       const CT = {bombolles: [45, 35], memory: [30, 60], parelles: [15, 12] /* Mitjà 15 s, Difícil 12 s (ella, 15-12-2026) */, falta: [45, 35], simon: [60, 50], intrus: [40, 30] /* 10 rondes (ella, 15-12-2026: Mitjà 40 s, Difícil 30 s) */, serie: [40, 30]};
       if (G.lv >= 1 && CT[G.id]) { G.time = CT[G.id][G.lv - 1]; G.gt = true; G.calm = false; G.lower = false; G.count = true; G.trep = true; }
       if (G.lv >= 1 && G.id === 'sopa') G.trep = true; } document.body.classList.toggle('lv0', G.lv === 0);   /* 15-12-2026 (ella): al Tranquil/Fàcil, sense comptadors damunt del joc */ cancelAnimationFrame(raf); $('album').hidden = true; $('gscore').hidden = false; $('tsec').hidden = true;
@@ -649,6 +649,15 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
   if (fromS) { const back = () => { location.href = TEMA.u('colors-apren.html'); };
     ['quit', 'tomenu'].forEach(k => { const b = $(k), c = b.cloneNode(true); b.replaceWith(c); c.addEventListener('click', back); });
     $('lvl').addEventListener('click', e => { if (e.target === $('lvl')) back(); }); }
-  if (direct >= 0) { $('menu').hidden = true; $('tomenu').textContent = fromS ? 'Torna al camí' : 'Altres jocs'; start(direct); }
+  // 16-12-2026 (ella, opció a): en tornar de «Repassa» (el cofre), es torna a veure la PANTALLA FINAL tal com era (sense pluja ni so)
+  const REPAS = i => { let R = null; try { R = JSON.parse(sessionStorage.getItem('quebiroc-repassa') || 'null'); sessionStorage.removeItem('quebiroc-repassa'); } catch {}
+    if (!R || R.id !== GAMES[i].id || R.t !== location.search) return false;
+    const g = GAMES[i]; G = R.lv === undefined || R.lv === null ? g : Object.assign(Object.create(g), g.levels[R.lv], {lv: R.lv}); G.idx = i; window.QGID = g.id; window.QLV = G.lv;
+    document.body.style.setProperty('--gc', g.c); document.body.style.setProperty('--gt', g.t || '#fff');
+    const box = $('res').querySelector('.box'); box.innerHTML = R.html; box.querySelectorAll('canvas').forEach(c => c.remove());
+    $('again').addEventListener('click', () => start(G.idx, false, G.lv));
+    $('tomenu').addEventListener('click', fromS ? () => { location.href = TEMA.u('colors-apren.html'); } : toMenu);
+    $('game').hidden = true; $('res').hidden = false; return true; };
+  if (direct >= 0) { $('menu').hidden = true; $('tomenu').textContent = fromS ? 'Torna al camí' : 'Altres jocs'; if (!REPAS(direct)) start(direct); }
   addEventListener('visibilitychange', () => { if (document.hidden && st && !st.end && G) toMenu(); });
 }
