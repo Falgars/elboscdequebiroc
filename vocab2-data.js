@@ -22,13 +22,42 @@
   const door = '<rect x="54" y="16" width="34" height="72" rx="3" fill="#b07d4f"/><circle cx="80" cy="54" r="3" fill="#ffd84a"/>';
   const bottle = (c = '#7cc4f2') => `<path d="M42 14H58V26Q66 32 66 44V86H34V44Q34 32 42 26Z" fill="${c}"/><rect x="40" y="10" width="20" height="8" fill="#555"/>`;
 
+  // DOS ARBRES DE FAMÍLIA (16-12-2026, ella): 1 «D'on vinc» (cap amunt: jo, germans, pares, avis, besavis) i
+  // 2 «La meva família» (tiets i cosins al costat, fills i néts cap avall). Coordenades en 360 d'ample; JO sempre en taronja.
+  const FAM = (() => {
+    const T1 = {h: 400, n: {}}, T2 = {h: 410, n: {}};
+    [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => T1.n['b' + i] = [24 + i * 44.6, 40, i % 2, .86]);
+    [[68, 0], [124, 1], [236, 0], [292, 1]].forEach(([x, f], i) => T1.n['a' + i] = [x, 136, f, 1.1]);
+    Object.assign(T1.n, {pare: [124, 236, 0, 1.3], mare: [236, 236, 1, 1.3], germa: [68, 342, 0, 1.3], jo: [180, 342, 0, 1.45], germana: [292, 342, 1, 1.3]});
+    Object.assign(T2.n, {tia: [42, 44, 1, 1.15], oncle: [112, 44, 0, 1.15], pare: [248, 44, 0, 1.15], mare: [318, 44, 1, 1.15],
+      cosi: [42, 150, 0, 1.15], cosina: [112, 150, 1, 1.15], jo: [283, 150, 0, 1.4], fill: [236, 252, 0, 1.2], filla: [330, 252, 1, 1.2], net: [190, 352, 0, 1.1], neta: [282, 352, 1, 1.1]});
+    const lines = (T, spec) => { const L = []; spec.forEach(([a, b, kids, yb]) => { const A = T.n[a], B = b && T.n[b], mx = B ? (A[0] + B[0]) / 2 : A[0], y0 = B ? A[1] : A[1] + 30 * A[3];
+      if (B) L.push(`M${A[0] + 16 * A[3]} ${A[1]}H${B[0] - 16 * B[3]}`); L.push(`M${mx} ${y0}V${yb}`); const xs = kids.map(k => T.n[k][0]);
+      L.push(`M${Math.min(mx, ...xs)} ${yb}H${Math.max(mx, ...xs)}`); kids.forEach(k => L.push(`M${T.n[k][0]} ${yb}V${T.n[k][1] - 30 * T.n[k][3]}`)); }); return L.join(''); };
+    T1.l = lines(T1, [['b0', 'b1', ['a0'], 86], ['b2', 'b3', ['a1'], 86], ['b4', 'b5', ['a2'], 86], ['b6', 'b7', ['a3'], 86], ['a0', 'a1', ['pare'], 182], ['a2', 'a3', ['mare'], 182], ['pare', 'mare', ['germa', 'jo', 'germana'], 284]]);
+    T2.l = lines(T2, [['tia', 'oncle', ['cosi', 'cosina'], 98], ['pare', 'mare', ['jo'], 98], ['jo', null, ['fill', 'filla'], 204], ['fill', null, ['net', 'neta'], 304]]);
+    const W = {'el pare': [1, ['pare']], 'la mare': [1, ['mare']], 'el germà': [1, ['germa']], 'la germana': [1, ['germana']], 'l’avi': [1, ['a0', 'a2']], 'l’àvia': [1, ['a1', 'a3']],
+      'el besavi': [1, ['b0', 'b2', 'b4', 'b6']], 'la besàvia': [1, ['b1', 'b3', 'b5', 'b7']], 'la tia': [2, ['tia']], 'l’oncle': [2, ['oncle']], 'el cosí': [2, ['cosi']], 'la cosina': [2, ['cosina']],
+      'el fill': [2, ['fill']], 'la filla': [2, ['filla']], 'el nét': [2, ['net']], 'la néta': [2, ['neta']]};
+    const NOM = {pare: 'el pare', mare: 'la mare', germa: 'el germà', germana: 'la germana', jo: 'jo', tia: 'la tia', oncle: 'l’oncle', cosi: 'el cosí', cosina: 'la cosina', fill: 'el fill', filla: 'la filla', net: 'el nét', neta: 'la néta'};
+    const nom = k => NOM[k] || (k[0] === 'a' ? (T1.n[k][2] ? 'l’àvia' : 'l’avi') : (T1.n[k][2] ? 'la besàvia' : 'el besavi'));
+    // una figura: cap, cabell (dona: llarg) i cos. cls = classe (gran) o colors (petit)
+    const fig = (x, y, f, z, fill, hair) => `<g transform="translate(${x} ${y}) scale(${z})">${f ? `<path d="M-16 1Q-18 -24 0 -24Q18 -24 16 1Z" fill="${hair}"/>` : `<path d="M-12 -14Q-12 -25 0 -25Q12 -25 12 -14Z" fill="${hair}"/>`}<circle cy="-10" r="12" fill="${fill}"/><path d="M-18 26Q0 0 18 26Z" fill="${fill}"/></g>`;
+    // dibuix petit (dins la casella dels jocs): l'arbre sencer, la persona de la paraula en taronja i JO en verd
+    const mini = w => { const [t, ks] = W[w], T = t === 1 ? T1 : T2, sc = 100 / Math.max(360, T.h);
+      return `<g transform="translate(${(100 - 360 * sc) / 2} ${(100 - T.h * sc) / 2}) scale(${sc})"><path d="${T.l}" fill="none" stroke="#8a7458" stroke-width="5"/>`
+        + Object.entries(T.n).map(([k, [x, y, f, z]]) => fig(x, y, f, z, ks.includes(k) ? '#f97316' : k === 'jo' ? '#22a55a' : '#c9ced8', ks.includes(k) ? '#9a3d06' : '#7d8596')).join('') + '</g>'; };
+    return {T1, T2, W, nom, fig, mini};
+  })();
+  window.FAMARB = FAM;
   const G = {
     cos: [E('la cara', '🙂'), E('l’ull', '👁️'), E('l’orella', '👂'), E('el nas', '👃'), E('la boca', '👄'), E('la dent', '🦷'), E('la mà', '✋'), E('el braç', '💪'), E('la cama', '🦵'), E('el peu', '🦶'),
       E('la llengua', '👅'), E('el dit', '👆'), E('el cabell', '🧑‍🦱'), E('el cor', '🫀'), E('els pulmons', '🫁'), E('el cervell', '🧠'), E('l’os', '🦴'), E('l’ungla', '💅'), E('la barba', '🧔'), E('la sang', '🩸')],
     salut: [E('la medicina', '💊'), E('la injecció', '💉'), E('el termòmetre', '🌡️'), E('la tireta', '🩹'), E('la mascareta', '😷'), E('la febre', '🤒'), E('el mal de cap', '🤕'), E('l’ambulància', '🚑'), E('l’estetoscopi', '🩺'), E('la crossa', '🩼'),
       E('la cadira de rodes', '🦽'), E('la radiografia', '🩻'), E('el refredat', '🤧'), E('el mareig', '😵‍💫'), E('el mal de panxa', '🤢'), E('la ferida', '🩸'), E('la recepta', '📝'), E('l’audiòfon', '🦻'), E('la pomada', '🧴'), E('el bastó', '🦯')],
-    familia: [D('el pare', tree('pare')), D('la mare', tree('mare')), D('el fill', tree('fill')), D('la filla', tree('filla')), D('el germà', tree('germa')), D('la germana', tree('germana')), D('l’avi', tree('avi')), D('l’àvia', tree('avia')),
-      E('el nadó', '👶'), E('la família', '👨‍👩‍👧‍👦'), D('l’oncle', tree('oncle')), D('la tia', tree('tia')), D('el cosí', tree('cosi')), D('la cosina', tree('cosina')), D('el nebot', tree('nebot')), D('la neboda', tree('neboda'))],
+    familia: ['el pare', 'la mare', 'el germà', 'la germana', 'l’avi', 'l’àvia', 'el besavi', 'la besàvia',   /* 16-12-2026 (ella): els 8 primers = arbre 1, els 8 següents = arbre 2 */
+      'la tia', 'l’oncle', 'el cosí', 'la cosina', 'el fill', 'la filla', 'el nét', 'la néta'].map(w => D(w, FAM.mini(w))),
+      /* (ANTIC, 16-12-2026) [D('el pare', tree('pare')), …, E('el nadó', '👶'), E('la família', '👨‍👩‍👧‍👦'), D('l’oncle', …), D('el nebot', …), D('la neboda', tree('neboda'))] */
     fruites: [E('la poma', '🍎'), E('el plàtan', '🍌'), E('la taronja', '🍊'), E('la pera', '🍐'), E('el raïm', '🍇'), E('la maduixa', '🍓'), E('la síndria', '🍉'), E('el préssec', '🍑'), E('la llimona', '🍋'), E('la pinya', '🍍'),
       E('el meló', '🍈'), E('la cirera', '🍒'), E('el kiwi', '🥝'), E('el mango', '🥭'), E('el coco', '🥥'), E('l’alvocat', '🥑'), E('el nabiu', '🫐'),
       D('la figa', '<path d="M50 20Q54 22 56 30Q74 44 74 64Q74 86 50 86Q26 86 26 64Q26 44 44 30Q46 22 50 20Z" fill="#6b3a6b"/><path d="M50 20V12" stroke-width="4"/><path d="M40 70Q50 76 60 70" fill="none" stroke="#c98ab8" stroke-width="2"/>'),

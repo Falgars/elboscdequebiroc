@@ -111,7 +111,7 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
   document.addEventListener('click', e => { if (e.target.closest('.back')) { e.preventDefault(); e.stopPropagation(); location.href = t; } }, true); })();
 </script>
 <script>/* FAMÍLIA (16-12-2026, ella): al cofre, UN SOL ARBRE gran amb «JO»; en tocar cada paraula, s'hi encén el parent (i el nom queda escrit). */
-(() => { if (TEMA.grp !== 'familia') return;
+(() => { if (true || TEMA.grp !== 'familia') return;   /* 16-12-2026: arbre v373 (amunt-avall), substituït per l'arbre d'avantpassats de sota; guardat */
   const list = document.getElementById('list'); if (!list) return;
   const KEY = {'el pare': 'pare', 'la mare': 'mare', 'el fill': 'fill', 'la filla': 'filla', 'el germà': 'germa', 'la germana': 'germana', 'l’avi': 'avi', 'l’àvia': 'avia',
     'l’oncle': 'oncle', 'la tia': 'tia', 'el cosí': 'cosi', 'la cosina': 'cosina', 'el nebot': 'nebot', 'la neboda': 'neboda', 'el nadó': 'nado', 'la família': 'familia'};
@@ -155,6 +155,46 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
 .famtree .fp.cur{animation:fpop .6s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;transform-origin:center}
 @keyframes fpop{40%{transform:scale(1.25)}}
 .famtree .fp[data-k="nado"]{opacity:.25}.famtree .fp[data-k="nado"].on{opacity:1}
+.list.famw{grid-template-columns:1fr 1fr;gap:10px}.list.famw .col{padding:14px 8px}.list.famw .col strong{font-size:20px}
+</style>
+<script>/* FAMÍLIA, DOS ARBRES (16-12-2026, ella): 1 «D'on vinc» (jo a baix, germans, pares, avis, besavis) i, a Família-16, també
+   2 «La meva família» (tiets i cosins, fills i néts). JO sempre en taronja i amb «jo» escrit. Tocar una figura = la veu la diu i el nom surt escrit. */
+(() => { if (TEMA.grp !== 'familia' || !window.FAMARB) return;
+  const list = document.getElementById('list'); if (!list) return; const FA = FAMARB;
+  const two = COLORS.some(k => FA.W[k.w] && FA.W[k.w][0] === 2);
+  const draw = T => `<svg viewBox="0 6 360 ${T.h}" role="img"><path d="${T.l}" fill="none" stroke="#b9a07e" stroke-width="3" stroke-linecap="round"/>`
+    + Object.entries(T.n).map(([k, [x, y, f, z]]) => `<g class="fp${k === 'jo' ? ' jo' : ''}" data-k="${k}" role="button" tabindex="0" aria-label="${FA.nom(k)}">${FA.fig(x, y, f, z, '', '')}<rect x="${x - 24 * z}" y="${y - 34 * z}" width="${48 * z}" height="${66 * z}" fill="transparent"/>${k === 'jo' ? (T === FA.T1 ? `<text class="jot" x="${x}" y="${y + 60}" text-anchor="middle">jo</text>` : `<text class="jot" x="${x + 30 * z}" y="${y + 4}" text-anchor="start">jo</text>`) : ''}</g>`).join('') + '</svg>';
+  const box = document.createElement('div'); box.className = 'famtree';
+  box.innerHTML = (two ? '<div class="famtabs" role="tablist"><button type="button" class="on" data-t="1">D’on vinc</button><button type="button" data-t="2">La meva família</button></div>' : '')
+    + '<p class="famcap" aria-live="polite">&nbsp;</p><div class="ft" data-t="1">' + draw(FA.T1) + '</div>' + (two ? '<div class="ft" data-t="2" hidden>' + draw(FA.T2) + '</div>' : '');
+  // colors de les figures (la funció comuna posa fill buit): pell i cabell
+  box.querySelectorAll('.fp > g > circle, .fp > g > path:last-child').forEach(e => e.classList.add('fb')); box.querySelectorAll('.fp > g > path:first-child').forEach(e => e.classList.add('fh'));
+  list.before(box);
+  const cap = box.querySelector('.famcap');
+  const tap = (t, k) => { const w = k === 'jo' ? 'jo' : FA.nom(k); box.querySelectorAll('.fp').forEach(g => g.classList.toggle('cur', g.closest('.ft').dataset.t === t && (g.dataset.k === k || (FA.W[w] && FA.W[w][1].includes(g.dataset.k) && FA.W[w][0] == t))));
+    cap.textContent = w; cap.classList.remove('pop'); void cap.offsetWidth; cap.classList.add('pop');
+    const i = COLORS.findIndex(c => c.w === w), b = i >= 0 && list.querySelector(`.col[data-i="${i}"]`); if (b) b.click(); else sayCa(w); };
+  box.querySelectorAll('.ft').forEach(ft => ft.querySelectorAll('.fp').forEach(g => { const go = () => tap(ft.dataset.t, g.dataset.k); g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); }));
+  box.querySelectorAll('.famtabs button').forEach(b => b.addEventListener('click', () => { box.querySelectorAll('.famtabs button').forEach(x => x.classList.toggle('on', x === b)); box.querySelectorAll('.ft').forEach(f => f.hidden = f.dataset.t !== b.dataset.t); cap.innerHTML = '&nbsp;'; }));
+  // en tocar una paraula de la llista: s'il·lumina al seu arbre
+  list.addEventListener('click', e => { const b = e.target.closest('.col'); if (!b || e.isTrusted === false && b.dataset.fromTree) return; const w = COLORS[+b.dataset.i].w, d = FA.W[w]; if (!d || !e.isTrusted) return;
+    const tb = box.querySelector(`.famtabs button[data-t="${d[0]}"]`); if (tb && !tb.classList.contains('on')) tb.click();
+    box.querySelectorAll('.fp').forEach(g => g.classList.toggle('cur', g.closest('.ft').dataset.t == d[0] && d[1].includes(g.dataset.k))); cap.textContent = w; cap.classList.remove('pop'); void cap.offsetWidth; cap.classList.add('pop');
+    try { box.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch {} });
+  list.classList.add('famw');
+  list.querySelectorAll('.col').forEach(b => { const sv = b.querySelector('svg'); if (sv) sv.remove(); });
+})();
+</script>
+<style>
+.famtree{background:#fff;border-radius:22px;box-shadow:0 5px 0 rgba(0,0,0,.08);padding:8px 6px 2px;margin:0 0 14px}
+.famtree svg{width:100%;height:auto;display:block}
+.famtree svg{max-height:none!important}.famtree{position:static!important}.famtree .fp{cursor:pointer}.famtree .fb{fill:#ffe0bd;stroke:#8a5a2b;stroke-width:2.5}.famtree .fh{fill:#6b4a2a}
+.famtree .fp.jo .fb{fill:#f97316;stroke:#9a3d06}
+.famtree .fp.cur .fb{fill:#ffd166;stroke:#b07800}.famtree .fp.jo.cur .fb{fill:#f97316}
+.famtree .jot{font:800 30px Quicksand,sans-serif;fill:#c2410c}
+.famtabs{display:flex;gap:8px;margin:2px 4px 4px}.famtabs button{flex:1;min-height:48px;border-radius:999px;border:3px solid #d9c7a6;background:#fff;font:800 clamp(15px,4.6vw,18px) Quicksand,sans-serif;color:#6a3d12;white-space:nowrap;padding:0 8px}.famtabs button.on{background:#f97316;border-color:#9a3d06;color:#fff}
+.famcap{margin:0 0 6px;min-height:1.3em;text-align:center;font:800 28px/1.2 Quicksand,sans-serif;color:#2a1a0e}.famcap.pop{animation:fcap .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes fcap{from{transform:scale(.6);opacity:0}}
 .list.famw{grid-template-columns:1fr 1fr;gap:10px}.list.famw .col{padding:14px 8px}.list.famw .col strong{font-size:20px}
 </style>
 </body>
