@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cops de vent · Quebiroc</title>
+<meta name="theme-color" content="#e8f3fb"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* COPS DE VENT (17-12-2026, ella): 2n joc de «Seguim jugant». Com endevinar una paraula lletra a lletra, però SENSE CAP PENJAT:
+   una FULLA DE ROURE en una branca; cada lletra que no hi és = un cop de vent, i la fulla es va desenganxant. Si cau, es veu la paraula.
+   5 paraules per partida (de tots els temes de Vocabulari) amb el tema com a pista. Fàcil 8 cops, Mitjà 6, Difícil 4. Sense rellotge. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;height:100%}
+body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#e8f3fb;height:100svh;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 4px;flex:none}
+.back{width:48px;height:48px;border-radius:50%;background:#ef8a25;display:grid;place-items:center;flex:none}
+header h1{margin:0;font-size:24px;flex:1}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.15)}.dots i.be{background:#2fbf71}.dots i.mal{background:#e5383b}.dots i.now{background:#2a1a0e}
+#tria{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#tria svg{width:min(40vw,160px)}
+#tria p{margin:0;font-weight:700;font-size:20px;text-align:center;max-width:320px}
+.lvs{display:flex;flex-direction:column;gap:10px;width:min(100%,340px)}
+.lv{min-height:62px;border-radius:18px;border:3px solid #b9d6ea;background:#fff;font-weight:800;font-size:22px;color:#1e4a66;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.lv.on{background:#d6ecfa;border-color:#1e6fa8}
+.go{min-height:60px;width:min(100%,340px);border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a8520c}
+#joc{flex:1;display:none;flex-direction:column;min-height:0}
+body.playing #tria{display:none}body.playing #joc{display:flex}
+.esc{position:relative;flex:1;min-height:150px}
+.esc svg{position:absolute;inset:0;width:100%;height:100%}
+#fulla{transform-box:view-box;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.vent path{stroke:#9cc3dd;stroke-width:5;fill:none;stroke-linecap:round;opacity:0}
+.vent.bufa path{animation:bufa .8s ease-out}
+@keyframes bufa{0%{opacity:0;transform:translateX(-60px)}30%{opacity:1}100%{opacity:0;transform:translateX(90px)}}
+.forca{position:absolute;right:12px;top:8px;display:flex;gap:4px}.forca i{width:14px;height:22px;border-radius:7px;background:#5aa646}.forca i.off{background:#cfdfe9}
+.pista{flex:none;text-align:center;font-weight:800;font-size:20px;color:#1e4a66;margin:2px 0}
+.pista span{background:#fff;border-radius:999px;padding:4px 14px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.slots{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:8px 10px}
+.sl{width:clamp(26px,8.4vw,38px);height:clamp(38px,11vw,50px);border-bottom:4px solid #1e4a66;display:grid;place-items:center;font:800 clamp(22px,6.6vw,30px)/1 Quicksand,sans-serif;color:#1e4a66}
+.sl.nou{animation:pop .35s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:scale(.3)}}
+.sl.fix{border-bottom-color:transparent;width:auto}
+.slots.sol .sl:empty::after{content:attr(data-c);color:#d62828}
+.kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#d6e6f1}
+.kr{display:flex;justify-content:center;gap:4px}
+.k{flex:1 1 0;max-width:46px;height:clamp(44px,7vh,56px);border:0;border-radius:9px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);font:700 clamp(20px,6vw,26px)/1 Quicksand,sans-serif;color:#2a1a0e;padding:0}
+.k.si{background:#c9f2d6;color:#1f6b35;box-shadow:none}.k.no{background:#e9e2e2;color:#b5a8a8;box-shadow:none}
+.nx{display:none;margin:6px auto;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 0 #a8520c}
+body.entre .kb{display:none}body.entre .nx{display:block}
+#fi{position:fixed;inset:0;background:rgba(232,243,251,.97);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:60;text-align:center}
+body.fi #fi{display:flex}
+#fi .q{width:min(36vw,140px)}#fi .q svg{width:100%;display:block}
+#fi .big{font:800 clamp(80px,26vw,110px)/1 Quicksand,sans-serif}
+#fi .oro{background:linear-gradient(180deg,#ffe27a,#d99a12 60%,#9c6400);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #6b4300}
+#fi p{margin:0;font-weight:800;font-size:clamp(24px,7vw,30px)}
+#fi .coin{width:90px;height:90px}#fi .coin svg{width:100%;height:100%}
+#fi .acts{display:flex;flex-direction:column;gap:10px;width:min(100%,320px)}
+#fi .acts button{min-height:56px;border-radius:999px;border:0;font-weight:800;font-size:20px}
+#again{background:#ef8a25;color:#fff;box-shadow:0 4px 0 #a8520c}#tomenu{background:#fff;color:#1e4a66;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+@media (prefers-reduced-motion:reduce){.vent.bufa path{animation:none}#fulla{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="reptes-jocs.html" aria-label="Torna a Seguim jugant"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1>Cops de vent</h1><div class="dots" id="dots"></div>
+</header>
+
+<section id="tria">
+  <svg viewBox="0 0 200 224" aria-hidden="true"><use href="#fl"/></svg>
+  <p>Endevina la paraula lletra a lletra. Si la lletra no hi és, bufa el vent!</p>
+  <div class="lvs"><button type="button" class="lv" data-l="0">🌱 Fàcil</button><button type="button" class="lv" data-l="1">🌿 Mitjà</button><button type="button" class="lv" data-l="2">🌳 Difícil</button></div>
+  <button type="button" class="go" id="go">Som-hi!</button>
+</section>
+
+<section id="joc">
+  <div class="esc">
+    <svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs><g id="fl"><path d="M100 8 C118 8 124 26 120 38 C136 28 156 34 154 54 C152 66 140 70 136 74 C154 70 172 80 168 100 C165 116 150 118 142 120 C160 122 172 136 164 154 C158 168 142 166 134 164 C144 178 140 196 122 198 C112 199 106 192 104 188 L104 214 L96 214 L96 188 C94 192 88 199 78 198 C60 196 56 178 66 164 C58 166 42 168 36 154 C28 136 40 122 58 120 C50 118 35 116 32 100 C28 80 46 70 64 74 C60 70 48 66 46 54 C44 34 64 28 80 38 C76 26 82 8 100 8Z" fill="#5aa646" stroke="#2e6b25" stroke-width="5" stroke-linejoin="round"/><path d="M100 30 V200 M100 70 L130 52 M100 70 L70 52 M100 110 L140 92 M100 110 L60 92 M100 150 L132 138 M100 150 L68 138" stroke="#2e6b25" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/></g></defs>
+      <path d="M-10 40 Q120 20 250 38 T380 30" stroke="#6b3f1a" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <g class="vent" id="vent"><path d="M20 120 q40 -14 80 0 t80 0"/><path d="M40 170 q40 -14 80 0 t70 0"/><path d="M10 215 q30 -10 60 0"/></g>
+      <g id="fulla" style="transform-origin:200px 30px"><g transform="translate(200 30) rotate(180) scale(.85) translate(-100 -214)"><use href="#fl"/></g></g>
+    </svg>
+    <div class="forca" id="forca" aria-label="Força de la fulla"></div>
+  </div>
+  <div class="pista"><span id="pista"></span></div>
+  <div class="slots" id="slots" aria-live="polite"></div>
+  <button type="button" class="nx" id="nx">Següent ➜</button>
+  <div class="kb" id="kb" aria-label="Teclat"></div>
+</section>
+
+<div id="fi"><div class="q" id="fq"></div><div class="big" id="nota"></div><p id="frase"></p><div class="coin" id="coin" hidden></div>
+  <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
+
+<script src="colors-data.js"></script>
+<script src="espurnes.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // PARAULES (de Vocabulari), amb el tema com a pista. Sense article, sense espais.
+  const P = {
+    'Animals': ['elefant', 'girafa', 'cavall', 'ovella', 'conill', 'formiga', 'papallona', 'tortuga', 'balena', 'dofí', 'esquirol', 'guineu', 'cocodril', 'gallina', 'zebra'],
+    'Menjar': ['tomàquet', 'formatge', 'pastanaga', 'maduixa', 'taronja', 'enciam', 'xocolata', 'galeta', 'patata', 'cirera', 'síndria', 'arròs'],
+    'Roba': ['samarreta', 'pantalons', 'jaqueta', 'bufanda', 'faldilla', 'mitjons', 'sabates', 'pijama', 'barret', 'jersei'],
+    'A casa': ['cadira', 'finestra', 'nevera', 'armari', 'cuina', 'llit', 'mirall', 'coixí', 'tovallola', 'rellotge'],
+    'La ciutat': ['carrer', 'mercat', 'farmàcia', 'escola', 'hospital', 'biblioteca', 'semàfor', 'cinema', 'estació'],
+    'El cos': ['cabell', 'orella', 'braç', 'genoll', 'esquena', 'llengua', 'ungla', 'panxa'],
+    'Natura': ['muntanya', 'platja', 'arbre', 'flor', 'riu', 'bosc', 'pedra', 'herba'],
+    'Transports': ['bicicleta', 'autobús', 'vaixell', 'avió', 'tren', 'cotxe', 'moto', 'metro'],
+    'Professions': ['metge', 'mestra', 'cuiner', 'bomber', 'pagès', 'fuster', 'perruquer', 'pintor']
+  };
+  const ALL = Object.entries(P).flatMap(([c, ws]) => ws.map(w => ({c, w})));
+  const MAX = [8, 6, 4];   // cops de vent que aguanta la fulla
+  const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const say = t => { try { sayCa(t, null, .95); } catch {} };
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('fq').innerHTML = ESP.QUERALT;
+  const ROWS = [['q','w','e','r','t','y','u','i','o','p'], ['a','s','d','f','g','h','j','k','l','ç'], ['z','x','c','v','b','n','m']];
+  $('kb').innerHTML = ROWS.map(r => `<div class="kr">${r.map(k => `<button type="button" class="k" data-k="${k}">${k}</button>`).join('')}</div>`).join('');
+  let LV = 0; try { LV = +(localStorage.getItem('quebiroc-vent-nivell') || 0); } catch {}
+  const lvs = () => document.querySelectorAll('.lv').forEach(b => b.classList.toggle('on', +b.dataset.l === LV));
+  document.querySelectorAll('.lv').forEach(b => b.onclick = () => { LV = +b.dataset.l; try { localStorage.setItem('quebiroc-vent-nivell', LV); } catch {} lvs(); }); lvs();
+  let W = [], pos = 0, res = [], word = null, got = new Set(), err = 0, lock = false;
+  const dots = () => $('dots').innerHTML = W.map((_, i) => `<i class="${res[i] || (i === pos ? 'now' : '')}"></i>`).join('');
+  const forca = () => $('forca').innerHTML = Array.from({length: MAX[LV]}, (_, i) => `<i class="${i < MAX[LV] - err ? '' : 'off'}"></i>`).join('');
+  const leaf = () => { const f = err / MAX[LV]; $('fulla').style.transform = `rotate(${f * 38}deg) translateX(${f * 14}px)`; };
+  const slots = (sol, nouIdx) => { $('slots').classList.toggle('sol', !!sol);
+    $('slots').innerHTML = [...word.w].map((ch, i) => /[a-zàèéíïòóúüç]/i.test(ch) ? `<span class="sl${nouIdx && nouIdx.includes(i) ? ' nou' : ''}" data-c="${ch}">${got.has(nrm(ch)) ? ch : ''}</span>` : `<span class="sl fix">${ch}</span>`).join(''); };
+  const start = () => { document.body.classList.remove('fi', 'entre'); document.body.classList.add('playing'); W = mix(ALL).slice(0, 5); pos = 0; res = []; show(); };
+  const show = () => { word = W[pos]; got = new Set(['·']); err = 0; lock = false; document.body.classList.remove('entre');
+    $('fulla').style.transition = 'none'; $('fulla').style.transform = ''; $('fulla').style.opacity = 1; void $('fulla').getBoundingClientRect(); $('fulla').style.transition = '';
+    document.querySelectorAll('.k').forEach(k => k.classList.remove('si', 'no')); $('pista').textContent = word.c; slots(); forca(); dots(); };
+  const done = () => [...word.w].every(ch => !/[a-zàèéíïòóúüç]/i.test(ch) || got.has(nrm(ch)));
+  const finish = ok => { lock = true; res[pos] = ok ? 'be' : 'mal'; dots();
+    if (ok) { try { ESP.ding(); } catch {} say(word.w); } else { slots(true); const f = $('fulla'); f.style.transition = 'transform 1.6s ease-in, opacity 1.6s ease-in'; f.style.transform = 'translate(60px, 260px) rotate(220deg)'; f.style.opacity = .2; setTimeout(() => say(word.w), 600); }
+    setTimeout(() => { if (pos === W.length - 1) end(); else document.body.classList.add('entre'); }, ok ? 900 : 1700); };
+  const key = k => { if (lock || !word) return; const b = document.querySelector(`.k[data-k="${k}"]`); if (!b || b.classList.contains('si') || b.classList.contains('no')) return;
+    const hits = [...word.w].map((ch, i) => nrm(ch) === k ? i : -1).filter(i => i >= 0);
+    if (hits.length) { got.add(k); b.classList.add('si'); slots(false, hits); if (done()) finish(true); }
+    else { err++; b.classList.add('no'); const v = $('vent'); v.classList.remove('bufa'); void v.getBBox(); v.classList.add('bufa'); leaf(); forca(); if (err >= MAX[LV]) finish(false); } };
+  $('kb').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) key(b.dataset.k); });
+  addEventListener('keydown', e => { if (document.body.classList.contains('playing') && e.key.length === 1) key(e.key.toLowerCase()); });
+  $('nx').onclick = () => { pos++; show(); };
+  const end = () => { document.body.classList.add('fi'); const ok = res.filter(r => r === 'be').length, n = ok * 2, top = n >= 9;
+    $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
+    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
+    let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'vent:vent:' + LV, nou = !F.includes(id); $('coin').hidden = !nou;
+    if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = ESP.COIN; try { ESP.ding(); } catch {} }
+    if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
+  $('go').onclick = start; $('again').onclick = start; $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+})();
+</script>
+</body>
+</html>

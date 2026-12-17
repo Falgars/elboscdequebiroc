@@ -19,7 +19,7 @@ main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;pa
 .fulla span{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;font-weight:800;font-size:clamp(28px,9vw,40px);letter-spacing:2px;text-shadow:0 2px 3px rgba(0,0,0,.3)}
 .fulla small{position:absolute;left:0;right:0;top:58%;text-align:center;font-weight:700;font-size:16px;color:#fff;opacity:.95}
 .fulla:active{transform:scale(.97)}
-.fulla.off{pointer-events:none}.fulla.off span{font-size:20px;letter-spacing:0}
+.fulla.off{pointer-events:none}.fulla.off span{font-size:20px;letter-spacing:0}.fulla span.ll{font-size:clamp(20px,6vw,26px);letter-spacing:0;line-height:1.1;padding:0 18%}
 .fulla .pr{position:absolute;right:4%;top:2%;width:clamp(34px,10vw,44px);height:clamp(34px,10vw,44px)}
 </style>
 </head>
@@ -36,9 +36,11 @@ main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;pa
   const FULLA = (c, d) => `<svg viewBox="0 0 200 224" aria-hidden="true"><path d="M100 8 C118 8 124 26 120 38 C136 28 156 34 154 54 C152 66 140 70 136 74 C154 70 172 80 168 100 C165 116 150 118 142 120 C160 122 172 136 164 154 C158 168 142 166 134 164 C144 178 140 196 122 198 C112 199 106 192 104 188 L104 214 L96 214 L96 188 C94 192 88 199 78 198 C60 196 56 178 66 164 C58 166 42 168 36 154 C28 136 40 122 58 120 C50 118 35 116 32 100 C28 80 46 70 64 74 C60 70 48 66 46 54 C44 34 64 28 80 38 C76 26 82 8 100 8Z" fill="${c}" stroke="${d}" stroke-width="5" stroke-linejoin="round"/><path d="M100 30 V200 M100 70 L130 52 M100 70 L70 52 M100 110 L140 92 M100 110 L60 92 M100 150 L132 138 M100 150 L68 138" stroke="${d}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/></svg>`;
   const J = [
     {href: 'reptes-abc.html', nom: 'ABC', sub: 'Lletres i pistes', c: '#5aa646', d: '#2e6b25', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('abc:')); } catch { return false; } }}
+,
+    {href: 'reptes-vent.html', nom: 'Cops de vent', c: '#e07b39', d: '#8a3d12', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('vent:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
   ];
-  const AVIAT = 3;   // fulles «Aviat» (n'hi haurà més)
-  document.getElementById('jocs').innerHTML = J.map(j => `<a class="fulla" href="${j.href}" aria-label="${j.nom}">${FULLA(j.c, j.d)}<span>${j.nom}</span><i class="pr" data-fet="${j.fet() ? 1 : 0}"></i></a>`).join('')
+  const AVIAT = 2;   // fulles «Aviat» (n'hi haurà més)
+  document.getElementById('jocs').innerHTML = J.map(j => `<a class="fulla" href="${j.href}" aria-label="${j.nom}">${FULLA(j.c, j.d)}<span class="${j.nom.length > 4 ? 'll' : ''}">${j.nom}</span><i class="pr" data-fet="${j.fet() ? 1 : 0}"></i></a>`).join('')
     + Array.from({length: AVIAT}, () => `<div class="fulla off" aria-hidden="true">${FULLA('#d9cbb4', '#b3a081')}<span>🌱 Aviat</span></div>`).join('');
   // la gla de Reptes a la cantonada: grisa → daurada quan el joc s'ha fet alguna vegada
   document.querySelectorAll('.pr').forEach(i => { try { SIMB.put(i, 'gla', i.dataset.fet === '1'); } catch {} });
