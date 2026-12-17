@@ -445,3 +445,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v388 · Reptes del dia 4 i 5
 - 4: criatura estranya → «un follet» (leprechaun); «arc iris» en lloc d'«arc de Sant Martí» (res religiós). 5: el nom d'una ciutat → Verona; «Molts el consideren el millor escriptor…» (no és un fet). Ella: «Fes-ho com a tu et sembli».
+
+
+## 17-12-2026 · v389 · Repte del dia 6 (6B)
+- Stonehenge. Rectificacions meves (ella: «Publica-ho amb les rectificacions que tu creguis»): «fa entre 5.000 i 4.000 anys» en lloc de «3000-2000 abans de Crist» (res religiós i més entenedor); foto aèria → dibuix meu (drets). Caselles més estretes per a paraules llargues (Stonehenge, 10 lletres, cap a 360 px). 6A guardada a reptes-guardats.md.

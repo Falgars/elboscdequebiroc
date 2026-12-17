@@ -74,3 +74,20 @@ Versions que ella vol GUARDAR però no posar a l'app (17-12-2026). Només es pub
 - Pista 3: Va escriure una història d'amor que es diu R. i J.
 - Pista 4: R. i J. vivien en aquesta ciutat italiana.
 - Pregunta: Quin és el nom d'aquesta ciutat tan bonica? → Verona
+
+## Repte 6
+
+### 6A (guardada) — Resposta: Stonehenge
+- Pista 1: És un monument prehistòric.
+- Pista 2: Aquest monument és a prop d'Amesbury, a Anglaterra.
+- Pista 3: Posa aquestes lletres en l'ordre correcte: G-O-T-E-E-E-H-S-N-N.
+- Pista 4: Ho pots veure? (ella: foto de Stonehenge des del cel — proposta: dibuix meu vist des de dalt)
+- Pregunta: Què soc?
+
+### 6B (la que es publica) — Resposta: Stonehenge
+- Pista 1: Aquest monument és a Anglaterra.
+- Pista 2: Potser és el monument prehistòric més famós del món.
+- Pista 3: Els arqueòlegs creuen que es va construir entre el 3000 i el 2000 abans de Crist. (proposta: «fa entre 5.000 i 4.000 anys»)
+- Pista 4: Posa aquestes lletres en l'ordre correcte per endevinar el monument: G O T E E E H S N N.
+- Pista 5: Ho pots veure? (foto aèria → dibuix meu)
+- Pregunta: El nom del monument és…
