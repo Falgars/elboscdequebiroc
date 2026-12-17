@@ -441,3 +441,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v387 · Repte del dia 3 (3B)
 - Llac Ness + castell d'Urquhart; pregunta pel nom del castell (8 caselles + «Castle»). Acurat: «uns 230 metres» (no 250), «es va començar a construir al segle XIII» (no «trobat»), la foto del 1934 = «era un engany» + dibuix meu (no la foto: engany i drets dubtosos). Una pista pot portar dibuix (`{t, d}`). 3A guardada a reptes-guardats.md.
+
+
+## 17-12-2026 · v388 · Reptes del dia 4 i 5
+- 4: criatura estranya → «un follet» (leprechaun); «arc iris» en lloc d'«arc de Sant Martí» (res religiós). 5: el nom d'una ciutat → Verona; «Molts el consideren el millor escriptor…» (no és un fet). Ella: «Fes-ho com a tu et sembli».

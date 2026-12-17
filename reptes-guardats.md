@@ -60,3 +60,17 @@ Versions que ella vol GUARDAR però no posar a l'app (17-12-2026). Només es pub
 - Tema: Una criatura estranya.
 - Pista 1: Soc una criatura llegendària. Visc als boscos.
 - Pista 2: Visc a Irlanda.
+- Pista 3: Passo el temps fent i arreglant sabates.
+- Pista 4: Tinc una olla d'or amagada al final de l'arc de Sant Martí. (proposta: «arc iris», sense sant)
+- Pista 5: La meva roba és verda.
+- Pista 6: M'agrada portar el meu barret verd.
+- Pista 7: M'encanta la música i la dansa tradicional irlandesa.
+- Pregunta: Qui soc? Soc un… → leprechaun (pendent: «leprechaun» o «follet»)
+
+## Repte 5 (en curs)
+- Tema: El nom d'una ciutat.
+- Pista 1: X va ser un poeta, actor i autor de teatre anglès.
+- Pista 2: Molts el consideren el millor escriptor en llengua anglesa i un dels dramaturgs més grans del món. (ella: «va ser el millor» → opinió; proposta «molts el consideren»)
+- Pista 3: Va escriure una història d'amor que es diu R. i J.
+- Pista 4: R. i J. vivien en aquesta ciutat italiana.
+- Pregunta: Quin és el nom d'aquesta ciutat tan bonica? → Verona
