@@ -114,7 +114,7 @@ body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#fff;touch-action:manipu
     const n = AC.createBufferSource(); n.buffer = noiseBuf(3); n.loop = true; const bp = AC.createBiquadFilter(); bp.type = 'lowpass'; bp.frequency.value = 500; const g = AC.createGain(); g.gain.value = .07;
     n.connect(bp).connect(g).connect(M); n.start(); start.n = n;
     const NB = noiseBuf(.1);
-    const crac = () => { if (!on) return; const t = AC.currentTime, s = AC.createBufferSource(); s.buffer = NB; const h = AC.createBiquadFilter(); h.type = 'bandpass'; h.frequency.value = 1500 + Math.random() * 2500; h.Q.value = 1.2; const e = AC.createGain(); const v = .15 + Math.random() * .35;
+    const crac = () => { if (!on) return; const t = AC.currentTime, s = AC.createBufferSource(); s.buffer = NB; const h = AC.createBiquadFilter(); h.type = 'bandpass'; h.frequency.value = 1500 + Math.random() * 2500; h.Q.value = 1.2; const e = AC.createGain(); const v = .06 + Math.random() * .14;   /* 17-12-2026 (ella): espetecs més fluixos (abans .15-.5) */
       e.gain.setValueAtTime(v, t); e.gain.exponentialRampToValueAtTime(.001, t + .02 + Math.random() * .05); s.connect(h).connect(e).connect(M); s.start(t); s.stop(t + .1);
       tm.push(setTimeout(crac, Math.random() < .2 ? 30 + Math.random() * 60 : 120 + Math.random() * 500)); };
     crac();

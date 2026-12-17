@@ -493,3 +493,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v399 · Sons a la foguera
 - Ella: en entrar a la foguera, soroll de foc, algun grill i algun mussol. Fets amb codi (Web Audio): remor + espetecs a l'atzar, grills (3 polsos aguts, a dreta o esquerra), mussol «hu… huuu» cada 10-20 s. Primer toc de pantalla = comença; botó 🔊/🔇. Proposta pendent: melodia tradicional suau (Muntanyes del Canigó, El rossinyol) amb botó per apagar-la.
+
+## 17-12-2026 · v400 · Foguera: espetecs més fluixos
+- Ella: abaixar una mica el so dels espetecs. Volum de cada espetec de .15-.5 a .06-.2 (més o menys la meitat).
+
