@@ -13,14 +13,14 @@ body{margin:0;font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;backgro
 header{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 6px}
 .back{width:48px;height:48px;border-radius:50%;background:#ef8a25;display:grid;place-items:center;flex:none}
 h1{margin:0;font-size:26px}
-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding:14px 14px 30px;max-width:520px;margin:0 auto}
-.fulla{position:relative;display:block;aspect-ratio:1/1.12;text-decoration:none;color:#fff}
+main{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 14px 30px;max-width:520px;margin:0 auto}
+.fulla{position:relative;display:block;aspect-ratio:1.75/1;text-decoration:none;color:#fff}   /* 17-12-2026 (ella): fulles HORITZONTALS */
 .fulla svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 0 rgba(0,0,0,.14))}
-.fulla span{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;font-weight:800;font-size:clamp(28px,9vw,40px);letter-spacing:2px;text-shadow:0 2px 3px rgba(0,0,0,.3)}
+.fulla span{position:absolute;left:0;right:10%;top:50%;transform:translateY(-50%);text-align:center;font-weight:800;font-size:clamp(28px,9vw,40px);letter-spacing:2px;text-shadow:0 2px 3px rgba(0,0,0,.3)}
 .fulla small{position:absolute;left:0;right:0;top:58%;text-align:center;font-weight:700;font-size:16px;color:#fff;opacity:.95}
 .fulla:active{transform:scale(.97)}
-.fulla.off{pointer-events:none}.fulla.off span{font-size:20px;letter-spacing:0}.fulla span.ll{font-size:clamp(20px,6vw,26px);letter-spacing:0;line-height:1.1;padding:0 18%}
-.fulla .pr{position:absolute;right:4%;top:2%;width:clamp(34px,10vw,44px);height:clamp(34px,10vw,44px)}
+.fulla.off{pointer-events:none}.fulla.off span{font-size:20px;letter-spacing:0}.fulla span.ll{font-size:clamp(26px,8vw,34px);letter-spacing:0;line-height:1.1}
+.fulla .pr{position:absolute;right:6%;top:6%;width:clamp(34px,10vw,44px);height:clamp(34px,10vw,44px)}
 </style>
 </head>
 <body>
@@ -33,7 +33,7 @@ main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;pa
 <script>
 (() => {
   // fulla de roure: lòbuls arrodonits a banda i banda + nervi central i tija
-  const FULLA = (c, d) => `<svg viewBox="0 0 200 224" aria-hidden="true"><path d="M100 8 C118 8 124 26 120 38 C136 28 156 34 154 54 C152 66 140 70 136 74 C154 70 172 80 168 100 C165 116 150 118 142 120 C160 122 172 136 164 154 C158 168 142 166 134 164 C144 178 140 196 122 198 C112 199 106 192 104 188 L104 214 L96 214 L96 188 C94 192 88 199 78 198 C60 196 56 178 66 164 C58 166 42 168 36 154 C28 136 40 122 58 120 C50 118 35 116 32 100 C28 80 46 70 64 74 C60 70 48 66 46 54 C44 34 64 28 80 38 C76 26 82 8 100 8Z" fill="${c}" stroke="${d}" stroke-width="5" stroke-linejoin="round"/><path d="M100 30 V200 M100 70 L130 52 M100 70 L70 52 M100 110 L140 92 M100 110 L60 92 M100 150 L132 138 M100 150 L68 138" stroke="${d}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/></svg>`;
+  const FULLA = (c, d) => `<svg viewBox="0 0 224 200" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(0 200) rotate(-90)"><path d="M100 8 C118 8 124 26 120 38 C136 28 156 34 154 54 C152 66 140 70 136 74 C154 70 172 80 168 100 C165 116 150 118 142 120 C160 122 172 136 164 154 C158 168 142 166 134 164 C144 178 140 196 122 198 C112 199 106 192 104 188 L104 214 L96 214 L96 188 C94 192 88 199 78 198 C60 196 56 178 66 164 C58 166 42 168 36 154 C28 136 40 122 58 120 C50 118 35 116 32 100 C28 80 46 70 64 74 C60 70 48 66 46 54 C44 34 64 28 80 38 C76 26 82 8 100 8Z" fill="${c}" stroke="${d}" stroke-width="5" stroke-linejoin="round"/><path d="M100 30 V200 M100 70 L130 52 M100 70 L70 52 M100 110 L140 92 M100 110 L60 92 M100 150 L132 138 M100 150 L68 138" stroke="${d}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/></g></svg>`;
   const J = [
     {href: 'reptes-abc.html', nom: 'ABC', sub: 'Lletres i pistes', c: '#5aa646', d: '#2e6b25', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('abc:')); } catch { return false; } }}
 ,
