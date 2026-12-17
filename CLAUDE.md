@@ -80,6 +80,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 ## Pendent / idees obertes
 - NETEJA DEL CODI (en curs): treure per parts el que està amagat i sense ús (camí en zig-zag, full «Més pràctica», viatges de glans, jocs i cel antics). Després de cada part, prova automàtica de tots els temes × jocs × nivells a 360 i 390; publicar només si tot va igual i ella diu «Cc».
 - Comunicació encara no dona punts. Foguera literària (contes, sense punts) sense contingut.
-- Massa estels guanyats per als 10 de casa: pensar com recollir-los.
+- (17-12-2026, ella) ENCARA NO HI HA USUARIS DE DEBÒ: només persones que l'ajuden a provar. No cal pensar en com passar el progrés d'una versió a una altra; quan l'obri al públic, tot estarà preparat.
+- ★ MOLT IMPORTANT — NIVELLS (ella, 17-12-2026, DECIDIT, encara per fer): NIVELL 1 = EL PAISATGE (els 40 premis de casa, com ara). NIVELL 2 = LA BIBLIOTECA DEL ROURE (s'hi puja per una escala de fusta). S'obre quan ACABES ALGUN APARTAT (els seus 10 premis); d'aquell apartat ja vas per la biblioteca, i dels altres encara pel paisatge (cada apartat al seu ritme; s'ha d'entendre a cop d'ull). Al nivell 2, cada premi = un LLIBRE i costa 4 MONEDES DE 50 (200 punts). Els COLORS DELS ELEMENTS NO CANVIEN: llibres d'un sol color per apartat, el del seu element (Vocabulari grocs, Comunicació rosa, Reptes marrons, Gramàtica BLAU GRIS METÀL·LIC — ella, 17-12-2026). ELS LLIBRES SÓN NOMÉS PREMIS (ella): no s'obren, no hi ha res a dins; s'acoloreixen al prestatge, com els premis del nivell 1. Per decidir: comptador «Ja has practicat N paraules», estacions.
 - Gravar la seva veu (ara depèn de la veu del mòbil). Provar l'app amb alumnes de debò.
 - Formes: decidir la llista. Professional: tret, no decidit.

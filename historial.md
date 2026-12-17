@@ -473,3 +473,11 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v395 · Reptes del dia: la pista 1 no repeteix la pregunta
 - Ella: «Quina muntanya és? / És una muntanya» no; la pista 1 ha de dir una cosa més concreta. Refetes les pistes dels 10 reptes catalans (5 pistes cadascun, dades noves on calia); «els calçots» → «el calçot» (lliga amb «Quina verdura és?»).
+
+
+## 17-12-2026 · DECISIÓ (sense publicar res): NIVELLS
+- Ella, «coses molt importants»: nivell 1 = paisatge; nivell 2 = biblioteca del roure; s'obre en acabar qualsevol apartat (10 premis) i cada apartat va al seu ritme; al nivell 2, 1 llibre = 4 monedes de 50; els colors dels elements no canvien (llibres del color de l'element de cada apartat). Idees ja comentades: llibres que s'obren (contes/curiositats amb veu), «Ja has practicat N paraules», estacions, diploma.
+
+
+## 17-12-2026 · v396 · Nombres grans sense reflex
+- Ella: les boles dels números de Nombres grans, sense reflex (com els altres temes de nombres). També qualsevol bola amb un número fora dels temes de nombres. La llista de jocs es queda amb reflex (ella).
