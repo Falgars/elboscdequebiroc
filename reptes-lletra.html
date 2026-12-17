@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La lletra · Quebiroc</title>
+<meta name="theme-color" content="#fdf0e6"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* LA LLETRA (17-12-2026, ella): 4t joc de «Seguim jugant». Surt una lletra (la R!) i l'alumne escriu, amb el NOSTRE TECLAT,
+   una paraula que comenci per aquesta lletra per a cada categoria (un animal, un menjar, una ciutat…). Paraules de Vocabulari
+   (+ una llista de ciutats). Fàcil 4 categories sense rellotge; Mitjà 5 categories 120 s; Difícil 6 categories 90 s. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;height:100%}
+body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#fdf0e6;height:100svh;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 4px;flex:none}
+.back{width:48px;height:48px;border-radius:50%;background:#ef8a25;display:grid;place-items:center;flex:none}
+header h1{margin:0;font-size:24px;flex:1}
+#tria{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#tria p{margin:0;font-weight:700;font-size:20px;text-align:center;max-width:330px}
+#tria .ex{font-size:44px;font-weight:800;color:#c2410c}
+.lvs{display:flex;flex-direction:column;gap:10px;width:min(100%,340px)}
+.lv{min-height:58px;border-radius:18px;border:3px solid #f0c9a6;background:#fff;font-weight:800;font-size:22px;color:#7a3a10;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.lv.on{background:#ffe1c6;border-color:#c2410c}
+.go{min-height:60px;width:min(100%,340px);border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a8520c}
+#joc{flex:1;display:none;flex-direction:column;min-height:0}
+body.playing #tria{display:none}body.playing #joc{display:flex}
+.top{display:flex;align-items:center;gap:12px;padding:0 14px;flex:none}
+.big{width:clamp(64px,19vw,84px);height:clamp(64px,19vw,84px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe6a0,#e9b949 60%,#b8860b);border:4px solid #8a5a00;display:grid;place-items:center;font:800 clamp(38px,12vw,52px)/1 Quicksand,sans-serif;color:#3b2400;flex:none}
+.big.roda{animation:roda .12s linear infinite}@keyframes roda{50%{transform:scale(.92)}}
+.top p{margin:0;font-weight:800;font-size:19px;line-height:1.25}
+.tbar{height:8px;margin:8px 14px 4px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;flex:none;position:relative}
+.tbar i{position:absolute;inset:0;background:#2f9e44;transform-origin:0 50%}.tbar.low i{background:#d62828}
+body.calm .tbar{visibility:hidden}
+.cats{flex:1;display:flex;flex-direction:column;gap:7px;padding:4px 14px;overflow:auto;min-height:0}
+.cat{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;border-radius:16px;background:#fff;border:3px solid #f0dcc8;padding:4px 10px;text-align:left;width:100%}
+.cat.on{border-color:#ef8a25;box-shadow:0 0 0 3px rgba(239,138,37,.25)}
+.cat .ic{font-size:26px;flex:none}
+.cat .nm{font-weight:700;font-size:15px;color:#7a5a3a;flex:none;width:6.6em;line-height:1.15}
+.cat .w{flex:1;font-weight:800;font-size:clamp(19px,5.6vw,23px);color:#2a1a0e;border-bottom:2px dashed #e2c8ae;min-height:1.4em;overflow-wrap:anywhere}
+.cat.on .w::after{content:"|";color:#ef8a25;animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+.cat.be{border-color:#2fbf71;background:#e3f7ea}.cat.mal{border-color:#e5383b;background:#ffeaea}
+.cat .ex{display:block;font-size:15px;font-weight:700;color:#8a3d12}
+.mk{font-size:24px;flex:none}
+.prov{flex:none;margin:6px auto 4px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:#2f9e44;color:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 0 #1f6b35}
+.kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#f3dcc6}
+.kr{display:flex;justify-content:center;gap:4px}
+.k{flex:1 1 0;max-width:46px;height:clamp(40px,6.4vh,52px);border:0;border-radius:9px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);font:700 clamp(19px,5.8vw,25px)/1 Quicksand,sans-serif;color:#2a1a0e;padding:0}
+.k.acc{background:#fff6dc}.k.del{flex:1.6 1 0;max-width:76px;background:#f4e3d0}
+body.fet .kb,body.fet .prov{display:none}
+.fin2{display:none;flex:none;margin:8px auto 14px}
+body.fet .fin2{display:block}
+.fin2 button{min-height:56px;padding:0 30px;border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:22px;box-shadow:0 4px 0 #a8520c}
+#fi{position:fixed;inset:0;background:rgba(253,240,230,.97);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:60;text-align:center}
+body.fi #fi{display:flex}
+#fi .q{width:min(36vw,140px)}#fi .q svg{width:100%;display:block}
+#fi .bg{font:800 clamp(80px,26vw,110px)/1 Quicksand,sans-serif}
+#fi .oro{background:linear-gradient(180deg,#ffe27a,#d99a12 60%,#9c6400);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #6b4300}
+#fi p{margin:0;font-weight:800;font-size:clamp(24px,7vw,30px)}
+#fi .coin{width:90px;height:90px}#fi .coin svg{width:100%;height:100%}
+#fi .acts{display:flex;flex-direction:column;gap:10px;width:min(100%,320px)}
+#fi .acts button{min-height:56px;border-radius:999px;border:0;font-weight:800;font-size:20px}
+#again{background:#ef8a25;color:#fff;box-shadow:0 4px 0 #a8520c}#tomenu{background:#fff;color:#7a3a10;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="reptes-jocs.html" aria-label="Torna a Seguim jugant"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1>La lletra</h1>
+</header>
+<section id="tria">
+  <div class="big" style="margin-bottom:4px">R</div>
+  <p>Surt una lletra. Escriu un animal, un menjar, una ciutat… que comencin per aquesta lletra.</p>
+  <div class="lvs"><button type="button" class="lv" data-l="0">🌱 Fàcil</button><button type="button" class="lv" data-l="1">🌿 Mitjà</button><button type="button" class="lv" data-l="2">🌳 Difícil</button></div>
+  <button type="button" class="go" id="go">Som-hi!</button>
+</section>
+<section id="joc">
+  <div class="top"><div class="big" id="lletra">A</div><p id="consigna">Paraules que comencin per…</p></div>
+  <div class="tbar" id="tbar"><i id="tfill"></i></div>
+  <div class="cats" id="cats"></div>
+  <button type="button" class="prov" id="prov">✓ Comprova</button>
+  <div class="fin2"><button type="button" id="veure">Veure la nota ➜</button></div>
+  <div class="kb" id="kb" aria-label="Teclat"></div>
+</section>
+<div id="fi"><div class="q" id="fq"></div><div class="bg" id="nota"></div><p id="frase"></p><div class="coin" id="coin" hidden></div>
+  <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
+<script src="colors-data.js"></script>
+<script src="espurnes.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const C = {"Animals": {"i": "🐾", "w": ["abella", "anguila", "aranya", "axolot", "bacallà", "balena", "cabra", "calamar", "camaleó", "capgròs", "cargol", "cavall", "cigne", "cigonya", "cocodril", "colom", "conill", "corb", "cuc", "cuca de llum", "dofí", "dragó", "elefant", "eruga", "escarabat", "escorpí", "escurçó", "esquirol", "estruç", "flamenc", "formiga", "gall", "gall dindi", "gallina", "gamba", "gat", "gavina", "girafa", "gos", "granota", "grill", "gripau", "guineu", "iguana", "libèl·lula", "llangardaix", "llenguado", "lleó", "llimac", "llobarro", "llop", "lloro", "lluç", "marieta", "mico", "milpeus", "mosca", "mosquit", "mussol", "orada", "oreneta", "ovella", "panerola", "papallona", "paparra", "pardal", "paó", "peix espasa", "pingüí", "pit-roig", "pollet", "pop", "rajada", "rap", "rat-penat", "ratolí", "salamandra", "salmó", "sardina", "sargantana", "seitó", "serp", "sípia", "tauró", "tonyina", "tortuga", "tortuga marina", "tritó", "truita", "vaca", "verat", "vespa", "zebra", "àguila", "ànec", "ós"]}, "Menjar": {"i": "🍎", "w": ["aigua", "albergínia", "all", "alvocat", "amanida", "arròs", "bitxo", "broqueta", "bròquil", "cafè", "calamar", "carbassa", "carbassó", "carn", "carxofa", "ceba", "cirera", "coco", "cogombre", "col", "costella", "cranc", "enciam", "entrepà", "figa", "formatge", "galeta", "gall dindi", "gamba", "gelat", "hamburguesa", "kiwi", "llagosta", "llet", "llimona", "maduixa", "magrana", "mango", "mantega", "mel", "meló", "mongetes", "musclo", "nabiu", "ostra", "ou", "pa", "pasta", "pastanaga", "pastís", "patata", "pebrot", "peix", "pera", "pinya", "pizza", "plàtan", "pollastre", "poma", "porro", "pruna", "préssec", "rave", "raïm", "s espinacs", "s pèsols", "sal", "sopa", "suc", "sushi", "síndria", "taronja", "te", "tomàquet", "tonyina", "xocolata"]}, "Roba": {"i": "👕", "w": ["abric", "anell", "arracades", "bambes", "banyador", "barret", "bossa", "botes", "brusa", "bufanda", "calces", "camisa", "cartera", "cinturó", "collaret", "corbata", "dessuadora", "diadema", "faldilla", "gorra", "jaqueta", "jersei", "mocador", "moneder", "motxilla", "paraigua", "pijama", "polsera", "rellotge", "s calçotets", "s guants", "s mitjons", "s pantalons", "s pantalons curts", "sabates", "samarreta", "ulleres", "ulleres de sol", "vestit", "xandall"]}, "Colors": {"i": "🎨", "w": ["beix", "blanc", "blau cel", "blau marí", "daurat", "fúcsia", "granat", "gris", "groc", "lila", "marró", "negre", "platejat", "rosa", "taronja", "turquesa", "verd clar", "verd fosc", "vermell", "violeta"]}, "Professions": {"i": "🧑‍🔧", "w": ["bomber", "bombera", "cambrer", "cambrera", "conductor", "conductora", "cuiner", "cuinera", "dependent", "dependenta", "electricista", "forner", "fornera", "fuster", "fustera", "infermer", "infermera", "jardiner", "jardinera", "mecànic", "mecànica", "mestra", "mestre", "metge", "metgessa", "netejador", "netejadora", "pagesa", "pagès", "paleta", "perruquer", "perruquera", "pescador", "pescadora", "pintor", "pintora", "policia"]}, "Llocs de la ciutat": {"i": "🏙️", "w": ["ajuntament", "balança", "banc", "biblioteca", "bitllet", "botiga", "caixer automàtic", "carnisseria", "carrer", "carro", "cinema", "comissaria", "escola", "estació", "farmàcia", "ferreteria", "fleca", "floristeria", "fruiteria", "hospital", "joieria", "llibreria", "mercat", "moneda", "papereria", "parc", "pas de vianants", "peixateria", "perruqueria", "plaça", "pont", "preu", "restaurant", "s diners", "sabateria", "semàfor", "supermercat", "targeta", "tiquet"]}, "El cos": {"i": "✋", "w": ["barba", "boca", "braç", "cabell", "cama", "cara", "cervell", "cor", "dent", "dit", "llengua", "mà", "nas", "orella", "os", "peu", "s pulmons", "sang", "ull", "ungla"]}, "A casa": {"i": "🏠", "w": ["aixeta", "ampolla", "arbre", "armari", "banc", "banyera", "bol", "cadira", "calaix", "carretó", "catifa", "coixí", "comandament", "cortina", "cullera", "davantal", "despertador", "dutxa", "estanteria", "estovalles", "finestra", "flor", "font", "forn", "forquilla", "ganivet", "gerro", "gespa", "got", "gronxador", "llauna", "llavor", "llençol", "llit", "llum", "manta", "microones", "mirall", "mànega", "nevera", "olla", "paella", "pala", "paper de vàter", "pasta de dents", "penjador", "pica", "pinta", "piscina", "planta", "plat", "porta", "quadre", "radiador", "rasclet", "raspall de dents", "regadora", "rellotge", "rentadora", "rentaplats", "ràdio", "sabó", "sofà", "tanca", "tassa", "taula", "tauleta de nit", "televisió", "telèfon", "test", "tetera", "tisores de podar", "torradora", "tovallola", "vàter", "xemeneia"]}, "Transports": {"i": "🚌", "w": ["autobús", "avió", "bicicleta", "camió", "coet", "cotxe", "cotxe de bombers", "cotxe de policia", "furgoneta", "helicòpter", "metro", "monopatí", "moto", "patinet", "taxi", "tractor", "tramvia", "tren", "vaixell", "veler"]}, "Natura": {"i": "🌳", "w": ["arbre", "bassal", "boira", "bolet", "bosc", "cactus", "calamarsa", "calor", "camp", "cascada", "cel", "cova", "desert", "flor", "fred", "fulla", "gel", "gelada", "herba", "illa", "llac", "llamp", "mar", "muntanya", "neu", "núvol", "palmera", "pedra", "platja", "pluja", "riu", "rosada", "sequera", "sol", "temperatura", "tempesta", "tro", "vent", "volcà"]}, "Esports": {"i": "⚽", "w": ["atletisme", "beisbol", "boxa", "bàsquet", "ciclisme", "escalada", "esquí", "futbol", "gimnàstica", "handbol", "hoquei", "judo", "natació", "patinatge", "ping-pong", "rem", "rugbi", "surf", "tennis", "voleibol"]}, "Verbs": {"i": "🏃", "w": ["baixar", "ballar", "beure", "caminar", "comprar", "conduir", "cuinar", "córrer", "despertar-se", "dormir", "dutxar-se", "empènyer", "entrar", "escalar", "escoltar", "escriure", "esquiar", "estirar", "girar", "llançar", "llegir", "menjar", "mirar", "nedar", "netejar", "obrir", "pagar", "parlar", "patinar", "pedalejar", "pujar", "remar", "rentar", "saltar", "seure", "sortir", "tancar", "treballar", "trucar", "vestir-se"]}, "Ciutats": {"i": "🗺️", "w": ["Abidjan", "Accra", "Alacant", "Alger", "Amman", "Amposta", "Amsterdam", "Andorra la Vella", "Ankara", "Atenes", "Badalona", "Balaguer", "Bamako", "Bangkok", "Banyoles", "Barcelona", "Beirut", "Belgrad", "Berga", "Berlín", "Bilbao", "Blanes", "Bogotà", "Brussel·les", "Bucarest", "Budapest", "Cambrils", "Caracas", "Casablanca", "Castelló", "Cervera", "Conakry", "Dakar", "Delhi", "Dhaka", "Dubai", "Dublín", "Edimburg", "Elx", "Estocolm", "Figueres", "Florència", "Girona", "Granada", "Granollers", "Hanoi", "Hèlsinki", "Igualada", "Islamabad", "Istanbul", "Jakarta", "Karachi", "Katmandú", "Lagos", "Lima", "Lisboa", "Lió", "Lleida", "Londres", "Lugo", "Madrid", "Manila", "Manresa", "Marràqueix", "Marsella", "Mataró", "Milà", "Moscou", "Màlaga", "Mèxic", "Nairobi", "Niça", "Nova York", "Nàpols", "Olot", "Oslo", "Ourense", "Oviedo", "Palamós", "Palma", "París", "Pequín", "Perpinyà", "Porto", "Praga", "Quito", "Rabat", "Reus", "Ripoll", "Roma", "Sabadell", "Salou", "Santiago", "Saragossa", "Sevilla", "Seül", "Sitges", "Sofia", "Sydney", "Tarragona", "Teheran", "Terrassa", "Toledo", "Tolosa", "Tortosa", "Tunis", "Tànger", "Tàrrega", "Tòquio", "Valls", "València", "Varsòvia", "Venècia", "Vic", "Viena", "Vigo", "Xàtiva", "Zagreb", "el Caire"]}};   // categories: icona + paraules acceptades (de Vocabulari i una llista de ciutats)
+  const NC = [4, 5, 6], T = [0, 120, 90];
+  const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^(el|la|els|les|l')\s*|^l’/, '').replace(/[^a-zç]/g, '');
+  const ini = w => nrm(w)[0];
+  const say = t => { try { sayCa(t, null, .95); } catch {} };
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('fq').innerHTML = ESP.QUERALT;
+  const ROWS = [['q','w','e','r','t','y','u','i','o','p'], ['a','s','d','f','g','h','j','k','l','ç'], ['z','x','c','v','b','n','m','·','⌫'], ['à','è','é','í','ï','ò','ó','ú','espai']];
+  $('kb').innerHTML = ROWS.map((r, i) => `<div class="kr">${r.map(k => `<button type="button" class="k${k === '⌫' ? ' del' : ''}${i === 3 ? ' acc' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'Esborra' : k}"${k === 'espai' ? ' style="flex:2.2 1 0;max-width:96px;font-size:15px"' : ''}>${k}</button>`).join('')}</div>`).join('');
+  let LV = 0; try { LV = +(localStorage.getItem('quebiroc-lletra-nivell') || 0); } catch {}
+  const lvs = () => document.querySelectorAll('.lv').forEach(b => b.classList.toggle('on', +b.dataset.l === LV));
+  document.querySelectorAll('.lv').forEach(b => b.onclick = () => { LV = +b.dataset.l; try { localStorage.setItem('quebiroc-lletra-nivell', LV); } catch {} lvs(); }); lvs();
+  let L = '', R = [], cur = 0, done = false, t0 = 0, raf = 0;
+  const ok = (cat, w) => C[cat].w.some(x => nrm(x) === nrm(w));
+  const exs = (cat) => C[cat].w.filter(x => ini(x) === L.toLowerCase()).slice(0, 2);
+  const draw = () => { $('cats').innerHTML = R.map((r, i) => `<button type="button" class="cat${!done && i === cur ? ' on' : ''}${r.st ? ' ' + r.st : ''}" data-i="${i}"><span class="ic">${C[r.c].i}</span><span class="nm">${r.c}</span><span class="w">${r.v}${r.st === 'mal' ? `<span class="ex">Per exemple: ${exs(r.c).join(', ')}</span>` : ''}</span>${r.st ? `<span class="mk">${r.st === 'be' ? '✅' : '❌'}</span>` : ''}</button>`).join('');
+    $('cats').querySelectorAll('.cat').forEach(b => b.onclick = () => { if (done) return; cur = +b.dataset.i; draw(); }); };
+  const start = () => { document.body.classList.remove('fi', 'fet'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]); done = false;
+    // una lletra amb prou categories que tinguin paraules
+    const lets = 'ABCDEFGHJLMNOPRSTV'.split('').filter(l => Object.keys(C).filter(c => C[c].w.some(w => ini(w) === l.toLowerCase())).length >= NC[LV]);
+    L = mix(lets)[0]; const cs = mix(Object.keys(C).filter(c => C[c].w.some(w => ini(w) === L.toLowerCase()))).slice(0, NC[LV]);
+    R = cs.map(c => ({c, v: '', st: ''})); cur = 0; draw();
+    // la lletra «roda» un moment i s'atura
+    const b = $('lletra'); b.classList.add('roda'); let n = 0; const iv = setInterval(() => { b.textContent = 'ABCDEFGHJLMNOPRSTV'[Math.floor(Math.random() * 18)]; if (++n > 12) { clearInterval(iv); b.classList.remove('roda'); b.textContent = L; $('consigna').textContent = 'Paraules que comencin per ' + L; say('Paraules que comencin per ' + L); t0 = performance.now(); cancelAnimationFrame(raf); if (T[LV]) tick(); } }, 80); };
+  const tick = () => { const left = T[LV] - (performance.now() - t0) / 1000; $('tfill').style.transform = `scaleX(${Math.max(0, left / T[LV])})`; $('tbar').classList.toggle('low', left <= 10); if (left <= 0) return check(); if (!done) raf = requestAnimationFrame(tick); };
+  const key = k => { if (done) return; const r = R[cur]; if (k === '⌫') r.v = r.v.slice(0, -1); else if (k === 'espai') r.v += ' '; else if (r.v.length < 24) r.v += k; draw(); };
+  $('kb').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) key(b.dataset.k); });
+  addEventListener('keydown', e => { if (!document.body.classList.contains('playing') || done) return; if (e.key === 'Backspace') key('⌫'); else if (e.key === ' ') key('espai'); else if (e.key === 'Enter') { cur = (cur + 1) % R.length; draw(); } else if (e.key.length === 1) key(e.key.toLowerCase()); });
+  const check = () => { if (done) return; done = true; cancelAnimationFrame(raf); R.forEach(r => r.st = r.v.trim() && ini(r.v) === L.toLowerCase() && ok(r.c, r.v) ? 'be' : 'mal');
+    document.body.classList.add('fet'); draw(); if (R.some(r => r.st === 'be')) try { ESP.ding(); } catch {} };
+  $('prov').onclick = check;
+  $('veure').onclick = () => { document.body.classList.add('fi'); const n = Math.round(R.filter(r => r.st === 'be').length / R.length * 10), top = n >= 9;
+    $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
+    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
+    let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'lletra:lletra:' + LV, nou = !F.includes(id); $('coin').hidden = !nou;
+    if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = ESP.COIN; try { ESP.ding(); } catch {} }
+    if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
+  $('go').onclick = start; $('again').onclick = start; $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+})();
+</script>
+</body>
+</html>
