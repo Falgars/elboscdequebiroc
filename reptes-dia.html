@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repte del dia · Quebiroc</title>
+<meta name="theme-color" content="#bfe3c4"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* REPTE DEL DIA (17-12-2026, ella): el roure de la Queralt amb una BÚSTIA. Cada dia hi arriba una carta; la Queralt l'agafa,
+   puja pel tronc i entra a la BIBLIOTECA del roure, on s'obre l'enigma. Les cartes resoltes queden als prestatges (dies anteriors). */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#bfe3c4;overflow:hidden;height:100svh;touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+.back{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:48px;height:48px;border-radius:50%;background:#3f9b57;display:grid;place-items:center;z-index:50;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.scene{position:fixed;inset:0;transition:opacity .5s}
+.scene[hidden]{display:block!important;opacity:0;pointer-events:none}
+/* FORA: el roure i la bústia */
+#fora svg.bg{position:absolute;inset:0;width:100%;height:100%}
+#bus{position:absolute;left:69%;top:61%;width:min(26vw,120px);transform:translate(-50%,-50%);border:0;background:none;padding:0}
+#bus.nova{animation:busb 1.4s ease-in-out infinite}
+@keyframes busb{0%,70%,100%{transform:translate(-50%,-50%)}80%{transform:translate(-50%,-58%) rotate(-4deg)}90%{transform:translate(-50%,-50%) rotate(3deg)}}
+#bus svg{width:100%;display:block;overflow:visible}
+#q{position:absolute;width:min(20vw,86px);left:92%;top:78%;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
+#q svg{width:100%;display:block}
+#carta{position:absolute;width:min(13vw,56px);left:69%;top:55%;transform:translate(-50%,-50%) scale(0);pointer-events:none}
+.fora-cap{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 18px}
+.fora-cap p{margin:0;font-weight:800;font-size:22px;color:#1f4d2b;text-align:center;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.btn{min-height:56px;padding:0 22px;border-radius:999px;border:0;font-weight:800;font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn.prest{background:#fff;color:#5c3510;display:flex;align-items:center;gap:10px}
+/* DINS: la biblioteca */
+#dins{background:linear-gradient(#7a4f2a,#5c3a1d);display:flex;flex-direction:column}
+.shelf{height:clamp(70px,13vh,110px);flex:none;display:flex;align-items:flex-end;gap:4px;padding:0 70px 8px 70px;border-bottom:12px solid #3e2410;background:linear-gradient(#6b4423,#5a381b)}
+.shelf i{display:block;width:clamp(12px,3.4vw,18px);border-radius:3px 3px 0 0}
+.lib{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:14px 16px max(16px,env(safe-area-inset-bottom));overflow:auto}
+.paper{position:relative;width:min(100%,460px);background:#fff8e6;border-radius:18px;padding:18px 18px 16px 18px;box-shadow:0 6px 0 rgba(0,0,0,.25);transform-origin:50% 0}
+.paper.obre{animation:obre .6s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes obre{from{transform:scaleY(.1) translateY(-40px);opacity:0}}
+.paper .dt{font-size:16px;font-weight:700;color:#8a5a2b;margin:0 0 6px}
+.paper h2{margin:0;font-size:clamp(21px,6vw,26px);line-height:1.3;color:#2a1a0e}
+.paper .spk{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:#f3e3c3;display:grid;place-items:center}
+.qmini{display:inline-block;width:40px;vertical-align:middle;margin-right:6px}.qmini svg{width:100%;display:block}
+.opts{width:min(100%,460px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op{min-height:clamp(76px,13vh,104px);border-radius:18px;border:3px solid #e2c99a;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:clamp(17px,5vw,20px);color:#2a1a0e;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.op .e{font-size:clamp(30px,9vw,40px);line-height:1}
+.op.mal{animation:shk .4s;border-color:#d62828;background:#ffe1e1}
+.op.be{border-color:#2f9e44;background:#dcf6e5}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ok{display:none;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center}
+.ok p{margin:0;font-weight:800;font-size:clamp(24px,7vw,30px)}
+.ok small{font-size:18px;opacity:.9}
+body.resolt .opts{pointer-events:none}body.resolt .ok{display:flex}
+/* Dies anteriors: els prestatges amb les cartes */
+.prest-grid{width:min(100%,460px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pc{min-height:84px;min-width:0;border-radius:16px;border:0;background:#fff8e6;display:flex;align-items:center;gap:8px;padding:8px 10px;font-weight:800;font-size:18px;color:#2a1a0e;box-shadow:0 4px 0 rgba(0,0,0,.25);text-align:left}
+.pc .env{font-size:34px}.pc small{display:block;font-weight:700;font-size:15px;color:#8a5a2b}
+.pc.fet{background:#e3f6e6}
+h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
+@media (prefers-reduced-motion:reduce){#bus.nova{animation:none}.paper.obre{animation:none}}
+</style>
+</head>
+<body>
+<a class="back" id="back" href="reptes.html" aria-label="Torna a Reptes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+<!-- FORA: el roure amb la bústia -->
+<section class="scene" id="fora">
+  <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="360" height="640" fill="#bfe3c4"/>
+    <circle cx="300" cy="90" r="26" fill="#fff3c4"/>
+    <path d="M0 470 Q180 440 360 470 V640 H0Z" fill="#6aa84f"/>
+    <path d="M110 470 V300 Q106 250 84 214 M170 470 V300 Q176 252 202 214" stroke="#6b3f1a" stroke-width="30" fill="none" stroke-linecap="round"/>
+    <rect x="104" y="270" width="72" height="210" fill="#7a4a22"/>
+    <path d="M118 300 v150 M150 290 v170" stroke="#5c3510" stroke-width="3" opacity=".5"/>
+    <circle cx="140" cy="170" r="120" fill="#3f8f47"/><circle cx="50" cy="210" r="64" fill="#4ea55a"/><circle cx="236" cy="206" r="66" fill="#4ea55a"/><circle cx="140" cy="118" r="70" fill="#57b864"/>
+    <ellipse cx="140" cy="352" rx="18" ry="24" fill="#3b2410"/>
+    <g fill="#c98d3a"><ellipse cx="44" cy="488" rx="7" ry="9"/><ellipse cx="62" cy="496" rx="7" ry="9"/><ellipse cx="300" cy="500" rx="7" ry="9"/></g>
+  </svg>
+  <button id="bus" type="button" aria-label="La bústia: obre la carta d'avui">
+    <svg viewBox="0 0 100 130"><rect x="46" y="60" width="8" height="70" fill="#6b3f1a"/><rect x="8" y="22" width="84" height="48" rx="22" fill="#e63946" stroke="#7a1e25" stroke-width="4"/><rect x="14" y="44" width="72" height="5" fill="#7a1e25" opacity=".35"/>
+      <g id="flag"><rect x="82" y="6" width="6" height="34" fill="#7a1e25"/><path d="M88 6h22v14h-22z" fill="#ffd166" stroke="#7a1e25" stroke-width="2"/></g></svg>
+  </button>
+  <div id="carta" aria-hidden="true"><svg viewBox="0 0 60 42"><rect x="2" y="2" width="56" height="38" rx="4" fill="#fff8e6" stroke="#8a5a2b" stroke-width="3"/><path d="M3 4 L30 24 L57 4" fill="none" stroke="#8a5a2b" stroke-width="3"/></svg></div>
+  <div id="q" aria-hidden="true"></div>
+  <div class="fora-cap"><p id="foratxt">Toca la bústia</p><button type="button" class="btn prest" id="vprest">📚 Dies anteriors</button></div>
+</section>
+
+<!-- DINS: la biblioteca del roure -->
+<section class="scene" id="dins" hidden>
+  <div class="shelf" id="shelf" aria-hidden="true"></div>
+  <div class="lib" id="lib"></div>
+</section>
+
+<script src="colors-data.js"></script>
+<script src="espurnes.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // ENIGMES (17-12-2026, provisionals, escrits per Claude; ella els revisarà). Català senzill i paraules de Vocabulari.
+  const R = [
+    {q: 'Tinc moltes fulles, però no soc un arbre. Dins meu hi ha paraules. Què soc?', o: [['📖', 'el llibre'], ['🌳', 'l’arbre'], ['✉️', 'la carta'], ['🌸', 'la flor']], a: 0},
+    {q: 'Surto cada matí i me’n vaig al vespre. Dono llum i calor. Qui soc?', o: [['🌙', 'la lluna'], ['☀️', 'el sol'], ['⭐', 'l’estel'], ['💡', 'el llum']], a: 1},
+    {q: 'Quan plou, m’obres. Quan fa sol, em tanques. Què soc?', o: [['🧤', 'els guants'], ['🧣', 'la bufanda'], ['☂️', 'el paraigua'], ['🧢', 'la gorra']], a: 2},
+    {q: 'Tinc quatre potes, però no camino. Hi poses el plat per menjar. Què soc?', o: [['🪑', 'la cadira'], ['🛏️', 'el llit'], ['🐕', 'el gos'], ['🍽️', 'la taula']], a: 3},
+    {q: 'Soc blanca i freda. A l’hivern caic del cel. Què soc?', o: [['❄️', 'la neu'], ['🌧️', 'la pluja'], ['☁️', 'el núvol'], ['🥛', 'la llet']], a: 0},
+    {q: 'Tinc ales, però no soc un ocell. Porto gent d’un país a un altre. Què soc?', o: [['🚌', 'l’autobús'], ['✈️', 'l’avió'], ['🦋', 'la papallona'], ['🚢', 'el vaixell']], a: 1},
+    {q: 'Tinc tecles, però no soc un piano. Truco i envio missatges. Què soc?', o: [['📺', 'la tele'], ['⏰', 'el rellotge'], ['📱', 'el mòbil'], ['📻', 'la ràdio']], a: 2},
+    {q: 'Tinc agulles, però no cuso. Tot el dia dic l’hora. Què soc?', o: [['🧵', 'el fil'], ['🌵', 'el cactus'], ['📅', 'el calendari'], ['⏰', 'el rellotge']], a: 3},
+    {q: 'Per fora i per dins soc del mateix color. Tinc suc i grills. Què soc?', o: [['🍊', 'la taronja'], ['🍌', 'el plàtan'], ['🍎', 'la poma'], ['🥕', 'la pastanaga']], a: 0},
+    {q: 'Corro sense cames i mai no m’aturo. Vaig de la muntanya al mar. Què soc?', o: [['🚗', 'el cotxe'], ['🏞️', 'el riu'], ['🐎', 'el cavall'], ['💨', 'el vent']], a: 1},
+    {q: 'Tinc dents, però no menjo. Obro portes. Què soc?', o: [['🦷', 'la dent'], ['🍴', 'la forquilla'], ['🔑', 'la clau'], ['🪚', 'la serra']], a: 2},
+    {q: 'Tinc set dies i quatre setmanes ben juntes. Què soc?', o: [['🌸', 'la primavera'], ['📆', 'l’any'], ['🕐', 'l’hora'], ['🗓️', 'el mes']], a: 3}
+  ];
+  const DAY = 864e5, dn = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / DAY);   // número del dia (hora local)
+  const avui = dn(new Date()), idx = n => ((n % R.length) + R.length) % R.length;
+  const DIES = ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'], MES = ['de gener', 'de febrer', 'de març', 'd’abril', 'de maig', 'de juny', 'de juliol', 'd’agost', 'de setembre', 'd’octubre', 'de novembre', 'de desembre'];
+  const nomDia = n => { const d = new Date(n * DAY + new Date().getTimezoneOffset() * 6e4 + 12 * 36e5); return `${DIES[d.getDay()]} ${d.getDate()} ${MES[d.getMonth()]}`; };
+  const K = 'quebiroc-repte-fets'; let fets = []; try { fets = JSON.parse(localStorage.getItem(K)) || []; } catch {}
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(fets)); } catch {} };
+  const say = t => { try { typeof sayCa === 'function' && sayCa(t, null, .95); } catch {} };
+  $('q').innerHTML = ESP.QUERALT;
+  // la bústia: banderola aixecada i saltet si la carta d'avui no està resolta
+  const nova = !fets.includes(avui);
+  $('bus').classList.toggle('nova', nova); $('flag').style.transform = nova ? '' : 'rotate(90deg)'; $('flag').style.transformOrigin = '85px 38px';
+  $('foratxt').textContent = nova ? 'Toca la bústia' : 'Ja has resolt el repte d’avui';
+  // prestatge de dalt de la biblioteca: llibres de colors + les cartes resoltes
+  const books = () => { const C = ['#e63946', '#f4a261', '#2a9d8f', '#e9c46a', '#457b9d', '#8e5ad6', '#2f9e44']; $('shelf').innerHTML = Array.from({length: 14}, (_, i) => `<i style="height:${48 + (i * 37) % 30}%;background:${C[i % C.length]}"></i>`).join(''); };
+  books();
+  const goIn = (n, anim) => { $('fora').hidden = true; $('dins').hidden = false; show(n, anim); };
+  const show = (n, anim) => { document.body.classList.remove('resolt'); const r = R[idx(n)], done = fets.includes(n);
+    $('lib').innerHTML = `<div class="paper${anim ? ' obre' : ''}"><p class="dt"><span class="qmini">${ESP.QUERALT}</span><span class="dtt">${n === avui ? 'Avui' : 'El ' + nomDia(n)}</span></p><h2>${r.q}</h2><button class="spk" type="button" aria-label="Escolta-ho">🔊</button></div>
+      <div class="opts">${r.o.map(([e, w], i) => `<button class="op" type="button" data-i="${i}"><span class="e">${e}</span>${w}</button>`).join('')}</div>
+      <div class="ok"><p>Molt bé!</p><small>${n === avui ? 'Demà hi haurà una carta nova a la bústia.' : 'La carta torna al prestatge.'}</small><button class="btn prest" type="button" id="aprest">📚 Dies anteriors</button></div>`;
+    $('lib').querySelector('.spk').onclick = () => say(r.q); setTimeout(() => say(r.q), anim ? 700 : 200);
+    $('lib').querySelectorAll('.op').forEach(b => b.onclick = () => { const i = +b.dataset.i;
+      if (i !== r.a) { b.classList.remove('mal'); void b.offsetWidth; b.classList.add('mal'); say(r.o[i][1]); return; }
+      b.classList.add('be'); say(r.o[i][1]); try { ESP.ding(); } catch {}
+      if (!fets.includes(n)) { fets.push(n); save(); }
+      setTimeout(() => { document.body.classList.add('resolt'); try { ESP.burst && ESP.burst(b); } catch {} $('aprest').onclick = prest; }, 500); });
+    if (done) $('lib').querySelector('.dtt').textContent += ' · ✓ resolt'; };
+  const prest = () => { $('fora').hidden = true; $('dins').hidden = false; document.body.classList.remove('resolt');
+    const L = []; for (let k = 0; k < 8; k++) L.push(avui - k);
+    $('lib').innerHTML = `<h1 class="lt">Dies anteriors</h1><div class="prest-grid">${L.map(n => `<button class="pc${fets.includes(n) ? ' fet' : ''}" type="button" data-n="${n}"><span class="env">${fets.includes(n) ? '✅' : '✉️'}</span><span>${n === avui ? 'Avui' : DIES[new Date(n * DAY + 12 * 36e5).getDay()]}<small>${nomDia(n).split(' ').slice(1).join(' ')}</small></span></button>`).join('')}</div>`;
+    $('lib').querySelectorAll('.pc').forEach(b => b.onclick = () => show(+b.dataset.n, true)); };
+  $('vprest').onclick = prest;
+  // ANIMACIÓ: carta que surt → la Queralt l'agafa → puja pel tronc → entra al forat → biblioteca
+  let busy = false;
+  $('bus').onclick = () => { if (busy) return; if (!nova) { goIn(avui, true); return; } busy = true; $('bus').classList.remove('nova');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce) { goIn(avui, true); return; }
+    $('flag').animate([{transform: 'rotate(0)'}, {transform: 'rotate(90deg)'}], {duration: 400, fill: 'forwards'});
+    const c = $('carta'), q = $('q');
+    c.animate([{transform: 'translate(-50%,-50%) scale(0)'}, {transform: 'translate(-50%,-180%) scale(1.3) rotate(-8deg)'}], {duration: 600, easing: 'cubic-bezier(.2,1.4,.4,1)', fill: 'forwards'});
+    try { ESP.ding(); } catch {}
+    q.style.opacity = 1;
+    const p1 = q.animate([{left: '92%', top: '78%'}, {left: '72%', top: '66%'}], {duration: 700, delay: 500, easing: 'ease-out', fill: 'forwards'});
+    p1.onfinish = () => { c.animate([{left: '69%', top: '55%'}, {left: '72%', top: '58%', transform: 'translate(-50%,-50%) scale(.7)'}], {duration: 250, fill: 'forwards'});
+      // la Queralt (amb la carta) corre fins al tronc i hi puja
+      const steps = [{left: '72%', top: '66%'}, {left: '46%', top: '72%'}, {left: '42%', top: '56%'}, {left: '39%', top: '55%', transform: 'translate(-50%,-50%) scale(.3)', opacity: 0}];
+      q.animate(steps, {duration: 1500, delay: 250, easing: 'ease-in-out', fill: 'forwards'});
+      c.animate([{left: '72%', top: '58%'}, {left: '46%', top: '64%'}, {left: '42%', top: '48%'}, {left: '39%', top: '55%', transform: 'translate(-50%,-50%) scale(.2)', opacity: 0}], {duration: 1500, delay: 250, easing: 'ease-in-out', fill: 'forwards'})
+        .onfinish = () => { $('fora').style.opacity = 0; setTimeout(() => { $('fora').style.opacity = ''; goIn(avui, true); busy = false; }, 450); }; }; };
+  if (location.hash === '#prest') prest();
+})();
+</script>
+</body>
+</html>
