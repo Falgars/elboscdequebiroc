@@ -449,3 +449,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v389 · Repte del dia 6 (6B)
 - Stonehenge. Rectificacions meves (ella: «Publica-ho amb les rectificacions que tu creguis»): «fa entre 5.000 i 4.000 anys» en lloc de «3000-2000 abans de Crist» (res religiós i més entenedor); foto aèria → dibuix meu (drets). Caselles més estretes per a paraules llargues (Stonehenge, 10 lletres, cap a 360 px). 6A guardada a reptes-guardats.md.
+
+
+## 17-12-2026 · v390 · Dies anteriors amb tots els reptes
+- Ella no veia els reptes 2-6 a «Dies anteriors» (només n'hi havia d'avui endavant). Ara el prestatge mostra tants dies enrere com reptes (màx. 8): avui el 1, ahir el 6, … fa 5 dies el 2. Cap de repetit.
