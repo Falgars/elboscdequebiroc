@@ -465,3 +465,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v393 · Reptes: ✓ en lloc de glans
 - Ella: «Totes les coses de dintre de reptes no han de donar glans, han de donar monedes de 50». Les rondes, els comptadors de carpeta i les fulles de Seguim jugant ara porten el cercle ✓ (com Vocabulari) en lloc de la gla. Punts iguals (50 cadascun). La fila de 10 glans de dalt es queda (premi de l'apartat).
+
+
+## 17-12-2026 · v394 · Lletres que volen, nou
+- Ella: «no l'entenc… qualsevol dels dibuixos de vocabulari, els quadrats i les lletres adequades; si l'encerto baixa en verd, si no, fa nyec i no es posa». Fet així, amb 461 dibuixos (dades a reptes-volen-data.js; fora dibuixos repetits, verbs, adjectius, família, >8 lletres). La versió anterior, guardada a reptes-volen-antic.html. Repte del dia 1: «Quin edifici del Regne Unit és?» (sense «històric», ja és a la pista 1).
