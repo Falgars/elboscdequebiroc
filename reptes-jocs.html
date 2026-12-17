@@ -44,7 +44,7 @@ main{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 14px 30px;max-
     {href: 'reptes-temes.html', nom: 'Parelles de temes', c: '#d64545', d: '#7a1e1e', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('temes:')); } catch { return false; } }}   /* 17-12-2026 (ella): substitueix «La lletra» (reptes-lletra.html, amagat: la correcció no era acurada) */,
     {href: 'reptes-volen.html', nom: 'Lletres que volen', c: '#2f86c9', d: '#1b4d78', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('volen:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
   ];
-  const AVIAT = 1;   // fulles «Aviat» (n'hi haurà més)
+  const AVIAT = 0;   // fulles «Aviat» (17-12-2026, ella: fora la fulla grisa; abans 1)
   document.getElementById('jocs').innerHTML = J.map(j => `<a class="fulla" href="${j.href}" aria-label="${j.nom}">${FULLA(j.c, j.d)}<span class="${j.nom.length > 4 ? 'll' : ''}">${j.nom}</span><i class="pr" data-fet="${j.fet() ? 1 : 0}"></i></a>`).join('')
     + Array.from({length: AVIAT}, () => `<div class="fulla off" aria-hidden="true">${FULLA('#d9cbb4', '#b3a081')}<span>🌱 Aviat</span></div>`).join('');
   // la gla de Reptes a la cantonada: grisa → daurada quan el joc s'ha fet alguna vegada

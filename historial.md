@@ -457,3 +457,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v391 · 10 reptes del dia de cultura catalana
 - Ella: «M'agrada que hi hagi reptes de tot el món, però s'haurien de barrejar amb temes d'aquí… 10 reptes en català, amb 5 pistes cada un. Publica». Escrits per mi, dades comprovades, sense res religiós (fora Sagrada Família, Montserrat, Sant Jordi, Tió, flama del Canigó, «El cant dels ocells»), ni porc ni alcohol: Gaudí, el Canigó, els castells, el pa amb tomàquet, l'Ebre, Dalí, la sardana, Pau Casals, Mercè Rodoreda, els calçots. Barrejats amb els seus (avui continua sent el Big Ben). «Dies anteriors» ara ensenya tots els reptes (16 dies enrere). Ella els ha de revisar.
+
+
+## 17-12-2026 · v392 · Repte del dia: preguntes, comptador de pistes i punts
+- Títols en forma de pregunta (ella). Comptador de pistes (ella, c): els llibres del prestatge = pistes que queden; el 💡 en fa baixar un volant; al final «Ho has endevinat amb N pistes!». Cada repte = una moneda de 50 (ella primer va dir una gla i després es va corregir). Lletres que volen (ella: «no s'entén bé»): caselles, veu i frase d'ajuda, mà 👆, lletres més grans, Fàcil més lent. Seguim jugant: fora la fulla grisa «Aviat».
