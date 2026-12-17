@@ -433,3 +433,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v385 · Lletres que volen (5è joc de Seguim jugant)
 - Ella: «Passen les lletres, com volant, a poc a poc. A sota hi ha 5 ratlles… Com sabrem si està bé?» → pista amb DIBUIX (a) i tocar les lletres que volen, sense teclat (d). reptes-volen.html. Acurat: una sola resposta per dibuix; fora les paraules amb les mateixes lletres que una altra del vocabulari i les de dibuix confús. Velocitat 16/26/30 px/s; Difícil amb 3 lletres de més.
+
+
+## 17-12-2026 · v386 · Repte del dia nou
+- Ella: un repte al dia, sense nivells; ESCRIURE la resposta amb el teclat en caselles (1b: sense accent = bé però s'ensenya l'accent; 2c: 💡 posa una lletra; jo: abans de lletres, 💡 destapa pistes). Treu tots els enigmes antics de Claude (ho ha demanat ella). Reptes d'ella: 1 Big Ben (pistes corregides: riba, Tàmesi, Palau de Westminster), 2 Sherlock Holmes versió 2C (pista 3 feta exacta: «Els lectors calculen que vaig néixer el 1854»). Les versions 2A i 2B, guardades a reptes-guardats.md (no publicades). Clau nova `quebiroc-repte2-fets`.
