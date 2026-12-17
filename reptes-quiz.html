@@ -525,7 +525,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     main.innerHTML = `<div class="rounds">${CR.r.map((r, i) => `<button type="button" class="rd${r.q ? '' : ' soon'}" data-r="${i}"${r.q ? '' : ' disabled'}><b>${r.ico}</b><span>${r.nom}${r.q ? '' : '<small>Aviat</small>'}</span></button>`).join('')}</div>`;
     // 9-12-2026 (ella): GLA a cada ronda (gris → daurada quan s'ha fet a qualsevol nivell); la llista de rondes es guarda perquè la carpeta sàpiga quan és completa
     try { localStorage.setItem('quebiroc-reptes-rondes-' + CK, JSON.stringify(CR.r.filter(r => r.q).map(r => r.id))); } catch {}
-    if (window.SIMB) main.querySelectorAll('.rd').forEach((b, i) => SIMB.put(b, 'gla', CR.r[i].q && SIMB.ronda(CK, CR.r[i].id)));
+    if (window.SIMB) main.querySelectorAll('.rd').forEach((b, i) => SIMB.put(b, 'tick', CR.r[i].q && SIMB.ronda(CK, CR.r[i].id))   /* 17-12-2026 (ella): ✓ en lloc de gla */);
     main.querySelectorAll('.rd[data-r]').forEach(b => b.onclick = () => { RD = CR.r[+b.dataset.r]; R = RD.q; document.querySelector('header h1').textContent = RD.nom; choose(); }); }
   // 9-12-2026 (ella): ✓ verd a cada nivell ja fet d'aquesta ronda (✓ = activitat feta; la gla = ronda/carpeta)
   const FET = i => { try { return (JSON.parse(get('fets', '[]')) || []).includes(CK + ':' + RD.id + ':' + i); } catch { return false; } };

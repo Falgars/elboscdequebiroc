@@ -461,3 +461,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v392 · Repte del dia: preguntes, comptador de pistes i punts
 - Títols en forma de pregunta (ella). Comptador de pistes (ella, c): els llibres del prestatge = pistes que queden; el 💡 en fa baixar un volant; al final «Ho has endevinat amb N pistes!». Cada repte = una moneda de 50 (ella primer va dir una gla i després es va corregir). Lletres que volen (ella: «no s'entén bé»): caselles, veu i frase d'ajuda, mà 👆, lletres més grans, Fàcil més lent. Seguim jugant: fora la fulla grisa «Aviat».
+
+
+## 17-12-2026 · v393 · Reptes: ✓ en lloc de glans
+- Ella: «Totes les coses de dintre de reptes no han de donar glans, han de donar monedes de 50». Les rondes, els comptadors de carpeta i les fulles de Seguim jugant ara porten el cercle ✓ (com Vocabulari) en lloc de la gla. Punts iguals (50 cadascun). La fila de 10 glans de dalt es queda (premi de l'apartat).

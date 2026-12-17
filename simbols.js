@@ -13,7 +13,7 @@
   const SIMB = {gla, flor, tick,
     // posa el símbol a un element (que ha de tenir position:relative)
     put(el, kind, on) { if (!el || el.querySelector(':scope > .simb') || /Aviat/.test(el.textContent)) return;   /* «Aviat»: res */ const s = document.createElement('span');
-      s.className = 'simb' + (on ? ' on' : ''); s.setAttribute('aria-label', on ? 'Fet' : 'Per fer'); s.innerHTML = (kind === 'gla' ? gla : flor)(!!on); /* 15-12-2026 (ella, «tot igual» que Vocabulari): el PREMI de l'apartat (gris → de color); abans tick(!!on) */ el.appendChild(s); },
+      s.className = 'simb' + (on ? ' on' : ''); s.setAttribute('aria-label', on ? 'Fet' : 'Per fer'); s.innerHTML = (kind === 'gla' ? gla : kind === 'tick' ? tick : flor)(!!on);   /* 17-12-2026 (ella): a Reptes, cada ronda i cada joc = ✓ (dona una moneda de 50, no una gla) */ /* 15-12-2026 (ella, «tot igual» que Vocabulari): el PREMI de l'apartat (gris → de color); abans tick(!!on) */ el.appendChild(s); },
     // Reptes: rondes fetes (llista «carpeta:ronda:nivell»)
     fets() { try { return JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch { return []; } },
     ronda(ck, id) { return SIMB.fets().some(f => f.startsWith(ck + ':' + id + ':')); },
