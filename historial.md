@@ -481,3 +481,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v396 · Nombres grans sense reflex
 - Ella: les boles dels números de Nombres grans, sense reflex (com els altres temes de nombres). També qualsevol bola amb un número fora dels temes de nombres. La llista de jocs es queda amb reflex (ella).
+
+
+## 17-12-2026 · v397 · La foguera
+- Ella: tocar la foguera de casa obre un paisatge de foguera: foc al camp, 4 pedres, els 4 personatges asseguts i un cistell amb llibres. Fet a foguera.html (fletxa → casa). Pau = dibuix meu d'una persona asseguda (no n'hi havia). Tocar un personatge diu el seu nom.

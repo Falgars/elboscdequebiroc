@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La foguera · Quebiroc</title>
+<meta name="theme-color" content="#141b3a"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* LA FOGUERA (17-12-2026, ella): tocant la foguera de casa s'obre aquest paisatge: un foc al camp, de nit, amb 4 PEDRES al voltant
+   i els 4 personatges asseguts (Biel, Pau, Roc i Queralt). Al costat, un CISTELL amb uns quants llibres (la futura foguera literària). */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:linear-gradient(#0f1533 50%,#1b2e1d 50%);overflow:hidden}
+body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#fff;touch-action:manipulation}
+.back{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;z-index:20;border:2px solid rgba(255,255,255,.35)}
+.wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.sc{position:relative;height:100svh;aspect-ratio:9/16;max-width:100vw}
+@media (max-aspect-ratio:9/16){.sc{width:100vw;height:auto;aspect-ratio:9/16}}
+.sc>svg.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.p{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer}
+.p svg{width:100%;display:block;overflow:visible}
+.p.bob{animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-102%)}}
+.nom{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-6px);background:#fff;color:#2a1a0e;font-weight:800;font-size:18px;border-radius:12px;padding:4px 12px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.p.dit .nom{opacity:1}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1s ease-in-out infinite alternate}
+.fl2{transform-box:fill-box;transform-origin:50% 100%;animation:fl .7s ease-in-out infinite alternate-reverse}
+@keyframes fl{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.93,1.07) skewX(-3deg)}100%{transform:scale(1.05,.94) skewX(3deg)}}
+.glow{animation:gl 1.6s ease-in-out infinite alternate}@keyframes gl{to{opacity:.7}}
+.spk circle{animation:spk 2.6s linear infinite}.spk circle:nth-child(2){animation-delay:.6s}.spk circle:nth-child(3){animation-delay:1.3s}.spk circle:nth-child(4){animation-delay:1.9s}
+@keyframes spk{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+.tw{animation:tw 3s ease-in-out infinite}.tw:nth-child(2n){animation-delay:-1.2s}.tw:nth-child(3n){animation-delay:-2s}@keyframes tw{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.fl,.fl2,.glow,.spk circle,.tw,.p.bob{animation:none}}
+</style>
+</head>
+<body>
+<a class="back" href="paisatge.html" aria-label="Torna al teu bosc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="wrap"><div class="sc" id="sc">
+ <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="cel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1533"/><stop offset=".55" stop-color="#26306a"/><stop offset="1" stop-color="#3a3f7a"/></linearGradient>
+   <radialGradient id="llum" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset=".5" stop-color="#ff8a2a" stop-opacity=".18"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+   <linearGradient id="prat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4a2e"/><stop offset="1" stop-color="#1b2e1d"/></linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#cel)"/>
+  <!-- estels i la lluna (sempre PLENA) -->
+  <g fill="#fff8d8"><circle class="tw" cx="40" cy="70" r="1.6"/><circle class="tw" cx="96" cy="40" r="1.2"/><circle class="tw" cx="150" cy="96" r="1.5"/><circle class="tw" cx="210" cy="50" r="1.2"/><circle class="tw" cx="250" cy="120" r="1.4"/><circle class="tw" cx="70" cy="150" r="1.1"/><circle class="tw" cx="190" cy="160" r="1.2"/><circle class="tw" cx="120" cy="200" r="1"/><circle class="tw" cx="30" cy="230" r="1.3"/></g>
+  <circle cx="292" cy="92" r="30" fill="#fff3c9"/><circle cx="292" cy="92" r="44" fill="#fff3c9" opacity=".12"/>
+  <!-- arbres de fons -->
+  <g fill="#17243a"><path d="M0 330 L22 250 L44 330Z M30 330 L60 220 L90 330Z M300 330 L326 240 L352 330Z M330 330 L352 260 L374 330Z"/><path d="M80 330 Q180 300 280 330 L280 340 L80 340Z"/></g>
+  <rect y="320" width="360" height="320" fill="url(#prat)"/>
+  <path d="M0 322 Q90 306 180 314 T360 318 L360 330 L0 330Z" fill="#2f5233"/>
+  <!-- llum del foc a terra -->
+  <ellipse class="glow" cx="180" cy="452" rx="170" ry="92" fill="url(#llum)"/>
+  <!-- les 4 PEDRES per seure -->
+  <g fill="#8d8a84" stroke="#4f4c48" stroke-width="2">
+   <path d="M86 402 q-6 -20 22 -24 q30 -2 30 18 q0 10 -26 12 q-24 2 -26 -6z"/>
+   <path d="M222 402 q-6 -20 22 -24 q30 -2 30 18 q0 10 -26 12 q-24 2 -26 -6z"/>
+   <path d="M30 528 q-8 -26 28 -30 q40 -2 40 22 q0 14 -34 16 q-30 2 -34 -8z"/>
+   <path d="M262 528 q-8 -26 28 -30 q40 -2 40 22 q0 14 -34 16 q-30 2 -34 -8z"/>
+  </g>
+  <g fill="#a8a59e" opacity=".5"><ellipse cx="108" cy="384" rx="12" ry="3"/><ellipse cx="244" cy="384" rx="12" ry="3"/><ellipse cx="58" cy="504" rx="16" ry="4"/><ellipse cx="290" cy="504" rx="16" ry="4"/></g>
+  <!-- el FOC: cercle de pedretes, troncs i flames -->
+  <g transform="translate(180 468)">
+   <ellipse rx="56" ry="16" cy="6" fill="#120c08" opacity=".5"/>
+   <g fill="#76736d" stroke="#4a4743" stroke-width="1.2"><ellipse cx="-44" cy="4" rx="9" ry="6"/><ellipse cx="-30" cy="12" rx="9" ry="6"/><ellipse cx="-12" cy="16" rx="9" ry="6"/><ellipse cx="8" cy="16" rx="9" ry="6"/><ellipse cx="27" cy="13" rx="9" ry="6"/><ellipse cx="43" cy="5" rx="8.5" ry="5.5"/></g>
+   <g stroke-linecap="round"><path d="M-32 6 L28 -10" stroke="#6b4a2b" stroke-width="10"/><path d="M-30 -10 L30 6" stroke="#7d5733" stroke-width="10"/><path d="M-6 10 L4 -14" stroke="#5e4026" stroke-width="9"/></g>
+   <g class="fl"><path d="M0 -92 C16 -66 30 -48 24 -22 C20 -8 -20 -8 -24 -22 C-30 -46 -14 -62 0 -92z" fill="#ff6a14"/></g>
+   <g class="fl2"><path d="M0 -70 C10 -52 18 -38 14 -20 C11 -10 -11 -10 -14 -20 C-18 -36 -8 -50 0 -70z" fill="#ffae2a"/></g>
+   <g class="fl"><path d="M0 -46 C6 -34 10 -26 7 -16 C5 -11 -5 -11 -7 -16 C-10 -26 -5 -34 0 -46z" fill="#fff1a3"/></g>
+   <g class="spk" fill="#ffd27a"><circle cx="-8" cy="-96" r="2"/><circle cx="10" cy="-104" r="1.6"/><circle cx="2" cy="-112" r="1.4"/><circle cx="-14" cy="-108" r="1.3"/></g>
+  </g>
+  <!-- el CISTELL amb llibres -->
+  <g transform="translate(176 596)">
+   <g stroke="#2a1a0e" stroke-width="1.5"><rect x="-34" y="-46" width="11" height="40" rx="2" fill="#e9c46a" transform="rotate(-10 -28 -26)"/><rect x="-20" y="-52" width="12" height="46" rx="2" fill="#e76f51"/><rect x="-6" y="-48" width="11" height="42" rx="2" fill="#2a9d8f"/><rect x="7" y="-44" width="11" height="38" rx="2" fill="#7b5cc4" transform="rotate(8 12 -25)"/><rect x="20" y="-40" width="10" height="34" rx="2" fill="#457b9d" transform="rotate(14 25 -23)"/></g>
+   <path d="M-44 -14 H44 L36 22 Q0 30 -36 22Z" fill="#b07a3c" stroke="#5c3a17" stroke-width="2.5"/>
+   <g stroke="#7a5022" stroke-width="2" fill="none"><path d="M-42 -6 H42"/><path d="M-40 4 H40"/><path d="M-38 14 H38"/></g>
+   <g stroke="#7a5022" stroke-width="2"><path d="M-28 -14 L-24 24"/><path d="M-12 -14 L-10 26"/><path d="M4 -14 L4 26"/><path d="M20 -14 L18 25"/><path d="M34 -14 L30 23"/></g>
+   <path d="M-44 -14 H44" stroke="#5c3a17" stroke-width="4" stroke-linecap="round"/>
+  </g>
+ </svg>
+ <!-- els 4 personatges, asseguts a les pedres (posició en % de l'escena) -->
+ <button class="p" id="pBiel" style="left:30%;top:60.6%;width:19%" data-nom="el Biel" aria-label="El Biel"><span class="nom">el Biel</span></button>
+ <button class="p" id="pQueralt" style="left:68.5%;top:60.8%;width:20%" data-nom="la Queralt" aria-label="La Queralt"><span class="nom">la Queralt</span></button>
+ <button class="p" id="pRoc" style="left:18%;top:79.4%;width:29%" data-nom="el Roc" aria-label="El Roc"><span class="nom">el Roc</span></button>
+ <button class="p" id="pPau" style="left:81%;top:79.5%;width:22%" data-nom="el Pau" aria-label="El Pau"><span class="nom">el Pau</span></button>
+</div></div>
+<script src="colors-data.js"></script>
+<script src="espurnes.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // el PAU (persona, assegut, mirant el foc): dibuix meu, senzill i sense cap símbol
+  const PAU = '<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M30 98 Q30 82 44 80 L66 80 Q74 82 72 96 L62 112 L50 112 L56 98 L42 98Z" fill="#35558a" stroke="#1d2f50" stroke-width="2"/><path d="M50 112 h14 v5 h-17z M36 110 h12 v6 h-15z" fill="#3a2a1c"/><path d="M34 98 L26 112 h12 l6 -12z" fill="#35558a" stroke="#1d2f50" stroke-width="2"/><path d="M36 84 Q34 56 50 52 Q66 56 64 84Z" fill="#2f8a57" stroke="#1d5a38" stroke-width="2"/><path d="M38 64 Q28 74 30 84 L36 82 Q36 74 42 68Z" fill="#2f8a57" stroke="#1d5a38" stroke-width="2"/><circle cx="31" cy="84" r="4" fill="#c98b5e"/><circle cx="50" cy="38" r="13" fill="#c98b5e" stroke="#8a5a36" stroke-width="1.5"/><path d="M37 36 Q38 22 52 24 Q64 26 63 38 Q58 30 50 31 Q42 31 37 36Z" fill="#2b1d14"/><circle cx="44" cy="39" r="1.6" fill="#2b1d14"/><path d="M43 45 Q47 47 50 45" stroke="#8a5a36" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
+  const P = {pBiel: ESP.BIEL, pQueralt: ESP.QUERALT, pRoc: ESP.ROC, pPau: PAU};
+  Object.entries(P).forEach(([id, s]) => { $(id).insertAdjacentHTML('afterbegin', s); });
+  $('pQueralt').querySelector('svg').style.transform = 'scaleX(-1)';   // la Queralt mira cap al foc
+  requestAnimationFrame(() => ['pBiel', 'pQueralt'].forEach(id => $(id).classList.add('bob')));   // el balanceig, quan els dibuixos ja hi són
+  const say = t => { try { sayCa(t, null, .95); } catch {} };
+  // tocar un personatge: diu el seu nom
+  document.querySelectorAll('.p').forEach(b => b.onclick = () => { document.querySelectorAll('.p.dit').forEach(x => x.classList.remove('dit')); b.classList.add('dit'); say(b.dataset.nom); setTimeout(() => b.classList.remove('dit'), 2200); });
+})();
+</script>
+</body>
+</html>
