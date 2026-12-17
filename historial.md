@@ -485,3 +485,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v397 · La foguera
 - Ella: tocar la foguera de casa obre un paisatge de foguera: foc al camp, 4 pedres, els 4 personatges asseguts i un cistell amb llibres. Fet a foguera.html (fletxa → casa). Pau = dibuix meu d'una persona asseguda (no n'hi havia). Tocar un personatge diu el seu nom.
+
+## 17-12-2026 · v398 · Reptes: text dels punts
+- Diapositiva de punts de Reptes: «Cada ronda, joc o repte, 50 punts. Amb 100, guanyes una gla.» (abans només «Cada ronda»).
+

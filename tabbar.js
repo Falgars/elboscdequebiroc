@@ -137,7 +137,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
             const TX = ['un estel', 'una flor', 'una pedra', 'una gla'][SEC];
             const d = document.createElement('div'); d.innerHTML = PH; const st = d.querySelector('.st');
             if (PR && st) { st.querySelector('.off').innerHTML = PR; st.querySelector('.off').classList.add('gris'); st.querySelector('.on').innerHTML = PR; }
-            d.querySelector('p').textContent = (SEC === 3 ? 'Cada ronda, 50 punts' : SEC === 1 ? 'Cada activitat, 50 punts' : 'Cada joc, 50 punts') + '. Amb 100, guanyes ' + TX + '.'; d.querySelectorAll('.gs .g').forEach((g, i) => { if (i > 1) g.remove(); }); PH = d.innerHTML; }   /* 15-12-2026: 50 punts (abans «Cada activitat, 25 punts»), 2 monedes */
+            d.querySelector('p').textContent = (SEC === 3 ? 'Cada ronda, joc o repte, 50 punts'   /* 17-12-2026 (ella) */ : SEC === 1 ? 'Cada activitat, 50 punts' : 'Cada joc, 50 punts') + '. Amb 100, guanyes ' + TX + '.'; d.querySelectorAll('.gs .g').forEach((g, i) => { if (i > 1) g.remove(); }); PH = d.innerHTML; }   /* 15-12-2026: 50 punts (abans «Cada activitat, 25 punts»), 2 monedes */
           const extra = typeof SEC === 'number' && PH ? [PH] : SEC === 'tot' ? all.slice(1).map(x => x.outerHTML) : [];   // abans: només Vocabulari (SEC === 0)
           G.innerHTML = '<button class="gx" type="button" aria-label="Tanca">✕</button><div class="qsl">' + s.outerHTML + extra.join('') + '</div>' +
             (extra.length ? '<div class="qdots">' + '<i></i>'.repeat(extra.length + 1) + '</div>' : '');
