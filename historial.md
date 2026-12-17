@@ -453,3 +453,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v390 · Dies anteriors amb tots els reptes
 - Ella no veia els reptes 2-6 a «Dies anteriors» (només n'hi havia d'avui endavant). Ara el prestatge mostra tants dies enrere com reptes (màx. 8): avui el 1, ahir el 6, … fa 5 dies el 2. Cap de repetit.
+
+
+## 17-12-2026 · v391 · 10 reptes del dia de cultura catalana
+- Ella: «M'agrada que hi hagi reptes de tot el món, però s'haurien de barrejar amb temes d'aquí… 10 reptes en català, amb 5 pistes cada un. Publica». Escrits per mi, dades comprovades, sense res religiós (fora Sagrada Família, Montserrat, Sant Jordi, Tió, flama del Canigó, «El cant dels ocells»), ni porc ni alcohol: Gaudí, el Canigó, els castells, el pa amb tomàquet, l'Ebre, Dalí, la sardana, Pau Casals, Mercè Rodoreda, els calçots. Barrejats amb els seus (avui continua sent el Big Ben). «Dies anteriors» ara ensenya tots els reptes (16 dies enrere). Ella els ha de revisar.
