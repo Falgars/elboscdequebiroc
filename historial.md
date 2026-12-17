@@ -469,3 +469,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v394 · Lletres que volen, nou
 - Ella: «no l'entenc… qualsevol dels dibuixos de vocabulari, els quadrats i les lletres adequades; si l'encerto baixa en verd, si no, fa nyec i no es posa». Fet així, amb 461 dibuixos (dades a reptes-volen-data.js; fora dibuixos repetits, verbs, adjectius, família, >8 lletres). La versió anterior, guardada a reptes-volen-antic.html. Repte del dia 1: «Quin edifici del Regne Unit és?» (sense «històric», ja és a la pista 1).
+
+
+## 17-12-2026 · v395 · Reptes del dia: la pista 1 no repeteix la pregunta
+- Ella: «Quina muntanya és? / És una muntanya» no; la pista 1 ha de dir una cosa més concreta. Refetes les pistes dels 10 reptes catalans (5 pistes cadascun, dades noves on calia); «els calçots» → «el calçot» (lliga amb «Quina verdura és?»).
