@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABC · Quebiroc</title>
+<meta name="theme-color" content="#fff3e0"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ABC (17-12-2026, ella): 1r joc de «Seguim jugant» (Reptes). Una definició per lletra; l'alumne escriu la paraula amb el NOSTRE TECLAT.
+   Estil propi del bosc (res copiat de cap programa): les lletres són GLANS penjades d'una BRANCA del roure. 10 lletres a l'atzar per volta;
+   paraules de tots els temes de Vocabulari barrejats; definicions originals. Fàcil sense rellotge; Mitjà 180 s; Difícil 120 s. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;height:100%}
+body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#fff3e0;height:100svh;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 4px;flex:none}
+.back{width:48px;height:48px;border-radius:50%;background:#ef8a25;display:grid;place-items:center;flex:none}
+header h1{margin:0;font-size:26px;letter-spacing:2px;flex:1}
+.home{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+/* tria de nivell */
+#tria{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#tria .q{width:min(42vw,170px)}#tria .q svg{width:100%;display:block}
+#tria p{margin:0;font-weight:700;font-size:20px;text-align:center;max-width:320px}
+.lvs{display:flex;flex-direction:column;gap:10px;width:min(100%,340px)}
+.lv{min-height:62px;border-radius:18px;border:3px solid #f0c48a;background:#fff;font-weight:800;font-size:22px;color:#5c3510;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.lv.on{background:#ffe3bf;border-color:#c2410c}
+.go{min-height:60px;width:min(100%,340px);border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a8520c}
+/* joc */
+#joc{flex:1;display:none;flex-direction:column;min-height:0}
+body.playing #tria{display:none}body.playing #joc{display:flex}
+.branca{position:relative;height:clamp(70px,12vh,92px);flex:none;margin:0 6px}
+.branca svg.br{position:absolute;inset:0;width:100%;height:100%}
+.glans{position:absolute;left:4%;right:4%;top:10px;display:flex;justify-content:space-between}
+.gl{width:9.4%;aspect-ratio:3/4.2;position:relative;transform-origin:50% 0}
+.gl svg{width:100%;height:100%;display:block;overflow:visible}
+.gl b{position:absolute;left:-4px;right:-4px;top:40%;text-align:center;font-weight:900;font-size:clamp(16px,5vw,22px);color:#4a2a00}
+.gl.cur{animation:balla 1.2s ease-in-out infinite}
+@keyframes balla{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.08)}}
+.gl.be .cos{fill:#f2c14e}.gl.mal .cos{fill:#e5383b}.gl.mal b{color:#fff}.gl.cur .cos{fill:#ffd9a0}
+.tbar{height:8px;margin:0 16px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;flex:none;position:relative}
+.tbar i{position:absolute;inset:0;background:#2f9e44;transform-origin:0 50%}
+.tbar.low i{background:#d62828}
+body.calm .tbar{visibility:hidden}
+.def{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:6px 14px;min-height:0}
+.card{position:relative;width:min(100%,460px);background:#fff;border-radius:20px;padding:12px 56px 12px 16px;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.card .lt{display:flex;align-items:center;gap:10px;margin-bottom:4px;font-weight:800;color:#c2410c;font-size:18px}
+.card .lt span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ef8a25;color:#fff;font-size:26px}
+.card p{margin:0;font-size:clamp(18px,5.2vw,21px);font-weight:700;line-height:1.3}
+.card .spk{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fde6c8;font-size:20px}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}
+.sl{width:clamp(24px,8vw,36px);height:clamp(36px,10.5vw,48px);border-radius:9px;background:#fff;border:3px solid #e2cba8;display:grid;place-items:center;font:800 clamp(19px,6vw,26px)/1 Quicksand,sans-serif}
+.sl.cur{border-color:#ef8a25}
+.slots.be .sl{border-color:#2fbf71;background:#dcf6e5}.slots.mal .sl{border-color:#d62828;background:#ffe1e1}.slots.sol .sl{border-color:#2f9e44;background:#fff;color:#1f6b35}
+.desp{min-height:46px;padding:0 20px;border-radius:999px;border:3px solid #ef8a25;background:#fff;color:#a8520c;font-weight:800;font-size:18px}
+.kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#f1e2cc}
+.kr{display:flex;justify-content:center;gap:4px}
+.k{flex:1 1 0;max-width:46px;height:clamp(42px,6.8vh,54px);border:0;border-radius:9px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);font:700 clamp(19px,5.8vw,25px)/1 Quicksand,sans-serif;color:#2a1a0e;padding:0}
+.k.acc{background:#fff6dc}.k.del{flex:1.6 1 0;max-width:76px;background:#f4e3d0}
+.k:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+/* final */
+#fi{position:fixed;inset:0;background:rgba(255,243,224,.97);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:60;text-align:center}
+body.fi #fi{display:flex}
+#fi .q{width:min(36vw,140px)}#fi .q svg{width:100%;display:block}
+#fi .big{font:800 clamp(80px,26vw,110px)/1 Quicksand,sans-serif;color:#2a1a0e}
+#fi .big.oro,#fi p.oro{background:linear-gradient(180deg,#ffe27a,#d99a12 60%,#9c6400);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #6b4300}
+#fi p{margin:0;font-weight:800;font-size:clamp(24px,7vw,30px)}
+#fi .coin{width:90px;height:90px}#fi .coin svg{width:100%;height:100%}
+#fi .acts{display:flex;flex-direction:column;gap:10px;width:min(100%,320px)}
+#fi .acts button{min-height:56px;border-radius:999px;border:0;font-weight:800;font-size:20px}
+#again{background:#ef8a25;color:#fff;box-shadow:0 4px 0 #a8520c}#tomenu{background:#fff;color:#5c3510;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="reptes.html" aria-label="Torna a Reptes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1>ABC</h1>
+</header>
+
+<section id="tria">
+  <div class="q" id="tq"></div>
+  <p>Llegeix la pista i escriu la paraula.</p>
+  <div class="lvs" role="radiogroup" aria-label="Nivell">
+    <button type="button" class="lv" data-l="0">🌱 Fàcil</button><button type="button" class="lv" data-l="1">🌿 Mitjà</button><button type="button" class="lv" data-l="2">🌳 Difícil</button>
+  </div>
+  <button type="button" class="go" id="go">Som-hi!</button>
+</section>
+
+<section id="joc">
+  <div class="branca"><svg class="br" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 14 Q90 2 180 12 T370 10" stroke="#6b3f1a" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#4ea55a"><ellipse cx="40" cy="8" rx="16" ry="7" transform="rotate(-20 40 8)"/><ellipse cx="150" cy="4" rx="16" ry="7" transform="rotate(15 150 4)"/><ellipse cx="260" cy="6" rx="16" ry="7" transform="rotate(-15 260 6)"/><ellipse cx="330" cy="4" rx="14" ry="6" transform="rotate(20 330 4)"/></g></svg><div class="glans" id="glans"></div></div>
+  <div class="tbar" id="tbar"><i id="tfill"></i></div>
+  <div class="def">
+    <div class="card"><div class="lt"><span id="lletra">A</span><em id="pista" style="font-style:normal">Comença per A</em></div><p id="dtxt"></p><button class="spk" id="spk" type="button" aria-label="Escolta-ho">🔊</button></div>
+    <div class="slots" id="slots"></div>
+    <button type="button" class="desp" id="desp">Després ➜</button>
+  </div>
+  <div class="kb" id="kb" aria-label="Teclat"></div>
+</section>
+
+<div id="fi"><div class="q" id="fq"></div><div class="big" id="nota"></div><p id="frase"></p><div class="coin" id="coin" hidden></div>
+  <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
+
+<script src="colors-data.js"></script>
+<script src="espurnes.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // DEFINICIONS (17-12-2026, originals de Claude, provisionals; ella les revisarà). Paraules de Vocabulari, sense article.
+  // [lletra, paraula, definició, 'c' si és «Conté la…»]
+  const D = [
+    ['A', 'abella', 'Insecte que fa mel.'], ['A', 'aigua', 'La bevem quan tenim set. És transparent.'], ['A', 'avió', 'Vola pel cel i porta gent d’un país a un altre.'],
+    ['B', 'balena', 'L’animal més gros del mar. És un mamífer.'], ['B', 'bicicleta', 'Té dues rodes i pedals.'], ['B', 'bufanda', 'La portem al coll quan fa fred.'],
+    ['C', 'cavall', 'Animal que corre molt. Hi pots pujar a sobre.'], ['C', 'cadira', 'Hi seus per menjar a taula.'], ['C', 'ceba', 'Hortalissa que et fa plorar quan la talles.'],
+    ['D', 'dent', 'És a la boca i serveix per mossegar.'], ['D', 'dilluns', 'El primer dia de la setmana.'], ['D', 'dofí', 'Mamífer del mar, molt llest, que salta.'],
+    ['E', 'elefant', 'Animal molt gros i gris, amb trompa.'], ['E', 'escola', 'Hi van els nens a aprendre.'], ['E', 'estiu', 'L’estació de l’any que fa més calor.'],
+    ['F', 'formatge', 'Es fa amb llet. N’hi ha de molts tipus.'], ['F', 'finestra', 'Per aquí entra la llum a casa.'], ['F', 'formiga', 'Insecte molt petit que viu en grups molt grans.'],
+    ['G', 'gat', 'Animal de casa que fa «mèu».'], ['G', 'girafa', 'Animal amb el coll molt llarg.'], ['G', 'gener', 'El primer mes de l’any.'],
+    ['H', 'hospital', 'Hi vas quan estàs molt malalt.'], ['H', 'hivern', 'L’estació més freda de l’any.'], ['H', 'helicòpter', 'Vola amb unes pales que giren a dalt.'],
+    ['I', 'illa', 'Terra amb aigua per tots els costats.'], ['I', 'iguana', 'Rèptil verd amb una cresta a l’esquena.'],
+    ['J', 'jaqueta', 'Roba que et poses a sobre quan fa una mica de fred.'], ['J', 'juliol', 'El setè mes de l’any.'],
+    ['K', 'kiwi', 'Fruita marró per fora i verda per dins.'],
+    ['L', 'llet', 'Beguda blanca que ens dona la vaca.'], ['L', 'llibre', 'Té fulls amb paraules per llegir.'], ['L', 'lleó', 'Animal de la sabana. El mascle té una gran cabellera.'],
+    ['M', 'mel', 'La fan les abelles. És dolça.'], ['M', 'muntanya', 'És molt alta. A dalt de tot hi pot haver neu.'], ['M', 'mà', 'Part del cos amb cinc dits.'],
+    ['N', 'nas', 'Part de la cara que serveix per olorar.'], ['N', 'neu', 'Cau del cel quan fa molt fred. És blanca.'], ['N', 'nevera', 'Hi guardem el menjar perquè estigui fred.'],
+    ['O', 'ovella', 'Animal de granja que ens dona la llana.'], ['O', 'orella', 'Part del cos que serveix per escoltar.'], ['O', 'ou', 'La gallina en pon un.'],
+    ['P', 'pa', 'Es fa amb farina i es cou al forn.'], ['P', 'peix', 'Viu a l’aigua i neda.'], ['P', 'paraigua', 'L’obres quan plou.'],
+    ['Q', 'quatre', 'El número que va després del tres.'], ['Q', 'quadre', 'Una pintura que penges a la paret.'],
+    ['R', 'rellotge', 'Et diu l’hora.'], ['R', 'riu', 'Aigua que baixa de la muntanya fins al mar.'], ['R', 'ratolí', 'Animal petit amb una cua llarga. El gat l’empaita.'],
+    ['S', 'sabates', 'Les portes als peus per caminar.'], ['S', 'serp', 'Rèptil molt llarg i sense potes.'], ['S', 'sopa', 'Plat calent amb molt de líquid.'],
+    ['T', 'tren', 'Va per la via i té molts vagons.'], ['T', 'tomàquet', 'Fruit vermell que posem a l’amanida.'], ['T', 'tortuga', 'Animal lent que porta la closca a l’esquena.'],
+    ['U', 'ull', 'Part del cos que serveix per veure.'], ['U', 'ulleres', 'Les portes per veure-hi millor.'], ['U', 'ungla', 'És dura i creix a la punta dels dits.'],
+    ['V', 'vaca', 'Animal de granja que ens dona llet.'], ['V', 'vaixell', 'Navega pel mar.'], ['V', 'vent', 'Aire que es mou i fa moure les fulles.'],
+    ['W', 'kiwi', 'Fruita marró per fora i verda per dins.', 'c'],
+    ['X', 'xocolata', 'Es fa amb cacau. És dolça i marró.'], ['X', 'xandall', 'Roba còmoda per fer esport.'],
+    ['Z', 'zebra', 'Animal de la sabana amb ratlles blanques i negres.']
+  ];
+  const LT = [...new Set(D.map(d => d[0]))];
+  const T = [0, 180, 120];   // segons per nivell
+  const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const say = t => { try { sayCa(t, null, .95); } catch {} };
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  $('tq').innerHTML = ESP.QUERALT; $('fq').innerHTML = ESP.QUERALT;
+  // teclat (el mateix de Dictat i Escriu-ho)
+  const ROWS = [['q','w','e','r','t','y','u','i','o','p'], ['a','s','d','f','g','h','j','k','l','ç'], ['z','x','c','v','b','n','m','·','⌫'], ['à','è','é','í','ï','ò','ó','ú','ü']];
+  $('kb').innerHTML = ROWS.map((r, i) => `<div class="kr">${r.map(k => `<button type="button" class="k${k === '⌫' ? ' del' : ''}${i === 3 ? ' acc' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'Esborra' : k}">${k}</button>`).join('')}</div>`).join('');
+  // nivell
+  let LV = 0; try { LV = +(localStorage.getItem('quebiroc-abc-nivell') || 0); } catch {}
+  const lvs = () => document.querySelectorAll('.lv').forEach(b => b.classList.toggle('on', +b.dataset.l === LV));
+  document.querySelectorAll('.lv').forEach(b => b.onclick = () => { LV = +b.dataset.l; try { localStorage.setItem('quebiroc-abc-nivell', LV); } catch {} lvs(); }); lvs();
+  const GLA = l => `<svg viewBox="0 0 30 40"><path d="M15 0V6" stroke="#6b3f1a" stroke-width="2"/><path d="M5 12 Q15 2 25 12 Z" fill="#8a5a2b"/><rect x="4" y="9" width="22" height="6" rx="3" fill="#7a4a22"/><path class="cos" d="M6 15 Q6 38 15 39 Q24 38 24 15 Z" fill="#e9c38a" stroke="#8a5a2b" stroke-width="1.5"/></svg><b>${l}</b>`;
+  let R = [], cur = 0, typed = '', lock = false, t0 = 0, raf = 0, ok = 0;
+  const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
+    // 10 lletres a l'atzar (K i W no alhora: totes dues són «kiwi"), en ordre alfabètic, cadascuna amb una paraula a l'atzar
+    let L = mix(LT); if (L.slice(0, 10).includes('K') && L.slice(0, 10).includes('W')) L = L.filter(x => x !== 'W');
+    L = L.slice(0, 10).sort((a, b) => LT.indexOf(a) - LT.indexOf(b));
+    R = L.map(l => { const o = mix(D.filter(d => d[0] === l))[0]; return {l, w: o[1], d: o[2], c: !!o[3], st: ''}; });
+    $('glans').innerHTML = R.map((r, i) => `<div class="gl" data-i="${i}">${GLA(r.l)}</div>`).join('');
+    ok = 0; cur = -1; next(); t0 = performance.now(); cancelAnimationFrame(raf); if (T[LV]) tick(); };
+  const tick = () => { const left = T[LV] - (performance.now() - t0) / 1000; $('tfill').style.transform = `scaleX(${Math.max(0, left / T[LV])})`; $('tbar').classList.toggle('low', left <= 10);
+    if (left <= 0) return end(); if (!document.body.classList.contains('fi')) raf = requestAnimationFrame(tick); };
+  const next = () => { const n = R.length; for (let k = 1; k <= n; k++) { const i = (cur + k) % n; if (!R[i].st) { show(i); return; } } end(); };
+  const show = i => { cur = i; typed = ''; lock = false; const r = R[i];
+    document.querySelectorAll('.gl').forEach(g => g.classList.toggle('cur', +g.dataset.i === i));
+    $('lletra').textContent = r.l; $('pista').textContent = (r.c ? 'Conté la ' : 'Comença per ') + r.l; $('dtxt').textContent = r.d; slots(); say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
+  const slots = (cls) => { const r = R[cur], s = $('slots'); s.className = 'slots' + (cls ? ' ' + cls : '');
+    const shown = cls === 'sol' ? r.w : typed; s.innerHTML = [...r.w].map((_, i) => `<span class="sl${!cls && i === typed.length ? ' cur' : ''}">${shown[i] || ''}</span>`).join(''); };
+  const mark = (st) => { R[cur].st = st; const g = document.querySelector(`.gl[data-i="${cur}"]`); g.classList.remove('cur'); g.classList.add(st); };
+  const check = () => { const r = R[cur]; lock = true;
+    if (nrm(typed) === nrm(r.w)) { ok++; mark('be'); slots('be'); try { ESP.ding(); } catch {} say(r.w); setTimeout(next, 1100); }
+    else { mark('mal'); slots('mal'); setTimeout(() => { slots('sol'); say(r.w); }, 700); setTimeout(next, 2600); } };
+  const key = k => { if (lock || cur < 0) return; const r = R[cur];
+    if (k === '⌫') { typed = typed.slice(0, -1); slots(); return; }
+    if (typed.length >= r.w.length) return; typed += k; slots(); if (typed.length === r.w.length) check(); };
+  $('kb').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) key(b.dataset.k); });
+  addEventListener('keydown', e => { if (!document.body.classList.contains('playing')) return; if (e.key === 'Backspace') key('⌫'); else if (e.key.length === 1) key(e.key.toLowerCase()); });
+  $('spk').onclick = () => { const r = R[cur]; if (r) say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
+  $('desp').onclick = () => { if (lock) return; const pend = R.filter(r => !r.st).length; if (pend > 1) next(); };
+  const end = () => { cancelAnimationFrame(raf); if (document.body.classList.contains('fi')) return; document.body.classList.add('fi');
+    const n = Math.round(ok / R.length * 10); $('nota').textContent = n; const top = n >= 9;
+    $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
+    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
+    // 50 punts (una gla de Reptes) la primera vegada que s'acaba cada nivell
+    let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'abc:abc:' + LV;
+    const nou = !F.includes(id); $('coin').hidden = !nou;
+    if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = ESP.COIN; try { ESP.ding(); } catch {} }
+    if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
+  $('go').onclick = start; $('again').onclick = start;
+  $('tomenu').onclick = () => { location.href = 'reptes.html'; };
+})();
+</script>
+</body>
+</html>
