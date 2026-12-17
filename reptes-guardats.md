@@ -33,3 +33,30 @@ Versions que ella vol GUARDAR però no posar a l'app (17-12-2026). Només es pub
 - Pista 6: El meu millor amic és D. W.
 - Pista 7: Tinc un enemic perillós: el professor M.
 - Pista 8: Em vaig barallar amb el professor M dalt de les cascades de Reichenbach, a Suïssa.
+
+## Repte 3
+
+### 3A (guardada) — Resposta: el llac Ness
+- Tema: Un llac.
+- Pista 1: És un llac d'Escòcia.
+- Pista 2: És un llac d'aigua dolça, gran i profund, a les Terres Altes d'Escòcia.
+- Pista 3: És entre dos turons i té 250 metres de fondària. (OJO: la fondària màxima és d'uns 230 m)
+- Pista 4: Al costat hi ha un castell: el castell d'Urquhart.
+- Pista 5: La gent diu que hi viu un monstre aquàtic.
+- Pista 6: (ella) una fotografia de la criatura del 1934. (OJO: la foto del 1934 va ser un engany, confessat el 1994; drets de la foto dubtosos)
+- Pregunta: Quin és el nom d'aquest llac?
+
+### 3B (la que es publica) — Resposta: Urquhart (Castle) — el llac és el llac Ness
+- Pista 1: És un llac interessant i famós d'Escòcia.
+- Pista 2: És un llac d'aigua dolça, molt gran i profund, a les Terres Altes d'Escòcia.
+- Pista 3: És entre dos turons i té 250 metres de fondària. (OJO: uns 230 m)
+- Pista 4: La gent diu que hi viu un monstre aquàtic.
+- Pista 5: (ella) fotografia de la criatura del 1934. (OJO: va ser un engany)
+- Pista 6: Al costat del llac hi ha un castell.
+- Pista 7: Aquest castell es va construir al segle XIII.
+- Pregunta: Quin és el nom d'aquest castell? 8 caselles + «Castle» → Urquhart
+
+## Repte 4 (en curs; ella encara no ha dit si hi ha versions)
+- Tema: Una criatura estranya.
+- Pista 1: Soc una criatura llegendària. Visc als boscos.
+- Pista 2: Visc a Irlanda.

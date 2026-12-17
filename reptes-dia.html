@@ -52,7 +52,7 @@ button{font:inherit;cursor:pointer}
 .ok small{font-size:18px;opacity:.9}
 body.resolt .opts{pointer-events:none}body.resolt .ok{display:flex}
 .pis{margin:8px 0 0;padding-left:1.3em;font-weight:700;font-size:clamp(17px,4.8vw,19px);line-height:1.35}.pis li{margin:4px 0}.pis li.nova{animation:obre .5s both;background:#fff1c9;border-radius:8px}
-.paper h2{padding-right:46px}
+.paper h2{padding-right:46px}.pdib{display:block;margin:6px 0 2px}.pdib svg{width:min(100%,220px);display:block;border-radius:12px}
 .caps{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:min(100%,460px)}
 .caps .art{font-weight:800;font-size:22px;color:#fff;margin-right:4px}
 .cx{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}.wd{display:flex;gap:4px;white-space:nowrap}
@@ -122,6 +122,8 @@ h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
   const R = [
     {t: 'Edifici històric del Regne Unit', a: 'el Big Ben', p: ['És un edifici històric.', 'La seva estació de metro més propera és Westminster.', 'Es va acabar l’any 1859.', 'Fa 96 metres d’alçada.', 'És a la riba del Tàmesi, a la punta nord del Palau de Westminster, a Londres.']},
     {t: 'Qui soc?', a: 'Sherlock Holmes', p: ['Visc a Londres.', 'Soc intel·ligent.', 'Els lectors calculen que vaig néixer el 1854, però no soc real.', 'M’encanta tocar el violí.', 'El nom del meu creador és Arthur.', 'El meu millor amic és D. W.', 'Tinc un enemic perillós: el professor M.', 'Em vaig barallar amb el professor M dalt de les cascades de Reichenbach, a Suïssa.']}   // 2C (ella); la 2A i la 2B estan guardades a reptes-guardats.md
+,
+    {t: 'Quin és el nom d’aquest castell?', a: 'Urquhart', s: 'Castle', p: ['Hi ha un llac interessant i famós d’Escòcia.', 'És un llac d’aigua dolça, molt gran i fondo, a les Terres Altes d’Escòcia.', 'És entre turons i fa uns 230 metres de fondària.', 'La gent diu que hi viu un monstre aquàtic.', {t: 'Una foto famosa del 1934 semblava el monstre, però era un engany.', d: '<svg viewBox="0 0 200 90" class="pd" role="img" aria-label="Dibuix: una silueta de monstre al llac"><rect width="200" height="90" rx="12" fill="#cfe6f2"/><path d="M0 40 Q30 18 60 34 T120 28 T200 36 V46 H0Z" fill="#7aa36b"/><rect y="46" width="200" height="44" fill="#4f86a8"/><path d="M46 62 Q50 20 66 22 Q78 24 74 34 Q70 30 64 32 Q58 40 60 62Z M84 62 Q96 44 108 62Z M118 62 Q128 48 138 62Z M146 62 Q152 54 160 60" fill="#2c3e46"/><path d="M20 70 h30 M90 74 h40 M150 70 h30" stroke="#cfe6f2" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></svg>'}, 'Al costat del llac hi ha un castell.', 'El castell es va començar a construir al segle XIII.']}   // 3B (ella); la 3A està guardada a reptes-guardats.md
   ];
   const DAY = 864e5, dn = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / DAY);   // número del dia (hora local)
   const avui = dn(new Date()), INICI = dn(new Date(2026, 11, 17, 12)), idx = n => (((n - INICI) % R.length) + R.length) % R.length;   // el repte 1 és el del 17-12-2026
@@ -144,9 +146,10 @@ h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
     const m = r.a.match(/^(el |la |els |les |l’|l')?(.*)$/i), art = m[1] || '', ans = [...m[2]];
     const cel = ans.map(ch => /[a-zà-üç·]/i.test(ch) ? {ch, v: '', fix: false} : {ch, sep: true});
     let np = 1, act = cel.findIndex(c => !c.sep);
-    const pist = () => r.p.slice(0, np).map((t, i) => `<li${anim && i === np - 1 && i ? ' class="nova"' : ''}>${t}</li>`).join('');
+    const ptx = x => typeof x === 'string' ? x : x.t;   // una pista pot portar un dibuix (x.d)
+    const pist = () => r.p.slice(0, np).map((x, i) => `<li${anim && i === np - 1 && i ? ' class="nova"' : ''}>${ptx(x)}${x.d ? `<span class="pdib">${x.d}</span>` : ''}</li>`).join('');
     $('lib').innerHTML = `<div class="paper${anim ? ' obre' : ''}"><p class="dt"><span class="qmini">${ESP.QUERALT}</span><span class="dtt">${n === avui ? 'Avui' : 'El ' + nomDia(n)}</span></p><h2>${r.t}</h2><ol class="pis" id="pis">${pist()}</ol><button class="spk" type="button" aria-label="Escolta-ho">🔊</button></div>
-      <div class="caps"><span class="art">${art.trim()}</span><span class="cx" id="cx"></span></div>
+      <div class="caps"><span class="art">${art.trim()}</span><span class="cx" id="cx"></span>${r.s ? `<span class="art">${r.s}</span>` : ''}</div>
       <div class="accm" id="acc"></div>
       <div class="eines"><button type="button" class="aj" id="aj">💡 <span id="ajt">Una altra pista</span></button></div>
       <div class="ok"><p>Molt bé!</p><small>${n === avui ? 'Demà hi haurà una carta nova a la bústia.' : 'La carta torna al prestatge.'}</small><button class="btn prest" type="button" id="aprest">📚 Dies anteriors</button></div>`;
@@ -154,7 +157,7 @@ h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
       $('cx').querySelectorAll('.cp').forEach(b => b.onclick = () => { if (document.body.classList.contains('resolt')) return; act = +b.dataset.i; caps(); });
       $('ajt').textContent = np < r.p.length ? 'Una altra pista' : 'Una lletra';
       requestAnimationFrame(() => { const e = $('lib').querySelector(document.body.classList.contains('resolt') ? '.ok' : '.eines'); e && e.scrollIntoView({block: 'end', behavior: 'smooth'}); }); };   // les caselles sempre a la vista, damunt del teclat
-    const llegeix = () => say(r.t + '. ' + r.p.slice(0, np).join(' '));
+    const llegeix = () => say(r.t + '. ' + r.p.slice(0, np).map(ptx).join(' '));
     const seg = i => { for (let k = i + 1; k < cel.length; k++) if (!cel[k].sep && !cel[k].fix) return k; for (let k = 0; k < cel.length; k++) if (!cel[k].sep && !cel[k].fix && !cel[k].v) return k; return i; };
     const prova = () => { const L = cel.filter(c => !c.sep); if (L.some(c => !c.v)) return;
       if (L.every(c => nrm(c.v) === nrm(c.ch))) { const exacte = L.every(c => c.v === c.ch.toLowerCase());
@@ -167,7 +170,7 @@ h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
       if (k === '⌫') { if (!cel[act].v || cel[act].fix) { for (let i = act - 1; i >= 0; i--) if (!cel[i].sep && !cel[i].fix) { act = i; break; } } if (!cel[act].fix) cel[act].v = ''; caps(); return; }
       if (cel[act].fix) act = seg(act); cel[act].v = k; act = seg(act); caps(); prova(); };
     $('aj').onclick = () => { if (document.body.classList.contains('resolt')) return;
-      if (np < r.p.length) { np++; $('pis').innerHTML = pist(); $('pis').lastElementChild.classList.add('nova'); say(r.p[np - 1]); caps(); return; }
+      if (np < r.p.length) { np++; $('pis').innerHTML = pist(); $('pis').lastElementChild.classList.add('nova'); say(ptx(r.p[np - 1])); caps(); return; }
       const k = cel.findIndex(c => !c.sep && !c.fix && c.v !== c.ch.toLowerCase()); if (k < 0) return; cel[k].v = cel[k].ch.toLowerCase(); cel[k].fix = true; if (act === k) act = seg(k); caps(); prova(); };   // sense pistes noves: posa una lletra
     $('lib').querySelector('.spk').onclick = llegeix; setTimeout(llegeix, anim ? 700 : 200); caps();
     if (done) $('lib').querySelector('.dtt').textContent += ' · ✓ resolt'; };
