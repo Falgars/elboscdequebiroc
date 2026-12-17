@@ -429,3 +429,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v384 · Parelles de temes (substitueix La lletra)
 - Ella: «Fem com aquella de les parelles però aquesta vegada amb tema i element… 5 nom de carpetes i cinc elements treballats». reptes-temes.html: 5 carpetes de Vocabulari (nivell de dalt) + 5 paraules, 2 pantalles (10 parelles). Per ser acurat: fora les paraules que surten a dues carpetes i les de dos sentits (nou, set), i 49 parelles de carpetes que no surten mai juntes (`X`). Fàcil sense rellotge, Mitjà 90 s, Difícil 60 s. Punts `temes:temes:<nivell>`. La lletra (reptes-lletra.html) queda amagada, no esborrada.
+
+
+## 17-12-2026 · v385 · Lletres que volen (5è joc de Seguim jugant)
+- Ella: «Passen les lletres, com volant, a poc a poc. A sota hi ha 5 ratlles… Com sabrem si està bé?» → pista amb DIBUIX (a) i tocar les lletres que volen, sense teclat (d). reptes-volen.html. Acurat: una sola resposta per dibuix; fora les paraules amb les mateixes lletres que una altra del vocabulari i les de dibuix confús. Velocitat 16/26/30 px/s; Difícil amb 3 lletres de més.
