@@ -421,3 +421,11 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v383 · La lletra (4t joc de Seguim jugant)
 - Ella: «Següent joc: la R! Ciutat que comenci per R, menjar que comenci per R… Teclat». Fet reptes-lletra.html: lletra a l'atzar (només lletres amb prou categories), una fila per categoria, el nostre teclat (amb accents i espai), «✓ Comprova» → ✅/❌ + «Per exemple: …». Accepta majúscules/accents/article indiferents. Categories: Animals, Menjar, Roba, Colors, Professions (masc./fem.), Llocs de la ciutat, El cos, A casa, Transports, Natura, Esports, Verbs, Ciutats (llista nova: Catalunya, Països Catalans i capitals del món). Fàcil 4 cat. sense rellotge · Mitjà 5 cat. 120 s · Difícil 6 cat. 90 s. 50 punts 1a vegada per nivell (`lletra:lletra:<nivell>`). 4a fulla a reptes-jocs.html.
+
+
+## 17-12-2026 · Norma nova
+- Ella: «Norma per a tota la app: ha de ser científicament acurada». Inclou les correccions dels jocs. La lletra (v383) no ho complia (paraules bones fora de les nostres llistes sortien ❌): ella canvia el joc.
+
+
+## 17-12-2026 · v384 · Parelles de temes (substitueix La lletra)
+- Ella: «Fem com aquella de les parelles però aquesta vegada amb tema i element… 5 nom de carpetes i cinc elements treballats». reptes-temes.html: 5 carpetes de Vocabulari (nivell de dalt) + 5 paraules, 2 pantalles (10 parelles). Per ser acurat: fora les paraules que surten a dues carpetes i les de dos sentits (nou, set), i 49 parelles de carpetes que no surten mai juntes (`X`). Fàcil sense rellotge, Mitjà 90 s, Difícil 60 s. Punts `temes:temes:<nivell>`. La lletra (reptes-lletra.html) queda amagada, no esborrada.

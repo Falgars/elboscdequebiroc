@@ -41,7 +41,7 @@ main{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 14px 30px;max-
 ,
     {href: 'reptes-sis.html', nom: 'Sis lletres', c: '#7b5cc4', d: '#3d2a7a', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('sis:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
 ,
-    {href: 'reptes-lletra.html', nom: 'La lletra', c: '#d64545', d: '#7a1e1e', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('lletra:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
+    {href: 'reptes-temes.html', nom: 'Parelles de temes', c: '#d64545', d: '#7a1e1e', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('temes:')); } catch { return false; } }}   /* 17-12-2026 (ella): substitueix «La lletra» (reptes-lletra.html, amagat: la correcció no era acurada) */
   ];
   const AVIAT = 1;   // fulles «Aviat» (n'hi haurà més)
   document.getElementById('jocs').innerHTML = J.map(j => `<a class="fulla" href="${j.href}" aria-label="${j.nom}">${FULLA(j.c, j.d)}<span class="${j.nom.length > 4 ? 'll' : ''}">${j.nom}</span><i class="pr" data-fet="${j.fet() ? 1 : 0}"></i></a>`).join('')

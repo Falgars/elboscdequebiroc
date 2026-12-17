@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parelles de temes · Quebiroc</title>
+<meta name="theme-color" content="#fdf0e6"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* PARELLES DE TEMES (17-12-2026, ella): 4t joc de «Seguim jugant» (substitueix «La lletra», que no corregia de manera acurada).
+   Cada pantalla: 5 noms de carpetes de Vocabulari i 5 paraules treballades; cal unir cada paraula amb el seu tema.
+   ACURAT: cada paraula és només d'una carpeta (les paraules que surten a dues carpetes, fora) i mai surten juntes dues carpetes
+   que es podrien confondre (p. ex. Animals i Menjars, Natura i Temps atmosfèric: llista X). 2 pantalles = 10 parelles. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;height:100%}
+body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#fdf0e6;height:100svh;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 4px;flex:none}
+.back{width:48px;height:48px;border-radius:50%;background:#ef8a25;display:grid;place-items:center;flex:none}
+header h1{margin:0;font-size:24px;flex:1}
+#tria{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#tria p{margin:0;font-weight:700;font-size:20px;text-align:center;max-width:330px}
+.ex{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.ex .t{background:#3d7bf0;color:#fff;border-radius:12px;padding:6px 12px}.ex .p{background:#fff;border:3px solid #e2c8ae;border-radius:12px;padding:4px 12px}
+.lvs{display:flex;flex-direction:column;gap:10px;width:min(100%,340px)}
+.lv{min-height:58px;border-radius:18px;border:3px solid #f0c9a6;background:#fff;font-weight:800;font-size:22px;color:#7a3a10;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.lv.on{background:#ffe1c6;border-color:#c2410c}
+.go{min-height:60px;width:min(100%,340px);border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a8520c}
+#joc{flex:1;display:none;flex-direction:column;min-height:0;padding:0 12px max(12px,env(safe-area-inset-bottom))}
+body.playing #tria{display:none}body.playing #joc{display:flex}
+.info{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#7a5a3a;margin:2px 2px 6px}
+.dots{display:flex;gap:5px;flex:1;flex-wrap:wrap}.dots i{width:14px;height:14px;border-radius:50%;background:#e8d6c4}.dots i.on{background:#2fbf71}
+.tbar{height:8px;margin:0 2px 8px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;flex:none;position:relative}
+.tbar i{position:absolute;inset:0;background:#2f9e44;transform-origin:0 50%}.tbar.low i{background:#d62828}
+body.calm .tbar{visibility:hidden}
+.board{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;align-content:center}
+.col{display:flex;flex-direction:column;gap:9px}
+.b{min-height:clamp(62px,10.5vh,84px);border-radius:16px;border:0;padding:6px 8px;font-weight:800;font-size:clamp(17px,5vw,20px);line-height:1.15;display:flex;align-items:center;gap:6px;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.16);overflow-wrap:anywhere;transition:transform .15s}
+.t{background:var(--fc);color:#fff;border-radius:6px 16px 16px 16px;position:relative}
+.t::before{content:"";position:absolute;left:0;top:-7px;width:44%;height:9px;background:var(--fc);border-radius:7px 7px 0 0}
+.t .ic{font-size:22px;flex:none}.t .nm{overflow-wrap:normal;hyphens:manual}.t .nm.ll{font-size:clamp(15px,4.3vw,17px)}
+.p{background:#fff;color:#2a1a0e;border:3px solid #e2c8ae;justify-content:center;text-align:center}
+.b.sel{transform:scale(1.05);box-shadow:0 0 0 4px #ef8a25,0 4px 0 rgba(0,0,0,.16)}
+.b.ok{background:#2fbf71!important;color:#fff;border-color:#2fbf71;opacity:.55;pointer-events:none}.t.ok::before{background:#2fbf71}
+.b.mal{animation:shk .4s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#fi{position:fixed;inset:0;background:rgba(253,240,230,.97);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:60;text-align:center}
+body.fi #fi{display:flex}
+#fi .q{width:min(36vw,140px)}#fi .q svg{width:100%;display:block}
+#fi .bg{font:800 clamp(80px,26vw,110px)/1 Quicksand,sans-serif}
+#fi .oro{background:linear-gradient(180deg,#ffe27a,#d99a12 60%,#9c6400);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #6b4300}
+#fi p{margin:0;font-weight:800;font-size:clamp(24px,7vw,30px)}
+#fi .coin{width:90px;height:90px}#fi .coin svg{width:100%;height:100%}
+#fi .acts{display:flex;flex-direction:column;gap:10px;width:min(100%,320px)}
+#fi .acts button{min-height:56px;border-radius:999px;border:0;font-weight:800;font-size:20px}
+#again{background:#ef8a25;color:#fff;box-shadow:0 4px 0 #a8520c}#tomenu{background:#fff;color:#7a3a10;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="reptes-jocs.html" aria-label="Torna a Seguim jugant"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1>Parelles de temes</h1>
+</header>
+<section id="tria">
+  <div class="ex"><span class="t">🎨 Colors</span><span>↔</span><span class="p">groc</span></div>
+  <p>Uneix cada paraula amb el seu tema.</p>
+  <div class="lvs"><button type="button" class="lv" data-l="0">🌱 Fàcil</button><button type="button" class="lv" data-l="1">🌿 Mitjà</button><button type="button" class="lv" data-l="2">🌳 Difícil</button></div>
+  <button type="button" class="go" id="go">Som-hi!</button>
+</section>
+<section id="joc">
+  <div class="info"><div class="dots" id="dots"></div></div>
+  <div class="tbar" id="tbar"><i id="tfill"></i></div>
+  <div class="board"><div class="col" id="ct"></div><div class="col" id="cp"></div></div>
+</section>
+<div id="fi"><div class="q" id="fq"></div><div class="bg" id="nota"></div><p id="frase"></p><div class="coin" id="coin" hidden></div>
+  <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
+<script src="colors-data.js"></script>
+<script src="espurnes.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const C = {"Colors": {"i": "🎨", "w": ["vermell", "blau cel", "blau marí", "groc", "verd clar", "verd fosc", "rosa", "lila", "violeta", "marró", "granat", "negre", "blanc", "gris", "turquesa", "daurat", "platejat", "beix", "fúcsia", "blau", "verd"]}, "Nombres": {"i": "🔢", "w": ["un", "dos", "tres", "quatre", "cinc", "sis", "vuit", "deu", "onze", "dotze", "tretze", "catorze", "quinze", "setze", "disset", "divuit", "dinou", "vint", "vint-i-u", "vint-i-dos", "vint-i-tres", "vint-i-quatre", "vint-i-cinc", "vint-i-sis", "vint-i-set", "vint-i-vuit", "vint-i-nou", "trenta", "trenta-u", "trenta-dos", "quaranta", "cinquanta", "seixanta", "setanta", "vuitanta", "noranta", "cent"]}, "Dies, mesos i estacions": {"i": "📅", "w": ["dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte", "diumenge", "gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre", "primavera", "estiu", "tardor", "hivern"]}, "El cos": {"i": "✋", "w": ["la cara", "l’ull", "l’orella", "el nas", "la boca", "la dent", "la mà", "el braç", "la cama", "el peu", "la llengua", "el dit", "el cabell", "el cor", "els pulmons", "el cervell", "l’ungla", "la barba", "la sang"]}, "La salut": {"i": "🩺", "w": ["la medicina", "la injecció", "el termòmetre", "la tireta", "la mascareta", "la febre", "el mal de cap", "l’ambulància", "l’estetoscopi", "la crossa", "la cadira de rodes", "la radiografia", "el refredat", "el mareig", "el mal de panxa", "la ferida", "la recepta", "l’audiòfon", "la pomada", "el bastó"]}, "Roba i complements": {"i": "👕", "w": ["els pantalons", "la camisa", "el jersei", "la faldilla", "el vestit", "la jaqueta", "l’abric", "els mitjons", "les sabates", "els pantalons curts", "la brusa", "la dessuadora", "el xandall", "el pijama", "els calçotets", "les calces", "el banyador", "les botes", "les bambes", "la gorra", "el barret", "la bufanda", "els guants", "el cinturó", "la bossa", "les ulleres", "el paraigua", "la corbata", "el collaret", "les arracades", "l’anell", "la polsera", "el mocador", "la cartera", "el moneder", "les ulleres de sol", "la diadema"]}, "La família": {"i": "👪", "w": ["el pare", "la mare", "el germà", "la germana", "l’avi", "l’àvia", "el besavi", "la besàvia", "la tia", "l’oncle", "el cosí", "la cosina", "el fill", "la filla", "el nét", "la néta"]}, "Menjars": {"i": "🍎", "w": ["la poma", "el plàtan", "la pera", "el raïm", "la maduixa", "la síndria", "el préssec", "la llimona", "la pinya", "el meló", "la cirera", "el kiwi", "el mango", "el coco", "l’alvocat", "el nabiu", "la figa", "la pruna", "la magrana", "la pastanaga", "l’enciam", "el tomàquet", "la patata", "la ceba", "l’all", "el pebrot", "el cogombre", "el bròquil", "el rave", "l’albergínia", "el carbassó", "la carbassa", "els pèsols", "les mongetes", "el bitxo", "el porro", "la col", "els espinacs", "la carxofa", "la carn", "el pollastre", "l’hamburguesa", "el peix", "l’ou", "el cranc", "la llagosta", "l’ostra", "el musclo", "la costella", "el sushi", "la broqueta", "el pa", "la llet", "l’aigua", "el formatge", "l’arròs", "la pasta", "la sopa", "el cafè", "el te", "el suc", "la galeta", "el pastís", "la xocolata", "el gelat", "la mantega", "la sal", "la mel", "la pizza", "l’amanida", "l’entrepà"]}, "Els transports": {"i": "🚌", "w": ["el cotxe", "l’autobús", "el tren", "la bicicleta", "la moto", "l’avió", "el vaixell", "el taxi", "el metro", "el camió", "el tramvia", "l’helicòpter", "el patinet", "la furgoneta", "el cotxe de bombers", "el cotxe de policia", "el veler", "el tractor", "el coet", "el monopatí"]}, "Botigues i diners": {"i": "💶", "w": ["els diners", "la moneda", "el bitllet", "la targeta", "el tiquet", "el preu", "el carro", "la fleca", "la fruiteria", "el caixer automàtic", "la carnisseria", "la peixateria", "la llibreria", "la sabateria", "la perruqueria", "la floristeria", "la papereria", "la ferreteria", "la joieria", "la balança"]}, "A casa": {"i": "🏠", "w": ["el plat", "el got", "la tassa", "la cullera", "la forquilla", "el ganivet", "la paella", "l’olla", "la nevera", "el forn", "el microones", "l’aixeta", "la pica", "el bol", "l’ampolla", "el davantal", "el rentaplats", "la torradora", "la tetera", "la llauna", "la taula", "la cadira", "el sofà", "la televisió", "el llum", "el quadre", "la planta", "la finestra", "la porta", "la catifa", "la cortina", "l’estanteria", "el gerro", "les estovalles", "el comandament", "la xemeneia", "la ràdio", "el telèfon", "el radiador", "el llit", "l’armari", "el coixí", "la manta", "el despertador", "la dutxa", "la banyera", "el vàter", "el mirall", "el sabó", "la tovallola", "el raspall de dents", "la pasta de dents", "la pinta", "el paper de vàter", "la rentadora", "el calaix", "la tauleta de nit", "el penjador", "el llençol", "la gespa", "la regadora", "la pala", "la tanca", "el test", "la piscina", "la mànega", "les tisores de podar", "la font", "el rasclet", "el carretó", "el gronxador", "la llavor"]}, "La ciutat": {"i": "🏙️", "w": ["el carrer", "la plaça", "el semàfor", "el mercat", "l’hospital", "la farmàcia", "el parc", "l’ajuntament", "el supermercat", "la parada d’autobús", "el pas de vianants", "la comissaria", "el restaurant", "el pont"]}, "A l'escola": {"i": "✏️", "w": ["el llapis", "el bolígraf", "la goma", "la llibreta", "el llibre", "les tisores", "el regle", "l’estoig", "la cola", "la maquineta", "les ceres", "el pinzell", "la calculadora", "l’ordinador", "la pissarra", "la carpeta", "el clip", "la xinxeta", "el full", "l’aula", "el pati", "el menjador", "el gimnàs", "el lavabo", "el laboratori", "la sala d’ordinadors", "el passadís", "l’escala", "la secretaria", "el despatx", "la consergeria", "l’entrada", "l’ascensor", "la pista esportiva"]}, "Professions": {"i": "🧑‍🔧", "w": ["el metge", "l’infermer", "el mestre", "el cuiner", "el cambrer", "el dependent", "el conductor", "el policia", "el pagès", "el netejador", "el paleta", "el mecànic", "el perruquer", "el jardiner", "el forner", "el bomber", "el fuster", "el pintor", "el pescador", "l’electricista"]}, "Animals": {"i": "🐾", "w": ["el gos", "el gat", "el cavall", "la vaca", "l’ovella", "la cabra", "el conill", "el ratolí", "l’elefant", "el lleó", "la girafa", "la zebra", "el mico", "el llop", "la guineu", "l’esquirol", "el dofí", "la balena", "el rat-penat", "la gallina", "el gall", "l’ànec", "el colom", "el pardal", "el mussol", "l’àguila", "la gavina", "el pingüí", "el lloro", "el pollet", "el flamenc", "el paó", "el cigne", "l’oreneta", "la cigonya", "el corb", "el pit-roig", "l’estruç", "la serp", "la tortuga", "el cocodril", "el llangardaix", "la granota", "el gripau", "la salamandra", "el camaleó", "la sargantana", "el tritó", "la iguana", "el dragó", "l’escurçó", "el capgròs", "la tortuga marina", "l’axolot", "la sardina", "el seitó", "el lluç", "el bacallà", "el salmó", "l’orada", "el llobarro", "la truita", "el llenguado", "el rap", "la rajada", "el peix espasa", "el verat", "l’anguila", "el tauró", "la sípia", "el pop", "l’abella", "la formiga", "la papallona", "la mosca", "el mosquit", "el cargol", "l’aranya", "la marieta", "l’eruga", "el cuc", "el grill", "l’escarabat", "la panerola", "l’escorpí", "la vespa", "la libèl·lula", "la cuca de llum", "el milpeus", "el llimac", "la paparra"]}, "Natura": {"i": "🏞️", "w": ["la muntanya", "el riu", "el mar", "la platja", "el bosc", "la pedra", "el llac", "l’illa", "el volcà", "el desert", "la cova", "la cascada", "l’herba", "la fulla", "el cactus", "el bolet", "la palmera", "el camp"]}, "Temps atmosfèric": {"i": "⛅", "w": ["el sol", "la pluja", "el núvol", "el vent", "la neu", "la boira", "la tempesta", "el llamp", "la calor", "el tro", "l’arc de Sant Martí", "la calamarsa", "el gel", "la gelada", "la rosada", "el cel", "la temperatura", "el bassal", "la sequera"]}, "El món de l'esport": {"i": "⚽", "w": ["el futbol", "el bàsquet", "el tennis", "la natació", "el ciclisme", "l’atletisme", "el voleibol", "l’handbol", "l’esquí", "el rem", "el rugbi", "el beisbol", "la boxa", "el judo", "el surf", "l’hoquei", "el ping-pong", "el patinatge", "l’escalada", "la gimnàstica", "la pilota", "la raqueta", "la porteria", "les sabatilles", "el cronòmetre", "la medalla", "el trofeu", "les ulleres de natació", "el xiulet", "el casc", "els guants de boxa", "la corda", "les peses", "la cistella", "els patins", "els esquís", "la xarxa", "l’ampolla d’aigua", "el dorsal"]}, "Aficions": {"i": "🎵", "w": ["la música", "la lectura", "la pintura", "la fotografia", "el ball", "els jocs de taula", "els escacs", "la jardineria", "el cant", "el teatre", "la pesca", "l’excursionisme", "els videojocs", "els trencaclosques", "la costura", "el punt de mitja", "la guitarra", "el piano"]}, "Adjectius": {"i": "😊", "w": ["content", "trist", "cansat", "enfadat", "malalt", "sorprès", "espantat", "tranquil", "calent", "feliç", "preocupat", "pensatiu", "avergonyit", "enamorat", "avorrit", "nerviós", "marejat", "confós", "afamat"]}, "Verbs": {"i": "🏃", "w": ["beure", "dormir", "llegir", "escriure", "cuinar", "parlar", "escoltar", "mirar", "comprar", "treballar", "pagar", "trucar", "netejar", "dutxar-se", "vestir-se", "obrir", "tancar", "despertar-se", "rentar", "caminar", "córrer", "saltar", "nedar", "ballar", "pujar", "baixar", "seure", "conduir", "llançar", "escalar", "patinar", "pedalejar", "remar", "esquiar", "empènyer", "estirar", "girar", "entrar", "sortir"]}};   // carpetes de Vocabulari: icona + paraules d'una sola carpeta
+  const X = [["Colors", "Adjectius"], ["Colors", "Menjars"], ["Animals", "Menjars"], ["Natura", "Temps atmosfèric"], ["Natura", "A casa"], ["Natura", "Animals"], ["El cos", "La salut"], ["La salut", "Professions"], ["La salut", "Adjectius"], ["El món de l'esport", "Aficions"], ["Aficions", "Verbs"], ["El món de l'esport", "Verbs"], ["Botigues i diners", "La ciutat"], ["Botigues i diners", "Menjars"], ["Botigues i diners", "Roba i complements"], ["La ciutat", "A l'escola"], ["Professions", "A l'escola"], ["Menjars", "A casa"], ["Menjars", "Verbs"], ["Roba i complements", "El món de l'esport"], ["Roba i complements", "A l'escola"], ["Els transports", "La ciutat"], ["A casa", "A l'escola"], ["Aficions", "La ciutat"], ["Aficions", "A casa"], ["Professions", "Botigues i diners"], ["Temps atmosfèric", "Dies, mesos i estacions"], ["Temps atmosfèric", "Adjectius"], ["Professions", "La ciutat"], ["La família", "Professions"], ["Adjectius", "Verbs"], ["Menjars", "Aficions"], ["Nombres", "Adjectius"], ["La salut", "Els transports"], ["Roba i complements", "Temps atmosfèric"], ["Natura", "Menjars"], ["Els transports", "Professions"], ["Els transports", "El món de l'esport"], ["A casa", "El món de l'esport"], ["A casa", "Temps atmosfèric"], ["La ciutat", "La salut"], ["La ciutat", "Natura"], ["A l'escola", "El món de l'esport"], ["A l'escola", "Aficions"], ["Professions", "Aficions"], ["Natura", "El món de l'esport"], ["Temps atmosfèric", "La salut"], ["La ciutat", "A casa"], ["Professions", "El món de l'esport"]];      // carpetes que no surten mai juntes (es podrien confondre)
+  const T = [0, 90, 60], N = 5, PANT = 2;   // Mitjà 90 s, Difícil 60 s per a 10 parelles
+  const FCOL = ['#ff9f1c', '#3d7bf0', '#2f8a4c', '#7c5cff', '#1d8f8a', '#e0a100', '#ff5d5d', '#d65cd6'];
+  const say = t => { try { sayCa(t, null, .95); } catch {} };
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const bad = (a, b) => X.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+  $('fq').innerHTML = ESP.QUERALT;
+  let LV = 0; try { LV = +(localStorage.getItem('quebiroc-temes-nivell') || 0); } catch {}
+  const lvs = () => document.querySelectorAll('.lv').forEach(b => b.classList.toggle('on', +b.dataset.l === LV));
+  document.querySelectorAll('.lv').forEach(b => b.onclick = () => { LV = +b.dataset.l; try { localStorage.setItem('quebiroc-temes-nivell', LV); } catch {} lvs(); }); lvs();
+  let pant = 0, fets = 0, sel = null, frz = false, t0 = 0, raf = 0, over = false, usats = [];
+  const tria = () => { for (let k = 0; k < 200; k++) { const r = []; for (const c of mix(Object.keys(C))) if (r.length < N && !usats.includes(c) && r.every(x => !bad(x, c))) r.push(c); if (r.length === N) return r; usats = []; } };
+  const dots = () => { $('dots').innerHTML = Array.from({length: N * PANT}, (_, i) => `<i class="${i < fets ? 'on' : ''}"></i>`).join(''); };
+  const ronda = () => { const cs = tria(); usats.push(...cs); const ws = cs.map(c => mix(C[c].w)[0]);
+    $('ct').innerHTML = cs.map((c, i) => `<button type="button" class="b t" data-k="${i}" style="--fc:${FCOL[(i + pant * 3) % FCOL.length]}"><span class="ic">${C[c].i}</span><span class="nm${c.length > 14 ? ' ll' : ''}">${c}</span></button>`).join('');
+    const ord = mix([0, 1, 2, 3, 4]); $('cp').innerHTML = ord.map(i => `<button type="button" class="b p" data-k="${i}">${ws[i]}</button>`).join('');
+    document.querySelectorAll('.board .b').forEach(b => b.onclick = () => tap(b)); };
+  const tap = b => { if (frz || over || b.classList.contains('ok')) return;
+    if (b.classList.contains('p')) say(b.textContent);
+    if (!sel || sel.classList.contains('t') === b.classList.contains('t')) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; }
+    const a = sel; sel = null; a.classList.remove('sel');
+    if (a.dataset.k === b.dataset.k) { a.classList.add('ok'); b.classList.add('ok'); fets++; dots(); try { ESP.ding(); } catch {} try { ESP.burst(ESP.centre(b), {n: 14, r: 40}); } catch {}
+      if (fets === N * (pant + 1)) { pant++; if (pant >= PANT) return setTimeout(fin, 500); setTimeout(ronda, 600); } }
+    else { [a, b].forEach(x => { x.classList.remove('mal'); void x.offsetWidth; x.classList.add('mal'); }); frz = true; setTimeout(() => frz = false, 500); } };   // equivocar-se: tremola i mig segon quiet, sense penalitzar
+  const tick = () => { const left = T[LV] - (performance.now() - t0) / 1000; $('tfill').style.transform = `scaleX(${Math.max(0, left / T[LV])})`; $('tbar').classList.toggle('low', left <= 5); if (left <= 0) return fin(); if (!over) raf = requestAnimationFrame(tick); };
+  const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
+    pant = 0; fets = 0; sel = null; over = false; dots(); ronda(); cancelAnimationFrame(raf); t0 = performance.now(); if (T[LV]) tick(); };
+  const fin = () => { if (over) return; over = true; cancelAnimationFrame(raf); document.body.classList.add('fi'); const n = fets, top = n >= 9;   // nota = parelles fetes (sobre 10)
+    $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
+    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
+    let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'temes:temes:' + LV, nou = !F.includes(id); $('coin').hidden = !nou;
+    if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = ESP.COIN; try { ESP.ding(); } catch {} }
+    if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
+  $('go').onclick = start; $('again').onclick = start; $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+})();
+</script>
+</body>
+</html>
