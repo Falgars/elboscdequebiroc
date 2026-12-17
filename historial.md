@@ -497,3 +497,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## 17-12-2026 · v400 · Foguera: espetecs més fluixos
 - Ella: abaixar una mica el so dels espetecs. Volum de cada espetec de .15-.5 a .06-.2 (més o menys la meitat).
 
+
+
+## 17-12-2026 · v401 · Foguera i Lletres que volen
+- Foguera: tots els personatges miren el foc (Biel i Roc girats); el Pau redibuixat (perfil, cabell, orella, ull, nas, somriure, mans cap al foc) i una mica més gran. Lletres que volen: lletres més ràpides (12/20/26 → 22/34/44 px/s).

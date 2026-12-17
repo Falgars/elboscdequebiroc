@@ -90,7 +90,7 @@ body.fi #fi{display:flex}
 (() => {
   const $ = id => document.getElementById(id);
   const W = window.VOLEN || [];   // 17-12-2026 (ella): QUALSEVOL dibuix de Vocabulari (abans: només paraules de 5 lletres; la versió antiga és a reptes-volen-antic.html)
-  const NW = 5, T = [0, 150, 120], V = [12, 20, 26], EXTRA = [0, 2, 4];   // velocitat de les lletres (px/s)
+  const NW = 5, T = [0, 150, 120], V = [22, 34, 44], EXTRA = [0, 2, 4];   // velocitat de les lletres (px/s)
   const say = t => { try { sayCa(t, null, .95); } catch {} };
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   $('fq').innerHTML = ESP.QUERALT;
