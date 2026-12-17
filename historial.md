@@ -501,3 +501,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v401 · Foguera i Lletres que volen
 - Foguera: tots els personatges miren el foc (Biel i Roc girats); el Pau redibuixat (perfil, cabell, orella, ull, nas, somriure, mans cap al foc) i una mica més gran. Lletres que volen: lletres més ràpides (12/20/26 → 22/34/44 px/s).
+
+
+## 17-12-2026 · v402 · Foguera: caseta a la dreta
+- Ella: a la foguera, icona de casa en lloc de la fletxa, i la caseta sempre al mateix lloc a tota l'app → a dalt a la DRETA (norma ja existent); el botó del so passa a l'esquerra.

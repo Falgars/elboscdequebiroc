@@ -12,7 +12,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:linear-gradient(#0f1533 50%,#1b2e1d 50%);overflow:hidden}
 body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#fff;touch-action:manipulation}
-.back{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;z-index:20;border:2px solid rgba(255,255,255,.35)}
+.back{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;   /* 17-12-2026 (ella): la caseta, sempre a DALT A LA DRETA com a tota l'app */width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;z-index:20;border:2px solid rgba(255,255,255,.35)}
 .wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 .sc{position:relative;height:100svh;aspect-ratio:9/16;max-width:100vw}
 @media (max-aspect-ratio:9/16){.sc{width:100vw;height:auto;aspect-ratio:9/16}}
@@ -31,13 +31,14 @@ body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#fff;touch-action:manipu
 @keyframes spk{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
 .tw{animation:tw 3s ease-in-out infinite}.tw:nth-child(2n){animation-delay:-1.2s}.tw:nth-child(3n){animation-delay:-2s}@keyframes tw{50%{opacity:.3}}
 /* 17-12-2026 (ella): sons de nit (foc, grills, mussol), fets amb codi: cap gravació, cap dret d'autor */
-.so{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);font-size:22px;z-index:20;display:grid;place-items:center;padding:0}
+.so{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);font-size:22px;z-index:20;display:grid;place-items:center;padding:0}
 .so.crida{animation:crida 1.4s ease-in-out infinite}@keyframes crida{50%{transform:scale(1.15);background:rgba(255,200,120,.35)}}
 @media (prefers-reduced-motion:reduce){.fl,.fl2,.glow,.spk circle,.tw,.p.bob{animation:none}}
 </style>
 </head>
 <body>
-<a class="back" href="paisatge.html" aria-label="Torna al teu bosc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<!-- 17-12-2026 (ella): una CASETA (torna a casa) en lloc de la fletxa, a dalt a la dreta com a tota l'app; el so, a l'esquerra -->
+<a class="back" href="paisatge.html" aria-label="Torna a casa"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 L12 4 L20.5 11.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10 V20 H18 V10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M10 20 V14.5 H14 V20" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg></a>
 <button class="so" id="so" type="button" aria-label="So de la nit">🔇</button>
 <div class="wrap"><div class="sc" id="sc">
  <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
