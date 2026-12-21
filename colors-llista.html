@@ -105,6 +105,10 @@ main{padding:44px 20px max(32px,env(safe-area-inset-bottom));max-width:720px;mar
 }
 </script>
 <script src="tabbar.js"></script>
+<script>/* 22-12-2026 (ella): el cofre ara és el primer pas d'«Aprèn»: la fletxa i el final tornen a la pantalla d'Aprèn (?pr=1), menys si ve d'un joc («Repassa») */
+(() => { if (new URLSearchParams(location.search).get('torna')) return; const u = (typeof TEMA !== 'undefined' ? TEMA.u('colors-apren.html') : 'colors-apren.html'); const t = u + (u.includes('?') ? '&' : '?') + 'pr=1';
+  window.TORNA = t; const go = () => { const b = document.querySelector('.back'); if (b) { b.href = t; b.setAttribute('aria-label', 'Torna a Aprèn'); } }; go(); addEventListener('load', () => setTimeout(go, 0)); })();
+</script>
 <script>/* 16-12-2026 (ella, PROVA): si el cofre s'obre des d'un joc («Repassa»), la fletxa i el final del cofre tornen al joc */
 (() => { const t = new URLSearchParams(location.search).get('torna'); if (!t || !/^colors-joc\.html(\?[^#]*)?#[a-z0-9]+$/.test(t)) return; window.TORNA = t;
   const go = () => { const b = document.querySelector('.back'); if (b) { b.href = t; b.setAttribute('aria-label', 'Torna al joc'); } };

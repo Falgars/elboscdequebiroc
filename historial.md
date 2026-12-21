@@ -517,3 +517,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 21-12-2026 · v405 · Portada en construcció i porta secreta
 - Una amiga (G) li va dir que l'app agrada molt però que no l'hauria de tenir a l'abast de tothom. Opcions explicades (avís de drets, noindex, magatzem privat, contrasenya); ella tria una contrasenya en forma de secret: 6 tocs a la cuca de llum més a prop de la lluna. Cartell «En construcció» i missatge amable per a qui no el sap. porta.js a totes les pàgines (menys la portada). Avís: no protegeix el codi (GitHub públic), només atura la gent que hi arriba per casualitat.
+
+
+## 22-12-2026 · v406 · Un sol botó «Aprèn»
+- La G (amiga) no entenia «El cofre» al costat de «Practicar». Ella: un sol botó. Arbre: «Aprèn les 20 paraules» (sense cofre, ella) + 6 puntets de progrés; a dins, el cofre és el pas 1 amb el nom «Les 20 paraules», i després les 5 activitats. Del cofre es torna a la pantalla Aprèn.

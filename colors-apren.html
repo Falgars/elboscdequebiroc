@@ -85,6 +85,13 @@ main{display:flex;flex-direction:column;min-height:calc(100svh - 70px - 98px - e
 .txt strong{font-size:clamp(22px,6.3vw,28px)}
 .txt{padding:12px 16px;flex:0 1 auto}
 @media (max-width:380px){.disc.nodisc .sq{width:84px;height:84px}.disc.nodisc,.disc{width:84px}}
+
+/* 22-12-2026 (ella): un sol botó «Aprèn» (cofre + nom + 6 puntets de progrés) i, a dins, «Les paraules» amb el cofre */
+.tree .tapren{flex-direction:column!important;align-items:flex-start;justify-content:center;gap:6px;padding:8px 16px!important;width:100%}   /* text a dalt, puntets a sota */
+.tree .tapren svg{width:54px;height:auto;flex:none}
+.tree .tapren>span:not(.apn){font-size:clamp(20px,5.8vw,23px);font-weight:800;text-align:left;line-height:1.15}   /* sense cofre (ella) */
+.tree .tapren .apn{display:flex;gap:4px;flex:none}.tree .tapren .apn i{width:11px;height:11px;border-radius:50%;background:#d6d6d6}.tree .tapren .apn i.on{background:#2fbf71}
+.tree .tpcof svg{width:40px;height:auto;display:block}
 </style>
 <script>if (/[?&]gla=/.test(location.search)) document.documentElement.classList.add('fadein'); try { if (sessionStorage.getItem('quebiroc-fadein')) { sessionStorage.removeItem('quebiroc-fadein'); document.documentElement.classList.add('fadein'); } } catch {}</script>
 <script src="tema.js"></script>
@@ -216,17 +223,23 @@ if (TEMA.nou) (() => {
   const FETA = (() => { let b = [], sd = []; try { b = JSON.parse(localStorage.getItem(TEMA.K + 'brot')) || []; } catch {} try { sd = JSON.parse(localStorage.getItem(TEMA.K + 'sender')) || []; } catch {}
     const m = {cofre: 0, mira: 1, repeteix: 2, pensa: 3}; return a => b.includes(a) || (a in m && sd.includes(m[a])); })();
   const TIC = on => `<span class="tfet${on ? ' on' : ''}" aria-label="${on ? 'Fet' : 'Per fer'}">${on ? ESP.CHECK : '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#e3e3e3" stroke="#b9b9b9" stroke-width="6"/><path d="M29 52l14 14 28-30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</span>`;
+  const APFET = ['cofre', 'mira', 'repeteix', 'pensa', 'dictat', 'escriu'].filter(FETA).length;
+  const APN = typeof COLORS !== 'undefined' ? COLORS.length : 0, APT = TEMA.id === 'nalt' ? 'Aprèn els nombres grans' : APN > 1 ? `Aprèn les ${APN} ${TEMA.sec === 'Gramàtica' ? 'lletres' : 'paraules'}` : 'Aprèn';   /* 22-12-2026 (ella, b): «Aprèn les 20 paraules» */   // 22-12-2026: quantes de les 6 ja estan fetes
   const PRC = [[[...document.querySelectorAll('.stop:not(.jstop)')][1].getAttribute('href'), IC.ear, 'Mira i escolta'], [PQ + 'mode=repeteix', IC.mic, 'Ara tu!'], [PQ + 'mode=pensa', IC.ask, 'Com es diu?'], [TEMA.u('colors-escriu.html'), IC.dic, 'Dictat'], [(u => u + (u.includes('?') ? '&' : '?') + 'm=escriu')(TEMA.u('colors-escriu.html')), IC.pen, 'Escriu-ho']];
   ['mira', 'repeteix', 'pensa', 'dictat', 'escriu'].forEach((a, k) => PRC[k][3] = a);   /* 16-12-2026 (ella): + Escriu-ho (teclat nostre) */
   const tr = document.createElement('div'); tr.className = 'tree';
   tr.innerHTML = `<svg class="tsvg" aria-hidden="true"></svg>
-    <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tcof${st[0].classList.contains('done') ? ' done' : ''}" href="${st[0].getAttribute('href')}">${CH}<span>El cofre</span>${TIC(FETA('cofre'))}</a><a class="tmore ap tprb" href="${PRH}"><span class="pri" hidden>${IC.ear}${IC.mic}${IC.ask}</span><span>Practicar</span></a></div></div>
+    <!-- 22-12-2026 (ella; la G no entenia «El cofre» al costat de «Practicar»): UN SOL BOTÓ «Aprèn». Abans:
+    <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tcof" …>El cofre</a><a class="tmore ap tprb" …>Practicar</a></div></div> -->
+    <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tmore ap tprb tapren${APFET === 6 ? ' done' : ''}" href="${PRH}"><span class="apt">${APT}</span><span class="apn" aria-label="${APFET} de 6 fets">${'<i class=on></i>'.repeat(APFET)}${'<i></i>'.repeat(6 - APFET)}</span></a></div></div>
     <div class="br b2"><div class="lab jg">JUGAR</div><div class="games">${js.map(a => `<a class="tj${a.classList.contains('done') ? ' done' : ''}" data-j="${a.dataset.j}" href="${a.getAttribute('href')}"><span class="dau" aria-hidden="true">🎲</span><span class="nm">${a.querySelector('strong').textContent}</span><span class="ok" aria-hidden="true"><span class="pt">50</span></span></a>`).join('')}<a class="tmore jg" href="${jocs}"><span class="dau" aria-hidden="true">🎲</span> Més jocs</a></div></div>`;
-  if (PRON) { tr.innerHTML = `<svg class="tsvg" aria-hidden="true"></svg><div class="br b1 prv"><div class="lab ap">PRACTICAR</div></div><div class="br b2 prv"><div class="games">${PRC.map(c => `<a class="tpc" href="${c[0]}">${c[1]}<span>${c[2]}</span>${TIC(FETA(c[3]))}</a>`).join('')}</div></div>`;
+  if (PRON) { const NP = typeof COLORS !== 'undefined' ? COLORS.length : 0, NOM = TEMA.sec === 'Gramàtica' ? 'lletres' : 'paraules';   /* 22-12-2026 (ella): «Les 20 paraules» (el nombre del tema) */
+    const COF = [st[0].getAttribute('href'), '<span class="tpcof">' + CH + '</span>', TEMA.id === 'nalt' ? 'La regla i els exemples' : NP > 1 ? `Les ${NP} ${NOM}` : 'Les paraules', 'cofre'];   /* Nombres grans: el cofre és la regla del D-U-C + exemples */   /* 22-12-2026 (ella): el cofre és el PRIMER PAS d'«Aprèn», amb el nom «Les paraules» */
+    tr.innerHTML = `<svg class="tsvg" aria-hidden="true"></svg><div class="br b1 prv"><div class="lab ap">APRÈN</div></div><div class="br b2 prv"><div class="games">${[COF, ...PRC].map(c => `<a class="tpc" href="${c[0]}">${c[1]}<span>${c[2]}</span>${TIC(FETA(c[3]))}</a>`).join('')}</div></div>`;
     setTimeout(() => { const bk = document.querySelector('a.back'); if (bk) { const q = new URLSearchParams(location.search); q.delete('pr'); bk.setAttribute('href', location.pathname.split('/').pop() + (q.toString() ? '?' + q : '')); bk.setAttribute('aria-label', 'Torna'); } }, 0); }
   trail.hidden = true; trail.style.display = 'none'; trail.after(tr);
   // el que toca brilla: el cofre si no s'ha obert mai; si no, el primer joc per fer
-  const nx = PRON ? null : !tr.querySelector('.tcof').classList.contains('done') ? tr.querySelector('.tcof') : tr.querySelector('.tj:not(.done)'); if (nx) nx.classList.add('next');
+  const nx = PRON ? null : !FETA('cofre') ? tr.querySelector('.tapren') : tr.querySelector('.tj:not(.done)');   /* 22-12-2026: abans brillava el cofre */ if (nx) nx.classList.add('next');
   // dibuix: tronc, arrels, herba, fulles i dues branques-prestatge sota cada fila
   const sv = tr.querySelector('.tsvg');
   // 15-12-2026 (ella): el tronc es veu només a MITGES (tallat per la vora esquerra). 3 models per triar (?ts=a|b|c): a natural, b dibuix animat, c lleuger
