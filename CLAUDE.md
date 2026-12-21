@@ -40,6 +40,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 ## Noms dels llocs
 - NOMS (ella, 16-12-2026): a APRENDRE es diuen ACTIVITATS: el Cofre i les Activitats 1 Mira i escolta, 2 Ara tu!, 3 Com es diu?, 4 Dictat, 5 Escriu-ho. A JUGAR es diuen JOCS.
 - PORTADA = index.html (bosc, títol «El bosc de Quebiroc», lema, «Entra al bosc»; sense barra).
+- ★ EN CONSTRUCCIÓ / PORTA SECRETA (ella, 21-12-2026): a la portada, cartell de fusta «En construcció»; «Entra al bosc» sense el secret → missatge «El bosc encara s'està preparant. Aviat hi podràs entrar!». SECRET: tocar 6 VEGADES la cuca de llum MÉS A PROP DE LA LLUNA (`#cuca`, la de cx 760); el mòbil ho recorda (`quebiroc-porta`). Totes les altres pàgines porten `porta.js` al <head>: sense el secret, tornen a la portada. PER OBRIR L'APP A TOTHOM: `OBERTA = true` a porta.js i treure el cartell i el missatge de la portada. (Motiu: una amiga, la G, va dir que no l'hauria de tenir a l'abast de tothom, que la poden copiar; el magatzem de GitHub continua sent públic.)
 - CASA = paisatge.html, «El teu bosc». BARRA = barra de baix (tabbar.js).
 - Noms només per a mi: ARBRE (pàgina del tema, colors-apren.html), COFRE, LLISTA DE JOCS, FINESTRA DE NIVELL, PANTALLA FINAL.
 

@@ -46,7 +46,7 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
 /* hero */
 .hero{position:relative;background:var(--forest);color:#f4f1e6;min-height:min(92vh,760px);min-height:100svh;display:grid;align-items:end;overflow:hidden}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to bottom,rgba(11,34,25,0),rgba(11,34,25,.85) 60%,#0b2219);z-index:1}
+.hero::after{content:"";pointer-events:none;position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to bottom,rgba(11,34,25,0),rgba(11,34,25,.85) 60%,#0b2219);z-index:1}
 .hero .copy{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(40px,8vh,90px);max-width:1240px;margin:0 auto;width:100%}
 .hero h1{font-size:clamp(44px,8vw,96px);max-width:11ch}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:18px 0 26px;color:#dbe6d8}
@@ -54,6 +54,16 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .fly{fill:#fff2a0;filter:drop-shadow(0 0 6px #ffe066) drop-shadow(0 0 14px rgba(255,214,90,.8));animation:glow 4s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
+.cuca{pointer-events:all;cursor:default}
+.hero .copy{pointer-events:none}.hero .copy a,.hero .copy button{pointer-events:auto}   /* 21-12-2026: els tocs passen a través del títol fins a la cuca */
+.cuca.llum .fly{animation:none;opacity:1;filter:drop-shadow(0 0 10px #fff3a0) drop-shadow(0 0 28px #ffd84a)}
+.obres{position:relative;display:inline-block;margin:6px auto 18px;padding:8px 18px;background:linear-gradient(#a8743f,#8a5a2b);border:2px solid #5c3a17;border-radius:8px;color:#fff3d6;font-weight:800;font-size:19px;letter-spacing:.02em;transform:rotate(-2.5deg);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.obres i{position:absolute;top:-16px;width:2px;height:16px;background:#d9c79c}.obres i:first-child{left:22%}.obres i:nth-child(2){right:22%}
+.aviat{position:fixed;inset:0;background:rgba(5,20,14,.72);display:grid;place-items:center;z-index:200;padding:24px}
+.aviat[hidden]{display:none}
+.aviat .av{background:#fffaf0;color:#2a1a0e;border-radius:22px;padding:24px 22px;max-width:320px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.aviat .avg{font-size:44px}.aviat p{font-weight:700;font-size:19px;margin:8px 0 16px}
+.aviat button{min-height:52px;padding:0 30px;border-radius:999px;border:0;background:#2f8a57;color:#fff;font:800 19px Quicksand,sans-serif}
 @media (prefers-reduced-motion:reduce){.fly{animation:none;opacity:.8}html{scroll-behavior:auto}}
 
 /* intro */
@@ -236,7 +246,7 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
     <g>
       <circle class="fly" cx="600" cy="520" r="6.4"/><circle class="fly" cx="880" cy="600" r="4.8" style="animation-delay:1.2s"/>
       <circle class="fly" cx="980" cy="480" r="5.6" style="animation-delay:2.1s"/><circle class="fly" cx="420" cy="620" r="4.8" style="animation-delay:.6s"/>
-      <circle class="fly" cx="760" cy="460" r="4.0" style="animation-delay:3s"/><circle class="fly" cx="1150" cy="640" r="6.4" style="animation-delay:1.7s"/>
+      <g id="cuca" class="cuca"><circle cx="760" cy="460" r="46" fill="transparent"/><circle class="fly" id="cucal" cx="760" cy="460" r="4.0" style="animation-delay:3s"/></g><!-- 21-12-2026 (ella): la PORTA SECRETA = la cuca de llum MÉS A PROP DE LA LLUNA, 6 tocs --><circle class="fly" cx="1150" cy="640" r="6.4" style="animation-delay:1.7s"/>
       <circle class="fly" cx="300" cy="500" r="4.0" style="animation-delay:2.6s"/>
     </g>
   </svg>
@@ -245,9 +255,11 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
     <h1>El bosc de Quebiroc</h1>
     <p class="tagline">Recursos per aprendre català</p>
     <!-- 8-12-2026 (ella): sense la frase poètica; guardada a pendent/portada-textos-guardats.html -->
+    <div class="obres" aria-label="En construcció"><i></i><i></i><span>En construcció</span></div><!-- 21-12-2026 (ella) -->
     <a class="btn" href="paisatge.html">Entra al bosc</a>
   </div>
 </header>
+<div class="aviat" id="aviat" hidden role="dialog" aria-label="En construcció"><div class="av"><div class="avg">🌱</div><p>El bosc encara s’està preparant.<br>Aviat hi podràs entrar!</p><button type="button" id="avx">D’acord</button></div></div>
 
 <!-- Els textos de sota la portada (El bosc, Racons, Bitàcola) són guardats a pendent/portada-textos-guardats.html (2-12-2026) -->
 
@@ -336,6 +348,21 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
     if (e.data === 'quebiroc:show-install') { box.classList.add('show'); box.setAttribute('aria-hidden','false'); }
   });
 }
+</script>
+<script>
+/* PORTA DEL BOSC (21-12-2026, ella): mentre està EN CONSTRUCCIÓ, «Entra al bosc» només funciona si s'ha tocat 6 vegades
+   la cuca de llum de la dreta. El mòbil ho recorda. Sense el secret: missatge «El bosc encara s'està preparant». */
+(() => {
+  const K = 'quebiroc-porta', obert = () => { try { return localStorage.getItem(K) === '1'; } catch { return false; } };
+  const av = document.getElementById('aviat');
+  document.querySelectorAll('a.btn[href="paisatge.html"]').forEach(a => a.addEventListener('click', e => { if (obert()) return; e.preventDefault(); av.hidden = false; }, true));
+  document.getElementById('avx').onclick = () => { av.hidden = true; };
+  av.addEventListener('click', e => { if (e.target === av) av.hidden = true; });
+  let n = 0, t0 = 0; document.querySelectorAll('.cuca').forEach(c => c.addEventListener('pointerdown', e => { e.preventDefault(); const t = Date.now(); if (t - t0 > 1500) n = 0; t0 = t; n++;
+    if (n >= 6)   /* 21-12-2026 (ella): 6 tocs */ { n = 0; try { localStorage.setItem(K, '1'); } catch {} c.classList.add('llum');
+      try { const A = new (window.AudioContext || window.webkitAudioContext)(), z = A.currentTime; [880, 1175, 1568].forEach((f, i) => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, z + i * .12); g.gain.linearRampToValueAtTime(.12, z + i * .12 + .02); g.gain.exponentialRampToValueAtTime(.001, z + i * .12 + .5); o.connect(g).connect(A.destination); o.start(z + i * .12); o.stop(z + i * .12 + .55); }); } catch {}
+      setTimeout(() => c.classList.remove('llum'), 2500); } }));
+})();
 </script>
 <script src="tabbar.js"></script>
 </body>

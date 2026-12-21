@@ -513,3 +513,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 21-12-2026 · v404 · Arreglat: carpetes que portaven a la portada
 - Ella (Android): «moltes carpetes de joc em porten a la portada». Causa: quan el mòbil no aconseguia la pàgina de la xarxa, el service worker la buscava a la memòria amb el ?t=… exacte; si no hi era (la memòria es buida a cada versió nova), enviava a index.html. Ara: navegacions amb fetch(url, {cache:'no-cache'}) i, sense xarxa, caches.match amb ignoreSearch; la portada només com a últim recurs.
+
+
+## 21-12-2026 · v405 · Portada en construcció i porta secreta
+- Una amiga (G) li va dir que l'app agrada molt però que no l'hauria de tenir a l'abast de tothom. Opcions explicades (avís de drets, noindex, magatzem privat, contrasenya); ella tria una contrasenya en forma de secret: 6 tocs a la cuca de llum més a prop de la lluna. Cartell «En construcció» i missatge amable per a qui no el sap. porta.js a totes les pàgines (menys la portada). Avís: no protegeix el codi (GitHub públic), només atura la gent que hi arriba per casualitat.
