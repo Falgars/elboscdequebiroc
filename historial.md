@@ -505,3 +505,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 17-12-2026 · v402 · Foguera: caseta a la dreta
 - Ella: a la foguera, icona de casa en lloc de la fletxa, i la caseta sempre al mateix lloc a tota l'app → a dalt a la DRETA (norma ja existent); el botó del so passa a l'esquerra.
+
+
+## 21-12-2026 · v403 · La foguera comença amb so
+- Ella: «per defecte, el foc de camp comença amb so». Els mòbils només deixen sonar després d'un toc, i abans la foguera era una pàgina nova. Ara s'obre en una capa (iframe) damunt de casa i el toc al foc engega el so des de casa (foguera-so.js, comú). Caseta = tanca i apaga.

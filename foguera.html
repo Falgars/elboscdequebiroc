@@ -92,6 +92,7 @@ body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#fff;touch-action:manipu
 </div></div>
 <script src="colors-data.js"></script>
 <script src="espurnes.js"></script>
+<script src="foguera-so.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -119,39 +120,16 @@ body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#fff;touch-action:manipu
   const say = t => { try { sayCa(t, null, .95); } catch {} };
   // tocar un personatge: diu el seu nom
 
-  // SONS DE NIT (17-12-2026, ella): el foc que espetega, algun grill i algun mussol. Tot fet amb Web Audio (sense gravacions).
-  let AC = null, on = false, tm = [];
-  const so = $('so');
-  const noiseBuf = sec => { const b = AC.createBuffer(1, AC.sampleRate * sec, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
-  const start = () => { if (on) return; on = true; so.textContent = '🔊'; so.classList.remove('crida');
-    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch { return; }
-    const M = AC.createGain(); M.gain.value = .9; M.connect(AC.destination); start.M = M;
-    // foc: remor suau + espetecs
-    const n = AC.createBufferSource(); n.buffer = noiseBuf(3); n.loop = true; const bp = AC.createBiquadFilter(); bp.type = 'lowpass'; bp.frequency.value = 500; const g = AC.createGain(); g.gain.value = .07;
-    n.connect(bp).connect(g).connect(M); n.start(); start.n = n;
-    const NB = noiseBuf(.1);
-    const crac = () => { if (!on) return; const t = AC.currentTime, s = AC.createBufferSource(); s.buffer = NB; const h = AC.createBiquadFilter(); h.type = 'bandpass'; h.frequency.value = 1500 + Math.random() * 2500; h.Q.value = 1.2; const e = AC.createGain(); const v = .06 + Math.random() * .14;   /* 17-12-2026 (ella): espetecs més fluixos (abans .15-.5) */
-      e.gain.setValueAtTime(v, t); e.gain.exponentialRampToValueAtTime(.001, t + .02 + Math.random() * .05); s.connect(h).connect(e).connect(M); s.start(t); s.stop(t + .1);
-      tm.push(setTimeout(crac, Math.random() < .2 ? 30 + Math.random() * 60 : 120 + Math.random() * 500)); };
-    crac();
-    // grills: tres polsos aguts, de tant en tant, a un costat o a l'altre
-    const grill = () => { if (!on) return; const t = AC.currentTime, o = AC.createOscillator(), e = AC.createGain(), pn = AC.createStereoPanner ? AC.createStereoPanner() : null; o.frequency.value = 4300 + Math.random() * 500;
-      e.gain.value = 0; for (let k = 0; k < 3; k++) { const a = t + k * .06; e.gain.setValueAtTime(0, a); e.gain.linearRampToValueAtTime(.035, a + .01); e.gain.linearRampToValueAtTime(0, a + .035); }
-      if (pn) { pn.pan.value = Math.random() * 1.6 - .8; o.connect(e).connect(pn).connect(M); } else o.connect(e).connect(M); o.start(t); o.stop(t + .25);
-      tm.push(setTimeout(grill, 700 + Math.random() * 1600)); };
-    tm.push(setTimeout(grill, 900));
-    // mussol: «hu… huuu», lluny, cada 10-20 segons
-    const hu = (t, dur, f0, f1, v) => { const o = AC.createOscillator(), lp = AC.createBiquadFilter(), e = AC.createGain(); o.type = 'triangle'; lp.type = 'lowpass'; lp.frequency.value = 900;
-      o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f1, t + dur); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v, t + .08); e.gain.setValueAtTime(v, t + dur - .12); e.gain.linearRampToValueAtTime(0, t + dur);
-      o.connect(lp).connect(e).connect(M); o.start(t); o.stop(t + dur + .05); };
-    const mussol = () => { if (!on) return; const t = AC.currentTime + .05; hu(t, .32, 390, 370, .09); hu(t + .55, .7, 400, 345, .1); tm.push(setTimeout(mussol, 10000 + Math.random() * 10000)); };
-    tm.push(setTimeout(mussol, 3500)); };
-  const stop = () => { on = false; so.textContent = '🔇'; tm.forEach(clearTimeout); tm = []; try { start.n && start.n.stop(); start.M && start.M.disconnect(); } catch {} };
-  so.onclick = e => { e.stopPropagation(); on ? stop() : start(); };
-  // els mòbils no deixen sonar res fins que es toca la pantalla: el primer toc (on sigui) engega la nit
-  so.classList.add('crida'); addEventListener('pointerdown', () => { if (!on && !start.fet) { start.fet = true; start(); } }, {once: true});
-  try { start.fet = false; } catch {}
-  document.addEventListener('visibilitychange', () => { if (document.hidden && on) stop(); });
+  // SONS DE NIT: motor a foguera-so.js. Si la foguera s'obre DINS DE CASA (marc), el so ja sona des del toc del foc (21-12-2026, ella:
+  // «per defecte, el foc de camp comença amb so»); si s'obre sola, comença amb el primer toc de pantalla.
+  const so = $('so'), dins = (() => { try { return window.parent !== window && window.parent.NIT; } catch { return null; } })(), N = dins || window.NIT;
+  const pinta = () => { so.textContent = N.on ? '🔊' : '🔇'; so.classList.toggle('crida', !N.on && !pinta.toc); };
+  so.onclick = e => { e.stopPropagation(); pinta.toc = true; N.on ? N.stop() : N.start(); pinta(); };
+  if (!dins) addEventListener('pointerdown', () => { if (!N.on && !pinta.toc) { pinta.toc = true; N.start(); pinta(); } }, {once: true});
+  pinta();
+  document.addEventListener('visibilitychange', () => { if (document.hidden && N.on) { N.stop(); pinta(); } });
+  // la caseta: dins de casa tanca la foguera; si no, va a casa
+  if (dins) document.querySelector('.back').addEventListener('click', e => { e.preventDefault(); window.parent.postMessage('tanca-foguera', '*'); });
   document.querySelectorAll('.p').forEach(b => b.onclick = () => { document.querySelectorAll('.p.dit').forEach(x => x.classList.remove('dit')); b.classList.add('dit'); say(b.dataset.nom); setTimeout(() => b.classList.remove('dit'), 2200); });
 })();
 </script>
