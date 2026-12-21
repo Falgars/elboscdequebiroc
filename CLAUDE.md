@@ -9,6 +9,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 ## On és
 - Web: https://falgars.github.io/elboscdequebiroc/ (GitHub Pages, workflow `.github/workflows/pages.yml`, branca `main`).
   Si el workflow falla per un error temporal: `gh workflow run pages.yml --ref main`.
+- SERVICE WORKER (sw.js, 21-12-2026): les pàgines es demanen per l'adreça (`fetch(url,{cache:'no-cache'})`); sense xarxa, es busquen a la memòria IGNORANT el ?t=… i només si no hi ha res, la portada. (Abans, en el mòbil d'ella, ANDROID, moltes carpetes portaven a la portada.)
 - Còpies guardades (branques, no es toquen): `versio-mestra-guiada` (v221), `versio-original` (v224), `abans-de-la-neteja` (v352).
 - Branca `formes-pendent`: esborrany de Formes, no publicat.
 

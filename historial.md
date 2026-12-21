@@ -509,3 +509,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 21-12-2026 · v403 · La foguera comença amb so
 - Ella: «per defecte, el foc de camp comença amb so». Els mòbils només deixen sonar després d'un toc, i abans la foguera era una pàgina nova. Ara s'obre en una capa (iframe) damunt de casa i el toc al foc engega el so des de casa (foguera-so.js, comú). Caseta = tanca i apaga.
+
+
+## 21-12-2026 · v404 · Arreglat: carpetes que portaven a la portada
+- Ella (Android): «moltes carpetes de joc em porten a la portada». Causa: quan el mòbil no aconseguia la pàgina de la xarxa, el service worker la buscava a la memòria amb el ?t=… exacte; si no hi era (la memòria es buida a cada versió nova), enviava a index.html. Ara: navegacions amb fetch(url, {cache:'no-cache'}) i, sense xarxa, caches.match amb ignoreSearch; la portada només com a últim recurs.
