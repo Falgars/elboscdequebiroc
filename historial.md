@@ -521,3 +521,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 22-12-2026 · v406 · Un sol botó «Aprèn»
 - La G (amiga) no entenia «El cofre» al costat de «Practicar». Ella: un sol botó. Arbre: «Aprèn les 20 paraules» (sense cofre, ella) + 6 puntets de progrés; a dins, el cofre és el pas 1 amb el nom «Les 20 paraules», i després les 5 activitats. Del cofre es torna a la pantalla Aprèn.
+
+
+## 22-12-2026 · v407 · La guia surt sola la primera vegada
+- Idea de la 2a amiga: les diapositives del «?» haurien de sortir després d'entrar al bosc. Ella: només la 1a vegada, sense botó per saltar-les. A l'última, «Som-hi!».
+- IMPORTANT: hem descobert que el lloc està configurat amb el domini elbosc.cat, que no funciona. Ella ho consulta.

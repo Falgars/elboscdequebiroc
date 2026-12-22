@@ -151,8 +151,19 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
         } catch { return; }
       }
       G.hidden = false; G._reset();
+      // 22-12-2026 (ella; idea de la 2a amiga): la 1a vegada que s'entra a CASA, la guia surt sola, SENSE botó per saltar-la;
+      // a l'última diapositiva surt «Som-hi!», que la tanca. Després, la guia continua al «?» com sempre.
+      if (q._primer) { q._primer = false; const gx = G.querySelector('.gx'), sl = G.querySelector('.qsl'); gx.style.visibility = 'hidden';
+        let sh = G.querySelector('.qsom'); if (!sh) { sh = document.createElement('button'); sh.type = 'button'; sh.className = 'qsom'; sh.textContent = 'Som-hi!'; G.appendChild(sh);
+          const st = document.createElement('style'); st.textContent = '.qg .qsom{align-self:center;margin:6px 0 4px;min-height:58px;padding:0 44px;border-radius:999px;border:0;background:#f2c14e;color:#3b2400;font:800 22px Quicksand,sans-serif;box-shadow:0 5px 0 #a8790f;visibility:hidden}'; document.head.appendChild(st); }
+        const tanca = () => { G.hidden = true; gx.style.visibility = ''; sh.style.visibility = 'hidden'; try { localStorage.setItem('quebiroc-guia-auto', '1'); speechSynthesis.cancel(); } catch {} };
+        sh.onclick = tanca;
+        const mira = () => { const last = Math.round(sl.scrollLeft / sl.clientWidth) >= sl.children.length - 1; sh.style.visibility = last ? 'visible' : 'hidden'; };
+        sl.addEventListener('scroll', mira); mira(); }
       if (q._to) { const sl = G.querySelector('.qsl'), k = q._to; q._to = 0; requestAnimationFrame(() => { sl.scrollLeft = k * sl.clientWidth; }); }
     });
+    // 22-12-2026 (ella): la 1a vegada a casa, la guia s'obre sola
+    if (SEC === 'tot') { let vista = false; try { vista = !!localStorage.getItem('quebiroc-guia-auto'); } catch {} if (!vista) { q._primer = true; setTimeout(() => q.click(), 700); } }
     // 9-12-2026 (ella, opció b): tocar la fila dels 10 premis de la capçalera obre el «?» a la 2a diapositiva (monedes ➜ premi)
     document.addEventListener('click', e => { const pr = e.target.closest('.prem'); if (!pr || typeof SEC !== 'number') return; q._to = 1; q.click(); });
   }

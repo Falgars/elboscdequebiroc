@@ -7,6 +7,7 @@ TOTA LA HISTÒRIA (cada decisió, amb data i versió) és a `historial.md`. Si d
 Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí la línia que toqui i afegeix la nota amb data a `historial.md`.
 
 ## On és
+- ⚠ DOMINI (22-12-2026): GitHub Pages està configurat amb el domini propi **elbosc.cat** (no és al repo: és a Settings → Pages), i elbosc.cat NO FUNCIONA (el mòbil diu «No es pot accedir a aquest lloc web»; falgars.github.io hi redirigeix). Per això les versions noves no arribaven al mòbil d'ella i algunes carpetes anaven a la portada (el SW servia còpies velles). Ella està consultant qui va comprar elbosc.cat. Solució: arreglar el DNS del domini, o treure el domini propi a Settings → Pages (llavors torna a falgars.github.io). Jo no puc tocar aquesta configuració des d'aquí.
 - Web: https://falgars.github.io/elboscdequebiroc/ (GitHub Pages, workflow `.github/workflows/pages.yml`, branca `main`).
   Si el workflow falla per un error temporal: `gh workflow run pages.yml --ref main`.
 - SERVICE WORKER (sw.js, 21-12-2026): les pàgines es demanen per l'adreça (`fetch(url,{cache:'no-cache'})`); sense xarxa, es busquen a la memòria IGNORANT el ?t=… i només si no hi ha res, la portada. (Abans, en el mòbil d'ella, ANDROID, moltes carpetes portaven a la portada.)
@@ -47,7 +48,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 ## Estructura
 - BARRA (tabbar.js): casa (quadrada, sense paraula) · Vocabulari · Comunicació · Gramàtica · Reptes (bombeta).
 - Pantalles principals sense fletxa d'enrere; totes les de dins, amb fletxa. Caseta blanca a dalt a la dreta a les pantalles de triar sense barra (llista de jocs, Reptes, pantalla final dels jocs).
-- «?» a dalt a la dreta de casa i de cada apartat: guia amb diapositives (llegeix les d'index.html). Tocar la fila de premis obre la diapositiva dels punts.
+- «?» a dalt a la dreta de casa i de cada apartat: guia amb diapositives (llegeix les d'index.html). Tocar la fila de premis obre la diapositiva dels punts. LA 1a VEGADA A CASA (ella, 22-12-2026; idea de la 2a amiga) la guia s'obre SOLA, sense botó per saltar-la (la ✕ amagada); a l'última diapositiva, botó «Som-hi!» que la tanca (`quebiroc-guia-auto`).
 
 ## Punts i premis (regla única)
 - Cada JOC fet = 50 punts (2 jocs d'un tema = 100 = 1 premi i l'estel del tema). Cada RONDA de Reptes = 50 punts. Aprendre (cofre, Practicar) no dona punts: acaba amb ✓ verd.
