@@ -547,3 +547,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026: l'element de les glans de Reptes serà, per ara, un ARBRE amb glans (ella, després de veure esbossos de rebost i d'arbre).
 - 23-12-2026: el Repte del dia tindrà nivells de dificultat de la llengua (ella: a): mateix repte, pistes més fàcils o més difícils. Per decidir: 2 o 3 nivells.
 - 23-12-2026 · v408: Repte del dia amb DOS NIVELLS de llengua (ella: «Provem a»). Botons 🌱 Fàcil / 🌳 Difícil; 16 versions fàcils (5 pistes cadascuna) escrites per mi, per revisar per ella. Per defecte Fàcil. Provat: els 16 reptes es resolen a Fàcil, el canvi de nivell funciona, cap error; captures a 360 i 390.
+- 23-12-2026 · v409: a Reptes, el ✓ gris/verd passa a ser una MONEDA DE 50 grisa (per guanyar) / daurada (guanyada) a les rondes, a les fulles de Seguim jugant i als comptadors (ella: opció a, una moneda per joc). Es manté la regla: 2 monedes = 1 gla.

@@ -10,10 +10,12 @@
   const flor = on => `<svg viewBox="-18 -18 36 36" aria-hidden="true">${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-8.5" rx="6" ry="9" transform="rotate(${a})" fill="${on ? '#ff8fb1' : '#d6dbd5'}" stroke="${on ? '#c2456a' : '#949c93'}" stroke-width="1.2"/>`).join('')}<circle r="5.5" fill="${on ? '#f2a900' : '#a9b1a7'}" stroke="${on ? '#a06d00' : '#848c82'}" stroke-width="1"/></svg>`;
   // 15-12-2026 (ella): a TOTES les carpetes, una BOLA AMB UN TIC: grisa = per fer, verda = fet (no es confon amb el premi)
   const tick = on => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="${on ? '#2f9e44' : '#fff'}" stroke="${on ? '#1d6b2d' : '#9aa39a'}" stroke-width="${on ? 6 : 7}"/>${on ? '<path d="M29 52l14 14 28-30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>' : ''}</svg>`;   // per fer = CERCLE BUIT (ella, Cc)
-  const SIMB = {gla, flor, tick,
+  // 23-12-2026 (ella, a): a REPTES, una MONEDA DE 50 per joc/ronda: grisa = encara no l'has guanyada, daurada = guanyada (en lloc del ✓)
+  const moneda = on => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="${on ? '#ffd84a' : '#e4e7e3'}" stroke="${on ? '#b87a06' : '#9aa39a'}" stroke-width="6"/>${on ? '<circle cx="38" cy="34" r="12" fill="#fff3b0" opacity=".7"/>' : ''}<text x="50" y="64" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="800" font-size="40" fill="${on ? '#5c3500' : '#8a918a'}">50</text></svg>`;
+  const SIMB = {gla, flor, tick, moneda,
     // posa el símbol a un element (que ha de tenir position:relative)
     put(el, kind, on) { if (!el || el.querySelector(':scope > .simb') || /Aviat/.test(el.textContent)) return;   /* «Aviat»: res */ const s = document.createElement('span');
-      s.className = 'simb' + (on ? ' on' : ''); s.setAttribute('aria-label', on ? 'Fet' : 'Per fer'); s.innerHTML = (kind === 'gla' ? gla : kind === 'tick' ? tick : flor)(!!on);   /* 17-12-2026 (ella): a Reptes, cada ronda i cada joc = ✓ (dona una moneda de 50, no una gla) */ /* 15-12-2026 (ella, «tot igual» que Vocabulari): el PREMI de l'apartat (gris → de color); abans tick(!!on) */ el.appendChild(s); },
+      s.className = 'simb' + (on ? ' on' : ''); s.setAttribute('aria-label', on ? 'Fet' : 'Per fer'); s.innerHTML = (kind === 'gla' ? gla : kind === 'tick' ? tick : kind === 'moneda' ? moneda : flor)(!!on);   /* 17-12-2026 (ella): a Reptes, cada ronda i cada joc = ✓ (dona una moneda de 50, no una gla) */ /* 15-12-2026 (ella, «tot igual» que Vocabulari): el PREMI de l'apartat (gris → de color); abans tick(!!on) */ el.appendChild(s); },
     // Reptes: rondes fetes (llista «carpeta:ronda:nivell»)
     fets() { try { return JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch { return []; } },
     ronda(ck, id) { return SIMB.fets().some(f => f.startsWith(ck + ':' + id + ':')); },
