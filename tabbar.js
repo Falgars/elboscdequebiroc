@@ -72,7 +72,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
 .qg[hidden]{display:none}
 .qg .gx{align-self:flex-end;margin-right:16px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
 .qg .qsl{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.qg .qsl::-webkit-scrollbar{display:none}
-.qg .sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center}
+.qg .sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 14px;text-align:center}
 .qg .sl p{margin:0;font:700 26px/1.3 Quicksand,sans-serif}
 .qg .sl h3{margin:-6px 0 0;font:700 28px Quicksand,sans-serif;color:#f2c14e}
 .qg .eq{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;font:800 28px/1 Quicksand,sans-serif;color:#f6efdc}.qg .eq i{display:block;font-style:normal;width:42px;height:42px}.qg .eq i.pr{width:58px;height:58px;filter:drop-shadow(0 0 10px rgba(255,214,90,.7))}.qg .eq svg{width:100%;height:100%;display:block}.qg .ch{width:150px;height:150px;animation:qbob 2.4s ease-in-out infinite}.qg .ch svg,.qg .tk svg,.qg .es svg{width:100%;height:100%;display:block}
@@ -131,7 +131,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
           let PH = PUNTS ? PUNTS.outerHTML : '';   // 9-12-2026 (ella): 2a diapositiva a TOTS els apartats, cadascun amb el seu premi (estel, flor, pedra, gla)
           if (PUNTS && typeof SEC === 'number') {
             const PR = [null,
-              '<svg viewBox="-17 -17 34 34" aria-hidden="true">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>',
+              '<svg viewBox="-17 -17 34 34" aria-hidden="true">' + [0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i => `<ellipse cy="-8.6" rx="2.5" ry="7" transform="rotate(${i * 360 / 14})" fill="#ffffff" stroke="#a89a7a" stroke-width=".7"/>`).join('') + '<circle r="4.6" fill="#f5c518" stroke="#b8860b" stroke-width=".8"/>' + '</svg>' /* 23-12-2026 (ella): les flors de Comunicació són MARGARIDES (pètals blancs, cor groc) */,
               '<svg viewBox="-20 -20 40 40" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
               '<svg viewBox="-17 -18 34 34" aria-hidden="true"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>'][SEC];
             const TX = ['un estel', 'una flor', 'una pedra', 'una gla'][SEC];
@@ -175,7 +175,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
   const SEC = {voc: 'Vocabulari', com: 'Comunicació', gram: 'Gramàtica', rep: 'Reptes'}[document.body.dataset.tab]; if (!SEC) return;
   const IC = {
     Vocabulari: '<svg viewBox="0 0 100 100"><path d="M50 7L62 37L94 39L69 59L77 91L50 73L23 91L31 59L6 39L38 37Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="5" stroke-linejoin="round"/></svg>',
-    'Comunicació': '<svg viewBox="-17 -17 34 34">' + [0, 72, 144, 216, 288].map(a => `<ellipse cy="-8" rx="5.5" ry="8.5" transform="rotate(${a})" fill="#ff8fb1"/>`).join('') + '<circle r="5" fill="#f2a900"/></svg>',
+    'Comunicació': '<svg viewBox="-17 -17 34 34">' + [0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i => `<ellipse cy="-8.6" rx="2.5" ry="7" transform="rotate(${i * 360 / 14})" fill="#ffffff" stroke="#a89a7a" stroke-width=".7"/>`).join('') + '<circle r="4.6" fill="#f5c518" stroke="#b8860b" stroke-width=".8"/>' + '</svg>',
     'Gramàtica': '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
     Reptes: '<svg viewBox="-10 -16 20 31"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>'};
   let p = 0;
