@@ -75,7 +75,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
 .qg .sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px;text-align:center}
 .qg .sl p{margin:0;font:700 26px/1.3 Quicksand,sans-serif}
 .qg .sl h3{margin:-6px 0 0;font:700 28px Quicksand,sans-serif;color:#f2c14e}
-.qg .ch{width:150px;height:150px;animation:qbob 2.4s ease-in-out infinite}.qg .ch svg,.qg .tk svg,.qg .es svg{width:100%;height:100%;display:block}
+.qg .eq{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;font:800 28px/1 Quicksand,sans-serif;color:#f6efdc}.qg .eq i{display:block;font-style:normal;width:42px;height:42px}.qg .eq i.pr{width:58px;height:58px;filter:drop-shadow(0 0 10px rgba(255,214,90,.7))}.qg .eq svg{width:100%;height:100%;display:block}.qg .ch{width:150px;height:150px;animation:qbob 2.4s ease-in-out infinite}.qg .ch svg,.qg .tk svg,.qg .es svg{width:100%;height:100%;display:block}
 @keyframes qbob{50%{transform:translateY(-6px)}}
 .qg .art{display:flex;align-items:center;justify-content:center;gap:14px;height:110px}
 .qg .tk{width:70px;height:78px;animation:qtk 3s ease-in-out infinite}
@@ -138,7 +138,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
             const d = document.createElement('div'); d.innerHTML = PH; const st = d.querySelector('.st');
             if (PR && st) { st.querySelector('.off').innerHTML = PR; st.querySelector('.off').classList.add('gris'); st.querySelector('.on').innerHTML = PR; }
             d.querySelector('p').textContent = (SEC === 3 ? 'Cada ronda, joc o repte, 50 punts'   /* 17-12-2026 (ella) */ : SEC === 1 ? 'Cada activitat, 50 punts' : 'Cada joc, 50 punts') + '. Amb 100, guanyes ' + TX + '.'; d.querySelectorAll('.gs .g').forEach((g, i) => { if (i > 1) g.remove(); }); PH = d.innerHTML; }   /* 15-12-2026: 50 punts (abans «Cada activitat, 25 punts»), 2 monedes */
-          const extra = typeof SEC === 'number' && PH ? [PH] : SEC === 'tot' ? all.slice(1).map(x => x.outerHTML) : [];   // abans: només Vocabulari (SEC === 0)
+          const extra = /* 23-12-2026 (ella, a): dins dels apartats, la 2a diapositiva (punts) s'amaga perquè la 1a ja diu «moneda + moneda = premi». Abans: typeof SEC === 'number' && PH ? [PH] : */ SEC === 'tot' ? all.slice(1).map(x => x.outerHTML) : [];   // abans: només Vocabulari (SEC === 0)
           G.innerHTML = '<button class="gx" type="button" aria-label="Tanca">✕</button><div class="qsl">' + s.outerHTML + extra.join('') + '</div>' +
             (extra.length ? '<div class="qdots">' + '<i></i>'.repeat(extra.length + 1) + '</div>' : '');
           const sl = G.querySelector('.qsl'), dots = [...G.querySelectorAll('.qdots i')];
@@ -165,7 +165,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
     // 22-12-2026 (ella): la 1a vegada a casa, la guia s'obre sola
     if (SEC === 'tot') { let vista = false; try { vista = !!localStorage.getItem('quebiroc-guia-auto'); } catch {} if (!vista) { q._primer = true; q.click(); }   /* 23-12-2026: sense espera (abans 700 ms), perquè casa no es vegi abans */ }
     // 9-12-2026 (ella, opció b): tocar la fila dels 10 premis de la capçalera obre el «?» a la 2a diapositiva (monedes ➜ premi)
-    document.addEventListener('click', e => { const pr = e.target.closest('.prem'); if (!pr || typeof SEC !== 'number') return; q._to = 1; q.click(); });
+    document.addEventListener('click', e => { const pr = e.target.closest('.prem'); if (!pr || typeof SEC !== 'number') return; q._to = 0; /* 23-12-2026: ara només hi ha una diapositiva (abans q._to = 1) */ q.click(); });
   }
 }
 
