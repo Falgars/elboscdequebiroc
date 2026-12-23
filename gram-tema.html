@@ -210,7 +210,7 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
     const ta = $('v-arbre'), tp = $('v-apren');
     ta.innerHTML = `<div class="tree"><svg class="tsvg" aria-hidden="true"></svg>
       <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tmore ap tprb tapren${nfet === 6 ? ' done' : ''}" data-go="apren" href="#apren"><span class="apt">Aprèn a separar síl·labes</span><span class="apn" aria-label="${nfet} de 6 fets">${'<i class=on></i>'.repeat(nfet)}${'<i></i>'.repeat(6 - nfet)}</span></a></div></div>
-      <div class="br b2"><div class="lab jg">JUGAR</div><div class="games">${[[1, '🎲', 'Compta els cops'], [2, '🎲', 'Talla la paraula']].map(([g, ic, nm]) => `<a class="tj${F.includes(g) ? ' done' : ''}" data-go="j${g}" href="#j${g}"><span class="dau" aria-hidden="true">${ic}</span><span class="nm">${nm}</span><span class="ok" aria-hidden="true"><span class="pt">50</span></span></a>`).join('')}</div></div></div>`;
+      <div class="br b2"><div class="lab jg">JUGAR</div><div class="games">${[[1, '🎲', 'Compta les síl·labes'], [2, '🎲', 'Talla la paraula']].map(([g, ic, nm]) => `<a class="tj${F.includes(g) ? ' done' : ''}" data-go="j${g}" href="#j${g}"><span class="dau" aria-hidden="true">${ic}</span><span class="nm">${nm}</span><span class="ok" aria-hidden="true"><span class="pt">50</span></span></a>`).join('')}</div></div></div>`;
     tp.innerHTML = `<div class="tree"><svg class="tsvg" aria-hidden="true"></svg><div class="br b1 prv"><div class="lab ap">APRÈN</div></div><div class="br b2 prv"><div class="games">${ACT.map((a, i) => `<a class="tpc" data-go="${i ? 'a' + i : 'regla'}" href="#${i ? 'a' + i : 'regla'}">${a[1]}<span>${a[2]}</span>${TIC(B.includes(a[0]))}</a>`).join('')}</div></div></div>`;
     const nx = !B.includes('cofre') ? ta.querySelector('.tapren') : ta.querySelector('.tj:not(.done)'); if (nx) nx.classList.add('next'); };
   // NAVEGACIÓ per #: (res) arbre · #apren · #regla · #a1…#a5 · #j1 #j2
@@ -249,7 +249,7 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
       $('nx').onclick = () => { if (i < L.length - 1) { i++; p(); } else acaba('mira'); }; };
     p(); }
   // 3 ARA TU!: quantes síl·labes té?
-  function a2(joc) { $('ttl').textContent = joc ? 'Compta els cops' : 'Ara tu!'; const L = mix(SIL).slice(0, joc ? 10 : 8); let i = 0, bons = 0, fall = false;
+  function a2(joc) { $('ttl').textContent = joc ? 'Compta les síl·labes' : 'Ara tu!'; const L = mix(SIL).slice(0, joc ? 10 : 8); let i = 0, bons = 0, fall = false;
     const p = () => { const w = L[i]; fall = false; A.innerHTML = top('Quantes síl·labes té?', i + 1, L.length) + `<div class="card">${pic(w)}<div class="word">${W(w)}</div><div class="syl" id="sl"></div><button class="say" type="button" id="sy">🔈 Escolta</button></div><div class="opts n">${[1, 2, 3, 4].map(n => `<button class="opt" type="button" data-n="${n}">${n}</button>`).join('')}</div>`;
       $('sy').onclick = () => say(W(w)); say(W(w));
       A.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (b.disabled) return; if (+b.dataset.n === S(w).length) { b.classList.add('ok'); A.querySelectorAll('.opt').forEach(x => x.disabled = true); $('sl').innerHTML = sylHtml(w, 'ok'); if (!fall) bons++; try { ESP.ding(); } catch {} setTimeout(seg, 1400); }
@@ -293,7 +293,7 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
     $('ttl').textContent = nom; setTimeout(() => { if (CR) CR.fi = () => onEnd(bons, L.length); }, 0); p(); };
   function a5() { talla(() => acaba('escriu'), 8, 'Escriu-ho'); }
   // RITME DELS JOCS (ella, 23-12-2026): 🌱 Tranquil sense rellotge · 🌿 Mitjà i 🌳 Ràpid a contrarellotge (partida sencera). L'última tria es recorda.
-  const TEMPS = {1: [0, 70, 45], 2: [0, 100, 70]};   // segons per a tota la partida: Compta els cops (10 paraules) i Talla la paraula (8)
+  const TEMPS = {1: [0, 70, 45], 2: [0, 100, 70]};   // segons per a tota la partida: Compta les síl·labes (10 paraules) i Talla la paraula (8)
   let CR = null;   // el rellotge en marxa
   const para = () => { if (CR) { clearInterval(CR.t); CR = null; } };
   const ritme = (g, nom, go) => { para(); $('ttl').textContent = nom; let sel = get('nivell', 0);
@@ -308,7 +308,7 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
       if (q <= 0 && CR) { const f = CR.fi; para(); b.remove(); f && f(); } };
     CR.t = setInterval(pinta, 200); pinta(); };
   const treu = () => { const b = document.querySelector('.crono'); if (b) b.remove(); para(); };
-  function j1() { ritme(1, 'Compta els cops', () => a2(true)); }
+  function j1() { ritme(1, 'Compta les síl·labes', () => a2(true)); }
   function j2() { ritme(2, 'Talla la paraula', () => talla((b, n) => final(2, b, n), 8, 'Talla la paraula')); }
   // FINAL DELS JOCS: nota sobre 10, frase, moneda de 50 (la 1a vegada) i, si fa un premi nou, viatge a casa
   function final(g, bons, n) { treu(); if (!location.hash.startsWith('#j')) return; const nota = Math.round(bons * 10 / n), F = get('fets', []), nou = !F.includes(g) && bons > 0;   /* si s'acaba el temps sense cap encert, no hi ha moneda */
