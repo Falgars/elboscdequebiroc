@@ -48,7 +48,7 @@ window.NIV = (() => {
 .nc-med{position:relative;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3b0,#f2b705 55%,#c97b00);box-shadow:0 0 50px 12px rgba(255,214,90,.8),inset 0 -6px 0 rgba(0,0,0,.15);animation:ncm 1s cubic-bezier(.2,1.6,.4,1)}
 @keyframes ncm{from{transform:scale(.2) rotate(-30deg)}}.nc-med b{font-size:76px;color:#5a3400;text-shadow:0 2px 0 rgba(255,255,255,.6)}
 .nc-med i{position:absolute;right:-4px;bottom:4px;width:52px;height:52px;border-radius:50%;background:#2f9e44;border:4px solid #fff6dc;display:grid;place-items:center;font-style:normal;font-size:30px;color:#fff}
-.nc-t{font-size:34px}.nc-ic{display:flex;gap:18px}.nc-ic span{display:flex;align-items:center;gap:5px;font-size:24px}.nc-ic i{width:34px;height:34px;display:block}.nc-ic svg{width:100%;height:100%;display:block}
+.nc-t{font-size:34px}.nc-f{font-size:44px;color:#ffd84a;text-shadow:0 0 18px rgba(255,214,90,.8),0 3px 0 #7a4a00;animation:ncm 1s cubic-bezier(.2,1.6,.4,1)}   /* 23-12-2026 (ella): «Felicitats!» */.nc-ic{display:flex;gap:18px}.nc-ic span{display:flex;align-items:center;gap:5px;font-size:24px}.nc-ic i{width:34px;height:34px;display:block}.nc-ic svg{width:100%;height:100%;display:block}
 .nc-go{font:800 22px/1 Quicksand,system-ui,sans-serif;padding:18px 26px;border:0;border-radius:18px;background:#2f9e44;color:#fff;box-shadow:0 4px 0 #1f6a36;animation:ncb 1.6s ease-in-out 1.2s infinite}
 @keyframes ncb{50%{transform:scale(1.06)}}
 .niv-dlg{position:fixed;inset:0;z-index:99999;background:rgba(10,20,15,.6);display:grid;place-items:center;padding:16px}
@@ -84,7 +84,7 @@ window.NIV = (() => {
     '<svg viewBox="-17 -17 34 34">' + [0, 1, 2, 3, 4, 5].map(i => `<ellipse cy="-7.4" rx="4.6" ry="7.4" transform="rotate(${i * 60})" fill="#b48be3" stroke="#7b55b8" stroke-width=".8"/>`).join('') + '<circle r="3.9" fill="#f6f2ff"/></svg>',
     '<svg viewBox="-20 -20 40 40"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>'];
   const cerimonia = (prova) => { posaCss(); const k = n(), E = typeof ESP !== 'undefined' ? ESP : null, d = document.createElement('div'); d.className = 'niv-cer';
-    d.innerHTML = `<div class="nc-in"><div class="nc-med"><b>${k}</b><i>✓</i></div><div class="nc-t">Nivell ${k}</div><div class="nc-ic">${IC.map(x => `<span><i>${x}</i>10</span>`).join('')}</div>
+    d.innerHTML = `<div class="nc-in"><div class="nc-f">Felicitats!</div><div class="nc-med"><b>${k}</b><i>✓</i></div><div class="nc-t">Nivell ${k}</div><div class="nc-ic">${IC.map(x => `<span><i>${x}</i>10</span>`).join('')}</div>
       <button type="button" class="nc-go">${k < 5 ? `Puja al Nivell ${k + 1} ➜` : '✓'}</button></div>`;
     document.body.appendChild(d); try { E && E.estel && E.estel(); } catch {}
     const med = d.querySelector('.nc-med'); [300, 900, 1500, 2300].forEach(t => setTimeout(() => { try { E && E.burst(E.centre(med), {n: 40, r: 140}); } catch {} }, t));
