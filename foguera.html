@@ -48,6 +48,7 @@ body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#fff;touch-action:manipu
    <radialGradient id="llum" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset=".5" stop-color="#ff8a2a" stop-opacity=".18"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
    <linearGradient id="prat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4a2e"/><stop offset="1" stop-color="#1b2e1d"/></linearGradient>
   </defs>
+  <g id="fons">
   <rect width="360" height="640" fill="url(#cel)"/>
   <!-- estels i la lluna (sempre PLENA) -->
   <g fill="#fff8d8"><circle class="tw" cx="40" cy="70" r="1.6"/><circle class="tw" cx="96" cy="40" r="1.2"/><circle class="tw" cx="150" cy="96" r="1.5"/><circle class="tw" cx="210" cy="50" r="1.2"/><circle class="tw" cx="250" cy="120" r="1.4"/><circle class="tw" cx="70" cy="150" r="1.1"/><circle class="tw" cx="190" cy="160" r="1.2"/><circle class="tw" cx="120" cy="200" r="1"/><circle class="tw" cx="30" cy="230" r="1.3"/></g>
@@ -56,6 +57,7 @@ body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#fff;touch-action:manipu
   <g fill="#17243a"><path d="M0 330 L22 250 L44 330Z M30 330 L60 220 L90 330Z M300 330 L326 240 L352 330Z M330 330 L352 260 L374 330Z"/><path d="M80 330 Q180 300 280 330 L280 340 L80 340Z"/></g>
   <rect y="320" width="360" height="320" fill="url(#prat)"/>
   <path d="M0 322 Q90 306 180 314 T360 318 L360 330 L0 330Z" fill="#2f5233"/>
+  </g>
   <!-- llum del foc a terra -->
   <ellipse class="glow" cx="180" cy="452" rx="170" ry="92" fill="url(#llum)"/>
   <!-- les 4 PEDRES per seure -->
@@ -67,7 +69,7 @@ body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#fff;touch-action:manipu
   </g>
   <g fill="#a8a59e" opacity=".5"><ellipse cx="108" cy="384" rx="12" ry="3"/><ellipse cx="244" cy="384" rx="12" ry="3"/><ellipse cx="58" cy="504" rx="16" ry="4"/><ellipse cx="290" cy="504" rx="16" ry="4"/></g>
   <!-- el FOC: cercle de pedretes, troncs i flames -->
-  <g transform="translate(180 468)">
+  <g id="foc" transform="translate(180 468)">
    <ellipse rx="56" ry="16" cy="6" fill="#120c08" opacity=".5"/>
    <g fill="#76736d" stroke="#4a4743" stroke-width="1.2"><ellipse cx="-44" cy="4" rx="9" ry="6"/><ellipse cx="-30" cy="12" rx="9" ry="6"/><ellipse cx="-12" cy="16" rx="9" ry="6"/><ellipse cx="8" cy="16" rx="9" ry="6"/><ellipse cx="27" cy="13" rx="9" ry="6"/><ellipse cx="43" cy="5" rx="8.5" ry="5.5"/></g>
    <g stroke-linecap="round"><path d="M-32 6 L28 -10" stroke="#6b4a2b" stroke-width="10"/><path d="M-30 -10 L30 6" stroke="#7d5733" stroke-width="10"/><path d="M-6 10 L4 -14" stroke="#5e4026" stroke-width="9"/></g>
@@ -94,6 +96,53 @@ body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#fff;touch-action:manipu
 <script src="colors-data.js"></script>
 <script src="espurnes.js"></script>
 <script src="foguera-so.js"></script>
+<script>/* 23-12-2026 (ella: c): EL FOC CANVIA SEGONS EL MÓN. Tots quatre hi són sempre; el que canvia és el lloc:
+   1 el bosc (com sempre) · 2 dins del roure, amb l'ESTUFA DE FERRO · 3 dins de la COVA · 4 dalt del CIM · 5 davant de la CABANA d'en Pau */
+(() => { const lv = window.NIV ? NIV.n() : 1; if (lv < 2) return; const F = document.getElementById('fons'), C = document.getElementById('foc');
+  const lluna = '<circle cx="292" cy="92" r="30" fill="#fff3c9"/><circle cx="292" cy="92" r="44" fill="#fff3c9" opacity=".12"/>';
+  const est = '<g fill="#fff8d8"><circle class="tw" cx="40" cy="70" r="1.6"/><circle class="tw" cx="96" cy="40" r="1.2"/><circle class="tw" cx="150" cy="96" r="1.5"/><circle class="tw" cx="210" cy="50" r="1.2"/><circle class="tw" cx="250" cy="150" r="1.4"/><circle class="tw" cx="70" cy="160" r="1.2"/><circle class="tw" cx="330" cy="170" r="1.3"/><circle class="tw" cx="190" cy="180" r="1.1"/></g>';
+  const M = {
+   2: // DINS DEL ROURE: parets de fusta corbades, finestra rodona amb la lluna, prestatges amb llibres, terra de fusta i catifa verda
+    '<rect width="360" height="640" fill="#5a3a1e"/><g stroke="#4a2f17" stroke-width="3" opacity=".6">' + [20,58,96,134,226,264,302,340].map(x => `<path d="M${x} 0 Q${x + (x < 180 ? 14 : -14)} 170 ${x} 330" fill="none"/>`).join('') + '</g>'
+    + '<ellipse cx="180" cy="60" rx="230" ry="80" fill="#3d2712" opacity=".6"/>'
+    + '<g transform="translate(180 150)"><circle r="56" fill="#1b2550" stroke="#3d2712" stroke-width="12"/><circle cx="16" cy="-14" r="18" fill="#fff3c9"/><circle cx="16" cy="-14" r="28" fill="#fff3c9" opacity=".12"/><path d="M-50 30 Q-10 10 30 26 Q50 34 56 20" stroke="#4a2f17" stroke-width="5" fill="none"/><circle cx="-6" cy="20" r="5" fill="#c98a3a"/><circle cx="22" cy="28" r="5" fill="#c98a3a"/></g>'
+    + [[18, 200], [262, 210]].map(([x, y]) => `<g transform="translate(${x} ${y})"><rect width="80" height="110" fill="#3d2712"/>` + [0, 36, 72].map(r => `<rect y="${r + 32}" width="80" height="5" fill="#7a5230"/>` + [0,1,2,3,4,5].map(k => `<rect x="${4 + k * 12.5}" y="${r + 6 + (k % 3) * 2}" width="${9 + (k % 2) * 2}" height="${26 - (k % 3) * 2}" rx="1.5" fill="${['#b48be3','#e0a100','#4f93d6','#2f9e5e','#c2410c','#e9c46a'][(k + r / 36) % 6]}"/>`).join('')).join('') + '</g>').join('')
+    + '<rect y="320" width="360" height="320" fill="#7a5230"/><g stroke="#5e3d20" stroke-width="2">' + [350, 390, 440, 500, 570].map(y => `<path d="M0 ${y} H360"/>`).join('') + '</g>'
+    + '<ellipse cx="180" cy="470" rx="168" ry="76" fill="#3f7a3a"/><ellipse cx="180" cy="470" rx="150" ry="64" fill="none" stroke="#e8c84a" stroke-width="3" opacity=".7"/>',
+   3: // DINS DE LA COVA: roca fosca, boca de la cova al fons amb la nit i la lluna, estalactites, terra de pedra i un rierol
+    '<rect width="360" height="640" fill="#2a2420"/><path d="M70 330 Q70 120 180 110 Q290 120 290 330Z" fill="#1b2550"/>' + est.replace(/cx="(40|330|70)"[^>]*>/g, m => m) + '<circle cx="232" cy="168" r="20" fill="#fff3c9"/><circle cx="232" cy="168" r="30" fill="#fff3c9" opacity=".12"/>'
+    + '<path d="M90 330 Q140 300 180 306 Q230 300 270 330Z" fill="#2f5233"/>'
+    + '<path d="M0 0 H360 V40 L340 90 L326 40 L300 120 L284 40 L262 80 L240 40 L210 70 L190 40 L170 96 L150 40 L126 74 L110 40 L84 110 L66 40 L44 84 L26 40 L10 70 L0 40Z" fill="#3a322b"/>'
+    + '<path d="M0 0 H80 Q60 200 70 330 H0Z M360 0 H280 Q300 200 290 330 H360Z" fill="#3a322b"/>'
+    + '<rect y="320" width="360" height="320" fill="#4a4038"/><g fill="#5a4f45">' + [[40,360,30],[300,370,26],[120,600,34],[250,610,30],[20,620,22]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r/2.4}"/>`).join('') + '</g>'
+    + '<path d="M340 330 Q300 420 330 500 Q350 570 340 640 H360 V330Z" fill="#3f78b8" opacity=".85"/>',
+   4: // DALT DEL CIM: el cel ben a prop, les carenes a sota amb boira, terra de roca i herba
+    '<rect width="360" height="640" fill="url(#cel)"/>' + est + lluna
+    + '<path d="M0 300 L40 270 L90 290 L140 262 L200 286 L250 258 L310 284 L360 266 V330 H0Z" fill="#33507e"/><path d="M0 318 L60 296 L120 312 L180 292 L240 314 L300 296 L360 312 V330 H0Z" fill="#2e5a5a"/>'
+    + '<rect y="300" width="360" height="22" fill="#cfe0ff" opacity=".18"/>'
+    + '<rect y="322" width="360" height="318" fill="#4b5a3c"/><path d="M0 322 Q180 300 360 322 V340 H0Z" fill="#5d6b48"/><g fill="#6e6a62">' + [[30,600,26],[320,560,22],[60,380,16],[300,380,14]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r/2}"/>`).join('') + '</g>',
+   5: // DAVANT DE LA CABANA D'EN PAU: cel de capvespre blau, la cabana de fusta amb la finestra encesa, arbres i prat
+    '<rect width="360" height="640" fill="url(#cel)"/>' + est + lluna
+    + '<g fill="#17243a"><path d="M0 330 L22 250 L44 330Z M316 330 L338 240 L360 330Z"/></g>'
+    + '<g transform="translate(180 330)"><path d="M-130 0 V-120 H130 V0Z" fill="#8a5a32"/><g stroke="#6b4423" stroke-width="3">' + [-100,-80,-60,-40,-20].map(y => `<path d="M-130 ${y} H130"/>`).join('') + '</g>'
+    + '<path d="M-150 -116 L0 -200 L150 -116Z" fill="#5a3a1e" stroke="#3d2712" stroke-width="4"/><rect x="70" y="-210" width="22" height="50" fill="#6b6f76"/>'
+    + '<rect x="-96" y="-90" width="54" height="46" fill="#ffd27a" stroke="#4a2f17" stroke-width="5"/><path d="M-69 -90 V-44 M-96 -67 H-42" stroke="#4a2f17" stroke-width="4"/>'
+    + '<rect x="30" y="-96" width="50" height="96" rx="4" fill="#5a3a1e" stroke="#3d2712" stroke-width="4"/><circle cx="70" cy="-48" r="4" fill="#e0a100"/></g>'
+    + '<rect y="320" width="360" height="320" fill="url(#prat)"/><path d="M0 322 Q90 306 180 314 T360 318 L360 330 L0 330Z" fill="#2f5233"/>'
+    + '<path d="M218 330 Q222 362 206 404 H246 Q250 362 254 330Z" fill="#2b2f36" opacity=".75"/>'   /* el camí de pissarra, de la porta cap al foc */
+  };
+  if (M[lv]) F.innerHTML = M[lv];
+  if (lv === 2) { // l'ESTUFA DE FERRO amb el bullidor de coure; les flames es veuen per la finestreta
+    C.setAttribute('transform', 'translate(180 472) scale(.72)');   // més petita, perquè no tapi ningú
+    C.innerHTML = '<path d="M2 -110 V-230 Q2 -250 22 -250 H150" stroke="#2b2b2e" stroke-width="16" fill="none"/><rect x="-54" y="-104" width="108" height="98" rx="6" fill="#2f2f33" stroke="#151517" stroke-width="3"/><rect x="-60" y="-110" width="120" height="12" rx="3" fill="#3b3b40"/>'
+      + '<rect x="-44" y="10" width="10" height="20" fill="#2b2b2e"/><rect x="34" y="10" width="10" height="20" fill="#2b2b2e"/><rect x="-54" y="-8" width="108" height="20" fill="#2f2f33" stroke="#151517" stroke-width="3"/>'
+      + '<rect x="-34" y="-82" width="68" height="56" rx="6" fill="#1a0e06" stroke="#555" stroke-width="3"/>'
+      + '<g transform="translate(0 -30) scale(.55)"><g class="fl"><path d="M0 -92 C16 -66 30 -48 24 -22 C20 -8 -20 -8 -24 -22 C-30 -46 -14 -62 0 -92z" fill="#ff6a14"/></g><g class="fl2"><path d="M0 -70 C10 -52 18 -38 14 -20 C11 -10 -11 -10 -14 -20 C-18 -36 -8 -50 0 -70z" fill="#ffae2a"/></g><g class="fl"><path d="M0 -46 C6 -34 10 -26 7 -16 C5 -11 -5 -11 -7 -16 C-10 -26 -5 -34 0 -46z" fill="#fff1a3"/></g></g>'
+      + '<g transform="translate(-26 -128)"><ellipse rx="24" ry="20" fill="#c26a2c" stroke="#7a3d14" stroke-width="2.5"/><path d="M-14 -16 Q0 -34 14 -16" stroke="#7a3d14" stroke-width="3" fill="none"/><path d="M22 -4 L40 -14" stroke="#c26a2c" stroke-width="6" stroke-linecap="round"/></g>'
+      + '<g fill="#7d5733" stroke="#4a2f17" stroke-width="1.5"><rect x="64" y="6" width="44" height="12" rx="6"/><rect x="70" y="-6" width="40" height="12" rx="6"/></g>';
+  }
+})();
+</script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);

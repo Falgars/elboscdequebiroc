@@ -595,3 +595,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026 (14:09, v434): les barres dels temes s'eixamplen segons l'alçada del mòbil (ella).
 - 23-12-2026 (14:19, v435): la barra de baix ja no salta a Android: a Vocabulari, Comunicació i Gramàtica es mou el cos de dins, no la pàgina (la barra de Chrome es queda quieta).
 - 23-12-2026 (15:34, v436): a cada món, el seu personatge (ella: a): Queralt al roure, Roc a la cova, Biel al cim, Pau a la cabana; el bosc del Nivell 1 és la casa de tots.
+- 23-12-2026 (15:38, v437): la pantalla del foc canvia segons el món (ella: c): estufa dins del roure, cova, cim, davant de la cabana; tots 4 personatges hi són sempre.
