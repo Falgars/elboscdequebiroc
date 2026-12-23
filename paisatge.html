@@ -73,7 +73,7 @@ header h1{white-space:nowrap}@media(max-width:380px){header{gap:8px;padding:14px
 <header><h1>Nivell 1</h1><!-- 23-12-2026 (ella, a): abans «El teu bosc» --><span class="hcnt" id="hcnt" aria-label="Premis del nivell 1">0/40</span><button type="button" class="hprog" id="hprog" aria-label="El meu progrés"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1" fill="#2f9e44"/><rect x="10" y="8" width="4" height="13" rx="1" fill="#f2a900"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#e0573a"/></svg></button></header>
 <div class="htoast" id="htoast" role="status" hidden>Aviat hi podràs veure tot el teu progrés.</div>
 <script>/* 23-12-2026 (ella): icona de PROGRÉS (de tot el recorregut; el 0/40 és només del nivell 1). La pantalla «El meu progrés» encara s'ha de fer: de moment, un avís curt */
-document.getElementById('hprog').onclick = () => { const t = document.getElementById('htoast'); t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 2600); };</script>
+document.getElementById('hprog').onclick = () => { location.href = 'progres.html'; };   /* 23-12-2026 (ella, Cc): obre «El meu progrés» (abans, avís «Aviat…») */</script>
 <div class="scene" id="scene">
  <div class="moon" id="moon" style="right:30px;top:6%"></div>
  <div id="stars"></div>

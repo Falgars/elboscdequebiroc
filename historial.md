@@ -554,3 +554,9 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026 · v413: (1) les flors de Comunicació són MARGARIDES a tota l'app (premis, guia, carpetes, prat de casa). (2) Frases de les diapositives partides en rengleres per sentit, amb el text d'ella: «Amb 100 punts, guanyes un premi!»; «en situacions de cada dia.» en una renglera (marge 14 px).
 - 23-12-2026: capçalera de casa decidida (ella, a): Nivell 1 · 0/40 · icona de progrés · ?. El progrés és de tot el recorregut; el 0/40, del nivell 1.
 - 23-12-2026 · v414: capçalera de casa = «Nivell 1» · 0/40 · icona de progrés (avís provisional fins que hi hagi la pantalla «El meu progrés») · ?. La dificultat dels jocs es diu «ritme» (etiquetes amagades canviades; el text visible ja ho deia).
+- 23-12-2026: progrés — els mons futurs amagats amb «?» (ella: crea misteri); només es veu on ets i els anteriors.
+- 23-12-2026: progrés — total de premis de cada apartat encara que passi de 10 (només es veu al progrés). Cada nivell, els seus punts; es passa amb 10+10+10. Reptes fora (ella).
+- 23-12-2026: progrés — model triat: fila de premis del nivell actual + nivells fets en una línia (✓ i totals) + boira amb ? per als futurs + gla i número (sense la paraula).
+- 23-12-2026: COLORS: a tota l'app han de predominar taronja, groc, verd i marró, amb tocs de blau (ella). Progrés: camí alegre que baixa cap als nivells 2-5; per triar quin.
+- 23-12-2026: camí del progrés triat: rierol estret, ponts de corda, arbustos amb flor groga i toc de blau, bosquet a baix a l'esquerra, sense papallones.
+- 23-12-2026 · v415: la icona de progrés de casa obre progres.html: «El meu progrés» amb el disseny triat (regla de canvi de nivell, nivell 1 amb les 3 files i «+N», camí del rierol amb ponts cap als nivells 2-5 amb «?», + glans i TOTAL daurat), amb dades de debò. Provat a 360/390.

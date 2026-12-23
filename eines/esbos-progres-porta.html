@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;font-family:Quicksand,system-ui,sans-serif;background:#0e2a21;color:#f6efdc}
+.ph{width:360px;min-height:640px;position:relative;background:#0e2a21;padding-bottom:12px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 14px 8px}.top h1{margin:0;font-size:24px;flex:1}
+.x{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}.x svg{width:24px}
+.card{background:#163a2e;border-radius:18px;padding:10px 12px;margin:8px 12px}
+.row{display:flex;align-items:center;gap:8px}
+.prem{display:flex;gap:3px;flex:1}.prem span{width:21px;height:21px;display:block}.prem svg{width:100%;height:100%;display:block}
+.off{filter:grayscale(1) brightness(.75);opacity:.55}
+.w{width:44px;height:44px;flex:none;border-radius:10px;overflow:hidden}.w svg{width:100%;height:100%;display:block}
+.tot{position:relative;flex:1;height:86px;border-radius:18px;background:linear-gradient(135deg,#ffe58a,#f2b705 55%,#e08e00);color:#3b2400;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 0 22px rgba(255,210,80,.55),inset 0 2px 0 rgba(255,255,255,.6);overflow:hidden}.tot::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg)}.sp{position:absolute;color:#fff;font-size:14px;opacity:.9}.s1{left:10px;top:8px}.s2{right:12px;top:14px;font-size:11px}.s3{right:30px;bottom:8px}
+.ex{color:#f2c14e;font-weight:800;font-size:17px;width:42px;text-align:right}
+</style></head><body><script>
+const STAR='<svg viewBox="0 0 100 100"><path d="M50 7L62 37L94 39L69 59L77 91L50 73L23 91L31 59L6 39L38 37Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="5" stroke-linejoin="round"/></svg>';
+const DAISY='<svg viewBox="-17 -17 34 34">'+[...Array(14)].map((_,i)=>`<ellipse cy="-8.6" rx="2.5" ry="7" transform="rotate(${i*360/14})" fill="#fff" stroke="#a89a7a" stroke-width=".7"/>`).join('')+'<circle r="4.6" fill="#f5c518" stroke="#b8860b" stroke-width=".8"/></svg>';
+const STONE='<svg viewBox="-20 -20 40 40"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>';
+const ACORN='<svg viewBox="-17 -18 34 34"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>';
+const HOME='<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#1f6a36" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+// mini mons, com a casa
+const SKY='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23264f"/><stop offset="1" stop-color="#7a4f7a"/></linearGradient></defs><rect width="44" height="44" fill="url(#sk)"/>';
+const MON=[
+ /* paisatge = casa */ `<svg viewBox="0 0 44 44">${SKY}<circle cx="34" cy="10" r="5" fill="#fff3c4"/><path d="M0 30 Q22 22 44 30 V44 H0Z" fill="#3f8f47"/><rect x="9" y="22" width="3" height="10" fill="#6b4423"/><circle cx="10.5" cy="20" r="6" fill="#2f7a3a"/><path d="M30 31 q4 6 2 13 h8 V31Z" fill="#4f9bd9"/><circle cx="20" cy="38" r="2" fill="#f2a900"/><circle cx="14" cy="9" r="1" fill="#fff"/><circle cx="24" cy="6" r="1" fill="#fff"/></svg>`,
+ /* biblioteca */ `<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#5c3a1d"/><rect x="0" y="14" width="44" height="3" fill="#3e2410"/><rect x="0" y="32" width="44" height="3" fill="#3e2410"/>${['#e63946','#f4a261','#2a9d8f','#e9c46a','#457b9d','#8e5ad6'].map((c,i)=>`<rect x="${4+i*6}" y="${5+(i%2)*2}" width="5" height="${9-(i%2)*2}" fill="${c}"/><rect x="${5+i*6}" y="${22+(i%3)}" width="5" height="${10-(i%3)}" fill="${c}"/>`).join('')}</svg>`,
+ /* cova */ `<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#22303a"/><path d="M0 44 V20 Q22 -4 44 20 V44Z" fill="#3b4a55"/><path d="M8 44 V28 Q22 12 36 28 V44Z" fill="#111a20"/><path d="M14 40 l3-9 3 9z M22 40 l4-12 4 12z" fill="#7fd6f2"/><path d="M26 28 l1 3" stroke="#fff" stroke-width="1"/></svg>`,
+ /* cim */ `<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#1b2350"/><circle cx="8" cy="8" r="1.4" fill="#ffd84a"/><circle cx="20" cy="5" r="1.2" fill="#ffd84a"/><circle cx="36" cy="9" r="1.6" fill="#ffd84a"/><path d="M0 44 L18 14 L28 28 L34 20 L44 34 V44Z" fill="#6b7a8c"/><path d="M14 20 L18 14 L22 20 L19 19 Z" fill="#fff"/></svg>`,
+ /* cabana */ `<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#2a4f7a"/><path d="M0 34 Q22 28 44 34 V44 H0Z" fill="#4f9b4a"/><path d="M10 34 V22 H32 V34Z" fill="#a8652c"/><path d="M7 23 L21 12 L35 23Z" fill="#6b3f1a"/><rect x="18" y="26" width="6" height="8" fill="#5c3510"/><rect x="26" y="25" width="4" height="4" fill="#ffd166"/><circle cx="6" cy="39" r="2" fill="#fff"/><circle cx="38" cy="40" r="2" fill="#fff"/><circle cx="6" cy="39" r=".8" fill="#f5c518"/><circle cx="38" cy="40" r=".8" fill="#f5c518"/></svg>`];
+const NOM=['Paisatge','Biblioteca','Cova','Cim','Cabana'];
+const A=[STAR,DAISY,STONE];
+const topb=`<div class="top"><h1>El meu progrés</h1><span class="x">${HOME}</span></div><div style="display:flex;align-items:center;gap:6px;margin:-2px 14px 4px;font-weight:800;font-size:18px;color:#cfe3d8"><span>Canvi de nivell:</span>${A.map((a,j)=>`${j?'<span>+</span>':''}<span style="display:flex;align-items:center;gap:3px"><span style="width:20px;height:20px;display:block">${a}</span>10</span>`).join('')}</div>`;
+const done=(k,ex)=>`<div class="card row" style="padding:8px 10px"><span class="w" style="position:relative;overflow:visible"><span style="display:block;width:44px;height:44px;border-radius:10px;overflow:hidden">${MON[k]}</span><b style="position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#2f9e44;color:#fff;font-size:14px;display:grid;place-items:center;border:2px solid #163a2e">✓</b></span><b style="font-size:18px;flex:1;white-space:nowrap">${k+1} · ${NOM[k]}</b>${A.map((a,j)=>`<span style="display:flex;align-items:center;gap:2px;font-weight:800;font-size:17px;width:44px"><span style="width:18px;height:18px;display:block;flex:none">${a}</span>${10+ex[j]}</span>`).join('')}</div>`;
+const cur=(k,n,ex)=>`<div class="card" style="border:3px solid #f2c14e"><div class="row" style="margin-bottom:6px"><span class="w">${MON[k]}</span><b style="font-size:20px;flex:1">${k+1} · ${NOM[k]}</b><b style="font-size:20px;color:#ffd84a">${n.reduce((a,b)=>a+b)}/30</b></div>
+${A.map((a,j)=>`<div class="row" style="margin:7px 0"><div class="prem">${[...Array(10)].map((_,i)=>`<span class="${i<n[j]?'':'off'}">${a}</span>`).join('')}</div><span class="ex">${ex[j]?'+'+ex[j]:''}</span></div>`).join('')}</div>`;
+const gl=(n,t)=>`<div class="row" style="margin:8px 12px;gap:8px"><div class="card row" style="margin:0;justify-content:center;gap:8px;width:120px;height:86px"><span style="width:40px;height:40px;display:block">${ACORN}</span><b style="font-size:32px">${n}</b></div><div class="tot"><span class="sp s1">✦</span><span class="sp s2">✦</span><span class="sp s3">✦</span><span style="font-size:17px;font-weight:800;letter-spacing:1px">TOTAL</span><b style="font-size:40px;line-height:1">${t}</b></div></div>`;   /* 23-12-2026 (ella): el total suma premis + glans i va al final */
+document.body.innerHTML=`<div class="ph" id="n5">${topb}${done(0,[46,2,5])}${done(1,[12,0,3])}${done(2,[8,1,0])}${done(3,[3,0,2])}${cur(4,[6,4,7],[0,0,0])}${gl(212,431)}</div>
+<div class="ph" id="n1">${topb}${cur(0,[10,3,4],[46,0,0])}<div class="card" style="padding:10px 12px;display:flex;align-items:center;gap:14px">
+<svg width="120" height="150" viewBox="0 0 120 150" aria-label="Una porta tancada">
+<rect x="6" y="18" width="108" height="128" rx="4" fill="#8a8f94"/><rect x="10" y="22" width="100" height="120" fill="#6e7378"/>
+<rect x="4" y="138" width="112" height="10" rx="3" fill="#5f6468"/>
+<rect x="20" y="30" width="80" height="108" rx="2" fill="#9a5a2a" stroke="#4a2a10" stroke-width="4"/>
+<path d="M40 32 V136 M60 32 V136 M80 32 V136" stroke="#6b3f1a" stroke-width="3"/>
+<rect x="20" y="46" width="80" height="7" fill="#3b3f44"/><rect x="20" y="112" width="80" height="7" fill="#3b3f44"/>
+<circle cx="28" cy="49.5" r="2" fill="#9aa0a6"/><circle cx="28" cy="115.5" r="2" fill="#9aa0a6"/>
+<circle cx="86" cy="84" r="6" fill="#d9b44a" stroke="#7a5a10" stroke-width="2"/>
+<path d="M86 94 a3 3 0 1 1 0.1 0 M84.5 96 h3 l-1 6 h-1z" fill="#2a1a0e"/>
+<rect x="38" y="2" width="44" height="24" rx="5" fill="#c9893f" stroke="#6b3f1a" stroke-width="3"/><path d="M46 26 L42 34 M74 26 L78 34" stroke="#6b3f1a" stroke-width="3"/>
+<text x="60" y="21" text-anchor="middle" font-size="20" font-weight="800" fill="#3b2400">?</text>
+</svg>
+<div style="flex:1"><b style="font-size:20px;color:#cfe3d8;display:block;margin-bottom:8px">2 · ?</b>${A.map(a=>`<span style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:19px;color:#9fb8ad;margin:6px 0"><span class="off" style="width:26px;height:26px;display:block">${a}</span>10</span>`).join('')}<div style="color:#7d9a8e;font-weight:800;font-size:17px;margin-top:6px">3 ? · 4 ? · 5 ?</div></div></div>${gl(34,97)}</div>`;
+</script></body></html>
