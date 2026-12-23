@@ -85,6 +85,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 ## Nivells (pas 1, 23-12-2026, v426)
 - `nivells.js` (carregat a totes les pàgines, després de porta.js): `NIV.n()` nivell on ets (`quebiroc-nivell`, 1 si no n'hi ha); llistes `NIV.VOC` (números de VOC de vocabulari.html), `NIV.COM`, `NIV.GRA`; `NIV.deTema(id)`.
 - SALUTACIONS NOMÉS A COMUNICACIÓ (ella, 23-12-2026: no és de Vocabulari). Vocabulari, Comunicació i Gramàtica surten per nivells amb el títol «① Nivell 1»; els nivells encara no oberts, grisos amb 🔒 al títol (tocar una carpeta tancada = tremola). Temes nous encara sense fer = «🌱 Aviat» (El restaurant, Tràmits, L'habitatge, Buscar feina, L'hora…).
+- OBRIR UN APARTAT (ella, v429, «l'exemple per a tots»): Vocabulari, Comunicació i Gramàtica s'obren directament al NIVELL ON ETS (`NIV.vesAlNivell`); els nivells d'abans, tirant enrere (amunt). El TÍTOL i la FILA DE PREMIS de dalt queden FIXOS (ella: b), amb el «?».
 - CADA NIVELL ELS SEUS PUNTS: `QPUNTS.sec()` = nivell on ets; `sec(k)` = nivell k; `sec(0)` = tots. Reptes (glans) sempre tots.
 - Casa: títol «Nivell N». BOTÓ AMAGAT DE PROVES: tocar 5 vegades el títol «Nivell N» de casa → botons 1-5 per canviar de nivell (SENSE contrasenya: ella, «escriure-la se'm fa pesat»).
 - El meu progrés: nivells fets en línia prima amb els seus premis, nivell actual obert, camí només amb els que queden (més petit perquè el TOTAL es vegi sense moure la pantalla); TOTAL = premis de tots els nivells + glans.

@@ -587,3 +587,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026 (13:14, v426): publicats els NIVELLS (pas 1). Sense contrasenya (ella): 5 tocs al títol «Nivell N» de casa obren els botons 1-5.
 - 23-12-2026 (13:23, v427): PASSAR DE NIVELL amb 10+10+10 i cerimònia a casa (medalla, premis, botó «Puja al Nivell N+1»). Prova: paisatge.html?demo=10,10,10.
 - 23-12-2026 (13:27, v428): ELS MONS dels nivells 2-5 a casa (mon2-5.js, eines/mons-gen/mons.py) amb premis que s'encenen; foguera del N5 allunyada de la cabana i del roure; «Felicitats!» a la cerimònia de pas de nivell.
+- 23-12-2026 (13:37, v429): els apartats s'obren al nivell on ets; títol i fila de premis fixos a dalt (ella: b).

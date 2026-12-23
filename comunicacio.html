@@ -72,7 +72,7 @@ a.bub:active{transform:translateY(2px)}
   box.innerHTML = NV.COM.map((L, lv) => NV.cap(lv + 1) + '<div class="bubs">' + L.map(b => b.h
     ? `<a class="bub" data-lv="${lv + 1}" style="--k:${b.k};text-decoration:none" href="${b.h}" aria-label="${esc(b.n)}"><span class="em" aria-hidden="true">${b.e}</span><h2>${esc(b.n)}</h2><span class="sn on" style="background:${b.k};border-color:${b.k}">${esc(b.s)}</span></a>`
     : `<section class="bub" data-lv="${lv + 1}" style="--k:${b.k}" aria-label="${esc(b.n)}"><span class="em" aria-hidden="true">${b.e}</span><h2>${esc(b.n)}</h2><span class="sn">🌱 Aviat</span></section>`).join('') + '</div>').join('');
-  box.querySelectorAll('[data-lv]').forEach(b => { if (!NV.obert(+b.dataset.lv)) NV.tanca(b); }); })();
+  box.querySelectorAll('[data-lv]').forEach(b => { if (!NV.obert(+b.dataset.lv)) NV.tanca(b); }); NV.vesAlNivell(box); })();
 </script>
 <script src="simbols.js"></script>
 <script>/* 9-12-2026 (ella): FLOR grisa a cada carpeta de Comunicació; s’il·luminarà quan Comunicació doni punts */ document.querySelectorAll('.bub').forEach(b => SIMB.put(b, 'flor', false));</script>

@@ -139,7 +139,7 @@ addEventListener('DOMContentLoaded', () => { const P = '<svg viewBox="-20 -14 40
   box.innerHTML = NV.GRA.map((L, lv) => NV.cap(lv + 1) + '<div class="nbs">' + L.map(g => `<section class="nb${g.h ? '' : ' off'}" data-lv="${lv + 1}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}">
       <div class="cov"><span class="ic" aria-hidden="true" style="${g.i.length > 3 ? 'font-size:22px' : ''}">${esc(g.i)}</span></div>
       <div class="pg"><h2>${esc(g.n)}</h2>${g.h ? '' : '<span class="soon2">🌱 Aviat</span>'}</div>${g.h ? `<a class="nblink" href="${g.h}" aria-label="${esc(g.n)}"></a><span class="pd gpd" data-t="${g.t}" aria-hidden="true">${window.QPUNTS && QPUNTS.fet(g.t) ? P : P0}</span>` : ''}</section>`).join('') + '</div>').join('');
-  box.querySelectorAll('[data-lv]').forEach(b => { if (!NV.obert(+b.dataset.lv)) NV.tanca(b); }); })();
+  box.querySelectorAll('[data-lv]').forEach(b => { if (!NV.obert(+b.dataset.lv)) NV.tanca(b); }); NV.vesAlNivell(box); })();
 </script>
 <script src="tabbar.js"></script>
 </body>

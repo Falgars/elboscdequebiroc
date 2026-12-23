@@ -221,7 +221,7 @@ addEventListener('hashchange', () => { if (colSalt()) document.documentElement.s
     if (!NV) { $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join(''); return; }
     $('topics').innerHTML = NV.VOC.map((L, lv) => NV.cap(lv + 1) + L.map(i => { const t = VOC[i]; if (!t) return ''; const h = t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, true);
       return h.replace('<a ', `<a data-lv="${lv + 1}" data-i="${i}" `); }).join('')).join('');
-    $('topics').querySelectorAll('[data-lv]').forEach(a => { if (!NV.obert(+a.dataset.lv)) NV.tanca(a); });
+    $('topics').querySelectorAll('[data-lv]').forEach(a => { if (!NV.obert(+a.dataset.lv)) NV.tanca(a); }); NV.vesAlNivell($('topics'));
     if (window.CAMI && CAMI.get('voc')) CAMI.blink($('topics').querySelector('[data-i="0"]') || $('topics').firstElementChild, 'colors'); }   // camí de la 1a vegada: Colors fa pampallugues;
   // 15-12-2026: si una paraula no hi cap (p. ex. «Complements-10» a 360 px), la lletra es fa una mica més petita fins que hi cap
   const fitT = () => requestAnimationFrame(() => document.querySelectorAll('#topics .topic strong, #topics .folder strong').forEach(e => { e.style.fontSize = ''; e.style.hyphens = e.style.webkitHyphens = 'manual'; let f = parseFloat(getComputedStyle(e).fontSize); while (e.scrollWidth > e.clientWidth + 1 && f > 16) { f -= 1; e.style.fontSize = f + 'px'; } }));

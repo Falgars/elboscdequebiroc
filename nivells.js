@@ -58,8 +58,10 @@ window.NIV = (() => {
 .niv-dlg button{font:800 22px/1 Quicksand,system-ui,sans-serif;min-height:52px;border-radius:14px;border:0;background:#e8900c;color:#fff;box-shadow:0 3px 0 #b86a00}
 .niv-dlg button.ara{background:#2f9e44;box-shadow:0 3px 0 #1f6a36}
 .niv-dlg button.no{background:#c9cdd1;color:#333;box-shadow:0 3px 0 #9aa}`;
+  // 23-12-2026 (ella: b): a Vocabulari, Comunicació i Gramàtica, el TÍTOL i la FILA DE PREMIS es queden FIXOS a dalt
+  { const st = document.createElement('style'); st.textContent = 'body[data-tab="voc"]>header,body[data-tab="com"]>header,body[data-tab="gram"]>header{position:sticky;top:0;z-index:30}body[data-tab="voc"] .qbtn,body[data-tab="com"] .qbtn,body[data-tab="gram"] .qbtn{position:fixed;z-index:31}'; document.head.appendChild(st); }
   let cssPosat = false; const posaCss = () => { if (cssPosat) return; cssPosat = true; const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); };
-  const cap = lv => { posaCss(); return `<h2 class="nivh${obert(lv) ? '' : ' tancat'}"><b>${lv}</b>Nivell ${lv}${obert(lv) ? '' : ' <span class="cad" aria-label="tancat">🔒</span>'}</h2>`; };
+  const cap = lv => { posaCss(); return `<h2 class="nivh${obert(lv) ? '' : ' tancat'}" data-niv="${lv}"><b>${lv}</b>Nivell ${lv}${obert(lv) ? '' : ' <span class="cad" aria-label="tancat">🔒</span>'}</h2>`; };
   // un element d'un nivell tancat: gris, cadenat i, si es toca, tremola
   const tanca = el => { posaCss(); el.classList.add('niv-tancat'); el.setAttribute('aria-disabled', 'true'); if (el.tagName === 'A') { el.dataset.href = el.getAttribute('href') || ''; el.removeAttribute('href'); }
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
@@ -89,5 +91,9 @@ window.NIV = (() => {
     document.body.appendChild(d); try { E && E.estel && E.estel(); } catch {}
     const med = d.querySelector('.nc-med'); [300, 900, 1500, 2300].forEach(t => setTimeout(() => { try { E && E.burst(E.centre(med), {n: 40, r: 140}); } catch {} }, t));
     d.querySelector('.nc-go').onclick = () => { if (prova || k >= 5) return d.remove(); posa(k + 1); d.querySelector('.nc-in').animate([{opacity: 1, transform: 'scale(1)'}, {opacity: 0, transform: 'scale(1.15)'}], {duration: 500, fill: 'forwards'}); setTimeout(() => location.href = 'paisatge.html', 520); }; };
-  return {n, posa, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
+  // 23-12-2026 (ella, «l'exemple per a tots»): en obrir un apartat, la pantalla comença al NIVELL ON ETS; per repassar els d'abans, es tira enrere (amunt)
+  const vesAlNivell = box => { if (n() < 2 || !box) return; const h = box.querySelector(`[data-niv="${n()}"]`); if (!h) return;
+    const hd = document.querySelector('body > header'), hh = () => hd ? hd.getBoundingClientRect().height : 0;
+    const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + scrollY - hh() - 12)); go(); requestAnimationFrame(go); setTimeout(go, 150); };
+  return {n, posa, vesAlNivell, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
 })();
