@@ -45,7 +45,7 @@ main{max-width:560px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-
 .word{font:800 clamp(30px,9vw,40px)/1.2 Quicksand,sans-serif;margin:6px 0;letter-spacing:.02em}
 .syl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 4px;min-height:58px}
 .syl span{display:grid;place-items:center;min-width:56px;padding:6px 12px;border-radius:14px;background:#fff3d1;border:3px solid #e8b04a;font:800 clamp(24px,7vw,30px)/1.2 Quicksand,sans-serif;animation:pop .35s cubic-bezier(.2,1.5,.4,1) both}
-.syl span.ok{background:#dcf6e5;border-color:#2fbf71}
+.syl span.forat{background:#fff;border-style:dashed;color:#c9b07a}.syl span.ok{background:#dcf6e5;border-color:#2fbf71}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 .claps{font-size:26px;min-height:34px;letter-spacing:4px}
 .say{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:50px;padding:0 18px;border-radius:999px;border:0;background:#e6f4ea;color:var(--t);font:800 18px Quicksand,sans-serif;cursor:pointer}
@@ -74,6 +74,9 @@ main{max-width:560px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-
 .rg .t b{color:var(--or)}
 .rg .vw{font:800 22px/1 Quicksand,sans-serif;color:#2b7a42;letter-spacing:6px}
 .rs{display:grid;gap:8px;text-align:left}.ri{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;border-radius:14px;border:2px solid #e8b04a;background:#fffaf0;font:700 17px/1.25 Quicksand,system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer}.ri b{flex:none;font:800 20px Quicksand,system-ui,sans-serif;color:#2b7a42}.ri b,.ri span b{color:var(--or)}
+.rit{display:grid;gap:10px;margin:14px 0 4px}.cd{padding:30px 14px}.tens{font:700 20px/1.35 Quicksand,system-ui,sans-serif;color:var(--t)}.tens b{color:var(--or);font-size:26px}.n3{font:900 96px/1.1 Quicksand,system-ui,sans-serif;color:var(--or);margin-top:10px}
+.crono{position:fixed;left:0;right:0;top:0;height:10px;background:#e3ebe5;z-index:50}.crono i{display:block;height:100%;background:linear-gradient(90deg,#2fbf71,#f5c63a);transition:width .2s linear}.crono b{position:absolute;top:12px;min-width:36px;padding:2px 6px;border-radius:999px;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15);font:800 16px Quicksand,system-ui,sans-serif;text-align:center;color:var(--t)}
+.crono.urg i{background:#d62828;animation:urg .5s ease-in-out infinite alternate}.crono.urg b{color:#d62828;animation:urg .5s ease-in-out infinite alternate}@keyframes urg{to{transform:scale(1.12)}}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
 .nav button{flex:1;min-height:56px;border-radius:999px;border:0;font:800 20px Quicksand,sans-serif;cursor:pointer}
 .nav .p{background:#e6eee8;color:var(--t)}.nav .n{background:var(--c);color:#fff;box-shadow:0 4px 0 #23703a}
@@ -133,7 +136,7 @@ body.act .tabbar{display:none!important}body.act .pill{display:none}body.act mai
     $('aprList').innerHTML = `<span class="lbl">APRÈN</span>` + ACT.map((a, i) => `<button class="btn" type="button" data-go="${i ? 'a' + i : 'regla'}"><span class="ico2">${a[1]}</span><span class="nm">${a[2]}</span><span class="tk${brot().includes(a[0]) ? ' on' : ''}">✓</span></button>`).join('');
   };
   // NAVEGACIÓ per #: (res) arbre · #apren · #regla · #a1…#a5 · #j1 #j2
-  const vista = () => { const h = location.hash.slice(1) || 'arbre'; document.querySelectorAll('.v').forEach(v => v.classList.remove('on')); try { speechSynthesis.cancel(); } catch {}
+  const vista = () => { const h = location.hash.slice(1) || 'arbre'; try { treu(); } catch {} document.querySelectorAll('.v').forEach(v => v.classList.remove('on')); try { speechSynthesis.cancel(); } catch {}
     pinta(); scrollTo(0, 0);
     document.body.classList.toggle('act', h !== 'arbre' && h !== 'apren');
     if (h === 'arbre' || h === 'apren') { $('v-' + h).classList.add('on'); $('ttl').textContent = h === 'apren' ? 'Aprèn' : T.nom; return; }
@@ -174,6 +177,7 @@ body.act .tabbar{display:none!important}body.act .pill{display:none}body.act mai
       A.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (b.disabled) return; if (+b.dataset.n === S(w).length) { b.classList.add('ok'); A.querySelectorAll('.opt').forEach(x => x.disabled = true); $('sl').innerHTML = sylHtml(w, 'ok'); if (!fall) bons++; try { ESP.ding(); } catch {} setTimeout(seg, 1400); }
         else { fall = true; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); b.disabled = true; setTimeout(() => b.disabled = false, 500); } }); };
     const seg = () => { if (i < L.length - 1) { i++; p(); } else joc ? final(1, bons, L.length) : acaba('aratu'); };
+    if (joc) setTimeout(() => { if (CR) CR.fi = () => final(1, bons, L.length); }, 0);
     p(); }
   // 4 COM ES DIU?: quina està ben separada? (les altres, amb un tall mogut d'una lletra: mai poden ser bones)
   const malament = w => { const s = W(w), cuts = []; let k = 0; S(w).slice(0, -1).forEach(x => { k += x.length; cuts.push(k); }); const out = new Set();
@@ -181,11 +185,16 @@ body.act .tabbar{display:none!important}body.act .pill{display:none}body.act mai
     cuts.forEach((c, j) => [-1, 1].forEach(d => { const n = cuts.slice(); n[j] = c + d; if (n[j] > 0 && n[j] < s.length && new Set(n).size === n.length && n.every((x, q) => !q || x > n[q - 1])) out.add(fmt(n)); }));
     if (!cuts.length) { for (let c = 1; c < s.length; c++) out.add(fmt([c])); }
     out.delete(w.s); return mix([...out]).slice(0, 2); };
-  function a3() { $('ttl').textContent = 'Com es diu?'; const L = mix(SIL.filter(w => W(w).length > 2)).slice(0, 8); let i = 0;
-    const p = () => { const w = L[i], op = mix([w.s, ...malament(w)]); A.innerHTML = top('Quina està ben separada?', i + 1, L.length) + `<div class="card">${pic(w)}<button class="say" type="button" id="sy">🔈 Escolta</button></div><div class="opts">${op.map(o => `<button class="opt" type="button" data-o="${o}">${o.replace(/-/g, ' - ')}</button>`).join('')}</div>`;
+  /* abans (tret, ella 23-12-2026: «no m'agrada que els alumnes vegin separacions incorrectes, els hi fixa la memòria»): triar la ben separada entre tres. MAI s'ensenyen separacions incorrectes. */
+  // 4 COM ES DIU? → QUINA SÍL·LABA FALTA?: la paraula separada amb un forat; tria entre tres síl·labes correctes (les altres dues, d'altres paraules). El dibuix i la veu diuen quina paraula és.
+  function a3() { $('ttl').textContent = 'Com es diu?'; const L = mix(SIL.filter(w => S(w).length > 1)).slice(0, 8); let i = 0;
+    const totes = [...new Set(SIL.flatMap(S))];
+    const p = () => { const w = L[i], sy = S(w), k = Math.floor(Math.random() * sy.length), bo = sy[k];
+      const op = mix([bo, ...mix(totes.filter(x => !sy.includes(x))).slice(0, 2)]);
+      A.innerHTML = top('Quina síl·laba falta?', i + 1, L.length) + `<div class="card">${pic(w)}<div class="syl" id="sl">${sy.map((x, q) => q === k ? '<span class="forat" id="ft">?</span>' : `<span>${x}</span>`).join('')}</div><button class="say" type="button" id="sy">🔈 Escolta</button></div><div class="tiles">${op.map(o => `<button class="tile" type="button" data-o="${o}">${o}</button>`).join('')}</div>`;
       $('sy').onclick = () => say(W(w)); say(W(w));
-      A.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (b.disabled) return; if (b.dataset.o === w.s) { b.classList.add('ok'); A.querySelectorAll('.opt').forEach(x => x.disabled = true); try { ESP.ding(); } catch {} setTimeout(() => { if (i < L.length - 1) { i++; p(); } else acaba('comes'); }, 1200); }
-        else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); b.disabled = true; setTimeout(() => b.disabled = false, 500); } }); };
+      A.querySelectorAll('.tile').forEach(b => b.onclick = () => { if (b.disabled) return; if (b.dataset.o === bo) { $('ft').textContent = bo; $('ft').classList.add('ok'); A.querySelectorAll('#sl span').forEach(x => x.classList.add('ok')); A.querySelectorAll('.tile').forEach(x => x.disabled = true); try { ESP.ding(); } catch {} say(W(w)); setTimeout(() => { if (i < L.length - 1) { i++; p(); } else acaba('comes'); }, 1500); }
+        else { b.classList.remove('tr'); void b.offsetWidth; b.classList.add('tr'); b.disabled = true; setTimeout(() => b.disabled = false, 500); } }); };
     p(); }
   // 5 DICTAT: escolta la paraula i posa les síl·labes en ordre
   function a4() { $('ttl').textContent = 'Dictat'; const L = mix(SIL.filter(w => S(w).length > 1 && new Set(S(w)).size === S(w).length)).slice(0, 8); let i = 0;
@@ -203,16 +212,32 @@ body.act .tabbar{display:none!important}body.act .pill{display:none}body.act mai
       $('ok').onclick = () => { const on = new Set([...A.querySelectorAll('.g.on')].map(g => +g.dataset.g)); const bo = on.size === cuts.size && [...cuts].every(c => on.has(c));
         if (bo) { A.querySelectorAll('.g.on').forEach(g => g.classList.replace('on', 'okk')); if (!fall) bons++; try { ESP.ding(); } catch {} $('ok').disabled = true; setTimeout(() => { if (i < L.length - 1) { i++; p(); } else onEnd(bons, L.length); }, 1300); }
         else { fall = true; A.querySelectorAll('.g.on').forEach(g => { if (!cuts.has(+g.dataset.g)) { g.classList.add('bad'); setTimeout(() => g.classList.remove('bad', 'on'), 700); } }); $('ct').classList.remove('tr'); void $('ct').offsetWidth; $('ct').classList.add('tr'); } }; };
-    $('ttl').textContent = nom; p(); };
+    $('ttl').textContent = nom; setTimeout(() => { if (CR) CR.fi = () => onEnd(bons, L.length); }, 0); p(); };
   function a5() { talla(() => acaba('escriu'), 8, 'Escriu-ho'); }
-  function j1() { a2(true); }
-  function j2() { talla((b, n) => final(2, b, n), 8, 'Talla la paraula'); }
+  // RITME DELS JOCS (ella, 23-12-2026): 🌱 Tranquil sense rellotge · 🌿 Mitjà i 🌳 Ràpid a contrarellotge (partida sencera). L'última tria es recorda.
+  const TEMPS = {1: [0, 70, 45], 2: [0, 100, 70]};   // segons per a tota la partida: Compta els cops (10 paraules) i Talla la paraula (8)
+  let CR = null;   // el rellotge en marxa
+  const para = () => { if (CR) { clearInterval(CR.t); CR = null; } };
+  const ritme = (g, nom, go) => { para(); $('ttl').textContent = nom; let sel = get('nivell', 0);
+    A.innerHTML = `<div class="card"><div class="pic">${g === 1 ? '👏' : '✂️'}</div><div class="rit">${['🌱 Tranquil', '🌿 Mitjà', '🌳 Ràpid'].map((t, k) => `<button type="button" class="opt${k === sel ? ' ok' : ''}" data-l="${k}">${t}</button>`).join('')}</div><button class="go or" type="button" id="som">Som-hi!</button></div>`;
+    A.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sel = +b.dataset.l; A.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('ok', x === b)); });
+    $('som').onclick = () => { set('nivell', sel); const sec = TEMPS[g][sel]; if (!sec) return go(); let n = 3;
+      A.innerHTML = `<div class="card cd"><div class="tens">Tens <b>${sec}</b> segons per ${g === 1 ? 'comptar les síl·labes de 10 paraules' : 'tallar 8 paraules'}.</div><div class="n3" id="n3">3</div></div>`;
+      const tk = setInterval(() => { n--; if (n > 0) $('n3').textContent = n; else { clearInterval(tk); go(); rellotge(sec); } }, 900); }; };
+  // la barra del temps, a dalt, amb els segons enganxats a la punta; els últims 5 s, trepidants. S'acaba el temps → final amb el que s'ha fet
+  const rellotge = sec => { const b = document.createElement('div'); b.className = 'crono'; b.innerHTML = '<i></i><b></b>'; document.body.appendChild(b); const t0 = Date.now();
+    CR = {fi: null, el: b}; const pinta = () => { const q = Math.max(0, sec - (Date.now() - t0) / 1000); b.querySelector('i').style.width = (q / sec * 100) + '%'; b.querySelector('b').style.left = `calc(${q / sec * 100}% - 18px)`; b.querySelector('b').textContent = Math.ceil(q); b.classList.toggle('urg', q <= 5);
+      if (q <= 0 && CR) { const f = CR.fi; para(); b.remove(); f && f(); } };
+    CR.t = setInterval(pinta, 200); pinta(); };
+  const treu = () => { const b = document.querySelector('.crono'); if (b) b.remove(); para(); };
+  function j1() { ritme(1, 'Compta els cops', () => a2(true)); }
+  function j2() { ritme(2, 'Talla la paraula', () => talla((b, n) => final(2, b, n), 8, 'Talla la paraula')); }
   // FINAL DELS JOCS: nota sobre 10, frase, moneda de 50 (la 1a vegada) i, si fa un premi nou, viatge a casa
-  function final(g, bons, n) { const nota = Math.round(bons * 10 / n), F = get('fets', []), nou = !F.includes(g);
+  function final(g, bons, n) { treu(); if (!location.hash.startsWith('#j')) return; const nota = Math.round(bons * 10 / n), F = get('fets', []), nou = !F.includes(g) && bons > 0;   /* si s'acaba el temps sense cap encert, no hi ha moneda */
     const prem = () => { try { return Math.floor((QPUNTS.sec()['Gramàtica'] || 0) / 100); } catch { return 0; } }, p0 = prem();
     if (nou) { F.push(g); set('fets', F); }
     const p1 = prem(), msg = nota >= 9 ? 'Excel·lent! Felicitats!' : nota >= 7 ? 'Molt bé! Segueix així!' : nota >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
-    A.innerHTML = `<div class="fin"><div class="nota${nota >= 9 ? ' or' : ''}">${nota}</div><div class="msg">${msg}</div><div class="coin" id="cn">${COINS(true)}</div>
+    A.innerHTML = `<div class="fin"><div class="nota${nota >= 9 ? ' or' : ''}">${nota}</div><div class="msg">${msg}</div><div class="coin" id="cn">${COINS(F.includes(g))}</div>
       <div class="row"><button class="go" type="button" data-go="resum"><span class="cfi">${COFRE}</span> Repassa</button><button class="go or" type="button" id="re">↻ Torna a jugar</button></div><button class="go" type="button" data-go="" style="background:#fff;color:#2b7a42;box-shadow:0 4px 0 #cfd8d1">Altres jocs</button></div>`;
     $('re').onclick = () => vista(); try { say(msg); if (nou) { ESP.ding(); ESP.burst(ESP.centre($('cn')), {n: 40}); } } catch {}
     if (p1 > p0 && p1 <= 10) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}); setTimeout(() => location.href = 'paisatge.html?cel=1', 420); }, 3200); }

@@ -598,3 +598,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026 (15:38, v437): la pantalla del foc canvia segons el món (ella: c): estufa dins del roure, cova, cim, davant de la cabana; tots 4 personatges hi són sempre.
 - 23-12-2026 (16:09): Gramàtica: carpeta Accentuació i el model Separació de síl·labes (gram-tema.html). Ella: el cofre = la teoria a tota l'app (1a activitat d'Aprèn, amb el dibuix del cofre). Sense publicar.
 - 23-12-2026 (16:13, v438): publicat el model de Gramàtica (carpeta Accentuació + Separació de síl·labes, gram-tema.html) amb el cofre = la teoria i un resum final de totes les regles.
+- 23-12-2026 (16:33, v439): Separació de síl·labes: jocs amb ritme (Tranquil sense rellotge, Mitjà/Ràpid contrarellotge); Com es diu? ara és «Quina síl·laba falta?» (ella: mai ensenyar separacions incorrectes; NORMA nova per a tota l'app).
