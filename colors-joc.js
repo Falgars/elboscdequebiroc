@@ -584,7 +584,11 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
   }
   function finish() {
     if (st.end) return; st.end = true; cancelAnimationFrame(raf); $('gh').classList.remove('low', 'trep', 'last');
+    // 23-12-2026 (ella, a): dues monedes de TEMES DIFERENTS també fan un premi al cel de casa; si aquest joc completa un premi nou (fins al 10è de l'apartat) i el tema no fa la seva pròpia cerimònia, viatge sol a casa
+    const SECJ = TEMA.sec || 'Vocabulari', prem = () => { try { return Math.floor((QPUNTS.sec()[SECJ] || 0) / 100); } catch { return 0; } }, p0 = prem();
     { const f = ls.get('fets', []); if (!f.includes(G.id)) { f.push(G.id); ls.set('fets', f); } }   // estrella de «fet»: es queda encesa
+    { const p1 = prem(); let celT = false; try { celT = typeof MISSIO !== 'undefined' && MISSIO.celPending(); } catch {}
+      if (p1 > p0 && p1 <= 10 && !celT) setTimeout(() => { if (document.hidden) return; document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'paisatge.html?cel=1'; }, 420); }, 3200); }
     if (G.duel) {
       sEnd(); vib([60, 40, 60]);
       // Duel: mateix model que la resta (esquirol a dalt que diu qui guanya, resultat gran, pluja daurada i so)
