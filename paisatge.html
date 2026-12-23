@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ca"><head><meta charset="utf-8">
-<script src="porta.js"></script>
+<script src="porta.js"></script><script src="nivells.js"></script>
 <script>/* 23-12-2026 (ella): la 1a vegada, casa NO s'ha de veure abans de la guia: la pantalla queda del color de la guia fins que la guia es tanca */
 try { if (!localStorage.getItem('quebiroc-guia-auto')) document.documentElement.classList.add('primer'); } catch {}
 setTimeout(() => { if (!document.querySelector('.qg:not([hidden])')) document.documentElement.classList.remove('primer'); }, 5000);   /* per si la guia no es pot obrir (sense xarxa…): casa torna a veure's */</script>
@@ -70,7 +70,7 @@ header h1{white-space:nowrap}@media(max-width:380px){header{gap:8px;padding:14px
 <style>.hprog{position:absolute;z-index:20;top:max(12px,env(safe-area-inset-top));right:70px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0;cursor:pointer}.hprog svg{width:26px;height:26px}.htoast{position:fixed;z-index:9000;left:50%;top:76px;transform:translateX(-50%);width:min(92vw,360px);background:#fff8e6;color:#2a1a0e;border-radius:16px;padding:12px 16px;font:700 18px/1.35 Quicksand,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}.htoast[hidden]{display:none}</style>
 </head><body data-tab="pres">
 <div class="app">
-<header><h1>Nivell 1</h1><!-- 23-12-2026 (ella, a): abans «El teu bosc» --><span class="hcnt" id="hcnt" aria-label="Premis del nivell 1">0/40</span><button type="button" class="hprog" id="hprog" aria-label="El meu progrés"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1" fill="#2f9e44"/><rect x="10" y="8" width="4" height="13" rx="1" fill="#f2a900"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#e0573a"/></svg></button></header>
+<header><h1 id="hniv">Nivell 1</h1><!-- 23-12-2026 (ella, a): abans «El teu bosc» --><span class="hcnt" id="hcnt" aria-label="Premis del nivell 1">0/40</span><button type="button" class="hprog" id="hprog" aria-label="El meu progrés"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1" fill="#2f9e44"/><rect x="10" y="8" width="4" height="13" rx="1" fill="#f2a900"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#e0573a"/></svg></button></header>
 <div class="htoast" id="htoast" role="status" hidden>Aviat hi podràs veure tot el teu progrés.</div>
 <script>/* 23-12-2026 (ella): icona de PROGRÉS (de tot el recorregut; el 0/40 és només del nivell 1). La pantalla «El meu progrés» encara s'ha de fer: de moment, un avís curt */
 document.getElementById('hprog').onclick = () => { location.href = 'progres.html'; };   /* 23-12-2026 (ella, Cc): obre «El meu progrés» (abans, avís «Aviat…») */</script>
@@ -143,6 +143,8 @@ const FP=[[150,250],[185,240],[220,252],[255,244],[165,282],[200,276],[235,284],
 const nf=N('Comunicació');   // 9-12-2026 (ella, personatges): FLORS al prat = COMUNICACIÓ (el Pau)
 document.getElementById('gFlo').innerHTML=FP.map(([x,y],k)=>`<g class="pz ${k<nf?'on':'off'}" transform="translate(${x} ${y}) scale(1.25)">${FLO(k<nf,FC[k])}</g>`).join('');
 document.getElementById('hcnt').textContent=`${nv+ng+np+nf}/40`;
+// 23-12-2026 (ella): NIVELLS. El títol diu el nivell on ets; 5 tocs al títol = contrasenya per canviar de nivell (proves)
+if(window.NIV){ const h=document.getElementById('hniv'); h.textContent='Nivell '+NIV.n(); document.getElementById('hcnt').setAttribute('aria-label','Premis del nivell '+NIV.n()); h.style.cursor='pointer'; NIV.secret(h); }
 // PREMIS NOUS des de l'última visita: s'encenen davant teu, un darrere l'altre (espurnes des de la caseta + so)
 let OLD=null; try{OLD=JSON.parse(localStorage.getItem('quebiroc-cel-punts'))}catch{}
 const CEL=!!new URLSearchParams(location.search).get('cel');

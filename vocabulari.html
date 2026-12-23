@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<script src="porta.js"></script>
+<script src="porta.js"></script><script src="nivells.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vocabulari · Quebiroc</title>
 <meta name="theme-color" content="#1d8f8a">
@@ -80,7 +80,7 @@ body.colview header{background:none;padding-bottom:0;position:absolute;top:0;lef
 .gcnt i{width:24px;height:24px;display:block}.gcnt i svg{width:100%;height:100%;display:block}
 .aviat{margin:40px 0;text-align:center;font:800 28px/1.2 Quicksand,sans-serif;color:#2b7a42}.aviat span{display:block;font-size:72px;margin-bottom:8px}
 /* 15-12-2026: estel de tema */.tstar{width:56px!important;height:56px!important;top:-18px!important;right:-10px!important}.tstar:not(.on){opacity:1}.tstar.on{filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}  /* 15-12-2026: bola amb tic */
-#topics .topic{grid-column:1/-1}   /* 15-12-2026 (ella): SEMPRE una carpeta sota l'altra */
+#topics .topic{grid-column:1/-1}#topics .nivh{grid-column:1/-1;margin:22px 0 -4px}#topics .nivh:first-child{margin-top:0}.folder .av2{display:block;margin-top:6px;font:700 16px/1 Quicksand,system-ui,sans-serif;opacity:.95}   /* 15-12-2026 (ella): SEMPRE una carpeta sota l'altra */
 </style>
 <script>if (/[?&](gla|cel)=/.test(location.search)) document.documentElement.classList.add('fadein');</script>
 <style>html.fadein body{animation:fadein .55s ease-out both}@keyframes fadein{from{opacity:0}}.folder .gcnt{font:800 21px/1 Quicksand,sans-serif!important;padding:5px 14px 5px 7px!important;gap:7px!important}.folder .gcnt i{width:30px!important;height:30px!important}   /* 15-12-2026: comptador «⭐ N/M» més gran */
@@ -185,8 +185,11 @@ addEventListener('hashchange', () => { if (colSalt()) document.documentElement.s
     T("El món de l'esport", {sub: [T('Esports', {un: true, sub: [T('10 paraules', {go: 'esp10', c: 1}), T('20 paraules', {go: 'esp20', c: 1})]}), T('Material esportiu', {un: true, sub: [T('10 paraules', {go: 'mes10', c: 1}), T('20 paraules', {go: 'mes20', c: 1})]})]}),
     T('Aficions', {un: true, sub: [T('10 paraules', {go: 'afi10', c: 1}), T('20 paraules', {go: 'afi20', c: 1})]}),
     T('Adjectius', {sub: [T('Adjectius', {un: true, sub: [T('10 paraules', {go: 'adj10', c: 1}), T('20 paraules', {go: 'adj20', c: 1})]}), T('Contraris', {w: O('Contraris')})]}),   // 15-12-2026 (ella): Adjectius 10/20
-    T('Verbs', {sub: [T('Verbs del dia a dia', {un: true, sub: [T('10 paraules', {go: 'vdi10', c: 1}), T('20 paraules', {go: 'vdi20', c: 1})]}), T('Verbs de moviment', {un: true, sub: [T('10 paraules', {go: 'vmo10', c: 1}), T('20 paraules', {go: 'vmo20', c: 1})]})]})
+    T('Verbs', {sub: [T('Verbs del dia a dia', {un: true, sub: [T('10 paraules', {go: 'vdi10', c: 1}), T('20 paraules', {go: 'vdi20', c: 1})]}), T('Verbs de moviment', {un: true, sub: [T('10 paraules', {go: 'vmo10', c: 1}), T('20 paraules', {go: 'vmo20', c: 1})]})]}),
+    // 23-12-2026 (ella): TEMES NOUS dels nivells (encara «Aviat»); van al final perquè els números de dalt no canviïn (nivells.js)
+    T('Salutacions i cortesia'), T('El restaurant'), T('Tràmits'), T("L'habitatge"), T('Buscar feina')
   ];
+  VOC[2].sub.push(T("L'hora"));   // 23-12-2026 (ella): «Dies, mesos i l'hora» (nou, Aviat)
   const NUMS = ['un', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou', 'deu'];
   const cols = ['#1d8f8a', '#3d7bf0', '#ff7a45', '#7c5cff', '#2f8a4c', '#d65cd6', '#e0a100', '#ff5d5d'];
   const $ = id => document.getElementById(id);
@@ -205,14 +208,21 @@ addEventListener('hashchange', () => { if (colSalt()) document.documentElement.s
   const fulles = t => t.go ? [t] : t.sub ? t.sub.filter(dbl).flatMap(fulles) : [];   /* temes de dins (per al comptador «⭐ N/M») */   /* 15-12-2026: bola amb tic (abans ESTRELLA.on/off) */
   // un tema: rajola; una carpeta gran: carpeta allargada amb el seu estel i «N/M» estels de dins
   /* 15-12-2026 (ella): TOTES les carpetes amb el mateix esquema: forma de carpeta i colors de FC per ordre */ let CI = 0; const nextC = () => FC[CI++ % FC.length];
-  const tile = (t, href, i, wide) => { const [fc, ft] = nextC(); return `<a class="folder grp tf" href="${href}" style="--fc:${fc};--ft:${ft}">${STAR(t, lit(t) && !(CEL && t.n === TEMA.nom))}<span><strong>${esc(t.s || t.n)}</strong></span></a>`; };   /* abans: rajola plana .topic amb cols[] */
+  const tile = (t, href, i, wide) => { const [fc, ft] = nextC(); return `<a class="folder grp tf" href="${href}" style="--fc:${fc};--ft:${ft}">${STAR(t, lit(t) && !(CEL && t.n === TEMA.nom))}<span><strong>${esc(t.s || t.n)}</strong>${!dbl(t) && !t.w ? '<small class="av2">🌱 Aviat</small>' : ''}</span></a>`; };   /* abans: rajola plana .topic amb cols[] */
   const groupTile = (g, gi, k) => { const FL = fulles(g), on = FL.filter(lit).length, nd = FL.length, [fc, ft] = nextC();   /* 15-12-2026 (ella): carpeta gran = comptador «⭐ N/M» (estels dels temes de dins), sense estel a la cantonada */
     return `<a class="folder grp" href="#g-${gi}" style="--fc:${fc};--ft:${ft}"><span><strong>${esc(g.n)}</strong></span>${!nd ? '' : `<span class="gst${nd === 4 ? ' four' : nd > 3 ? ' many' : ''}" style="--n:${nd === 4 ? 2 : nd > 3 ? Math.min(5, Math.ceil(nd / Math.ceil(nd / 5))) : nd}" aria-label="${on} de ${nd}">${FL.map(t => `<i>${ESTRELLA[lit(t) ? 'on' : 'off']}</i>`).join('')}</span>`}</a>`; };   /* 15-12-2026 (ella): un ESTEL per tema a la dreta (gris → daurat); abans comptador «⭐ N/M»: <small class="gcnt">… */   /* abans: ${g.un ? STAR(...) : STAR(...)} + SIMB.tick al comptador */
   const hrefOf = (t, path) => t.go ? '#' + t.go : '#t-' + path;
   // un tema que quedaria sol a la seva fila (entre dues carpetes grans) ocupa tota l'amplada: sense forats
   const lone = i => { let a = i, b = i; while (a > 0 && !VOC[a - 1].sub) a--; while (b < VOC.length - 1 && !VOC[b + 1].sub) b++; return (b - a) % 2 === 0 && i === b; };
-  const drawTop = () => { let k = 0; CI = 0; $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join('');
-    if (window.CAMI && CAMI.get('voc')) CAMI.blink($('topics').firstElementChild, 'colors'); }   // camí de la 1a vegada: Colors fa pampallugues;
+  /* abans dels nivells: const drawTop = () => { let k = 0; CI = 0; $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join('');
+    if (window.CAMI && CAMI.get('voc')) CAMI.blink($('topics').firstElementChild, 'colors'); } */
+  // 23-12-2026 (ella): ELS TEMES PER NIVELLS (nivells.js); els nivells que encara no s'han obert, grisos amb 🔒
+  const drawTop = () => { let k = 0; CI = 0; const NV = window.NIV;
+    if (!NV) { $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join(''); return; }
+    $('topics').innerHTML = NV.VOC.map((L, lv) => NV.cap(lv + 1) + L.map(i => { const t = VOC[i]; if (!t) return ''; const h = t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, true);
+      return h.replace('<a ', `<a data-lv="${lv + 1}" data-i="${i}" `); }).join('')).join('');
+    $('topics').querySelectorAll('[data-lv]').forEach(a => { if (!NV.obert(+a.dataset.lv)) NV.tanca(a); });
+    if (window.CAMI && CAMI.get('voc')) CAMI.blink($('topics').querySelector('[data-i="0"]') || $('topics').firstElementChild, 'colors'); }   // camí de la 1a vegada: Colors fa pampallugues;
   // 15-12-2026: si una paraula no hi cap (p. ex. «Complements-10» a 360 px), la lletra es fa una mica més petita fins que hi cap
   const fitT = () => requestAnimationFrame(() => document.querySelectorAll('#topics .topic strong, #topics .folder strong').forEach(e => { e.style.fontSize = ''; e.style.hyphens = e.style.webkitHyphens = 'manual'; let f = parseFloat(getComputedStyle(e).fontSize); while (e.scrollWidth > e.clientWidth + 1 && f > 16) { f -= 1; e.style.fontSize = f + 'px'; } }));
   addEventListener('resize', fitT);

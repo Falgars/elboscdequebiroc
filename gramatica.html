@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<script src="porta.js"></script>
+<script src="porta.js"></script><script src="nivells.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gramàtica · Quebiroc</title>
 <meta name="theme-color" content="#7c5cff">
@@ -36,7 +36,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .gt .pd:not(.on){opacity:.55;filter:grayscale(1)}.gt .pd.on{filter:drop-shadow(0 0 6px rgba(79,134,198,.9))}
 .soon[hidden]{display:none}
 /* CARPETES DE GRAMÀTICA = LLIBRETES (9-12-2026, ella: «ben boniques, diferents de les de vocabulari»): coberta de color amb espiral + full ratllat */
-.nbs{display:grid;gap:18px}
+.nbs{display:grid;gap:18px}.nbs[hidden]{display:none}#nivs .nbs{margin-bottom:8px}
 .nb{position:relative;display:grid;grid-template-columns:86px minmax(0,1fr);border-radius:18px 22px 22px 18px;background:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--k) 45%,#00000022),0 10px 18px rgba(20,38,30,.08);color:var(--ink);text-decoration:none;min-height:104px}
 .nb .cov{position:relative;border-radius:16px 0 0 16px;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 80%,#fff),var(--k));display:grid;place-items:center;color:#fff}
 .nb .cov::after{content:"";position:absolute;right:-9px;top:10px;bottom:10px;width:18px;background:radial-gradient(circle at 9px 9px,#fff 0 4px,#8a96a3 4.6px 6.4px,transparent 7px) 0 0/18px 20px repeat-y}
@@ -70,7 +70,9 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
   <!-- 9-12-2026 (ella): subtítol tret --><p hidden>Com funciona la llengua.</p>
 </header>
 <main>
-  <div class="nbs">
+  <div id="nivs"></div>
+  <!-- 23-12-2026 (ella): ara les llibretes surten per NIVELLS (nivells.js, gramàtica nova «per ara»); la llista d'abans, amagada (no esborrada) -->
+  <div class="nbs" hidden>
     <section class="nb" style="--k:#1f9bd1;position:relative" aria-label="L’abecedari">
       <div class="cov"><span class="ic" aria-hidden="true">Aa</span></div>
       <div class="pg"><h2>L’abecedari</h2>
@@ -127,8 +129,17 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 <script src="simbols.js"></script>
 <script>
 // pedra de cada meitat: blava quan s'han fet les 4 activitats (com l'estel de les rajoles de Vocabulari)
-addEventListener('DOMContentLoaded', () => { const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>';
-  document.querySelectorAll('.gt, .gpd').forEach(a => { const d = a.classList.contains('gpd') ? a : a.querySelector('.pd'); const P0 = P.replace('#4f86c6', '#c9cdd1').replace('opacity=".7"', 'opacity=".5"'); d.innerHTML = P0; /* 15-12-2026 (ella): TEMA = el seu premi, la PEDRA (gris → blava); abans SIMB.tick */ if (window.QPUNTS && QPUNTS.fet(a.dataset.t)) { d.classList.add('on'); d.innerHTML = P; } }); });
+addEventListener('DOMContentLoaded', () => { const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>';
+  document.querySelectorAll('.gt, .gpd').forEach(a => { const d = a.classList.contains('gpd') ? a : a.querySelector('.pd'); const P0 = P.replace('#4f93d6', '#c9cdd1').replace('#0f2f52', 'rgba(0,0,0,.4)').replace('opacity=".7"', 'opacity=".5"'); d.innerHTML = P0; /* 15-12-2026 (ella): TEMA = el seu premi, la PEDRA (gris → blava); abans SIMB.tick */ if (window.QPUNTS && QPUNTS.fet(a.dataset.t)) { d.classList.add('on'); d.innerHTML = P; } }); });
+</script>
+<script>/* 23-12-2026 (ella): GRAMÀTICA PER NIVELLS; els que encara no s'han obert, grisos amb 🔒 */
+(() => { const NV = window.NIV, box = document.getElementById('nivs'); if (!NV) { document.querySelector('.nbs').hidden = false; return; }
+  const esc = x => x.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', P0 = P.replace('#4f93d6', '#c9cdd1').replace('opacity=".7"', 'opacity=".5"');
+  box.innerHTML = NV.GRA.map((L, lv) => NV.cap(lv + 1) + '<div class="nbs">' + L.map(g => `<section class="nb${g.h ? '' : ' off'}" data-lv="${lv + 1}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}">
+      <div class="cov"><span class="ic" aria-hidden="true" style="${g.i.length > 3 ? 'font-size:22px' : ''}">${esc(g.i)}</span></div>
+      <div class="pg"><h2>${esc(g.n)}</h2>${g.h ? '' : '<span class="soon2">🌱 Aviat</span>'}</div>${g.h ? `<a class="nblink" href="${g.h}" aria-label="${esc(g.n)}"></a><span class="pd gpd" data-t="${g.t}" aria-hidden="true">${window.QPUNTS && QPUNTS.fet(g.t) ? P : P0}</span>` : ''}</section>`).join('') + '</div>').join('');
+  box.querySelectorAll('[data-lv]').forEach(b => { if (!NV.obert(+b.dataset.lv)) NV.tanca(b); }); })();
 </script>
 <script src="tabbar.js"></script>
 </body>

@@ -582,3 +582,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026 (12:45): Nivell 4 triat per ara: el cim vist des de dalt, capvespre blau, flors lluny de l'arbre. Esbós a eines/esbos-nivell4.
 - 23-12-2026 (12:54): Nivell 5 triat per ara: cabana gran de cara al capvespre (es polirà). Ja hi ha esbós dels 5 mons (eines/esbos-nivell2..5).
 - 23-12-2026 (12:56, v425): publicat (ella: «Cc a tot el que hem decidit»): pedres de Gramàtica blau metàl·lic a casa (i vora fosca a capçalera, guia i progrés) + esbossos dels nivells 2-5 a eines/ + notes. Següent: construir els nivells (pas 1) amb contrasenya per canviar de nivell.
+- 23-12-2026 (13:30): NIVELLS, pas 1 (sense publicar): nivells.js; Vocabulari/Comunicació/Gramàtica per nivells amb 🔒; punts per nivell (QPUNTS.sec); casa «Nivell N» + contrasenya (5 tocs al títol, «quebiroc»); progrés amb nivells de debò.
+- 23-12-2026 (13:12): «Salutacions i cortesia» tret de Vocabulari (ella: és a Comunicació). Vocabulari N1 = Nombres, Dies/mesos/l'hora, El cos, La salut, Colors.
+- 23-12-2026 (13:14, v426): publicats els NIVELLS (pas 1). Sense contrasenya (ella): 5 tocs al títol «Nivell N» de casa obren els botons 1-5.

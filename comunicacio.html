@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<script src="porta.js"></script>
+<script src="porta.js"></script><script src="nivells.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comunicació · Quebiroc</title>
 <meta name="theme-color" content="#3d7bf0">
@@ -27,7 +27,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .soon li{background:#fff;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 
 /* CARPETES DE COMUNICACIÓ = BAFARADES (9-12-2026, ella: 8 carpetes; diferents de Vocabulari i de Gramàtica) */
-.bubs{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
+.bubs{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}.bubs[hidden]{display:none}#nivs .bubs{margin-bottom:8px}
 .bub{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;text-align:center;min-height:150px;padding:16px 10px 14px;border-radius:28px;background:#fff;border:3px solid var(--k);box-shadow:0 5px 0 color-mix(in srgb,var(--k) 40%,transparent);color:var(--ink)}
 .bub::after{content:"";position:absolute;bottom:-14px;left:30px;width:24px;height:24px;background:#fff;border-right:3px solid var(--k);border-bottom:3px solid var(--k);transform:rotate(45deg) skew(8deg,8deg);border-radius:0 0 6px 0}
 .bub:nth-child(even)::after{left:auto;right:30px}
@@ -46,7 +46,9 @@ a.bub:active{transform:translateY(2px)}
   <!-- 9-12-2026 (ella): subtítol tret --><p hidden>Parlar i entendre’s en català.</p>
 </header>
 <main>
-  <div class="bubs">
+  <div id="nivs"></div>
+  <!-- 23-12-2026 (ella): ara les bafarades surten per NIVELLS (nivells.js); la llista d'abans, amagada (no esborrada). «A la perruqueria» no és a cap nivell. -->
+  <div class="bubs" hidden>
     <section class="bub" style="--k:#f08c2e" aria-label="Salutacions"><span class="em" aria-hidden="true">👋</span><h2>Salutacions</h2><span class="sn">🌱 Aviat</span></section>
     <a class="bub" style="--k:#3d7bf0;text-decoration:none" href="comunicacio-presentacio.html" aria-label="Presentació"><span class="em" aria-hidden="true">🙋</span><h2>Presentació</h2><span class="sn on">2 textos</span></a>
     <a class="bub" style="--k:#d9488f;text-decoration:none" href="comunicacio-aficions.html" aria-label="Aficions"><span class="em" aria-hidden="true">🎨</span><h2>Aficions</h2><span class="sn on" style="background:#d9488f;border-color:#d9488f">2 textos</span></a>
@@ -64,6 +66,14 @@ a.bub:active{transform:translateY(2px)}
     <ul><li>Saludar</li><li>Presentar-se</li><li>Demanar coses</li><li>Donar les gràcies</li></ul>
   </div>
 </main>
+<script>/* 23-12-2026 (ella): COMUNICACIÓ PER NIVELLS; els que encara no s'han obert, grisos amb 🔒 */
+(() => { const NV = window.NIV, box = document.getElementById('nivs'); if (!NV) { box.nextElementSibling.nextElementSibling.hidden = false; return; }
+  const esc = x => x.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  box.innerHTML = NV.COM.map((L, lv) => NV.cap(lv + 1) + '<div class="bubs">' + L.map(b => b.h
+    ? `<a class="bub" data-lv="${lv + 1}" style="--k:${b.k};text-decoration:none" href="${b.h}" aria-label="${esc(b.n)}"><span class="em" aria-hidden="true">${b.e}</span><h2>${esc(b.n)}</h2><span class="sn on" style="background:${b.k};border-color:${b.k}">${esc(b.s)}</span></a>`
+    : `<section class="bub" data-lv="${lv + 1}" style="--k:${b.k}" aria-label="${esc(b.n)}"><span class="em" aria-hidden="true">${b.e}</span><h2>${esc(b.n)}</h2><span class="sn">🌱 Aviat</span></section>`).join('') + '</div>').join('');
+  box.querySelectorAll('[data-lv]').forEach(b => { if (!NV.obert(+b.dataset.lv)) NV.tanca(b); }); })();
+</script>
 <script src="simbols.js"></script>
 <script>/* 9-12-2026 (ella): FLOR grisa a cada carpeta de Comunicació; s’il·luminarà quan Comunicació doni punts */ document.querySelectorAll('.bub').forEach(b => SIMB.put(b, 'flor', false));</script>
 <script src="tabbar.js"></script>
