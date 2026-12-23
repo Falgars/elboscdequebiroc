@@ -560,3 +560,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026: COLORS: a tota l'app han de predominar taronja, groc, verd i marró, amb tocs de blau (ella). Progrés: camí alegre que baixa cap als nivells 2-5; per triar quin.
 - 23-12-2026: camí del progrés triat: rierol estret, ponts de corda, arbustos amb flor groga i toc de blau, bosquet a baix a l'esquerra, sense papallones.
 - 23-12-2026 · v415: la icona de progrés de casa obre progres.html: «El meu progrés» amb el disseny triat (regla de canvi de nivell, nivell 1 amb les 3 files i «+N», camí del rierol amb ponts cap als nivells 2-5 amb «?», + glans i TOTAL daurat), amb dades de debò. Provat a 360/390.
+- 23-12-2026 · v416: progrés — el TOTAL brilla més (resplendor daurat que batega i llum que hi passa) i la paraula TOTAL és més gran (ella).
