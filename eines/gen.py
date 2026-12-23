@@ -1,6 +1,6 @@
 import random
 random.seed(7)
-VOC=('url(#gold)','#8a6508'); COM=('#ec7fb0','#b8507f'); GRA=('#7f93a8','#566a80'); OFF=('#5b5f58','#46493f')
+VOC=('url(#gold)','#8a6508'); COM=('#b48be3','#7b55b8'); GRA=('#5f9fd6','#2f6aa0'); OFF=('#5b5f58','#46493f')
 LIT={'v':4,'c':2,'g':1,'r':3}
 def acorn(x,y,s=1,on=True):
     nut='#d98c2b' if on else '#6b6b5e'; cap='#7a4a1c' if on else '#4f4f45'
@@ -11,7 +11,12 @@ def books(x,y,w,kind,n=10,h=34,lean=True):
         on=i<LIT[kind]; c=col if on else OFF; hh=h-random.randint(0,8); bx=x+i*bw
         out.append(f'<rect x="{bx+1:.1f}" y="{y-hh}" width="{bw-2:.1f}" height="{hh}" rx="2" fill="{c[0]}" stroke="{c[1]}" stroke-width="1.2"/>')
         out.append(f'<rect x="{bx+2.5:.1f}" y="{y-hh+6}" width="{bw-5:.1f}" height="3" fill="{c[1]}" opacity=".7"/>')
-        if on and kind=='v': out.append(f'<rect x="{bx+2.5:.1f}" y="{y-hh+12}" width="{bw-5:.1f}" height="2" fill="#fff8d0" opacity=".9"/><circle cx="{bx+bw/2:.1f}" cy="{y-hh/2+4:.1f}" r="2" fill="#fff8d0"/>')
+        if on:
+            cx=bx+bw/2; cy=y-hh/2+5
+            if kind=='v': out.append(f'<path d="M{cx} {cy-5} l1.5 3.3 3.6.4-2.7 2.4.8 3.6-3.2-1.9-3.2 1.9.8-3.6-2.7-2.4 3.6-.4z" fill="#fff8d0" stroke="#8a6508" stroke-width=".5"/>')
+            elif kind=='c': out.append(''.join(f'<ellipse cx="{cx}" cy="{cy-2.4}" rx="1.6" ry="2.6" transform="rotate({a} {cx} {cy})" fill="#f3ecff"/>' for a in range(0,360,60))+f'<circle cx="{cx}" cy="{cy}" r="1.2" fill="#fff"/>')
+            else: out.append(f'<ellipse cx="{cx}" cy="{cy}" rx="4.2" ry="3" fill="#dcefff" stroke="#2f6aa0" stroke-width=".5"/>')
+        if False and on and kind=='v': out.append(f'<rect x="{bx+2.5:.1f}" y="{y-hh+12}" width="{bw-5:.1f}" height="2" fill="#fff8d0" opacity=".9"/><circle cx="{bx+bw/2:.1f}" cy="{y-hh/2+4:.1f}" r="2" fill="#fff8d0"/>')
         if on: out.append(f'<rect x="{bx+1:.1f}" y="{y-hh}" width="{bw-2:.1f}" height="{hh}" rx="2" fill="url(#glow)" opacity=".35"/>')
     return ''.join(out)
 def shelf(x,y,w): return f'<rect x="{x-6}" y="{y}" width="{w+12}" height="9" rx="3" fill="#8a5a2b"/><rect x="{x-6}" y="{y+7}" width="{w+12}" height="3" fill="#5e3a17"/>'
