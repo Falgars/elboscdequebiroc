@@ -561,3 +561,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026: camí del progrés triat: rierol estret, ponts de corda, arbustos amb flor groga i toc de blau, bosquet a baix a l'esquerra, sense papallones.
 - 23-12-2026 · v415: la icona de progrés de casa obre progres.html: «El meu progrés» amb el disseny triat (regla de canvi de nivell, nivell 1 amb les 3 files i «+N», camí del rierol amb ponts cap als nivells 2-5 amb «?», + glans i TOTAL daurat), amb dades de debò. Provat a 360/390.
 - 23-12-2026 · v416: progrés — el TOTAL brilla més (resplendor daurat que batega i llum que hi passa) i la paraula TOTAL és més gran (ella).
+
+- 23-12-2026 (05:00): esbós del progrés al Nivell 4 (eines/esbos-progres-n4.html): nivells 1-3 fets en línies primes, Nivell 4 obert, camí fins al 5, glans i TOTAL; tot cap a 360x640. Ella vol el camí i que el TOTAL es vegi sense moure la pantalla. Dubte apuntat per quan fem els nivells: subtítol «Canvi de nivell» només als nivells 1 i 2. Publicat v417 (només notes i esbós; l app no canvia).
