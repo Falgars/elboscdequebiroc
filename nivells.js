@@ -24,10 +24,12 @@ window.NIV = (() => {
     [{n: 'El, la, un, una', i: 'el', k: '#1f9bd1'}, {n: 'Masculí i femení', i: 'o a', k: '#d9488f'}, {n: 'Singular i plural', i: '1 2', k: '#2f9e5e'}, {n: 'Aquest i aquell', i: '👉', k: '#ef8a25'}, {n: 'Meu, teu, seu', i: 'meu', k: '#7a5cf0'}],
     [{n: 'Ser i estar', i: 'sóc', k: '#1f9bd1'}, {n: 'El present (regulars)', i: 'parlo', k: '#2f9e5e'}, {n: 'El present (irregulars)', i: 'vaig', k: '#ef8a25'}, {n: 'El passat', i: 'ahir', k: '#7a5cf0'}, {n: 'El futur i el condicional', i: 'demà', k: '#0f9aa6'}],
     [{n: 'Les preguntes', i: '?', k: '#1f9bd1'}, {n: 'Paraules de lloc', i: '📍', k: '#2f9e5e'}, {n: 'Sempre, mai, sovint', i: '🔁', k: '#ef8a25'}, {n: 'I, però, perquè', i: 'i', k: '#7a5cf0'}, {n: 'Comparar', i: '⚖️', k: '#0f9aa6'}],
-    [{n: 'Verbs amb -se', i: '-se', k: '#1f9bd1'}, {n: "M'agrada, m'agraden", i: '❤️', k: '#d9488f'}, {n: 'Haver de i caldre', i: 'cal', k: '#2f9e5e'}, {n: 'Els pronoms febles', i: 'en', k: '#ef8a25'}, {n: 'Els accents', i: 'à é', k: '#7a5cf0'}]];
+    [{n: 'Verbs amb -se', i: '-se', k: '#1f9bd1'}, {n: "M'agrada, m'agraden", i: '❤️', k: '#d9488f'}, {n: 'Haver de i caldre', i: 'cal', k: '#2f9e5e'}, {n: 'Els pronoms febles', i: 'en', k: '#ef8a25'}, {n: 'Accentuació', i: 'à é', k: '#7a5cf0', h: 'gramatica.html#acc', ts: ['sil', 'agu', 'dia', 'die']}]];   // 23-12-2026 (ella): «Els accents» → carpeta ACCENTUACIÓ amb 4 temes
+  // la carpeta ACCENTUACIÓ (gramatica.html#acc): t = id a tema.js; sense h = «Aviat»
+  const ACC = [{n: 'Separació de síl·labes', i: 'ca-sa', k: '#1f9bd1', h: 'gram-tema.html?t=sil', t: 'sil'}, {n: 'Agudes, planes i esdrúixoles', i: 'à', k: '#2f9e5e'}, {n: 'Els diacrítics', i: 'té', k: '#ef8a25'}, {n: 'La dièresi', i: 'ü ï', k: '#7a5cf0'}];
   // nivell d'un tema de tema.js (0 = sense nivell, compta sempre)
   const deTema = id => { const T = (typeof TEMES !== 'undefined') && TEMES[id]; if (!T) return 0;
-    if ((T.sec || 'Vocabulari') === 'Gramàtica') { for (let i = 0; i < 5; i++) if (GRA[i].some(g => g.t === id || (g.t && id.startsWith(g.t)))) return i + 1; return 1; }
+    if ((T.sec || 'Vocabulari') === 'Gramàtica') { for (let i = 0; i < 5; i++) if (GRA[i].some(g => g.t === id || (g.t && id.startsWith(g.t)) || (g.ts && g.ts.includes(id)))) return i + 1; return 1; }
     if (T.sec && T.sec !== 'Vocabulari') return 0;
     const g = parseInt(String(T.grup).split('-')[0], 10); for (let i = 0; i < 5; i++) if (VOC[i].includes(g)) return i + 1; return 0; };
   const deVoc = i => { for (let k = 0; k < 5; k++) if (VOC[k].includes(i)) return k + 1; return 0; };
@@ -113,5 +115,5 @@ window.NIV = (() => {
     const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + (document.body.scrollTop || scrollY) - hh() - 12));
     const sobra = innerHeight - hh() - 12 - (box.getBoundingClientRect().bottom - h.getBoundingClientRect().top); if (sobra > 0) box.style.paddingBottom = (parseFloat(getComputedStyle(box).paddingBottom) || 0) + sobra + 'px';   // l'últim nivell també ha de poder pujar fins a dalt
     try { history.scrollRestoration = 'manual'; } catch {} go(); };   /* 23-12-2026 (ella: «la barra de sota fa un salt estrany»): un sol salt, de seguida (abans 3 salts: ara, al cap d'un instant i als 150 ms) i el navegador ja no hi torna a posar la pàgina on era */
-  return {n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
+  return {ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
 })();

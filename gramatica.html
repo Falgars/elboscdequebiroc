@@ -36,7 +36,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .gt .pd:not(.on){opacity:.55;filter:grayscale(1)}.gt .pd.on{filter:drop-shadow(0 0 6px rgba(79,134,198,.9))}
 .soon[hidden]{display:none}
 /* CARPETES DE GRAMÀTICA = LLIBRETES (9-12-2026, ella: «ben boniques, diferents de les de vocabulari»): coberta de color amb espiral + full ratllat */
-.nbs{display:grid;gap:18px}.nbs[hidden]{display:none}#nivs .nbs{margin-bottom:8px}
+.nbs{display:grid;gap:18px}.nbs[hidden]{display:none}.accb{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px 18px 8px 10px;border-radius:999px;background:#7a5cf0;color:#fff;text-decoration:none;font:800 22px/1.2 Quicksand,system-ui,sans-serif}.accb span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.2);font-size:16px}#nivs .nbs{margin-bottom:8px}
 .nb{position:relative;display:grid;grid-template-columns:86px minmax(0,1fr);border-radius:18px 22px 22px 18px;background:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--k) 45%,#00000022),0 10px 18px rgba(20,38,30,.08);color:var(--ink);text-decoration:none;min-height:104px}
 .nb .cov{position:relative;border-radius:16px 0 0 16px;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 80%,#fff),var(--k));display:grid;place-items:center;color:#fff}
 .nb .cov::after{content:"";position:absolute;right:-9px;top:10px;bottom:10px;width:18px;background:radial-gradient(circle at 9px 9px,#fff 0 4px,#8a96a3 4.6px 6.4px,transparent 7px) 0 0/18px 20px repeat-y}
@@ -134,6 +134,12 @@ addEventListener('DOMContentLoaded', () => { const P = '<svg viewBox="-20 -14 40
 </script>
 <script>/* 23-12-2026 (ella): GRAMÀTICA PER NIVELLS; els que encara no s'han obert, grisos amb 🔒 */
 (() => { const NV = window.NIV, box = document.getElementById('nivs'); if (!NV) { document.querySelector('.nbs').hidden = false; return; }
+  // 23-12-2026 (ella): la carpeta ACCENTUACIÓ (gramatica.html#acc) amb els seus 4 temes
+  if (location.hash === '#acc') { const esc = x => x.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', P0 = P.replace('#4f93d6', '#c9cdd1').replace('#0f2f52', 'rgba(0,0,0,.4)');
+    box.innerHTML = '<a class="accb" href="gramatica.html" aria-label="Enrere"><span>◀</span> Accentuació</a><div class="nbs">' + NV.ACC.map(g => `<section class="nb${g.h ? '' : ' off'}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}"><div class="cov"><span class="ic" aria-hidden="true" style="${g.i.length > 3 ? 'font-size:20px' : ''}">${esc(g.i)}</span></div><div class="pg"><h2>${esc(g.n)}</h2>${g.h ? '' : '<span class="soon2">🌱 Aviat</span>'}</div>${g.h ? `<a class="nblink" href="${g.h}" aria-label="${esc(g.n)}"></a><span class="pd" style="position:absolute;right:10px;top:-10px;width:40px;height:30px">${window.QPUNTS && QPUNTS.fet(g.t) ? P : P0}</span>` : ''}</section>`).join('') + '</div>';
+    addEventListener('hashchange', () => location.reload()); return; }
+  addEventListener('hashchange', () => { if (location.hash === '#acc') location.reload(); });
   const esc = x => x.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', P0 = P.replace('#4f93d6', '#c9cdd1').replace('opacity=".7"', 'opacity=".5"');
   box.innerHTML = NV.GRA.map((L, lv) => !NV.mostra(lv + 1) ? '' : NV.cap(lv + 1) + '<div class="nbs">' + L.map(g => `<section class="nb${g.h ? '' : ' off'}" data-lv="${lv + 1}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}">

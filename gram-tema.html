@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<script src="porta.js"></script><script src="nivells.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separació de síl·labes · Quebiroc</title>
+<meta name="theme-color" content="#3e9b57">
+<link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- EL MODEL DE GRAMÀTICA (23-12-2026, ella: «com Colors va ser el model de Vocabulari, ara el model serà l'accentuació»).
+     Primer tema: SEPARACIÓ DE SÍL·LABES (carpeta Accentuació, Nivell 5). Mateixa estructura que Vocabulari:
+     ARBRE (Aprèn + Jugar) → APRÈN (1 La regla = el cofre, 2 Mira i escolta, 3 Ara tu!, 4 Com es diu?, 5 Dictat, 6 Escriu-ho) i 2 JOCS (moneda de 50 cadascun; 2 monedes = 1 pedra).
+     Jocs i activitats PROPIS DE GRAMÀTICA: la màquina només corregeix el que pot corregir amb seguretat (síl·labes escrites a mà a sillabes-data.js). -->
+<style>
+:root{--c:#3e9b57;--t:#2b7a42;--bg:#eef6ef;--ink:#14261e;--or:#ef8a25}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:18px/1.4 Quicksand,system-ui,sans-serif;touch-action:manipulation}
+header{background:var(--c);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 12px;align-items:center}
+.back{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center;border:0;padding:0;cursor:pointer}
+h1{margin:0;font:700 clamp(24px,6.6vw,32px)/1.1 Quicksand,sans-serif}
+.pill{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.16);border-radius:999px;padding:5px 14px;font:800 22px/1 Quicksand,sans-serif}
+.pill i{display:block;width:38px;height:38px}.pill svg{width:100%;height:100%;display:block}
+main{max-width:560px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-inset-bottom))}
+.v{display:none}.v.on{display:block}
+/* ARBRE */
+.arbre{position:relative;padding-left:26px}
+.arbre>svg.tronc{position:absolute;left:-14px;top:-6px;width:70px;height:calc(100% + 30px);z-index:0}
+.lbl{position:relative;z-index:1;display:inline-block;margin:6px 0 8px 18px;padding:4px 16px;border-radius:999px;font:800 20px/1.2 Quicksand,sans-serif;letter-spacing:.06em;color:#fff;background:var(--c)}
+.lbl.j{background:var(--or);font-size:24px}
+.btn{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:18px;border:3px solid var(--c);background:#fff;font:800 20px/1.2 Quicksand,sans-serif;color:var(--t);text-align:left;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.btn.ap{flex-direction:column;gap:8px;text-align:center}
+.dots{display:flex;gap:6px}.dots b{width:12px;height:12px;border-radius:50%;background:#d6dcd7}.dots b.on{background:#2fbf71}
+.btn.jg{border-color:var(--or);background:#fff4e6;color:#a4520b}
+.btn .ic{font-size:28px;line-height:1}.btn .nm{flex:1}
+.btn .cn{width:42px;height:42px;flex:none}.btn .cn svg{width:100%;height:100%;display:block}
+.btn .tk{width:36px;height:36px;flex:none;border-radius:50%;border:3px solid #c9d2cb;display:grid;place-items:center;color:#fff;font-weight:900}
+.btn .tk.on{background:#2fbf71;border-color:#2fbf71}
+.btn .ico2{width:40px;text-align:center;font-size:28px}.btn .ico2 svg{width:42px;height:37px;display:block}.rg .cf{width:56px;height:49px;margin:0 auto 4px}.rg .cf svg,.cfi svg{width:100%;height:100%;display:block}.cfi{display:inline-block;width:30px;height:26px;vertical-align:-5px}
+/* PANTALLES D'ACTIVITAT */
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px;font:700 17px Quicksand,sans-serif;color:var(--t)}
+.prog{display:flex;gap:5px}.prog b{width:11px;height:11px;border-radius:50%;background:#cfd8d1}.prog b.on{background:var(--c)}
+.card{background:#fff;border-radius:22px;padding:16px 14px;box-shadow:0 3px 0 rgba(0,0,0,.08);text-align:center}
+.pic{font-size:64px;line-height:1.1}
+.word{font:800 clamp(30px,9vw,40px)/1.2 Quicksand,sans-serif;margin:6px 0;letter-spacing:.02em}
+.syl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 4px;min-height:58px}
+.syl span{display:grid;place-items:center;min-width:56px;padding:6px 12px;border-radius:14px;background:#fff3d1;border:3px solid #e8b04a;font:800 clamp(24px,7vw,30px)/1.2 Quicksand,sans-serif;animation:pop .35s cubic-bezier(.2,1.5,.4,1) both}
+.syl span.ok{background:#dcf6e5;border-color:#2fbf71}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.claps{font-size:26px;min-height:34px;letter-spacing:4px}
+.say{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:50px;padding:0 18px;border-radius:999px;border:0;background:#e6f4ea;color:var(--t);font:800 18px Quicksand,sans-serif;cursor:pointer}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.n{grid-template-columns:repeat(4,1fr)}
+.opt{min-height:60px;border-radius:16px;border:3px solid #cfd8d1;background:#fff;font:800 clamp(22px,6.5vw,28px)/1.1 Quicksand,sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.opt.ok{background:#dcf6e5;border-color:#2fbf71}
+.opt.bad,.tr{animation:shk .4s}
+.opt.bad{background:#ffe1e1;border-color:#d62828}
+@keyframes shk{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.tile{min-width:64px;min-height:56px;padding:6px 12px;border-radius:14px;border:3px solid #b9c8bd;background:#fff;font:800 clamp(24px,7vw,30px)/1 Quicksand,sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.tile.used{visibility:hidden}
+/* TALLA LA PARAULA: lletres amb espais per tocar */
+.cut{display:flex;justify-content:center;align-items:stretch;flex-wrap:nowrap;margin:14px auto 4px;max-width:100%}
+.cut .l{font:800 clamp(26px,8.4vw,36px)/1.5 Quicksand,sans-serif;padding:0 1px}
+.cut .g{width:clamp(14px,4.4vw,22px);border:0;background:none;padding:0;position:relative;cursor:pointer}
+.cut .g::after{content:"";position:absolute;left:50%;top:22%;bottom:22%;width:3px;transform:translateX(-50%);border-radius:2px;background:#dfe6e1}
+.cut .g.on::after{background:var(--or);width:5px;top:6%;bottom:6%}
+.cut .g.bad::after{background:#d62828}
+.cut .g.okk::after{background:#2fbf71;width:5px;top:6%;bottom:6%}
+.go{display:block;margin:14px auto 0;min-height:56px;padding:0 28px;border-radius:999px;border:0;background:var(--c);color:#fff;font:800 20px Quicksand,sans-serif;box-shadow:0 4px 0 #23703a;cursor:pointer}
+.go.or{background:var(--or);box-shadow:0 4px 0 #b86412}
+/* LA REGLA */
+.rg .t{font:800 clamp(22px,6.4vw,28px)/1.25 Quicksand,sans-serif;color:var(--t);margin:4px 0 12px}
+.rg .t b{color:var(--or)}
+.rg .vw{font:800 22px/1 Quicksand,sans-serif;color:#2b7a42;letter-spacing:6px}
+.rs{display:grid;gap:8px;text-align:left}.ri{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;border-radius:14px;border:2px solid #e8b04a;background:#fffaf0;font:700 17px/1.25 Quicksand,system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer}.ri b{flex:none;font:800 20px Quicksand,system-ui,sans-serif;color:#2b7a42}.ri b,.ri span b{color:var(--or)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.nav button{flex:1;min-height:56px;border-radius:999px;border:0;font:800 20px Quicksand,sans-serif;cursor:pointer}
+.nav .p{background:#e6eee8;color:var(--t)}.nav .n{background:var(--c);color:#fff;box-shadow:0 4px 0 #23703a}
+/* FINAL DELS JOCS */
+.fin{text-align:center;padding-top:10px}
+.fin .nota{font:900 96px/1 Quicksand,sans-serif;color:var(--t)}
+.fin .nota.or{background:linear-gradient(180deg,#ffe27a,#e0a019 55%,#b87800);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #6b4300}
+.fin .msg{font:800 26px/1.2 Quicksand,sans-serif;color:var(--t);margin:8px 0 12px}
+.fin .coin{width:84px;height:84px;margin:0 auto}.fin .coin svg{width:100%;height:100%}
+.fin .row{display:flex;gap:10px;margin-top:16px}.fin .row .go{flex:1;margin:0;padding:0 10px}
+/* a les activitats i als jocs: sense barra de baix ni la fila de monedes (més espai) */
+body.act .tabbar{display:none!important}body.act .pill{display:none}body.act main{padding-bottom:24px}
+@media (prefers-reduced-motion:reduce){.syl span,.opt.bad,.tr{animation:none}}
+</style>
+</head>
+<body>
+<header><button class="back" id="back" type="button" aria-label="Enrere"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<h1 id="ttl">Separació de síl·labes</h1><div class="pill" id="pill" aria-label="Dues monedes de 50 fan una pedra"></div></header>
+<main id="m">
+ <!-- ARBRE -->
+ <section class="v arbre" id="v-arbre">
+  <svg class="tronc" viewBox="0 0 70 600" preserveAspectRatio="none" aria-hidden="true"><path d="M22 0 H48 L46 600 H24Z" fill="#8a5a2b"/><path d="M30 20 V590 M40 60 V560" stroke="#6b4423" stroke-width="3"/><path d="M46 70 Q80 66 120 74" stroke="#8a5a2b" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M46 300 Q80 296 120 304" stroke="#8a5a2b" stroke-width="10" fill="none" stroke-linecap="round"/></svg>
+  <span class="lbl">APRENDRE</span>
+  <button class="btn ap" type="button" data-go="apren"><span>Aprèn a separar síl·labes</span><span class="dots" id="dots"></span></button>
+  <span class="lbl j">JUGAR</span>
+  <button class="btn jg" type="button" data-go="j1"><span class="ic">👏</span><span class="nm">Compta els cops</span><span class="cn" data-cn="1"></span></button>
+  <button class="btn jg" type="button" data-go="j2"><span class="ic">✂️</span><span class="nm">Talla la paraula</span><span class="cn" data-cn="2"></span></button>
+ </section>
+ <!-- APRÈN -->
+ <section class="v" id="v-apren"><div id="aprList"></div></section>
+ <!-- PANTALLA D'ACTIVITAT O JOC (es pinta per codi) -->
+ <section class="v" id="v-act"></section>
+</main>
+<script src="tema.js"></script>
+<script src="simbols.js"></script>
+<script src="espurnes.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), T = TEMA, K = T.K;
+  const say = w => { try { sayCa(w, null, .9); } catch {} };
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const W = w => w.s.replace(/-/g, ''), S = w => w.s.split('-');
+  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(K + k)) || d; } catch { return d; } };
+  const set = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch {} };
+  const COINS = on => (window.SIMB && SIMB.moneda) ? SIMB.moneda(on) : (on ? ESP.COIN : '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#e4e7e3" stroke="#9aa39a" stroke-width="6"/></svg>');
+  const PEDRA = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>';
+  $('pill').innerHTML = `<i>${COINS(false)}</i>+<i>${COINS(false)}</i>=<i>${PEDRA}</i>`;
+  // les 6 passes d'Aprèn (el brot del tema les compta)
+  // 23-12-2026 (ella): EL COFRE = LA TEORIA, a tota l'app el mateix (el marc teòric); sempre la 1a activitat d'Aprèn, amb el dibuix del cofre
+  const COFRE = '<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M6 24h52v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#a0612b" stroke="#5c3615" stroke-width="2.5"/><path d="M6 24c0-12 8-20 26-20s26 8 26 20z" fill="#b8742f" stroke="#5c3615" stroke-width="2.5"/><path d="M8 46v4a4 4 0 0 0 4 4h6M56 46v4a4 4 0 0 1-4 4h-6" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 24h52" stroke="#f2c14e" stroke-width="5"/><rect x="26" y="20" width="12" height="16" rx="3" fill="#f2c14e" stroke="#8a5a12" stroke-width="2"/><circle cx="32" cy="27" r="2.4" fill="#5c3615"/><path d="M32 28v5" stroke="#5c3615" stroke-width="2"/></svg>';
+  const ACT = [['cofre', COFRE, 'La teoria'], ['mira', '👂', 'Mira i escolta'], ['aratu', '👏', 'Ara tu!'], ['comes', '❓', 'Com es diu?'], ['dictat', '🔈', 'Dictat'], ['escriu', '✂️', 'Escriu-ho']];
+  const FR = {cofre: 'Molt bé! Endavant!', mira: 'Fantàstic!', aratu: "T'has esforçat molt! Segueix així!", comes: 'Molt bé! Segueix així!', dictat: 'Fantàstic! Has practicat molt!', escriu: 'Estàs avançant molt!'};
+  const brot = () => get('brot', []);
+  const pinta = () => {
+    $('dots').innerHTML = ACT.map(a => `<b class="${brot().includes(a[0]) ? 'on' : ''}"></b>`).join('');
+    document.querySelectorAll('[data-cn]').forEach(c => c.innerHTML = COINS(get('fets', []).includes(+c.dataset.cn)));
+    $('aprList').innerHTML = `<span class="lbl">APRÈN</span>` + ACT.map((a, i) => `<button class="btn" type="button" data-go="${i ? 'a' + i : 'regla'}"><span class="ico2">${a[1]}</span><span class="nm">${a[2]}</span><span class="tk${brot().includes(a[0]) ? ' on' : ''}">✓</span></button>`).join('');
+  };
+  // NAVEGACIÓ per #: (res) arbre · #apren · #regla · #a1…#a5 · #j1 #j2
+  const vista = () => { const h = location.hash.slice(1) || 'arbre'; document.querySelectorAll('.v').forEach(v => v.classList.remove('on')); try { speechSynthesis.cancel(); } catch {}
+    pinta(); scrollTo(0, 0);
+    document.body.classList.toggle('act', h !== 'arbre' && h !== 'apren');
+    if (h === 'arbre' || h === 'apren') { $('v-' + h).classList.add('on'); $('ttl').textContent = h === 'apren' ? 'Aprèn' : T.nom; return; }
+    $('v-act').classList.add('on'); ({regla, resum: regla, a1, a2, a3, a4, a5, j1, j2}[h] || (() => location.hash = ''))(); };
+  $('back').onclick = () => { const h = location.hash.slice(1); if (!h) location.href = 'gramatica.html#acc'; else if (h === 'apren' || /^j/.test(h)) location.hash = ''; else if (h === 'resum' && sessionStorage.getItem('qsil-joc')) location.hash = sessionStorage.getItem('qsil-joc'); else location.hash = 'apren'; };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go; });
+  addEventListener('hashchange', vista);
+  const A = $('v-act');
+  const acaba = act => ESP.apren(FR[act], location.pathname.split('/').pop() + '?t=' + T.id + '#apren', act);
+  const top = (nom, i, n) => `<div class="top"><span>${nom}</span><span class="prog">${Array.from({length: n}, (_, k) => `<b class="${k < i ? 'on' : ''}"></b>`).join('')}</span></div>`;
+  const pic = w => `<div class="pic" aria-hidden="true">${w.e}</div>`;
+  const sylHtml = (w, cls = '') => S(w).map((x, i) => `<span class="${cls}" style="animation-delay:${i * .45}s">${x}</span>`).join('');
+
+  // 1 LA REGLA (el cofre)
+  // RESUM (ella, 23-12-2026): l'últim pas de la teoria = totes les regles juntes, amb un exemple; tocar-ne una = la veu la diu. «Repassa» dels jocs hi va directe (#resum)
+  function resum() { $('ttl').textContent = 'La teoria'; const R = SIL_REGLA;
+    A.innerHTML = `<div class="card rg"><div class="cf">${COFRE}</div><div class="t">Resum</div><div class="rs">${R.map((r, k) => `<button type="button" class="ri" data-k="${k}"><span>${r.t.replace(/<br>/g, '')}</span><b>${r.ex[0]}</b></button>`).join('')}</div></div>
+      <div class="nav"><button class="p" type="button" id="pv">◀</button><button class="n" type="button" id="nx">✓</button></div>`;
+    A.querySelectorAll('.ri').forEach(b => b.onclick = () => say(R[+b.dataset.k].v));
+    $('pv').onclick = () => regla(R.length - 1); $('nx').onclick = () => acaba('cofre'); }
+  function regla(ini) { if (location.hash === '#resum' && ini === undefined) return resum(); $('ttl').textContent = 'La teoria'; let i = typeof ini === 'number' ? ini : 0; const R = SIL_REGLA;
+    const p = () => { const r = R[i]; A.innerHTML = top('', i + 1, R.length) + `<div class="card rg"><div class="cf">${COFRE}</div><div class="t">${r.t}</div>${r.voc ? '<div class="vw">a e i o u</div>' : ''}${r.ex.map(x => `<div class="syl">${x.split('-').map((y, k) => `<span style="animation-delay:${k * .3}s">${y}</span>`).join('')}</div>`).join('')}<button class="say" type="button" id="sy">🔈 Escolta</button></div>
+      <div class="nav">${i ? '<button class="p" type="button" id="pv">◀</button>' : ''}<button class="n" type="button" id="nx">▶</button></div>`;
+      $('sy').onclick = () => say(r.v); say(r.v);
+      if ($('pv')) $('pv').onclick = () => { i--; p(); };
+      $('nx').onclick = () => { if (i < R.length - 1) { i++; p(); } else resum(); }; };
+    p(); }
+  // 2 MIRA I ESCOLTA: la paraula sencera i, a sota, les síl·labes que surten d'una en una (amb un pic de mans cadascuna)
+  function a1() { $('ttl').textContent = 'Mira i escolta'; const L = mix(SIL).slice(0, 8); let i = 0;
+    const p = () => { const w = L[i]; A.innerHTML = top('', i + 1, L.length) + `<div class="card">${pic(w)}<div class="word">${W(w)}</div><div class="syl">${sylHtml(w)}</div><div class="claps">${'👏'.repeat(S(w).length)}</div><div style="font:800 22px Quicksand,system-ui,sans-serif;color:#2b7a42">${S(w).length} ${S(w).length > 1 ? 'síl·labes' : 'síl·laba'}</div><button class="say" type="button" id="sy">🔈 Escolta</button></div><button class="go" type="button" id="nx">${i < L.length - 1 ? 'Següent ▶' : '✓'}</button>`;
+      $('sy').onclick = () => say(W(w)); say(W(w));
+      $('nx').onclick = () => { if (i < L.length - 1) { i++; p(); } else acaba('mira'); }; };
+    p(); }
+  // 3 ARA TU!: quantes síl·labes té?
+  function a2(joc) { $('ttl').textContent = joc ? 'Compta els cops' : 'Ara tu!'; const L = mix(SIL).slice(0, joc ? 10 : 8); let i = 0, bons = 0, fall = false;
+    const p = () => { const w = L[i]; fall = false; A.innerHTML = top('Quantes síl·labes té?', i + 1, L.length) + `<div class="card">${pic(w)}<div class="word">${W(w)}</div><div class="syl" id="sl"></div><button class="say" type="button" id="sy">🔈 Escolta</button></div><div class="opts n">${[1, 2, 3, 4].map(n => `<button class="opt" type="button" data-n="${n}">${n}</button>`).join('')}</div>`;
+      $('sy').onclick = () => say(W(w)); say(W(w));
+      A.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (b.disabled) return; if (+b.dataset.n === S(w).length) { b.classList.add('ok'); A.querySelectorAll('.opt').forEach(x => x.disabled = true); $('sl').innerHTML = sylHtml(w, 'ok'); if (!fall) bons++; try { ESP.ding(); } catch {} setTimeout(seg, 1400); }
+        else { fall = true; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); b.disabled = true; setTimeout(() => b.disabled = false, 500); } }); };
+    const seg = () => { if (i < L.length - 1) { i++; p(); } else joc ? final(1, bons, L.length) : acaba('aratu'); };
+    p(); }
+  // 4 COM ES DIU?: quina està ben separada? (les altres, amb un tall mogut d'una lletra: mai poden ser bones)
+  const malament = w => { const s = W(w), cuts = []; let k = 0; S(w).slice(0, -1).forEach(x => { k += x.length; cuts.push(k); }); const out = new Set();
+    const fmt = c => { let r = '', a = 0; c.forEach(x => { r += s.slice(a, x) + '-'; a = x; }); return r + s.slice(a); };
+    cuts.forEach((c, j) => [-1, 1].forEach(d => { const n = cuts.slice(); n[j] = c + d; if (n[j] > 0 && n[j] < s.length && new Set(n).size === n.length && n.every((x, q) => !q || x > n[q - 1])) out.add(fmt(n)); }));
+    if (!cuts.length) { for (let c = 1; c < s.length; c++) out.add(fmt([c])); }
+    out.delete(w.s); return mix([...out]).slice(0, 2); };
+  function a3() { $('ttl').textContent = 'Com es diu?'; const L = mix(SIL.filter(w => W(w).length > 2)).slice(0, 8); let i = 0;
+    const p = () => { const w = L[i], op = mix([w.s, ...malament(w)]); A.innerHTML = top('Quina està ben separada?', i + 1, L.length) + `<div class="card">${pic(w)}<button class="say" type="button" id="sy">🔈 Escolta</button></div><div class="opts">${op.map(o => `<button class="opt" type="button" data-o="${o}">${o.replace(/-/g, ' - ')}</button>`).join('')}</div>`;
+      $('sy').onclick = () => say(W(w)); say(W(w));
+      A.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (b.disabled) return; if (b.dataset.o === w.s) { b.classList.add('ok'); A.querySelectorAll('.opt').forEach(x => x.disabled = true); try { ESP.ding(); } catch {} setTimeout(() => { if (i < L.length - 1) { i++; p(); } else acaba('comes'); }, 1200); }
+        else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); b.disabled = true; setTimeout(() => b.disabled = false, 500); } }); };
+    p(); }
+  // 5 DICTAT: escolta la paraula i posa les síl·labes en ordre
+  function a4() { $('ttl').textContent = 'Dictat'; const L = mix(SIL.filter(w => S(w).length > 1 && new Set(S(w)).size === S(w).length)).slice(0, 8); let i = 0;
+    const p = () => { const w = L[i], sy = S(w); let k = 0; A.innerHTML = top('Escolta i posa-la en ordre', i + 1, L.length) + `<div class="card">${pic(w)}<div class="syl" id="sl"></div><button class="say" type="button" id="sy">🔈 Escolta</button></div><div class="tiles">${mix(sy.map((x, j) => [x, j])).map(([x, j]) => `<button class="tile" type="button" data-j="${j}">${x}</button>`).join('')}</div>`;
+      $('sy').onclick = () => say(W(w)); say(W(w));
+      A.querySelectorAll('.tile').forEach(b => b.onclick = () => { if (+b.dataset.j === k) { b.classList.add('used'); $('sl').insertAdjacentHTML('beforeend', `<span class="ok">${sy[k]}</span>`); k++; if (k === sy.length) { try { ESP.ding(); } catch {} say(W(w)); setTimeout(() => { if (i < L.length - 1) { i++; p(); } else acaba('dictat'); }, 1500); } }
+        else { b.classList.remove('tr'); void b.offsetWidth; b.classList.add('tr'); } }); };
+    p(); }
+  // 6 ESCRIU-HO / TALLA LA PARAULA: toca els espais entre les lletres per separar-la
+  const talla = (onEnd, n, nom) => { const L = mix(SIL.filter(w => S(w).length > 1)).slice(0, n); let i = 0, bons = 0;
+    const p = () => { const w = L[i], s = [...W(w)], cuts = new Set(); let k = 0; S(w).slice(0, -1).forEach(x => { k += [...x].length; cuts.add(k); }); let fall = false;
+      A.innerHTML = top('Toca on la tallaries', i + 1, L.length) + `<div class="card">${pic(w)}<div class="cut" id="ct">${s.map((c, j) => (j ? `<button class="g" type="button" data-g="${j}" aria-label="Talla aquí"></button>` : '') + `<span class="l">${c}</span>`).join('')}</div><button class="say" type="button" id="sy">🔈 Escolta</button></div><button class="go or" type="button" id="ok">Fet ✓</button>`;
+      $('sy').onclick = () => say(W(w)); say(W(w));
+      A.querySelectorAll('.g').forEach(g => g.onclick = () => g.classList.toggle('on'));
+      $('ok').onclick = () => { const on = new Set([...A.querySelectorAll('.g.on')].map(g => +g.dataset.g)); const bo = on.size === cuts.size && [...cuts].every(c => on.has(c));
+        if (bo) { A.querySelectorAll('.g.on').forEach(g => g.classList.replace('on', 'okk')); if (!fall) bons++; try { ESP.ding(); } catch {} $('ok').disabled = true; setTimeout(() => { if (i < L.length - 1) { i++; p(); } else onEnd(bons, L.length); }, 1300); }
+        else { fall = true; A.querySelectorAll('.g.on').forEach(g => { if (!cuts.has(+g.dataset.g)) { g.classList.add('bad'); setTimeout(() => g.classList.remove('bad', 'on'), 700); } }); $('ct').classList.remove('tr'); void $('ct').offsetWidth; $('ct').classList.add('tr'); } }; };
+    $('ttl').textContent = nom; p(); };
+  function a5() { talla(() => acaba('escriu'), 8, 'Escriu-ho'); }
+  function j1() { a2(true); }
+  function j2() { talla((b, n) => final(2, b, n), 8, 'Talla la paraula'); }
+  // FINAL DELS JOCS: nota sobre 10, frase, moneda de 50 (la 1a vegada) i, si fa un premi nou, viatge a casa
+  function final(g, bons, n) { const nota = Math.round(bons * 10 / n), F = get('fets', []), nou = !F.includes(g);
+    const prem = () => { try { return Math.floor((QPUNTS.sec()['Gramàtica'] || 0) / 100); } catch { return 0; } }, p0 = prem();
+    if (nou) { F.push(g); set('fets', F); }
+    const p1 = prem(), msg = nota >= 9 ? 'Excel·lent! Felicitats!' : nota >= 7 ? 'Molt bé! Segueix així!' : nota >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
+    A.innerHTML = `<div class="fin"><div class="nota${nota >= 9 ? ' or' : ''}">${nota}</div><div class="msg">${msg}</div><div class="coin" id="cn">${COINS(true)}</div>
+      <div class="row"><button class="go" type="button" data-go="resum"><span class="cfi">${COFRE}</span> Repassa</button><button class="go or" type="button" id="re">↻ Torna a jugar</button></div><button class="go" type="button" data-go="" style="background:#fff;color:#2b7a42;box-shadow:0 4px 0 #cfd8d1">Altres jocs</button></div>`;
+    $('re').onclick = () => vista(); try { say(msg); if (nou) { ESP.ding(); ESP.burst(ESP.centre($('cn')), {n: 40}); } } catch {}
+    if (p1 > p0 && p1 <= 10) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}); setTimeout(() => location.href = 'paisatge.html?cel=1', 420); }, 3200); }
+  vista();
+})();
+</script>
+<script src="tabbar.js"></script>
+</body>
+</html>

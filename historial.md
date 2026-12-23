@@ -596,3 +596,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026 (14:19, v435): la barra de baix ja no salta a Android: a Vocabulari, Comunicació i Gramàtica es mou el cos de dins, no la pàgina (la barra de Chrome es queda quieta).
 - 23-12-2026 (15:34, v436): a cada món, el seu personatge (ella: a): Queralt al roure, Roc a la cova, Biel al cim, Pau a la cabana; el bosc del Nivell 1 és la casa de tots.
 - 23-12-2026 (15:38, v437): la pantalla del foc canvia segons el món (ella: c): estufa dins del roure, cova, cim, davant de la cabana; tots 4 personatges hi són sempre.
+- 23-12-2026 (16:09): Gramàtica: carpeta Accentuació i el model Separació de síl·labes (gram-tema.html). Ella: el cofre = la teoria a tota l'app (1a activitat d'Aprèn, amb el dibuix del cofre). Sense publicar.
+- 23-12-2026 (16:13, v438): publicat el model de Gramàtica (carpeta Accentuació + Separació de síl·labes, gram-tema.html) amb el cofre = la teoria i un resum final de totes les regles.

@@ -148,6 +148,8 @@ const TEMES = {
   // L'ABECEDARI (9-12-2026, ella): 1a carpeta de GRAMÀTICA (sec), amb el motlle. Dues meitats de 13 lletres; dins la bola, la lletra; la paraula, el seu nom.
   // Sense Lletres boges, Sopa ni L'intrús (amb noms de lletres no tenen sentit). Al camí: parella pròpia (Mira i tria + La sèrie / Parelles ràpides + La sèrie).
   // L'abecedari sencer (9-12-2026, ella): les 26 lletres juntes. Sense «Tots» (26 boles en 30 s no hi caben bé a 360 px).
+  // 23-12-2026 (ella): EL MODEL DE GRAMÀTICA, carpeta ACCENTUACIÓ (Nivell 5): 1 Separació de síl·labes (pàgina pròpia, gram-tema.html)
+  sil: {id: 'sil', nom: 'Separació de síl·labes', sec: 'Gramàtica', data: 'sillabes-data.js', unit: 'paraules', sing: 'paraula', els: 'les síl·labes', dels: 'de les síl·labes'},
   ab: {id: 'ab', nom: 'L’abecedari', sec: 'Gramàtica', data: 'lletres-data.js', unit: 'lletres', sing: 'lletra', quin: 'Quina lletra', els: 'les lletres', dels: 'de les lletres', ordre: 'num', parella: ['quin', 'serie'],
     jocs: ['quin', 'memory', 'bombolles', 'parelles', 'falta', 'simon', 'serie', 'duel'], how: {quin: 'Mira la lletra i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: la lletra i el seu nom.',
       tots: 'Toca la lletra que llegeixes.', bombolles: 'Toca les bombolles de la lletra que et diem.', parelles: 'Toca un nom i després la seva lletra.',
