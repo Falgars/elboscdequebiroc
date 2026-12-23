@@ -76,7 +76,7 @@ body.escriu .shelf{height:58px}
 .prest-grid{width:min(100%,460px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pc{min-height:84px;min-width:0;border-radius:16px;border:0;background:#fff8e6;display:flex;align-items:center;gap:8px;padding:8px 10px;font-weight:800;font-size:18px;color:#2a1a0e;box-shadow:0 4px 0 rgba(0,0,0,.25);text-align:left}
 .pc .env{font-size:34px}.pc small{display:block;font-weight:700;font-size:15px;color:#8a5a2b}
-.pc.fet{background:#e3f6e6}
+.pc.fet{background:#e3f6e6}.pc{position:relative}.pcm{position:absolute;top:-9px;left:-7px;width:34px;height:34px}.pcm svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
 /* 23-12-2026: dos nivells de llengua */
 .lvn{display:flex;gap:8px;margin:10px 0 2px}.lvn button{min-height:42px;padding:0 14px;border-radius:999px;border:2px solid #e2c99a;background:#fff;font-weight:800;font-size:16px;color:#5c3510}.lvn button.on{background:#2f9e44;border-color:#2f9e44;color:#fff}
 h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
@@ -211,9 +211,11 @@ h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
   $('kb').innerHTML = KB.map((r, i) => `<div class="kr">${r.map(k => `<button type="button" class="k${k === '⌫' ? ' del' : ''}${i === 3 ? ' acc' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'Esborra' : k}">${k}</button>`).join('')}</div>`).join('');
   $('kb').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) KEY(b.dataset.k); });
   addEventListener('keydown', e => { if (!document.body.classList.contains('escriu')) return; if (e.key === 'Backspace') KEY('⌫'); else if (/^[a-zà-üç·]$/i.test(e.key)) KEY(e.key.toLowerCase()); });
+  const MGRIS = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#e4e7e3" stroke="#9aa39a" stroke-width="6"/><text x="50" y="64" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="800" font-size="40" fill="#8a918a">50</text></svg>';   // 23-12-2026 (ella): cada sobre porta la seva moneda de 50: grisa = per guanyar, daurada = guanyada
+  const monF = () => { try { return JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch { return []; } };
   const prest = () => { $('fora').hidden = true; $('dins').hidden = false; document.body.classList.remove('resolt', 'escriu'); $('shelf').classList.remove('pist'); books();
     const L = []; for (let k = 0; k < R.length; k++) L.push(avui - k);   // ella (17-12-2026): s'han de veure els reptes dels dies anteriors; tants dies com reptes, sense repetir-ne cap
-    $('lib').innerHTML = `<h1 class="lt">Dies anteriors</h1><div class="prest-grid">${L.map(n => `<button class="pc${fets.includes(n) ? ' fet' : ''}" type="button" data-n="${n}"><span class="env">${fets.includes(n) ? '✅' : '✉️'}</span><span>${n === avui ? 'Avui' : DIES[new Date(n * DAY + 12 * 36e5).getDay()]}<small>${nomDia(n).split(' ').slice(1).join(' ')}</small></span></button>`).join('')}</div>`;
+    $('lib').innerHTML = `<h1 class="lt">Dies anteriors</h1><div class="prest-grid">${L.map(n => `<button class="pc${fets.includes(n) ? ' fet' : ''}" type="button" data-n="${n}"><span class="env">✉️</span><span class="pcm">${monF().includes('dia:' + idx(n)) ? ESP.COIN : MGRIS}</span><span>${n === avui ? 'Avui' : DIES[new Date(n * DAY + 12 * 36e5).getDay()]}<small>${nomDia(n).split(' ').slice(1).join(' ')}</small></span></button>`).join('')}</div>`;
     $('lib').querySelectorAll('.pc').forEach(b => b.onclick = () => show(+b.dataset.n, true)); };
   $('vprest').onclick = prest;
   // ANIMACIÓ: carta que surt → la Queralt l'agafa → puja pel tronc → entra al forat → biblioteca

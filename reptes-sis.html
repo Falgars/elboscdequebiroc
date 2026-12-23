@@ -146,7 +146,7 @@ body.fi #fi{display:flex}
   const end = () => { document.body.classList.add('fi'); const ok = res.filter(r => r === 'be').length, n = Math.round(ok / W.length * 10), top = n >= 9;
     $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
-    let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'sis:sis:' + LV, nou = !F.includes(id); $('coin').hidden = !nou;
+    let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'sis:sis:' + LV, nou = !F.some(x => x.startsWith(id.replace(/[^:]*$/, ''))); /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ $('coin').hidden = !nou;
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = ESP.COIN; try { ESP.ding(); } catch {} }
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
   $('go').onclick = start; $('again').onclick = start; $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };

@@ -571,7 +571,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     setTimeout(() => { if (M === 't60' && performance.now() >= tEnd) return; next(); }, M === 't60' ? (i === good ? 700 : 1500) : (i === good ? 1500 : 2600)); });   // a 60 s, més àgil
   function end() { document.body.classList.remove('playing'); clearInterval(tm); dots();
     // 9-12-2026 (ella): cada ronda acabada (qualsevol, a qualsevol nivell) dona una FLOR a casa; si és nova, la flor surt aquí amb el so
-    let flor = false; { const fk = CK + ':' + RD.id + ':' + L; let F = []; try { F = JSON.parse(get('fets', '[]')) || []; } catch {} if (!F.includes(fk)) { F.push(fk); put('fets', JSON.stringify(F)); flor = true; } }
+    let flor = false; { const fk = CK + ':' + RD.id + ':' + L; let F = []; try { F = JSON.parse(get('fets', '[]')) || []; } catch {} if (!F.some(x => x.startsWith(CK + ':' + RD.id + ':'))) { /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ F.push(fk); put('fets', JSON.stringify(F)); flor = true; } }
     // 9-12-2026 (ella, opció a): 25 punts per ronda, com tot arreu; 4 rondes = una flor. Només va sola a casa quan la flor es completa (cada 4a ronda nova)
     const casa = flor && (() => { try { return (JSON.parse(get('fets', '[]')) || []).length % 2 === 0; } catch { return false; } })();   // 15-12-2026: 2 rondes = 1 gla
     let extra = '';   // ⚡ 60 s: si les acaba totes abans del minut, el temps que li sobra és el seu rècord
