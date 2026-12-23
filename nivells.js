@@ -97,9 +97,13 @@ window.NIV = (() => {
     d.querySelector('.nc-go').onclick = () => { if (prova || k >= 5) return d.remove(); posa(k + 1); d.querySelector('.nc-in').animate([{opacity: 1, transform: 'scale(1)'}, {opacity: 0, transform: 'scale(1.15)'}], {duration: 500, fill: 'forwards'}); setTimeout(() => location.href = 'paisatge.html', 520); }; };
   // 23-12-2026 (ella, «l'exemple per a tots»): en obrir un apartat, la pantalla comença al NIVELL ON ETS; per repassar els d'abans, es tira enrere (amunt)
   // 23-12-2026 (ella, 14:03): a cada apartat NOMÉS ES VEU EL NIVELL ON ETS (títol + els seus 5 temes); ni els anteriors ni els següents (més espai)
-  const nomesAquest = true, mostra = lv => !nomesAquest || lv === n();
-  const vesAlNivell = box => { if (n() < 2 || !box || box.querySelectorAll('.nivh').length < 2) return; const h = box.querySelector(`[data-niv="${n()}"]`); if (!h) return;
+  const nomesAquest = false,   /* v432 només el nivell on ets; v433 (ella, 14:06): tots, però cada nivell ocupa una PANTALLA SENCERA: es veu només el teu; tirant enrere, els d'abans (en color); endavant, els següents (grisos) */ mostra = lv => !nomesAquest || lv === n();
+  const vesAlNivell = box => { if (!box || box.querySelectorAll('.nivh').length < 2) return; const h = box.querySelector(`[data-niv="${n()}"]`); if (!h) return;
     const hd = document.querySelector('body > header'), hh = () => hd ? hd.getBoundingClientRect().height : 0;
+    // cada nivell, una pantalla: espai abans de cada títol perquè el nivell de sota no es vegi fins que es tira endavant
+    const alt = innerHeight - hh() - 12 - 100, HS = [...box.querySelectorAll('.nivh')];
+    for (let i = 1; i < HS.length; i++) { const d = HS[i].getBoundingClientRect().top - HS[i - 1].getBoundingClientRect().top; if (d < alt) HS[i].style.setProperty('margin-top', (parseFloat(getComputedStyle(HS[i]).marginTop) || 0) + alt - d + 'px', 'important'); }
+    if (n() < 2) return;
     const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + scrollY - hh() - 12));
     const sobra = innerHeight - hh() - 12 - (box.getBoundingClientRect().bottom - h.getBoundingClientRect().top); if (sobra > 0) box.style.paddingBottom = (parseFloat(getComputedStyle(box).paddingBottom) || 0) + sobra + 'px';   // l'últim nivell també ha de poder pujar fins a dalt
     try { history.scrollRestoration = 'manual'; } catch {} go(); };   /* 23-12-2026 (ella: «la barra de sota fa un salt estrany»): un sol salt, de seguida (abans 3 salts: ara, al cap d'un instant i als 150 ms) i el navegador ja no hi torna a posar la pàgina on era */
