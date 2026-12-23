@@ -219,7 +219,7 @@ addEventListener('hashchange', () => { if (colSalt()) document.documentElement.s
   // 23-12-2026 (ella): ELS TEMES PER NIVELLS (nivells.js); els nivells que encara no s'han obert, grisos amb 🔒
   const drawTop = () => { let k = 0; CI = 0; const NV = window.NIV;
     if (!NV) { $('topics').innerHTML = VOC.map((t, i) => t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, lone(i))).join(''); return; }
-    $('topics').innerHTML = NV.VOC.map((L, lv) => NV.cap(lv + 1) + L.map(i => { const t = VOC[i]; if (!t) return ''; const h = t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, true);
+    $('topics').innerHTML = NV.VOC.map((L, lv) => !NV.mostra(lv + 1) ? '' : NV.cap(lv + 1) + L.map(i => { const t = VOC[i]; if (!t) return ''; const h = t.sub ? groupTile(t, i, k++) : tile(t, hrefOf(t, i), i, true);
       return h.replace('<a ', `<a data-lv="${lv + 1}" data-i="${i}" `); }).join('')).join('');
     $('topics').querySelectorAll('[data-lv]').forEach(a => { if (!NV.obert(+a.dataset.lv)) NV.tanca(a); }); NV.vesAlNivell($('topics'));
     if (window.CAMI && CAMI.get('voc')) CAMI.blink($('topics').querySelector('[data-i="0"]') || $('topics').firstElementChild, 'colors'); }   // camí de la 1a vegada: Colors fa pampallugues;

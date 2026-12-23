@@ -590,3 +590,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026 (13:37, v429): els apartats s'obren al nivell on ets; títol i fila de premis fixos a dalt (ella: b).
 - 23-12-2026 (13:53, v430): en obrir un apartat, un sol salt fins al nivell (ella: la barra de baix feia un salt estrany).
 - 23-12-2026 (13:57, v431): els 5 temes de cada nivell caben en una pantalla als 3 apartats (ella: b). La barra de baix encara salta a Android (per investigar).
+- 23-12-2026 (14:04, v432): a cada apartat només es veu el nivell on ets (ella: més espai). Ja no hi ha salt de pantalla.

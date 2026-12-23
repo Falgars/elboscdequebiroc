@@ -136,7 +136,7 @@ addEventListener('DOMContentLoaded', () => { const P = '<svg viewBox="-20 -14 40
 (() => { const NV = window.NIV, box = document.getElementById('nivs'); if (!NV) { document.querySelector('.nbs').hidden = false; return; }
   const esc = x => x.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', P0 = P.replace('#4f93d6', '#c9cdd1').replace('opacity=".7"', 'opacity=".5"');
-  box.innerHTML = NV.GRA.map((L, lv) => NV.cap(lv + 1) + '<div class="nbs">' + L.map(g => `<section class="nb${g.h ? '' : ' off'}" data-lv="${lv + 1}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}">
+  box.innerHTML = NV.GRA.map((L, lv) => !NV.mostra(lv + 1) ? '' : NV.cap(lv + 1) + '<div class="nbs">' + L.map(g => `<section class="nb${g.h ? '' : ' off'}" data-lv="${lv + 1}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}">
       <div class="cov"><span class="ic" aria-hidden="true" style="${g.i.length > 3 ? 'font-size:22px' : ''}">${esc(g.i)}</span></div>
       <div class="pg"><h2>${esc(g.n)}</h2>${g.h ? '' : '<span class="soon2">🌱 Aviat</span>'}</div>${g.h ? `<a class="nblink" href="${g.h}" aria-label="${esc(g.n)}"></a><span class="pd gpd" data-t="${g.t}" aria-hidden="true">${window.QPUNTS && QPUNTS.fet(g.t) ? P : P0}</span>` : ''}</section>`).join('') + '</div>').join('');
   box.querySelectorAll('[data-lv]').forEach(b => { if (!NV.obert(+b.dataset.lv)) NV.tanca(b); }); NV.vesAlNivell(box); })();

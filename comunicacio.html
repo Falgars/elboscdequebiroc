@@ -69,7 +69,7 @@ a.bub:active{transform:translateY(2px)}
 <script>/* 23-12-2026 (ella): COMUNICACIÓ PER NIVELLS; els que encara no s'han obert, grisos amb 🔒 */
 (() => { const NV = window.NIV, box = document.getElementById('nivs'); if (!NV) { box.nextElementSibling.nextElementSibling.hidden = false; return; }
   const esc = x => x.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  box.innerHTML = NV.COM.map((L, lv) => NV.cap(lv + 1) + '<div class="bubs">' + L.map(b => b.h
+  box.innerHTML = NV.COM.map((L, lv) => !NV.mostra(lv + 1) ? '' : NV.cap(lv + 1) + '<div class="bubs">' + L.map(b => b.h
     ? `<a class="bub" data-lv="${lv + 1}" style="--k:${b.k};text-decoration:none" href="${b.h}" aria-label="${esc(b.n)}"><span class="em" aria-hidden="true">${b.e}</span><h2>${esc(b.n)}</h2><span class="sn on" style="background:${b.k};border-color:${b.k}">${esc(b.s)}</span></a>`
     : `<section class="bub" data-lv="${lv + 1}" style="--k:${b.k}" aria-label="${esc(b.n)}"><span class="em" aria-hidden="true">${b.e}</span><h2>${esc(b.n)}</h2><span class="sn">🌱 Aviat</span></section>`).join('') + '</div>').join('');
   box.querySelectorAll('[data-lv]').forEach(b => { if (!NV.obert(+b.dataset.lv)) NV.tanca(b); }); NV.vesAlNivell(box); })();
