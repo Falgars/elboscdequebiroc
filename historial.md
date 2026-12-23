@@ -526,3 +526,24 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## 22-12-2026 · v407 · La guia surt sola la primera vegada
 - Idea de la 2a amiga: les diapositives del «?» haurien de sortir després d'entrar al bosc. Ella: només la 1a vegada, sense botó per saltar-les. A l'última, «Som-hi!».
 - IMPORTANT: hem descobert que el lloc està configurat amb el domini elbosc.cat, que no funciona. Ella ho consulta.
+
+
+## 22-12-2026 · Nivells com a cursos (decisions, sense publicar)
+- 5 nivells; temes dels altres nivells tancats (🔒); per passar: part de cada apartat + els 30 premis de casa (Reptes fora). Vocabulari: N1 Colors, Nombres (tots, també grans), Dies/mesos/estacions, El cos, La salut, Roba · N2 La família, Menjars, A casa, La ciutat, Botigues i diners, Transports · N3 Professions, A l'escola, Temps atmosfèric, Verbs del dia a dia, Adjectius, Complements · N4 Animals, Natura, Aficions, Esport, Verbs de moviment · N5 Contraris + temes nous.
+
+- 22-12-2026 (nivells): ella accepta «per ara» lligar Comunicació amb Vocabulari: cada nivell, els diàlegs que fan servir les paraules d'aquell nivell (proposta de 4 nivells × 4-5 diàlegs a CLAUDE.md). Es revisaran diàleg per diàleg.
+- 22-12-2026 (nivells): Gramàtica NO va lligada als temes, sinó per DIFICULTAT (ella: a). Proposta de repartiment N1-N4 a CLAUDE.md, per revisar.
+- 22-12-2026 (nivells): per passar de nivell, al voltant de 5 temes per apartat (ella). Cal que encaixi amb els 10 premis per apartat.
+- 22-12-2026 (nivells): el nivell 2 és la biblioteca del roure per a tothom (ja no per apartats). Proposo un món per nivell, cadascun d'un personatge: N3 la cova del riu (Roc, cristalls), N4 el cim de la muntanya (Biel, estels), N5 el prat de les flors (Pau, jardí).
+- 22-12-2026 (nivells): ella hi afegeix una CABANA, potser d'en Pau → N5 = la cabana d'en Pau amb jardí de flors (per confirmar).
+- 22-12-2026 (nivells): DECIDIT que hi haurà nivells (per absorbir l'excés de premis). Torna a estar en dubte: cadenat o tot obert amb camí recomanat.
+- 22-12-2026 (nivells): queden per demà dues preguntes: cadenat o obert, i apartats junts o separats. Proposta meva: junts + obert amb camí recomanat.
+- 22-12-2026 matí (nivells): SEGUR: nivells, i 5 coses per apartat a cada nivell. Dubte obert: què passa amb qui només fa un apartat (idea meva: separar el món, que avança amb qualsevol esforç, del «Nivell N ✓» del curs).
+- 23-12-2026: elbosc.cat ja funciona. Causa: un correu de GitHub sense validar (ho va arreglar ella). Al seu mòbil, portada amb cartell + porta secreta (6 tocs) + entrada: tot bé.
+- 23-12-2026: idea d'ella, cofre per repassar durant el joc; sense decidir.
+- 23-12-2026: Reptes fora dels nivells (confirmat). Les glans: un element present a tots els mons que es va omplint (ella: arbre; jo: rebost). Obert: dificultat de la llengua dels reptes.
+- 23-12-2026: l'element de les glans serà sempre la mateixa imatge; només canvia quantes glans hi ha (ella).
+- 23-12-2026: DECIDIT: Reptes fora dels nivells; les glans s'acumulen a través dels nivells. Ella recorda que Aprendre ja té un arbre → millor rebost.
+- 23-12-2026: l'element de les glans de Reptes serà, per ara, un ARBRE amb glans (ella, després de veure esbossos de rebost i d'arbre).
+- 23-12-2026: el Repte del dia tindrà nivells de dificultat de la llengua (ella: a): mateix repte, pistes més fàcils o més difícils. Per decidir: 2 o 3 nivells.
+- 23-12-2026 · v408: Repte del dia amb DOS NIVELLS de llengua (ella: «Provem a»). Botons 🌱 Fàcil / 🌳 Difícil; 16 versions fàcils (5 pistes cadascuna) escrites per mi, per revisar per ella. Per defecte Fàcil. Provat: els 16 reptes es resolen a Fàcil, el canvi de nivell funciona, cap error; captures a 360 i 390.
