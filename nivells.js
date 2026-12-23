@@ -26,7 +26,7 @@ window.NIV = (() => {
     [{n: 'Les preguntes', i: '?', k: '#1f9bd1'}, {n: 'Paraules de lloc', i: '📍', k: '#2f9e5e'}, {n: 'Sempre, mai, sovint', i: '🔁', k: '#ef8a25'}, {n: 'I, però, perquè', i: 'i', k: '#7a5cf0'}, {n: 'Comparar', i: '⚖️', k: '#0f9aa6'}],
     [{n: 'Verbs amb -se', i: '-se', k: '#1f9bd1'}, {n: "M'agrada, m'agraden", i: '❤️', k: '#d9488f'}, {n: 'Haver de i caldre', i: 'cal', k: '#2f9e5e'}, {n: 'Els pronoms febles', i: 'en', k: '#ef8a25'}, {n: 'Accentuació', i: 'à é', k: '#7a5cf0', h: 'gramatica.html#acc', ts: ['sil', 'agu', 'dia', 'die']}]];   // 23-12-2026 (ella): «Els accents» → carpeta ACCENTUACIÓ amb 4 temes
   // la carpeta ACCENTUACIÓ (gramatica.html#acc): t = id a tema.js; sense h = «Aviat»
-  const ACC = [{n: 'Separació de síl·labes', i: 'ca-sa', k: '#1f9bd1', h: 'gram-tema.html?t=sil', t: 'sil'}, {n: 'Agudes, planes i esdrúixoles', i: 'à', k: '#2f9e5e'}, {n: 'Els diacrítics', i: 'té', k: '#ef8a25'}, {n: 'La dièresi', i: 'ü ï', k: '#7a5cf0'}];
+  const ACC = [{n: 'Separació de síl·labes', i: 'ca-sa', k: '#1f9bd1', h: 'gram-tema.html?t=sil', t: 'sil'}, {n: 'Agudes, planes i esdrúixoles', i: 'à', k: '#2f9e5e', h: 'gram-tema.html?t=agu', t: 'agu'}, {n: 'Els diacrítics', i: 'té', k: '#ef8a25', h: 'gram-tema.html?t=dia', t: 'dia'}, {n: 'La dièresi', i: 'ü ï', k: '#7a5cf0', h: 'gram-tema.html?t=die', t: 'die'}];
   // nivell d'un tema de tema.js (0 = sense nivell, compta sempre)
   const deTema = id => { const T = (typeof TEMES !== 'undefined') && TEMES[id]; if (!T) return 0;
     if ((T.sec || 'Vocabulari') === 'Gramàtica') { for (let i = 0; i < 5; i++) if (GRA[i].some(g => g.t === id || (g.t && id.startsWith(g.t)) || (g.ts && g.ts.includes(id)))) return i + 1; return 1; }

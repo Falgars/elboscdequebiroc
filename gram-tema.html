@@ -87,6 +87,23 @@ main{max-width:560px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-
 .fin .msg{font:800 26px/1.2 Quicksand,sans-serif;color:var(--t);margin:8px 0 12px}
 .fin .coin{width:84px;height:84px;margin:0 auto}.fin .coin svg{width:100%;height:100%}
 .fin .row{display:flex;gap:10px;margin-top:16px}.fin .row .go{flex:1;margin:0;padding:0 10px}
+/* 23-12-2026: la resta d'Accentuació (agudes, diacrítics, dièresi) */
+.syl span.ton{background:#ffe0bf;border-color:#ef8a25;color:#a34e00;box-shadow:0 0 0 3px rgba(239,138,37,.28)}
+.tip{display:inline-block;margin:8px 0 2px;padding:4px 16px;border-radius:999px;background:#fff4e6;border:2px solid #f0a65a;font:800 22px/1.25 Quicksand,system-ui,sans-serif;color:#a34e00}.tip.big{font-size:28px;padding:8px 22px}
+.oe{font-size:1.15em;margin-right:4px}
+.opts.sy{display:flex;flex-wrap:wrap;justify-content:center}.opts.sy .opt{min-width:72px;padding:0 14px}
+.opts.dos{grid-template-columns:1fr 1fr}.opts.col1 .opt{font-size:clamp(20px,6vw,24px);padding:6px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.opt.bw{font-size:clamp(18px,5.4vw,22px);display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 6px;min-height:62px}
+.slots{display:flex;justify-content:center;gap:4px;margin:10px 0 2px;flex-wrap:wrap}.slots span{width:clamp(24px,7.6vw,34px);height:46px;border-bottom:4px solid #cfd8d1;font:800 clamp(24px,7.6vw,30px)/46px Quicksand,system-ui,sans-serif;text-align:center}.slots span.ok{border-color:#2fbf71;color:#1f7a45}
+.tile.bad{background:#ffe1e1;border-color:#d62828}.tiles.fr .tile,.syl.fr span{font-size:clamp(20px,5.8vw,24px);min-width:0}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.col{display:grid;gap:10px;align-content:start}
+.pc{min-height:62px;border-radius:16px;border:3px solid #cfd8d1;background:#fff;font:800 clamp(20px,6vw,24px)/1.1 Quicksand,system-ui,sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08);padding:4px 6px}
+.pc .pe{font-size:36px;line-height:1}.pc.sel{border-color:var(--or);background:#fff4e6}.pc.ok{background:#dcf6e5;border-color:#2fbf71}.pc.bad{background:#ffe1e1;border-color:#d62828}
+.dpar{display:grid;gap:10px}.dc{border:2px solid #e8b04a;background:#fffaf0;border-radius:16px;padding:8px 10px}.dw{font:900 34px/1.1 Quicksand,system-ui,sans-serif;color:#a34e00}
+.dg{font:700 17px/1.3 Quicksand,system-ui,sans-serif;color:#2b7a42;margin:2px 0}.frase{font:700 clamp(21px,6vw,25px)/1.4 Quicksand,system-ui,sans-serif;margin:6px 0}.frase.s{font-size:18px;margin:2px 0 0}.frase b{color:#a34e00}
+.gap{display:inline-block;min-width:54px;padding:0 6px;border-bottom:4px solid var(--or);color:#c9b07a;text-align:center}.gap.ok{color:#1f7a45;border-color:#2fbf71}
+.exd{display:inline-flex;align-items:center;gap:10px;margin:5px 6px;padding:6px 14px;border-radius:14px;background:#fff3d1;border:3px solid #e8b04a}.exd b{font:800 clamp(22px,6.6vw,28px)/1.2 Quicksand,system-ui,sans-serif}.exd span{font:700 17px/1.2 Quicksand,system-ui,sans-serif;color:#2b7a42}.exd span.em{font-size:30px;line-height:1}
+b.dr,.dr{color:#d4600a}.syl span:has(b){display:flex;align-items:center;justify-content:center}
 /* a les activitats i als jocs: sense barra de baix ni la fila de monedes (més espai) */
 body.act .tabbar{display:none!important}body.act .pill{display:none}body.act main{padding-bottom:24px}
 @media (prefers-reduced-motion:reduce){.syl span,.opt.bad,.tr{animation:none}}
@@ -209,8 +226,8 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
   const pinta = () => { const B = brot(), F = get('fets', []), nfet = ACT.filter(a => B.includes(a[0])).length;
     const ta = $('v-arbre'), tp = $('v-apren');
     ta.innerHTML = `<div class="tree"><svg class="tsvg" aria-hidden="true"></svg>
-      <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tmore ap tprb tapren${nfet === 6 ? ' done' : ''}" data-go="apren" href="#apren"><span class="apt">Aprèn a separar síl·labes</span><span class="apn" aria-label="${nfet} de 6 fets">${'<i class=on></i>'.repeat(nfet)}${'<i></i>'.repeat(6 - nfet)}</span></a></div></div>
-      <div class="br b2"><div class="lab jg">JUGAR</div><div class="games">${[[1, '🎲', 'Compta les síl·labes'], [2, '🎲', 'Talla la paraula']].map(([g, ic, nm]) => `<a class="tj${F.includes(g) ? ' done' : ''}" data-go="j${g}" href="#j${g}"><span class="dau" aria-hidden="true">${ic}</span><span class="nm">${nm}</span><span class="ok" aria-hidden="true"><span class="pt">50</span></span></a>`).join('')}</div></div></div>`;
+      <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tmore ap tprb tapren${nfet === 6 ? ' done' : ''}" data-go="apren" href="#apren"><span class="apt">${M.apt}</span><span class="apn" aria-label="${nfet} de 6 fets">${'<i class=on></i>'.repeat(nfet)}${'<i></i>'.repeat(6 - nfet)}</span></a></div></div>
+      <div class="br b2"><div class="lab jg">JUGAR</div><div class="games">${M.jocs.map((nm, k) => [k + 1, '🎲', nm]).map(([g, ic, nm]) => `<a class="tj${F.includes(g) ? ' done' : ''}" data-go="j${g}" href="#j${g}"><span class="dau" aria-hidden="true">${ic}</span><span class="nm">${nm}</span><span class="ok" aria-hidden="true"><span class="pt">50</span></span></a>`).join('')}</div></div></div>`;
     tp.innerHTML = `<div class="tree"><svg class="tsvg" aria-hidden="true"></svg><div class="br b1 prv"><div class="lab ap">APRÈN</div></div><div class="br b2 prv"><div class="games">${ACT.map((a, i) => `<a class="tpc" data-go="${i ? 'a' + i : 'regla'}" href="#${i ? 'a' + i : 'regla'}">${a[1]}<span>${a[2]}</span>${TIC(B.includes(a[0]))}</a>`).join('')}</div></div></div>`;
     const nx = !B.includes('cofre') ? ta.querySelector('.tapren') : ta.querySelector('.tj:not(.done)'); if (nx) nx.classList.add('next'); };
   // NAVEGACIÓ per #: (res) arbre · #apren · #regla · #a1…#a5 · #j1 #j2
@@ -218,7 +235,7 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
     pinta(); scrollTo(0, 0);
     document.body.classList.toggle('act', h !== 'arbre' && h !== 'apren');
     if (h === 'arbre' || h === 'apren') { $('v-' + h).classList.add('on'); $('ttl').textContent = h === 'apren' ? 'Aprèn' : T.nom; requestAnimationFrame(() => dibuixa($('v-' + h).querySelector('.tree'))); return; }
-    $('v-act').classList.add('on'); ({regla, resum: regla, a1, a2, a3, a4, a5, j1, j2}[h] || (() => location.hash = ''))(); };
+    $('v-act').classList.add('on'); ({regla, resum: regla, ...M.f}[h] || (() => location.hash = ''))(); };
   $('back').onclick = () => { const h = location.hash.slice(1); if (!h) location.href = 'gramatica.html#acc'; else if (h === 'apren' || /^j/.test(h)) location.hash = ''; else if (h === 'resum' && sessionStorage.getItem('qsil-joc')) location.hash = sessionStorage.getItem('qsil-joc'); else location.hash = 'apren'; };
   document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); location.hash = b.dataset.go; } });
   addEventListener('hashchange', vista);
@@ -230,13 +247,13 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
 
   // 1 LA REGLA (el cofre)
   // RESUM (ella, 23-12-2026): l'últim pas de la teoria = totes les regles juntes, amb un exemple; tocar-ne una = la veu la diu. «Repassa» dels jocs hi va directe (#resum)
-  function resum() { $('ttl').textContent = 'La teoria'; const R = SIL_REGLA;
-    A.innerHTML = `<div class="card rg"><div class="cf">${COFRE}</div><div class="t">Resum</div><div class="rs">${R.map((r, k) => `<button type="button" class="ri" data-k="${k}"><span>${r.t.replace(/<br>/g, '')}</span><b>${r.ex[0]}</b></button>`).join('')}</div></div>
+  function resum() { $('ttl').textContent = 'La teoria'; const R = M.regla();
+    A.innerHTML = `<div class="card rg"><div class="cf">${COFRE}</div><div class="t">Resum</div><div class="rs">${R.map((r, k) => `<button type="button" class="ri" data-k="${k}"><span>${r.t.replace(/\s*<br>\s*/g, ' ')}</span><b>${M.txt(r.ex[0])}</b></button>`).join('')}</div></div>
       <div class="nav"><button class="p" type="button" id="pv">◀</button><button class="n" type="button" id="nx">✓</button></div>`;
     A.querySelectorAll('.ri').forEach(b => b.onclick = () => say(R[+b.dataset.k].v));
     $('pv').onclick = () => regla(R.length - 1); $('nx').onclick = () => acaba('cofre'); }
-  function regla(ini) { if (location.hash === '#resum' && ini === undefined) return resum(); $('ttl').textContent = 'La teoria'; let i = typeof ini === 'number' ? ini : 0; const R = SIL_REGLA;
-    const p = () => { const r = R[i]; A.innerHTML = top('', i + 1, R.length) + `<div class="card rg"><div class="cf">${COFRE}</div><div class="t">${r.t}</div>${r.voc ? '<div class="vw">a e i o u</div>' : ''}${r.ex.map(x => `<div class="syl">${x.split('-').map((y, k) => `<span style="animation-delay:${k * .3}s">${y}</span>`).join('')}</div>`).join('')}<button class="say" type="button" id="sy">🔈 Escolta</button></div>
+  function regla(ini) { if (location.hash === '#resum' && ini === undefined) return resum(); $('ttl').textContent = 'La teoria'; let i = typeof ini === 'number' ? ini : 0; const R = M.regla();
+    const p = () => { const r = R[i]; A.innerHTML = top('', i + 1, R.length) + `<div class="card rg"><div class="cf">${COFRE}</div><div class="t">${r.t}</div>${r.voc ? '<div class="vw">a e i o u</div>' : ''}${r.vw ? `<div class="vw">${r.vw}</div>` : ''}${r.ex.map(M.ex).join('')}<button class="say" type="button" id="sy">🔈 Escolta</button></div>
       <div class="nav">${i ? '<button class="p" type="button" id="pv">◀</button>' : ''}<button class="n" type="button" id="nx">▶</button></div>`;
       $('sy').onclick = () => say(r.v); say(r.v);
       if ($('pv')) $('pv').onclick = () => { i--; p(); };
@@ -297,10 +314,10 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
   let CR = null;   // el rellotge en marxa
   const para = () => { if (CR) { clearInterval(CR.t); CR = null; } };
   const ritme = (g, nom, go) => { para(); $('ttl').textContent = nom; let sel = get('nivell', 0);
-    A.innerHTML = `<div class="card"><div class="pic">${g === 1 ? '👏' : '✂️'}</div><div class="rit">${['🌱 Tranquil', '🌿 Mitjà', '🌳 Ràpid'].map((t, k) => `<button type="button" class="opt${k === sel ? ' ok' : ''}" data-l="${k}">${t}</button>`).join('')}</div><button class="go or" type="button" id="som">Som-hi!</button></div>`;
+    A.innerHTML = `<div class="card"><div class="pic">${M.ic[g - 1]}</div><div class="rit">${['🌱 Tranquil', '🌿 Mitjà', '🌳 Ràpid'].map((t, k) => `<button type="button" class="opt${k === sel ? ' ok' : ''}" data-l="${k}">${t}</button>`).join('')}</div><button class="go or" type="button" id="som">Som-hi!</button></div>`;
     A.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sel = +b.dataset.l; A.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('ok', x === b)); });
-    $('som').onclick = () => { set('nivell', sel); const sec = TEMPS[g][sel]; if (!sec) return go(); let n = 3;
-      A.innerHTML = `<div class="card cd"><div class="tens">Tens <b>${sec}</b> segons per ${g === 1 ? 'comptar les síl·labes de 10 paraules' : 'tallar 8 paraules'}.</div><div class="n3" id="n3">3</div></div>`;
+    $('som').onclick = () => { set('nivell', sel); const sec = M.temps[g][sel]; if (!sec) return go(); let n = 3;
+      A.innerHTML = `<div class="card cd"><div class="tens">Tens <b>${sec}</b> segons per ${M.tens[g - 1]}.</div><div class="n3" id="n3">3</div></div>`;
       const tk = setInterval(() => { n--; if (n > 0) $('n3').textContent = n; else { clearInterval(tk); go(); rellotge(sec); } }, 900); }; };
   // la barra del temps, a dalt, amb els segons enganxats a la punta; els últims 5 s, trepidants. S'acaba el temps → final amb el que s'ha fet
   const rellotge = sec => { const b = document.createElement('div'); b.className = 'crono'; b.innerHTML = '<i></i><b></b>'; document.body.appendChild(b); const t0 = Date.now();
@@ -319,6 +336,146 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
       <div class="row"><button class="go" type="button" data-go="resum"><span class="cfi">${COFRE}</span> Repassa</button><button class="go or" type="button" id="re">↻ Torna a jugar</button></div><button class="go" type="button" data-go="" style="background:#fff;color:#2b7a42;box-shadow:0 4px 0 #cfd8d1">Altres jocs</button></div>`;
     $('re').onclick = () => vista(); try { say(msg); if (nou) { ESP.ding(); ESP.burst(ESP.centre($('cn')), {n: 40}); } } catch {}
     if (p1 > p0 && p1 <= 10) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}); setTimeout(() => location.href = 'paisatge.html?cel=1', 420); }, 3200); }
+  // ===================== ELS ALTRES TEMES D'ACCENTUACIÓ (23-12-2026, ella: «fes tot l'apartat d'accentuació en aquest estil») =====================
+  // Mateix arbre, mateixa teoria (cofre), mateixes 5 activitats i 2 jocs PROPIS de cada tema. NORMA: mai es mostra una forma incorrecta (les opcions falses són paraules o lletres correctes).
+  const ding = () => { try { ESP.ding(); } catch {} };
+  const shake = b => { b.classList.remove('tr', 'bad'); void b.offsetWidth; b.classList.add('tr', 'bad'); b.disabled = true; setTimeout(() => { b.disabled = false; b.classList.remove('bad'); }, 500); };
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const SAYB = '<button class="say" type="button" id="sy">🔈 Escolta</button>';
+  const seguent = (n, i) => `<button class="go" type="button" id="nx">${i < n - 1 ? 'Següent ▶' : '✓'}</button>`;
+  // TRIA: una pregunta i unes opcions; la bona es posa verda; la dolenta tremola i queda mig segon quieta. bons = encertades a la primera.
+  const tria = c => { const L = c.L; let i = 0, bons = 0;
+    const seg = () => { if (i < L.length - 1) { i++; p(); } else c.onEnd(bons, L.length); };
+    const p = () => { const w = L[i], O = c.opts(w); let fall = false;
+      A.innerHTML = top(c.ask(w), i + 1, L.length) + `<div class="card" id="cd">${c.card(w)}</div><div class="opts ${c.cls || ''}">${O.map((o, k) => `<button class="opt" type="button" data-k="${k}">${o.h}</button>`).join('')}</div>`;
+      if (c.voz) { const v = c.voz(w); if ($('sy')) $('sy').onclick = () => say(v); if (v) say(v); }
+      A.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (b.disabled) return;
+        if (O[+b.dataset.k].v === c.ok(w)) { b.classList.add('ok'); A.querySelectorAll('.opt').forEach(x => x.disabled = true); if (!fall) bons++; ding(); if (c.after) c.after(w); setTimeout(seg, c.wait || 1400); }
+        else { fall = true; shake(b); } }); };
+    if (c.joc) setTimeout(() => { if (CR) CR.fi = () => c.onEnd(bons, L.length); }, 0);
+    p(); };
+  // LLETRES: escriure la paraula tocant les lletres en ordre (entre les lletres n'hi ha alguna de més; si no toca, tremola i no s'hi posa)
+  const lletres = c => { const L = c.L; let i = 0, bons = 0;
+    const p = () => { const w = L[i], s = [...c.word(w)]; let k = 0, fall = false;
+      A.innerHTML = top(c.ask, i + 1, L.length) + `<div class="card">${c.card(w)}<div class="slots" id="sl">${s.map(() => '<span></span>').join('')}</div>${SAYB}</div><div class="tiles">${mix([...s, ...c.extra(w)]).map(x => `<button class="tile" type="button" data-x="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+      const v = c.voz(w); $('sy').onclick = () => say(v); say(v);
+      A.querySelectorAll('.tile').forEach(b => b.onclick = () => { if (b.disabled || b.classList.contains('used')) return;
+        if (b.dataset.x === s[k]) { b.classList.add('used'); const sp = $('sl').children[k]; sp.textContent = s[k]; sp.className = 'ok'; k++;
+          if (k === s.length) { if (!fall) bons++; ding(); if (c.after) c.after(w); say(v); setTimeout(() => { if (i < L.length - 1) { i++; p(); } else c.onEnd(bons, L.length); }, 1500); } }
+        else { fall = true; shake(b); } }); };
+    p(); };
+  // ORDENA: escolta i posa els trossos en ordre (síl·labes o paraules d'una frase)
+  const ordena = c => { const L = c.L; let i = 0;
+    const p = () => { const w = L[i], P = c.parts(w); let k = 0;
+      A.innerHTML = top(c.ask, i + 1, L.length) + `<div class="card">${c.card(w)}<div class="syl${c.frase ? ' fr' : ''}" id="sl"></div>${SAYB}</div><div class="tiles${c.frase ? ' fr' : ''}">${mix(P).map(x => `<button class="tile" type="button" data-x="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+      const v = c.voz(w); $('sy').onclick = () => say(v); say(v);
+      A.querySelectorAll('.tile').forEach(b => b.onclick = () => { if (b.disabled || b.classList.contains('used')) return;
+        if (b.dataset.x === P[k]) { b.classList.add('used'); $('sl').insertAdjacentHTML('beforeend', `<span class="ok">${esc(P[k])}</span>`); k++;
+          if (k === P.length) { ding(); if (c.after) c.after(w); say(v); setTimeout(() => { if (i < L.length - 1) { i++; p(); } else c.onEnd(); }, 1500); } }
+        else shake(b); }); };
+    p(); };
+  // PARELLES: toca una cosa de cada columna que vagin juntes. Cada pantalla, unes quantes parelles. bons = parelles fetes sense cap error.
+  const parelles = c => { let s = 0, bons = 0; const tot = c.P.reduce((a, q) => a + q.length, 0);
+    const p = () => { const Q = c.P[s], err = new Set(); let sel = null, fet = 0;
+      A.innerHTML = top(c.ask, s + 1, c.P.length) + `<div class="par"><div class="col">${mix(Q.map((_, k) => k)).map(k => `<button class="pc" type="button" data-c="l" data-k="${k}">${c.lh(Q[k])}</button>`).join('')}</div><div class="col">${mix(Q.map((_, k) => k)).map(k => `<button class="pc w" type="button" data-c="r" data-k="${k}">${c.rh(Q[k])}</button>`).join('')}</div></div>`;
+      A.querySelectorAll('.pc').forEach(b => b.onclick = () => { if (b.disabled || b.classList.contains('ok')) return;
+        if (c.dir && b.dataset.c === 'r') say(c.dir(Q[+b.dataset.k]));
+        if (!sel || sel.dataset.c === b.dataset.c) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; }
+        const a = sel; sel = null; a.classList.remove('sel');
+        if (a.dataset.k === b.dataset.k) { [a, b].forEach(x => { x.classList.add('ok'); x.disabled = true; }); fet++; if (!err.has(a.dataset.k)) bons++; ding();
+          if (fet === Q.length) setTimeout(() => { if (s < c.P.length - 1) { s++; p(); } else c.onEnd(bons, tot); }, 900); }
+        else { err.add(a.dataset.k); err.add(b.dataset.k); shake(a); shake(b); } }); };
+    if (c.joc) setTimeout(() => { if (CR) CR.fi = () => c.onEnd(bons, tot); }, 0);
+    p(); };
+  // MIRA I ESCOLTA (genèric): una targeta per paraula, amb «Següent»
+  const mira = (L, card, voz, act) => { let i = 0;
+    const p = () => { const w = L[i]; A.innerHTML = top('', i + 1, L.length) + `<div class="card">${card(w)}${SAYB}</div>${seguent(L.length, i)}`;
+      const v = voz(w); $('sy').onclick = () => say(v); say(v);
+      $('nx').onclick = () => { if (i < L.length - 1) { i++; p(); } else acaba(act); }; };
+    p(); };
+  const ACC_ = {a: 'à', e: 'è', i: 'í', o: 'ò', u: 'ú'}, PLA = {'à': 'a', 'è': 'e', 'é': 'e', 'í': 'i', 'ï': 'i', 'ò': 'o', 'ó': 'o', 'ú': 'u', 'ü': 'u'};
+
+  // ---------- AGUDES, PLANES I ESDRÚIXOLES ----------
+  const AS = w => w.s.split('-'), AW = w => w.s.replace(/-/g, ''), ATY = w => AS(w).length - 1 - w.t;   // 0 aguda · 1 plana · 2 esdrúixola
+  const TIP = ['Aguda', 'Plana', 'Esdrúixola'], TIPS = ['agudes', 'planes', 'esdrúixoles'];
+  const tonH = (w, on = true) => AS(w).map((x, k) => `<span class="${on && k === w.t ? 'ton' : ''}" style="animation-delay:${k * .3}s">${x}</span>`).join('');
+  const AGU_ = () => (typeof AGU !== 'undefined' ? AGU : []).filter(w => AS(w).length > 1);
+  const barreja = (n, per) => { const G = [0, 1, 2].map(t => mix(AGU_().filter(w => ATY(w) === t))); const out = []; per.forEach((q, t) => out.push(...G[t].slice(0, q))); return mix(out).slice(0, n); };
+  const AGUm = {apt: 'Aprèn agudes, planes i esdrúixoles', jocs: ['Les tres cistelles', 'Busca-les!'], ic: ['🧺', '🔍'], tens: ['classificar 10 paraules', 'trobar les paraules de 5 pantalles'], temps: {1: [0, 70, 45], 2: [0, 100, 70]},
+    regla: () => AGU_REGLA, ex: x => `<div class="syl">${x.split('-').map((y, k) => `<span class="${y[0] === '*' ? 'ton' : ''}" style="animation-delay:${k * .3}s">${y.replace('*', '')}</span>`).join('')}</div>`, txt: x => x.replace(/[-*]/g, ''),
+    f: {
+      a1() { $('ttl').textContent = 'Mira i escolta'; mira(barreja(8, [3, 3, 2]), w => `${pic(w)}<div class="word">${AW(w)}</div><div class="syl">${tonH(w)}</div><div class="tip">${TIP[ATY(w)]}</div>`, w => AW(w) + '. ' + TIP[ATY(w)] + '.', 'mira'); },
+      a2() { $('ttl').textContent = 'Ara tu!'; tria({L: barreja(8, [3, 3, 2]), ask: () => 'Quina síl·laba sona més forta?', card: w => `${pic(w)}<div class="word">${AW(w)}</div>${SAYB}`, voz: AW, cls: 'sy',
+        opts: w => AS(w).map((x, k) => ({v: k, h: x})), ok: w => w.t, after: w => { $('cd').insertAdjacentHTML('beforeend', `<div class="tip">${TIP[ATY(w)]}</div>`); }, onEnd: () => acaba('aratu')}); },
+      a3() { $('ttl').textContent = 'Com es diu?'; const R = Array.from({length: 8}, (_, k) => ({ty: k % 3, ws: [0, 1, 2].map(t => mix(AGU_().filter(w => ATY(w) === t))[0])}));
+        tria({L: mix(R), ask: r => `Quina és ${TIP[r.ty].toLowerCase()}?`, card: r => `<div class="tip big">${TIP[r.ty]}</div>`, opts: r => mix(r.ws.map(w => ({v: ATY(w), h: `<span class="oe">${w.e}</span> ${AW(w)}`}))), ok: r => r.ty, cls: 'col1',
+          after: r => say(AW(r.ws[r.ty])), onEnd: () => acaba('comes')}); },
+      a4() { $('ttl').textContent = 'Dictat'; ordena({L: mix(AGU_().filter(w => new Set(AS(w)).size === AS(w).length)).slice(0, 8), ask: 'Escolta i posa-la en ordre', card: pic, parts: AS, voz: AW,
+        after: w => { $('sl').innerHTML = tonH(w).replace(/<span class="(ton)?"/g, (m, t) => `<span class="ok ${t || ''}"`); }, onEnd: () => acaba('dictat')}); },
+      a5() { $('ttl').textContent = 'Escriu-ho'; lletres({L: barreja(8, [3, 3, 2]), ask: 'Escriu la paraula', card: pic, word: AW, voz: AW,
+        extra: w => { const a = [...AW(w)].find(c => PLA[c]); if (a) return [PLA[a]]; const v = (AS(w)[w.t].match(/[aeiou]/) || ['a'])[0]; return [ACC_[v]]; }, onEnd: () => acaba('escriu')}); },
+      j1() { ritme(1, 'Les tres cistelles', () => tria({L: barreja(10, [4, 3, 3]), joc: true, ask: () => 'Aguda, plana o esdrúixola?', card: w => `${pic(w)}<div class="word">${AW(w)}</div><div class="syl" id="sl"></div>${SAYB}`, voz: AW,
+        opts: () => TIP.map((t, k) => ({v: k, h: `🧺 ${t}`})), ok: ATY, after: w => { $('sl').innerHTML = tonH(w); }, onEnd: (b, n) => final(1, b, n)})); },
+      j2() { ritme(2, 'Busca-les!', () => { const R = mix([0, 1, 2, 0, 1]); let r = 0, bons = 0; $('ttl').textContent = 'Busca-les!';
+        const p = () => { const ty = R[r], si = mix(AGU_().filter(w => ATY(w) === ty)).slice(0, ty === 2 ? 2 : 3), no = mix(AGU_().filter(w => ATY(w) !== ty)).slice(0, 8 - si.length), It = mix([...si, ...no]); let falten = si.length, fall = false;
+          A.innerHTML = top(`Toca les ${TIPS[ty]}`, r + 1, R.length) + `<div class="grid">${It.map((w, k) => `<button class="opt bw" type="button" data-k="${k}"><span class="oe">${w.e}</span>${AW(w)}</button>`).join('')}</div>`;
+          A.querySelectorAll('.bw').forEach(b => b.onclick = () => { if (b.disabled) return; const w = It[+b.dataset.k]; say(AW(w));
+            if (ATY(w) === ty) { b.classList.add('ok'); b.disabled = true; ding(); if (--falten === 0) { if (!fall) bons++; setTimeout(() => { if (r < R.length - 1) { r++; p(); } else final(2, bons, R.length); }, 900); } }
+            else { fall = true; shake(b); } }); };
+        setTimeout(() => { if (CR) CR.fi = () => final(2, bons, R.length); }, 0); p(); }); }
+    }};
+
+  // ---------- ELS DIACRÍTICS ----------
+  const DIA_ = () => (typeof DIA !== 'undefined' ? DIA : []);
+  const reW = x => new RegExp('(^|[^\\p{L}])(' + x + ')(?=[^\\p{L}]|$)', 'iu');
+  const forat = (f, x) => { const m = f.match(reW(x)); const i0 = m.index + m[1].length; return {pre: f.slice(0, i0), w: m[2], post: f.slice(i0 + m[2].length), ini: i0 === 0}; };
+  const majus = (x, on) => on ? x[0].toUpperCase() + x.slice(1) : x;
+  const frases = () => DIA_().flatMap(d => [{d, x: d.a, f: d.fa, o: d.b}, {d, x: d.b, f: d.fb, o: d.a}]);
+  const fGap = r => { const g = forat(r.f, r.x); return `<div class="frase">${esc(g.pre)}<span class="gap" id="gp">${'_'.repeat(3)}</span>${esc(g.post)}</div>`; };
+  const fOpts = r => { const g = forat(r.f, r.x); return mix([r.x, r.o]).map(x => ({v: x, h: majus(x, g.ini)})); };
+  const fAfter = r => { const g = forat(r.f, r.x); $('gp').textContent = majus(r.x, g.ini); $('gp').classList.add('ok'); say(r.f); };
+  const DIB = () => DIA_().flatMap(d => [d.ea ? {e: d.ea, x: d.a, o: d.b, g: d.ga} : null, d.eb ? {e: d.eb, x: d.b, o: d.a, g: d.gb} : null]).filter(Boolean);
+  const DIAm = {apt: 'Aprèn els diacrítics', jocs: ['Amb accent o sense?', 'Parelles de dibuixos'], ic: ['✍️', '🧩'], tens: ['completar 10 frases', 'fer 9 parelles'], temps: {1: [0, 90, 60], 2: [0, 70, 45]},
+    regla: () => DIA_REGLA, ex: x => { const [a, b] = x.split('|'); return `<div class="exd"><b>${esc(a)}</b>${b ? `<span${/\p{L}/u.test(b) ? '' : ' class="em"'}>${esc(b)}</span>` : ''}</div>`; }, txt: x => x.split('|')[0],
+    f: {
+      a1() { $('ttl').textContent = 'Mira i escolta'; const hl = (f, x) => { const g = forat(f, x); return `${esc(g.pre)}<b>${esc(g.w)}</b>${esc(g.post)}`; };
+        mira(mix(DIA_()).slice(0, 7), d => `<div class="dpar">${[[d.a, d.ea, d.ga, d.fa], [d.b, d.eb, d.gb, d.fb]].map(([x, e, g, f]) => `<div class="dc"><div class="dw">${x}</div><div class="dg">${e ? `<span class="oe">${e}</span> ` : ''}${esc(g)}</div><div class="frase s">${hl(f, x)}</div></div>`).join('')}</div>`, d => `${d.a}. ${d.fa} ${d.b}. ${d.fb}`, 'mira'); },
+      a2() { $('ttl').textContent = 'Ara tu!'; tria({L: mix(frases()).slice(0, 8), ask: () => 'Quina paraula hi va?', card: fGap, opts: fOpts, ok: r => r.x, cls: 'dos', after: fAfter, wait: 1800, onEnd: () => acaba('aratu')}); },
+      a3() { $('ttl').textContent = 'Com es diu?'; tria({L: mix(DIB()).slice(0, 8), ask: () => 'Quina paraula és?', card: r => `<div class="pic">${r.e}</div><div class="dg">${esc(r.g)}</div>`, opts: r => mix([r.x, r.o]).map(x => ({v: x, h: x})), ok: r => r.x, cls: 'dos', after: r => say(r.x), onEnd: () => acaba('comes')}); },
+      a4() { $('ttl').textContent = 'Dictat'; ordena({L: mix(frases()).slice(0, 6), frase: true, ask: 'Escolta i ordena la frase', card: () => '', parts: r => r.f.split(' '), voz: r => r.f, onEnd: () => acaba('dictat')}); },
+      a5() { $('ttl').textContent = 'Escriu-ho'; lletres({L: mix(frases().filter(r => !forat(r.f, r.x).ini)).slice(0, 8), ask: 'Escriu la paraula que falta', card: fGap, word: r => r.x, voz: r => r.f,
+        extra: r => { const a = [...r.x].find(c => PLA[c]); return a ? [PLA[a]] : [[...r.o].find(c => PLA[c])]; },   // l'altra forma de la vocal (té → e; te → é)
+        after: r => { $('gp').textContent = r.x; $('gp').classList.add('ok'); }, onEnd: () => acaba('escriu')}); },
+      j1() { ritme(1, 'Amb accent o sense?', () => tria({L: mix(frases()).slice(0, 10), joc: true, ask: () => 'Quina paraula hi va?', card: fGap, opts: fOpts, ok: r => r.x, cls: 'dos', after: fAfter, wait: 1500, onEnd: (b, n) => final(1, b, n)})); },
+      j2() { ritme(2, 'Parelles de dibuixos', () => { $('ttl').textContent = 'Parelles de dibuixos'; const D = DIB(), by = x => D.find(r => r.x === x);
+        const S1 = ['bé', 'be', 'més', 'mes', 'mà'].map(by).filter(Boolean), S2 = D.filter(r => !S1.includes(r));
+        parelles({P: [S1, S2], joc: true, ask: 'Ajunta cada dibuix amb la seva paraula', lh: r => `<span class="pe">${r.e}</span>`, rh: r => esc(r.x), dir: r => r.x, onEnd: (b, n) => final(2, b, n)}); }); }
+    }};
+
+  // ---------- LA DIÈRESI ----------
+  const DW = w => w.s.replace(/-/g, ''), DS = w => w.s.split('-'), DH = x => esc(x).replace(/([üï])/g, '<b class="dr">$1</b>');
+  const DIE_ = () => (typeof DIE !== 'undefined' ? DIE : []), RAO = {u: '🔊 La u sona', h: '✂️ Vocals separades'}, RAOV = {u: 'La u sona.', h: 'Les dues vocals van en síl·labes diferents.'};
+  const DIEm = {apt: 'Aprèn la dièresi', jocs: ['Singular i plural', 'Per què la dièresi?'], ic: ['🧩', '🤔'], tens: ['fer 10 parelles', 'respondre 10 paraules'], temps: {1: [0, 90, 60], 2: [0, 70, 45]},
+    regla: () => DIE_REGLA, ex: x => x.includes('-') ? `<div class="syl">${x.split('-').map((y, k) => `<span style="animation-delay:${k * .3}s">${DH(y)}</span>`).join('')}</div>` : `<div class="exd"><b>${DH(x)}</b></div>`, txt: x => x.replace(/-/g, ''),
+    f: {
+      a1() { $('ttl').textContent = 'Mira i escolta'; mira(mix(DIE_()).slice(0, 8), w => `${pic(w)}<div class="word">${DH(DW(w))}</div><div class="syl">${DS(w).map((x, k) => `<span style="animation-delay:${k * .3}s">${DH(x)}</span>`).join('')}</div><div class="tip">${RAO[w.r]}</div>`, w => DW(w) + '. ' + RAOV[w.r], 'mira'); },
+      a2() { $('ttl').textContent = 'Ara tu!'; tria({L: mix(DIE_()).slice(0, 8), ask: () => 'Per què porta dièresi?', card: w => `${pic(w)}<div class="word">${DH(DW(w))}</div>${SAYB}`, voz: DW, cls: 'col1',
+        opts: () => ['u', 'h'].map(r => ({v: r, h: RAO[r]})), ok: w => w.r, after: w => { $('cd').insertAdjacentHTML('beforeend', `<div class="syl">${DS(w).map(x => `<span class="ok">${DH(x)}</span>`).join('')}</div>`); }, onEnd: () => acaba('aratu')}); },
+      a3() { $('ttl').textContent = 'Com es diu?'; const NO = typeof DIE_NO !== 'undefined' ? DIE_NO : [];
+        tria({L: mix(DIE_()).slice(0, 8), ask: () => 'Quina porta dièresi?', card: () => '<div class="tip big">ü · ï</div>', cls: 'col1',
+          opts: w => mix([w, ...mix(NO).slice(0, 2)].map(x => ({v: DW(x), h: `<span class="oe">${x.e}</span> ${esc(DW(x))}`}))), ok: DW, after: w => say(DW(w)), onEnd: () => acaba('comes')}); },
+      a4() { $('ttl').textContent = 'Dictat'; ordena({L: mix(DIE_().filter(w => DS(w).length > 1 && new Set(DS(w)).size === DS(w).length)).slice(0, 8), ask: 'Escolta i posa-la en ordre', card: pic, parts: DS, voz: DW, onEnd: () => acaba('dictat')}); },
+      a5() { $('ttl').textContent = 'Escriu-ho'; lletres({L: mix(DIE_()).slice(0, 8), ask: 'Escriu la paraula', card: pic, word: DW, voz: DW, extra: w => [...DW(w)].filter(c => c === 'ü' || c === 'ï').map(c => PLA[c]), onEnd: () => acaba('escriu')}); },
+      j1() { ritme(1, 'Singular i plural', () => { $('ttl').textContent = 'Singular i plural'; const P = mix(typeof DIE_PAR !== 'undefined' ? DIE_PAR : []);
+        parelles({P: [P.slice(0, 5), P.slice(5, 10)], joc: true, ask: 'Ajunta cada paraula amb el seu plural', lh: q => DH(q[0]), rh: q => DH(q[1]), dir: q => q[1], onEnd: (b, n) => final(1, b, n)}); }); },
+      j2() { ritme(2, 'Per què la dièresi?', () => tria({L: mix(DIE_()).slice(0, 10), joc: true, ask: () => 'Per què porta dièresi?', card: w => `${pic(w)}<div class="word">${DH(DW(w))}</div>${SAYB}`, voz: DW, cls: 'col1',
+        opts: () => ['u', 'h'].map(r => ({v: r, h: RAO[r]})), ok: w => w.r, onEnd: (b, n) => final(2, b, n)})); }
+    }};
+  // el tema de la pàgina (?t=sil|agu|dia|die)
+  const SILm = {apt: 'Aprèn a separar síl·labes', jocs: ['Compta les síl·labes', 'Talla la paraula'], ic: ['👏', '✂️'], tens: ['comptar les síl·labes de 10 paraules', 'tallar 8 paraules'], temps: TEMPS,
+    regla: () => SIL_REGLA, ex: x => `<div class="syl">${x.split('-').map((y, k) => `<span style="animation-delay:${k * .3}s">${y}</span>`).join('')}</div>`, txt: x => x, f: {a1, a2, a3, a4, a5, j1, j2}};
+  const M = {sil: SILm, agu: AGUm, dia: DIAm, die: DIEm}[T.id] || SILm;
+  document.title = T.nom + ' · Quebiroc';
   vista();
 })();
 </script>

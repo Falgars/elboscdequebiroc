@@ -4,7 +4,7 @@
 window.SIL = [
   {s: 'pa', e: '🍞'}, {s: 'sol', e: '☀️'}, {s: 'mar', e: '🌊'}, {s: 'gat', e: '🐱'}, {s: 'gos', e: '🐶'}, {s: 'tren', e: '🚆'}, {s: 'llet', e: '🥛'}, {s: 'peix', e: '🐟'}, {s: 'ou', e: '🥚'},
   {s: 'ca-sa', e: '🏠'}, {s: 'po-ma', e: '🍎'}, {s: 'pe-ra', e: '🍐'}, {s: 'llu-na', e: '🌕'}, {s: 'lli-bre', e: '📖'}, {s: 'por-ta', e: '🚪'}, {s: 'cot-xe', e: '🚗'}, {s: 'ter-ra', e: '🌍'}, {s: 'plat-ja', e: '🏖️'}, {s: 'ce-ba', e: '🧅'},
-  {s: 'ca-mi-sa', e: '👕'}, {s: 'pi-lo-ta', e: '⚽'}, {s: 'ca-di-ra', e: '🪑'}, {s: 'es-co-la', e: '🏫'}, {s: 'ta-ron-ja', e: '🍊'}, {s: 'fi-nes-tra', e: '🪟'}, {s: 'pa-ta-ta', e: '🥔'}, {s: 'sa-ba-ta', e: '👞'}, {s: 'to-mà-quet', e: '🍅'}, {s: 'gui-tar-ra', e: '🎸'}, {s: 'es-qui-rol', e: '🐿️'}, {s: 'e-le-fant', e: '🐘'}, {s: 'hos-pi-tal', e: '🏥'}, {s: 'ca-ra-col', e: '🐌'}, {s: 'mun-ta-nya', e: '⛰️'}, {s: 'te-lè-fon', e: '📞'},
+  {s: 'ca-mi-sa', e: '👕'}, {s: 'pi-lo-ta', e: '⚽'}, {s: 'ca-di-ra', e: '🪑'}, {s: 'es-co-la', e: '🏫'}, {s: 'ta-ron-ja', e: '🍊'}, {s: 'fi-nes-tra', e: '🪟'}, {s: 'pa-ta-ta', e: '🥔'}, {s: 'sa-ba-ta', e: '👞'}, {s: 'to-mà-quet', e: '🍅'}, {s: 'gui-tar-ra', e: '🎸'}, {s: 'es-qui-rol', e: '🐿️'}, {s: 'e-le-fant', e: '🐘'}, {s: 'hos-pi-tal', e: '🏥'}, {s: 'car-gol', e: '🐌'} /* 23-12-2026: abans «ca-ra-col» (forma castellana, no és catalana) */, {s: 'mun-ta-nya', e: '⛰️'}, {s: 'te-lè-fon', e: '📞'},
   {s: 'or-di-na-dor', e: '💻'}, {s: 'bi-ci-cle-ta', e: '🚲'}, {s: 'pa-pa-llo-na', e: '🦋'}
 ];
 
