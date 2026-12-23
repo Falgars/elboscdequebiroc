@@ -59,7 +59,11 @@ window.NIV = (() => {
 .niv-dlg button.ara{background:#2f9e44;box-shadow:0 3px 0 #1f6a36}
 .niv-dlg button.no{background:#c9cdd1;color:#333;box-shadow:0 3px 0 #9aa}`;
   // 23-12-2026 (ella: b): a Vocabulari, Comunicació i Gramàtica, el TÍTOL i la FILA DE PREMIS es queden FIXOS a dalt
-  { const st = document.createElement('style'); st.textContent = 'body[data-tab="voc"]>header,body[data-tab="com"]>header,body[data-tab="gram"]>header{position:sticky;top:0;z-index:30}body[data-tab="voc"] .qbtn,body[data-tab="com"] .qbtn,body[data-tab="gram"] .qbtn{position:fixed;z-index:31}'
+  // 23-12-2026 (ella: «quan tiro amunt o avall, la barra de baix salta»): a Android, quan es mou la PÀGINA, la barra de Chrome s'amaga o surt i la barra de baix salta.
+  // Solució: a Vocabulari, Comunicació i Gramàtica la pàgina no es mou; es mou el COS de dins (body), i la barra de Chrome es queda quieta.
+  { const S = window.scrollTo.bind(window), dins = () => document.body && /^(voc|com|gram)$/.test(document.body.dataset.tab || '');
+    window.scrollTo = (...a) => dins() ? document.body.scrollTo(...a) : S(...a); }
+  { const st = document.createElement('style'); st.textContent = 'html:has(>body[data-tab="voc"]),html:has(>body[data-tab="com"]),html:has(>body[data-tab="gram"]){height:100%;overflow:hidden}body[data-tab="voc"],body[data-tab="com"],body[data-tab="gram"]{height:100%;min-height:0!important;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}' + 'body[data-tab="voc"]>header,body[data-tab="com"]>header,body[data-tab="gram"]>header{position:sticky;top:0;z-index:30}body[data-tab="voc"] .qbtn,body[data-tab="com"] .qbtn,body[data-tab="gram"] .qbtn{position:fixed;z-index:31}'
     /* 23-12-2026 (ella: b): els 5 temes d'un nivell CABEN EN UNA PANTALLA (360x640) a Vocabulari, Comunicació i Gramàtica */
     + 'body.toplevel[data-tab="voc"] #topics{row-gap:6px!important;padding-top:6px!important}body.toplevel[data-tab="voc"] #topics .folder.grp{min-height:var(--ih,56px)!important;padding:4px 14px 4px 18px!important;margin-top:2px!important}body.toplevel[data-tab="voc"] #topics .folder strong{font-size:21px!important}body.toplevel[data-tab="voc"] #topics .folder.grp .gst i{width:22px!important;height:22px!important}body.toplevel[data-tab="voc"] #topics .nivh{margin:16px 0 0!important}body.toplevel[data-tab="voc"] #topics .nivh:first-child{margin-top:0!important}body.toplevel[data-tab="voc"] .folder .av2{margin-top:2px;font-size:15px}'
     + '#nivs .bubs{grid-template-columns:1fr;gap:9px}#nivs .bub{grid-template-columns:48px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;justify-items:start;text-align:left;min-height:var(--ih,54px);padding:4px 12px;border-radius:18px}#nivs .bub::after{bottom:-10px;width:16px;height:16px}#nivs .bub .em{grid-row:1/3;width:42px;height:42px;font-size:26px}#nivs .bub h2{grid-column:2;font-size:19px;line-height:1.1}#nivs .bub .sn{grid-column:2;font-size:15px;padding:1px 8px;line-height:1.2}'
@@ -106,7 +110,7 @@ window.NIV = (() => {
     document.body.style.setProperty('--ih', Math.max(56, Math.min(110, Math.floor((alt - 64 - 5 * 13) / 5))) + 'px'); void box.offsetHeight;
     for (let i = 1; i < HS.length; i++) { const d = HS[i].getBoundingClientRect().top - HS[i - 1].getBoundingClientRect().top; if (d < alt) HS[i].style.setProperty('margin-top', (parseFloat(getComputedStyle(HS[i]).marginTop) || 0) + alt - d + 'px', 'important'); }
     if (n() < 2) return;
-    const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + scrollY - hh() - 12));
+    const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + (document.body.scrollTop || scrollY) - hh() - 12));
     const sobra = innerHeight - hh() - 12 - (box.getBoundingClientRect().bottom - h.getBoundingClientRect().top); if (sobra > 0) box.style.paddingBottom = (parseFloat(getComputedStyle(box).paddingBottom) || 0) + sobra + 'px';   // l'últim nivell també ha de poder pujar fins a dalt
     try { history.scrollRestoration = 'manual'; } catch {} go(); };   /* 23-12-2026 (ella: «la barra de sota fa un salt estrany»): un sol salt, de seguida (abans 3 salts: ara, al cap d'un instant i als 150 ms) i el navegador ja no hi torna a posar la pàgina on era */
   return {n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};

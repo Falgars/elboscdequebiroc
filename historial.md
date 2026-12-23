@@ -593,3 +593,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026 (14:04, v432): a cada apartat només es veu el nivell on ets (ella: més espai). Ja no hi ha salt de pantalla.
 - 23-12-2026 (14:07, v433): un nivell per pantalla: en obrir, només el teu; enrere, els d'abans en color; endavant, els següents grisos (ella).
 - 23-12-2026 (14:09, v434): les barres dels temes s'eixamplen segons l'alçada del mòbil (ella).
+- 23-12-2026 (14:19, v435): la barra de baix ja no salta a Android: a Vocabulari, Comunicació i Gramàtica es mou el cos de dins, no la pàgina (la barra de Chrome es queda quieta).
