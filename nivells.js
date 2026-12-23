@@ -94,6 +94,6 @@ window.NIV = (() => {
   // 23-12-2026 (ella, «l'exemple per a tots»): en obrir un apartat, la pantalla comença al NIVELL ON ETS; per repassar els d'abans, es tira enrere (amunt)
   const vesAlNivell = box => { if (n() < 2 || !box) return; const h = box.querySelector(`[data-niv="${n()}"]`); if (!h) return;
     const hd = document.querySelector('body > header'), hh = () => hd ? hd.getBoundingClientRect().height : 0;
-    const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + scrollY - hh() - 12)); go(); requestAnimationFrame(go); setTimeout(go, 150); };
+    const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + scrollY - hh() - 12)); try { history.scrollRestoration = 'manual'; } catch {} go(); };   /* 23-12-2026 (ella: «la barra de sota fa un salt estrany»): un sol salt, de seguida (abans 3 salts: ara, al cap d'un instant i als 150 ms) i el navegador ja no hi torna a posar la pàgina on era */
   return {n, posa, vesAlNivell, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
 })();
