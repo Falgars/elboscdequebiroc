@@ -197,6 +197,25 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
       s.innerHTML = Array.from({length: 10}, (_, k) => `<i class="${k < N ? '' : 'off'}">${P}${k === N && CUR && N < 10 ? `<b style="clip-path:inset(${100 - CUR}% 0 0 0)">${P}</b>` : ''}</i>`).join(''); } if (SEC === 'Reptes') { const G = Math.floor(p / 100);   /* 23-12-2026 (ella): a Reptes, en lloc de la fila de 10 glans (la fila és cosa dels nivells), el NOMBRE de glans que portes + el dibuix: «🌰 34» */
         s.className = 'prem pst nar rnum'; s.setAttribute('aria-label', G + (G === 1 ? ' gla' : ' glans')); s.innerHTML = `<i>${IC[SEC]}</i><span class="rn">${G}</span>`; }
       h.appendChild(s); h.classList.add('prem-h');
+    // 23-12-2026 (ella, Cc): GLA NOVA (?gla=1): dues monedes de 50 s'ajunten al mig, surt la gla, vola fins al dibuix de dalt i el número puja (p. ex. 0 → 1). Bonic i àgil (~2 s).
+    if (SEC === 'Reptes' && /[?&]gla=1/.test(location.search)) { history.replaceState(null, '', location.pathname + location.hash);
+      const G = Math.floor(p / 100), ic = s.querySelector('i'), rn = s.querySelector('.rn'), E = typeof ESP !== 'undefined' ? ESP : null, fi = () => { rn.textContent = G; s.classList.add('brilla'); ic.classList.add('salta'); rn.animate([{transform: 'scale(1)'}, {transform: 'scale(1.7)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'ease-out'}); try { E.estel(); E.burst(E.centre(ic), {n: 34, r: 70}); } catch {} };
+      if (G >= 1 && ic && rn) { rn.textContent = G - 1;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(fi, 300);
+        else { const cx = innerWidth / 2, cy = innerHeight * .46, ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;z-index:9500;pointer-events:none;background:rgba(40,25,5,.18)';
+          const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:fixed;left:${cx - z / 2}px;top:${cy - z / 2}px;width:${z}px;height:${z}px`; const v = d.querySelector('svg'); if (v) v.style.cssText = 'width:100%;height:100%;display:block'; ov.appendChild(d); return d; };
+          const C = (E && E.COIN) || '', a = mk(C, 86), b = mk(C, 86), g = mk(IC.Reptes, 110); g.style.opacity = 0; document.body.appendChild(ov);
+          const o = {easing: 'cubic-bezier(.3,.9,.4,1)', fill: 'forwards'};
+          a.animate([{transform: 'translateX(-130px) scale(.5)', opacity: 0}, {transform: 'translateX(-52px) scale(1)', opacity: 1, offset: .45}, {transform: 'translateX(-52px) scale(1)', opacity: 1, offset: .62}, {transform: 'translateX(0) scale(.6)', opacity: 0}], {duration: 750, ...o});
+          b.animate([{transform: 'translateX(130px) scale(.5)', opacity: 0}, {transform: 'translateX(52px) scale(1)', opacity: 1, offset: .45}, {transform: 'translateX(52px) scale(1)', opacity: 1, offset: .62}, {transform: 'translateX(0) scale(.6)', opacity: 0}], {duration: 750, ...o});
+          try { E.ding(); } catch {}
+          setTimeout(() => { try { E.burst({x: cx, y: cy}, {n: 30, r: 85}); } catch {} g.animate([{transform: 'scale(.3)', opacity: 0}, {transform: 'scale(1.25)', opacity: 1, offset: .6}, {transform: 'scale(1)', opacity: 1}], {duration: 420, ...o}); }, 700);
+          setTimeout(() => { const r = ic.getBoundingClientRect(), dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy, k = r.height / 110;
+            ov.animate([{background: 'rgba(40,25,5,.18)'}, {background: 'rgba(40,25,5,0)'}], {duration: 600, fill: 'forwards'});
+            g.animate([{transform: 'translate(0,0) scale(1)'}, {transform: `translate(${dx * .45}px,${dy * .45 - 40}px) scale(${(1 + k) / 1.6}) rotate(-12deg)`, offset: .5}, {transform: `translate(${dx}px,${dy}px) scale(${k}) rotate(0)`}], {duration: 620, easing: 'ease-in-out', fill: 'forwards'});
+            try { E.fly({x: cx, y: cy}, {x: cx + dx, y: cy + dy}, {n: 14, ms: 560, spread: 30}); } catch {} }, 1250);
+          setTimeout(() => { ov.remove(); fi(); }, 1880); } } }
+    else
     // 9-12-2026 (ella): en tornar d'una ronda de Reptes amb punts nous (?nou=1), la fila de glans de dalt brilla i la gla que s'omple fa un saltet
     if (/[?&]nou=1/.test(location.search)) { history.replaceState(null, '', location.pathname + location.hash); s.classList.add('brilla');
       const g = s.classList.contains('rnum') ? s.querySelector('i') : s.querySelectorAll('i')[Math.min(9, N - (CUR ? 0 : 1) < 0 ? 0 : (CUR ? N : N - 1))]; if (g) g.classList.add('salta'); } };   // 9-12-2026 (ella, c): Reptes, la gla següent que s'omple

@@ -189,7 +189,7 @@ h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
         if (!exacte) $('acc').innerHTML = 'S’escriu: ' + art + ans.map(ch => nrm(ch) !== ch.toLowerCase() ? `<b>${ch}</b>` : ch).join('');   // sense accent = bé, però es veu l'accent
         if (!fets.includes(n)) { fets.push(n); save(); }
         { let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'dia:' + idx(n);   // 17-12-2026 (ella): cada repte = una moneda de 50 (una sola vegada per repte)
-          if (!F.includes(id)) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} const c = $('lib').querySelector('.coin'); if (c) { c.hidden = false; c.innerHTML = ESP.COIN; } } }
+          if (!F.includes(id)) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} const c = $('lib').querySelector('.coin'); if (c) { c.hidden = false; c.innerHTML = ESP.COIN; } if (F.length % 2 === 0) try { ESP.glaVa(4200); } catch {} } }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes (més temps per sentir la resposta) */
         $('npis').textContent = `Ho has endevinat amb ${np} ${np === 1 ? 'pista' : 'pistes'}${nl ? ` i ${nl} ${nl === 1 ? 'lletra' : 'lletres'} d’ajuda` : ''}!`;   // 17-12-2026 (ella, c): frase positiva, no resta res
         setTimeout(() => { document.body.classList.add('resolt'); $('aprest').onclick = prest; }, 600); }
       else { $('cx').classList.remove('mal'); void $('cx').offsetWidth; $('cx').classList.add('mal'); } };   // malament: tremola, les lletres es queden per corregir-les

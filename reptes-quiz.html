@@ -594,7 +594,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       ESP.burst(ESP.centre(c.querySelector('.rg')), {n: to === 100 ? 50 : 22, r: to === 100 ? 110 : 60}); if (to === 100 && ESP.estel) ESP.estel(); }, 1000);
     // 9-12-2026 (ella): com a Vocabulari: amb una flor nova, cap a CASA de seguida (la moneda ~1,5 s i fosa); s'hi queda. El botó «Mira la teva flor» (v253) tret.
     // 9-12-2026 (ella, Cc): amb punts nous, moneda «25» GRAN i, sense botons, cap a la pantalla principal de Reptes, on brilla la fila de glans de dalt (abans: comptador N/100 i, amb la 4a, cap a casa)
-    if (flor) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'reptes.html?nou=1'; }, 420); }, 2600);
+    if (flor) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = casa ? 'reptes.html?gla=1' : 'reptes.html?nou=1'; }, 420); }, 2600);   /* 23-12-2026 (ella): amb la 2a moneda (gla nova), ?gla=1: les monedes s'ajunten i la gla vola al número */
     if (false && casa) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'paisatge.html'; }, 420); }, 3600);   // 9-12-2026: més temps (3,6 s) per veure la gla sencera
     say(t); if (ok >= 9) ESP.burst({x: innerWidth / 2, y: innerHeight / 3}, {n: 80, r: 200});
     if (flor) return;   // va sola a Reptes

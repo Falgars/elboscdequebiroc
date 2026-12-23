@@ -563,3 +563,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026 · v416: progrés — el TOTAL brilla més (resplendor daurat que batega i llum que hi passa) i la paraula TOTAL és més gran (ella).
 
 - 23-12-2026 (05:00): esbós del progrés al Nivell 4 (eines/esbos-progres-n4.html): nivells 1-3 fets en línies primes, Nivell 4 obert, camí fins al 5, glans i TOTAL; tot cap a 360x640. Ella vol el camí i que el TOTAL es vegi sense moure la pantalla. Dubte apuntat per quan fem els nivells: subtítol «Canvi de nivell» només als nivells 1 i 2. Publicat v417 (només notes i esbós; l app no canvia).
+- 23-12-2026 (05:15, v418): ella va trobar que, amb dues monedes de Reptes, costava veure arribar la gla al número. Ara, quan la 2a moneda completa una gla, es va sol a Reptes i hi ha una cerimònia curta: 50 + 50 s'ajunten, surt la gla, vola fins a dalt i el número puja amb brillantor (ESP.glaVa a espurnes.js; ?gla=1 a tabbar.js; reptes.html carrega espurnes.js).
