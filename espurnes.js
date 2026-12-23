@@ -109,8 +109,10 @@ const ESP = (() => {
     else { o.style.pointerEvents = 'none'; setTimeout(() => o.animate([{opacity: 1}, {opacity: 0}], {duration: 600, fill: 'forwards'}).onfinish = () => o.remove(), 4200); }
     return o; };
   // 23-12-2026 (ella, Cc): a Reptes, quan la 2a moneda completa una GLA, després de veure la moneda, cap a Reptes (?gla=1), on les dues monedes s'ajunten, surt la gla i vola fins al número de dalt
-  const glaVa = (ms = 2800) => setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'reptes.html?gla=1'; }, 420); }, ms);
-  return {glaVa, fly, burst, centre, calm, prize, done, COIN, CHECK, NOGLA, ding, estel, apren, brotSvg, brotFet};
+  // 23-12-2026 (ella, b): fins a la gla 10, el viatge va directe a CASA (s'encén la gla al roure; el número de Reptes canvia sol); a partir de l'11, a Reptes (?gla=1)
+  const glaDesti = () => { let n = 0; try { n = (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch {} return Math.floor(n / 2) <= 10 ? 'paisatge.html?cel=1' : 'reptes.html?gla=1'; };
+  const glaVa = (ms = 2800) => setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = glaDesti(); }, 420); }, ms);
+  return {glaVa, glaDesti, fly, burst, centre, calm, prize, done, COIN, CHECK, NOGLA, ding, estel, apren, brotSvg, brotFet};
 })();
 
 // PERSONATGES DEL BOSC (9-12-2026, ella): el BIEL (pit-roig) a Vocabulari, el ROC (tritó) a Gramàtica, la QUERALT (esquirol) a Reptes.
