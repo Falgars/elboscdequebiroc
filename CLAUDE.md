@@ -88,7 +88,8 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 - CADA NIVELL ELS SEUS PUNTS: `QPUNTS.sec()` = nivell on ets; `sec(k)` = nivell k; `sec(0)` = tots. Reptes (glans) sempre tots.
 - Casa: títol «Nivell N». BOTÓ AMAGAT DE PROVES: tocar 5 vegades el títol «Nivell N» de casa → botons 1-5 per canviar de nivell (SENSE contrasenya: ella, «escriure-la se'm fa pesat»).
 - El meu progrés: nivells fets en línia prima amb els seus premis, nivell actual obert, camí només amb els que queden (més petit perquè el TOTAL es vegi sense moure la pantalla); TOTAL = premis de tots els nivells + glans.
-- Encara no: passar de nivell (10+10+10) i la cerimònia; els mons (casa sempre és el paisatge).
+- PASSAR DE NIVELL (v427, ella «Sí cc»): amb 10+10+10 premis del nivell on ets (Vocabulari, Comunicació, Gramàtica; Reptes no compta), a casa surt la CERIMÒNIA (`NIV.cerimonia`): medalla daurada amb el número + ✓ verd, «Nivell N», ⭐10 🌸10 🔵10, espurnes i so d'estel, botó «Puja al Nivell N+1 ➜» → puja i torna a casa. Per veure-la de prova: paisatge.html?demo=10,10,10 (no canvia de nivell). Avui ningú hi arriba: Comunicació encara no dona punts.
+- Encara no: els mons (casa sempre és el paisatge).
 
 ## Pendent / idees obertes
 - NETEJA DEL CODI (en curs): treure per parts el que està amagat i sense ús (camí en zig-zag, full «Més pràctica», viatges de glans, jocs i cel antics). Després de cada part, prova automàtica de tots els temes × jocs × nivells a 360 i 390; publicar només si tot va igual i ella diu «Cc».

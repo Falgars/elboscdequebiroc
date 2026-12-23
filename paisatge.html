@@ -144,7 +144,9 @@ const nf=N('Comunicació');   // 9-12-2026 (ella, personatges): FLORS al prat = 
 document.getElementById('gFlo').innerHTML=FP.map(([x,y],k)=>`<g class="pz ${k<nf?'on':'off'}" transform="translate(${x} ${y}) scale(1.25)">${FLO(k<nf,FC[k])}</g>`).join('');
 document.getElementById('hcnt').textContent=`${nv+ng+np+nf}/40`;
 // 23-12-2026 (ella): NIVELLS. El títol diu el nivell on ets; 5 tocs al títol = contrasenya per canviar de nivell (proves)
-if(window.NIV){ const h=document.getElementById('hniv'); h.textContent='Nivell '+NIV.n(); document.getElementById('hcnt').setAttribute('aria-label','Premis del nivell '+NIV.n()); h.style.cursor='pointer'; NIV.secret(h); }
+if(window.NIV){ const h=document.getElementById('hniv'); h.textContent='Nivell '+NIV.n(); document.getElementById('hcnt').setAttribute('aria-label','Premis del nivell '+NIV.n()); h.style.cursor='pointer'; NIV.secret(h);
+  // 23-12-2026 (ella): PASSAR DE NIVELL amb 10+10+10 → cerimònia (després de la de ?cel=1 si n'hi ha). Per veure-la de prova: paisatge.html?demo=10,10,10 (no canvia de nivell)
+  const D3=DEMO&&N('Vocabulari')>=10&&N('Comunicació')>=10&&N('Gramàtica')>=10; if(D3||NIV.potPassar()) setTimeout(()=>NIV.cerimonia(D3), new URLSearchParams(location.search).get('cel')?6500:1200); }
 // PREMIS NOUS des de l'última visita: s'encenen davant teu, un darrere l'altre (espurnes des de la caseta + so)
 let OLD=null; try{OLD=JSON.parse(localStorage.getItem('quebiroc-cel-punts'))}catch{}
 const CEL=!!new URLSearchParams(location.search).get('cel');

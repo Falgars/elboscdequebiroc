@@ -585,3 +585,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 23-12-2026 (13:30): NIVELLS, pas 1 (sense publicar): nivells.js; Vocabulari/Comunicació/Gramàtica per nivells amb 🔒; punts per nivell (QPUNTS.sec); casa «Nivell N» + contrasenya (5 tocs al títol, «quebiroc»); progrés amb nivells de debò.
 - 23-12-2026 (13:12): «Salutacions i cortesia» tret de Vocabulari (ella: és a Comunicació). Vocabulari N1 = Nombres, Dies/mesos/l'hora, El cos, La salut, Colors.
 - 23-12-2026 (13:14, v426): publicats els NIVELLS (pas 1). Sense contrasenya (ella): 5 tocs al títol «Nivell N» de casa obren els botons 1-5.
+- 23-12-2026 (13:23, v427): PASSAR DE NIVELL amb 10+10+10 i cerimònia a casa (medalla, premis, botó «Puja al Nivell N+1»). Prova: paisatge.html?demo=10,10,10.
