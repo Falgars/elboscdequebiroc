@@ -90,23 +90,58 @@ main{max-width:560px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-
 /* a les activitats i als jocs: sense barra de baix ni la fila de monedes (més espai) */
 body.act .tabbar{display:none!important}body.act .pill{display:none}body.act main{padding-bottom:24px}
 @media (prefers-reduced-motion:reduce){.syl span,.opt.bad,.tr{animation:none}}
+/* 23-12-2026 (ella: «era més maca l'estètica de Vocabulari»): L'ARBRE IGUAL QUE A VOCABULARI (estils copiats de colors-apren.html) */
+/* 22-12-2026 (ella): un sol botó «Aprèn» (cofre + nom + 6 puntets de progrés) i, a dins, «Les paraules» amb el cofre */
+.tree .tapren{flex-direction:column!important;align-items:flex-start;justify-content:center;gap:6px;padding:8px 16px!important;width:100%}   /* text a dalt, puntets a sota */
+.tree .tapren svg{width:54px;height:auto;flex:none}
+.tree .tapren>span:not(.apn){font-size:clamp(20px,5.8vw,23px);font-weight:800;text-align:left;line-height:1.15}   /* sense cofre (ella) */
+.tree .tapren .apn{display:flex;gap:4px;flex:none}.tree .tapren .apn i{width:11px;height:11px;border-radius:50%;background:#d6d6d6}.tree .tapren .apn i.on{background:#2fbf71}
+.tree .tpcof svg{width:40px;height:auto;display:block}
+.tree{position:relative;padding:18px 8px 34px 6px;flex:1;display:flex;flex-direction:column;justify-content:space-around;min-height:100%}
+.tree .tsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tree .br{position:relative;z-index:1;margin-left:58px;padding-left:10px;min-width:0;margin-bottom:34px}
+.tree .lab{font:900 22px/1.1 Quicksand,sans-serif;letter-spacing:1.5px;margin:0 0 8px 4px}.tree .lab.ap{color:#2f7d44}.tree .lab.jg{color:#c25e00}
+.tree .row{display:flex;align-items:center;gap:10px}
+.tree .tmore[hidden]{display:none!important}.tree .tprb{flex-direction:column;gap:4px;padding:8px 8px}.tree .tprb .pri{display:flex;gap:6px;justify-content:center}.tree .tprb .pri[hidden]{display:none}.tree .tprb{align-self:stretch;font-size:clamp(22px,6.4vw,27px)}.tree .tprb .pri svg{width:30px;height:30px}.tree .tpc{display:flex;align-items:center;gap:16px;background:#fff;border:3px solid #3f9b57;border-radius:20px;padding:10px 16px;box-shadow:0 4px 0 rgba(0,0,0,.08);text-decoration:none;color:#2f7d44;font:800 clamp(21px,6vw,26px)/1.15 Quicksand,sans-serif}.tree .tpc svg{width:clamp(58px,17vw,76px);height:clamp(58px,17vw,76px);flex:none}.tree .prv .games{gap:16px}.prv .games:has(.tpc:nth-child(4)){gap:10px}.prv .games:has(.tpc:nth-child(4)) .tpc svg{width:clamp(44px,12vh,64px);height:clamp(44px,12vh,64px)}.prv .games:has(.tpc:nth-child(4)) .tpc{padding:6px 14px}.prv .games:has(.tpc:nth-child(5)){gap:9px}.prv .games:has(.tpc:nth-child(5)) .tpc svg{width:clamp(38px,7vh,56px);height:clamp(38px,7vh,56px)}.prv .games:has(.tpc:nth-child(5)) .tpc{padding:5px 14px}@media (max-height:700px){.prv .games:has(.tpc:nth-child(4)){gap:8px}.prv .games:has(.tpc:nth-child(4)) .tpc svg{width:46px;height:46px}.prv .games:has(.tpc:nth-child(4)) .tpc{padding:4px 14px}.prv .games:has(.tpc:nth-child(5)){gap:6px}.prv .games:has(.tpc:nth-child(5)) .tpc svg{width:38px;height:38px}.prv .games:has(.tpc:nth-child(5)) .tpc{padding:3px 14px;font-size:21px}}
+.tree .tcof{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;background:#fff;border:3px solid #d9c7a6;border-radius:20px;padding:8px 10px 6px;box-shadow:0 4px 0 rgba(0,0,0,.08);color:#6a3d12;font:800 18px/1.1 Quicksand,sans-serif;flex:none}
+.tree .tcof .chest{width:clamp(70px,21vw,86px);height:auto;display:block}
+.tree .tmore{border:3px solid;border-radius:20px;background:#fff;font:800 clamp(19px,5.6vw,23px)/1.15 Quicksand,sans-serif;padding:14px 10px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.08);text-decoration:none;cursor:pointer;flex:1;min-width:0}
+.tree .tmore b{font-size:1.25em;line-height:1}.tree .tmore.ap{border-color:#3f9b57;color:#2f7d44}.tree .tmore.jg{border-color:#f08a24;color:#c25e00}
+.tree .games{display:flex;flex-direction:column;gap:14px}
+.tree .tj{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #d9c7a6;border-radius:20px;padding:10px;min-height:72px;box-shadow:0 4px 0 rgba(0,0,0,.08);text-decoration:none;color:#6a3d12;font:800 clamp(20px,6vw,23px)/1.15 Quicksand,sans-serif}
+.tree .dau{font-size:30px;line-height:1;flex:none}.tree .nm{flex:1;min-width:0}
+.tree .tj .ok{position:relative;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e4e6e4;border:3px solid #b9bdb9;color:#6c726c;font:900 17px/1 Quicksand,sans-serif}
+.tree .tj.done:not(.pend) .ok{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84a 45%,#e0a50a);border-color:#b87a06;color:#5c3500}
+.tree .tj.done:not(.pend) .ok::after{content:"✓";position:absolute;right:-8px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#2f9e44;border:2px solid #fff;color:#fff;font:900 13px/18px sans-serif;text-align:center}
+.tree .tcof.done::after{content:"✓";position:absolute;margin:-6px 0 0 62px;width:26px;height:26px;border-radius:50%;background:#2f9e44;border:2px solid #fff;color:#fff;font:900 15px/22px sans-serif;text-align:center}.tree .tcof{position:relative}.tree .tfet{margin-left:auto;width:clamp(30px,8.5vw,38px);height:clamp(30px,8.5vw,38px);flex:none;display:block}.tree .tfet svg{width:100%!important;height:100%!important;display:block}.tree .tcof .tfet{position:absolute;top:-10px;right:-10px;margin:0;width:30px;height:30px}
+.tree .next{animation:tnext 1.6s ease-in-out infinite}@keyframes tnext{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.08),0 0 0 0 rgba(255,200,40,0)}50%{box-shadow:0 4px 0 rgba(0,0,0,.08),0 0 0 5px #ffd84a,0 0 22px 6px rgba(255,200,40,.75)}}
+.tree .tj{font-size:clamp(19px,5.6vw,23px);gap:8px}.tree .dau{font-size:28px}
+@media (max-height:740px){.tree{padding-top:8px;padding-bottom:22px;justify-content:flex-start}.tree .br{margin-bottom:22px}.tree .lab{font-size:19px;margin-bottom:5px}.tree .tcof{padding:4px 8px 3px;font-size:16px}.tree .tcof .chest{width:58px}.tree .tmore{padding:10px 8px}.tree .games{gap:9px}.tree .tj{min-height:56px;padding:6px 10px}.tree .tj .ok{width:40px;height:40px;font-size:15px}.tree .tcof.done::after{margin-left:44px}}
+header .pcount.eq{gap:6px;padding:5px 14px}.pcount.eq i{font:900 26px/1 Quicksand,sans-serif;font-style:normal;color:#fff}
+.pcount.eq .hc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e4e6e4;border:3px solid #b9bdb9;color:#6c726c;font:900 16px/1 Quicksand,sans-serif;transition:all .4s}
+.pcount.eq .hc.on{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84a 45%,#e0a50a);border-color:#b87a06;color:#5c3500}
+.pcount.eq .ps{width:46px;height:46px}
+.tree.ts-a .br{margin-left:28px}.tree.ts-a .b1{margin-top:26px}   /* 15-12-2026 (ella): amb la copa; sense l'herba del terra (la versió «tot més amunt i sense copa» no li va agradar) */
+@media (max-height:740px){.tree{padding-bottom:4px!important}.tree .b2{margin-bottom:12px}.tree.ts-a .b1{margin-top:6px}}.tree.ts-b .br{margin-left:26px}.tree.ts-c .br{margin-left:16px}
+/* 15-12-2026 (ella): «que jugar es vegi millor»: títols com a etiquetes de color (APRENDRE verda, JUGAR taronja) i els jocs amb fons taronja clar */
+.tree .lab{display:inline-block;color:#fff!important;border-radius:999px;padding:5px 16px 4px;font-size:21px;box-shadow:0 3px 0 rgba(0,0,0,.12)}.tree .lab.ap{background:#3f9b57}.tree .lab.jg{background:#f08a24;font-size:24px;padding:6px 20px 5px}
+.tree .tj{background:#fff4e6!important}.tree .tmore.jg{background:#fff4e6}
+/* 15-12-2026 (ella): sense ticks; Aprendre VERD i Jugar TARONJA; el dau només al títol JUGAR */
+.tree .tj.done:not(.pend) .ok::after,.tree .tcof.done::after{display:none}
+.tree .tcof{border-color:#3f9b57;color:#2f7d44}.tree .tj{border-color:#f08a24;color:#a34e00}   /* 15-12-2026 (ella): el dau als 3 botons de Jugar, no al títol */
+.tree .ldau{font-size:26px;vertical-align:-3px;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.tree .next{animation:none;box-shadow:0 0 0 4px #ffd84a}}
+.tree .tj .ic{font-size:28px;line-height:1;flex:none}.tree .tpc .ic2{display:grid;place-items:center;width:clamp(58px,17vw,76px);height:clamp(58px,17vw,76px);font-size:44px;flex:none}.tree .tpc .ic2 svg{width:100%;height:100%}
+body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
 <header><button class="back" id="back" type="button" aria-label="Enrere"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <h1 id="ttl">Separació de síl·labes</h1><div class="pill" id="pill" aria-label="Dues monedes de 50 fan una pedra"></div></header>
 <main id="m">
- <!-- ARBRE -->
- <section class="v arbre" id="v-arbre">
-  <svg class="tronc" viewBox="0 0 70 600" preserveAspectRatio="none" aria-hidden="true"><path d="M22 0 H48 L46 600 H24Z" fill="#8a5a2b"/><path d="M30 20 V590 M40 60 V560" stroke="#6b4423" stroke-width="3"/><path d="M46 70 Q80 66 120 74" stroke="#8a5a2b" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M46 300 Q80 296 120 304" stroke="#8a5a2b" stroke-width="10" fill="none" stroke-linecap="round"/></svg>
-  <span class="lbl">APRENDRE</span>
-  <button class="btn ap" type="button" data-go="apren"><span>Aprèn a separar síl·labes</span><span class="dots" id="dots"></span></button>
-  <span class="lbl j">JUGAR</span>
-  <button class="btn jg" type="button" data-go="j1"><span class="ic">👏</span><span class="nm">Compta els cops</span><span class="cn" data-cn="1"></span></button>
-  <button class="btn jg" type="button" data-go="j2"><span class="ic">✂️</span><span class="nm">Talla la paraula</span><span class="cn" data-cn="2"></span></button>
- </section>
- <!-- APRÈN -->
- <section class="v" id="v-apren"><div id="aprList"></div></section>
+ <!-- ARBRE i APRÈN: el mateix arbre de Vocabulari (es pinta per codi) -->
+ <section class="v" id="v-arbre"></section>
+ <section class="v" id="v-apren"></section>
  <!-- PANTALLA D'ACTIVITAT O JOC (es pinta per codi) -->
  <section class="v" id="v-act"></section>
 </main>
@@ -127,22 +162,65 @@ body.act .tabbar{display:none!important}body.act .pill{display:none}body.act mai
   // les 6 passes d'Aprèn (el brot del tema les compta)
   // 23-12-2026 (ella): EL COFRE = LA TEORIA, a tota l'app el mateix (el marc teòric); sempre la 1a activitat d'Aprèn, amb el dibuix del cofre
   const COFRE = '<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M6 24h52v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#a0612b" stroke="#5c3615" stroke-width="2.5"/><path d="M6 24c0-12 8-20 26-20s26 8 26 20z" fill="#b8742f" stroke="#5c3615" stroke-width="2.5"/><path d="M8 46v4a4 4 0 0 0 4 4h6M56 46v4a4 4 0 0 1-4 4h-6" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 24h52" stroke="#f2c14e" stroke-width="5"/><rect x="26" y="20" width="12" height="16" rx="3" fill="#f2c14e" stroke="#8a5a12" stroke-width="2"/><circle cx="32" cy="27" r="2.4" fill="#5c3615"/><path d="M32 28v5" stroke="#5c3615" stroke-width="2"/></svg>';
-  const ACT = [['cofre', COFRE, 'La teoria'], ['mira', '👂', 'Mira i escolta'], ['aratu', '👏', 'Ara tu!'], ['comes', '❓', 'Com es diu?'], ['dictat', '🔈', 'Dictat'], ['escriu', '✂️', 'Escriu-ho']];
+  /* 23-12-2026 (ella): les mateixes icones que a Vocabulari (copiades de colors-apren.html) */
+  const CH = '<svg class="chest" viewBox="0 0 100 90" aria-hidden="true"><rect x="6" y="34" width="88" height="50" rx="8" fill="#a8652c" stroke="#5c3510" stroke-width="4"/><path d="M6 40 Q6 8 50 8 Q94 8 94 40 Z" fill="#c07a3a" stroke="#5c3510" stroke-width="4"/><rect x="6" y="36" width="88" height="8" fill="#e7b43a"/><rect x="42" y="38" width="16" height="22" rx="3" fill="#e7b43a" stroke="#5c3510" stroke-width="3"/><circle cx="50" cy="47" r="3" fill="#5c3510"/></svg>';
+  const IC = {
+    ear: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M34 78 C22 72 20 56 24 42 C30 22 46 12 62 16 C78 20 86 36 82 52 C79 64 68 66 64 76 C60 88 44 92 36 84" fill="#f6c99b" stroke="#5c3510" stroke-width="6" stroke-linecap="round"/><path d="M42 52 C40 38 50 30 60 32 C68 34 70 44 64 50 C60 54 56 52 54 58" fill="none" stroke="#5c3510" stroke-width="6" stroke-linecap="round"/></svg>',
+    mic: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="36" y="10" width="28" height="48" rx="14" fill="#3f9b57" stroke="#1f4d2b" stroke-width="5"/><path d="M24 44 C24 64 36 72 50 72 C64 72 76 64 76 44" fill="none" stroke="#1f4d2b" stroke-width="6" stroke-linecap="round"/><path d="M50 72 V88 M36 90 H64" stroke="#1f4d2b" stroke-width="6" stroke-linecap="round"/></svg>',
+    kb: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="26" width="84" height="52" rx="10" fill="#fff" stroke="#2f7d44" stroke-width="6"/><path d="M22 42h8M40 42h8M58 42h8M76 42h2M22 58h4M34 58h32M74 58h4" stroke="#2f7d44" stroke-width="7" stroke-linecap="round"/></svg>',
+    dic: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 40h14l18-14v48L24 60H10z" fill="#3f9b57" stroke="#1f4d2b" stroke-width="5" stroke-linejoin="round"/><path d="M54 38a16 16 0 0 1 0 24" stroke="#1f4d2b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M62 88l6-18 22-22 10 10-22 22z" fill="#f2c14e" stroke="#5c3510" stroke-width="5" stroke-linejoin="round"/></svg>',
+    pen: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 86l6-20 48-48 14 14-48 48z" fill="#f2c14e" stroke="#5c3510" stroke-width="6" stroke-linejoin="round"/><path d="M62 28l14 14M24 66l10 10" stroke="#5c3510" stroke-width="6" stroke-linecap="round"/></svg>',
+    ask: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 20 Q14 10 24 10 H76 Q86 10 86 20 V60 Q86 70 76 70 H44 L26 88 L30 70 H24 Q14 70 14 60 Z" fill="#fff" stroke="#2f7d44" stroke-width="6" stroke-linejoin="round"/><text x="50" y="54" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="900" font-size="46" fill="#2f7d44">?</text></svg>'};
+  const ACT = [['cofre', '<span class="tpcof">' + CH + '</span>', 'La teoria'], ['mira', IC.ear, 'Mira i escolta'], ['aratu', IC.mic, 'Ara tu!'], ['comes', IC.ask, 'Com es diu?'], ['dictat', IC.dic, 'Dictat'], ['escriu', IC.pen, 'Escriu-ho']];
+  // abans: const ACT = [['cofre', COFRE, 'La teoria'], ['mira', '👂', 'Mira i escolta'], ['aratu', '👏', 'Ara tu!'], ['comes', '❓', 'Com es diu?'], ['dictat', '🔈', 'Dictat'], ['escriu', '✂️', 'Escriu-ho']];
   const FR = {cofre: 'Molt bé! Endavant!', mira: 'Fantàstic!', aratu: "T'has esforçat molt! Segueix així!", comes: 'Molt bé! Segueix així!', dictat: 'Fantàstic! Has practicat molt!', escriu: 'Estàs avançant molt!'};
   const brot = () => get('brot', []);
-  const pinta = () => {
-    $('dots').innerHTML = ACT.map(a => `<b class="${brot().includes(a[0]) ? 'on' : ''}"></b>`).join('');
-    document.querySelectorAll('[data-cn]').forEach(c => c.innerHTML = COINS(get('fets', []).includes(+c.dataset.cn)));
-    $('aprList').innerHTML = `<span class="lbl">APRÈN</span>` + ACT.map((a, i) => `<button class="btn" type="button" data-go="${i ? 'a' + i : 'regla'}"><span class="ico2">${a[1]}</span><span class="nm">${a[2]}</span><span class="tk${brot().includes(a[0]) ? ' on' : ''}">✓</span></button>`).join('');
-  };
+  // L'ARBRE (com a Vocabulari): tronc tallat a l'esquerra amb la copa, dues branques-prestatge (APRENDRE / JUGAR) o (APRÈN / les 6 passes)
+  const TIC = on => `<span class="tfet${on ? ' on' : ''}" aria-label="${on ? 'Fet' : 'Per fer'}">${on ? ESP.CHECK : '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#e3e3e3" stroke="#b9b9b9" stroke-width="6"/><path d="M29 52l14 14 28-30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</span>`;
+  const dibuixa = tr => { const sv = tr.querySelector('.tsvg'), TS = 'a'; tr.classList.add('ts-a');
+  const draw = () => { { const tb = document.querySelector('.tabbar'), b = (tb ? tb.getBoundingClientRect().top : innerHeight) + scrollY, t = tr.getBoundingClientRect().top + scrollY; tr.style.minHeight = Math.max(0, Math.round(b - t - 24)) + "px"; }   // el tronc arriba fins a baix
+    const R = tr.getBoundingClientRect(), H = R.height, W = R.width, top = 0, bot = H + 4;
+    const M = {a: {X: 4, w: 26, c1: '#5e3a1c', c2: '#9a6638', c3: '#4f3016', bw: 13, ln: '', lf: '#62b843', bark: true},
+               b: {X: 4, w: 24, c1: '#a8692f', c2: '#d79a58', c3: '#8a5424', bw: 15, ln: '#6e4218', lf: '#6cc04a', bark: false},
+               c: {X: 2, w: 12, c1: '#6d4524', c2: '#a87444', c3: '#5a381c', bw: 7, ln: '', lf: '#7cc25a', bark: false}}[TS] || {};
+    const {X, w, bw} = M; let o = `<defs><linearGradient id="tbk" x1="0" x2="1"><stop offset="0" stop-color="${M.c1}"/><stop offset=".55" stop-color="${M.c2}"/><stop offset="1" stop-color="${M.c3}"/></linearGradient><linearGradient id="tbr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${M.c2}"/><stop offset="1" stop-color="${M.c3}"/></linearGradient></defs>`;
+    const st = M.ln ? ` stroke="${M.ln}" stroke-width="3" stroke-linejoin="round"` : '';
+    const fulla = (x, y, r, sc = 1) => TS === 'b' ? `<g transform="translate(${x} ${y}) rotate(${r}) scale(${sc})"><ellipse cx="11" cy="0" rx="13" ry="8" fill="${M.lf}" stroke="#3f8a2a" stroke-width="2"/></g>` : `<g transform="translate(${x} ${y}) rotate(${r}) scale(${sc})"><path d="M0 0 C6 -9 18 -9 22 0 C18 9 6 9 0 0Z" fill="${M.lf}"/><path d="M1 0 L20 0" stroke="#3f7f2a" stroke-width="1.4"/></g>`;
+    // tronc: centrat a la vora (X ≈ 0), se'n veu la meitat
+    if (TS === 'a') o += `<path d="M${X - w - 4} ${bot} C${X - w} ${H * .7} ${X - w + 6} ${H * .45} ${X - w + 2} ${H * .2} C${X - w} ${top + 20} ${X - 6} ${top} ${X} ${top} C${X + 8} ${top} ${X + w - 6} ${top + 24} ${X + w - 4} ${H * .22} C${X + w - 8} ${H * .45} ${X + w + 2} ${H * .7} ${X + w + 8} ${bot}Z" fill="url(#tbk)"/>`;
+    else o += `<path d="M${X - w} ${bot} L${X - w + 2} ${top + 10} Q${X} ${top - 6} ${X + w - 2} ${top + 10} L${X + w} ${bot}Z" fill="url(#tbk)"${st}/>`;
+    // la copa (15-12-2026, ella: «el tronc de dalt hauria d'acabar amb la copa»), també tallada per la vora; a sota dels botons (l'SVG va al fons)
+    if (TS === 'a') { const cy = top + 34;   /* copa (15-12-2026, ella: es queda; només fora l'herba) */ o += `<defs><radialGradient id="tcp" cx="40%" cy="35%"><stop offset="0" stop-color="#8fd16a"/><stop offset=".6" stop-color="#5aa83c"/><stop offset="1" stop-color="#3f8a2a"/></radialGradient></defs>`;
+      [[X - 30, cy + 6, 40], [X + 18, cy - 8, 42], [X + 52, cy + 14, 30], [X - 4, cy + 34, 36], [X + 40, cy + 40, 28], [X - 36, cy + 44, 30]].forEach(([cx, yy, r]) => { o += `<circle cx="${cx}" cy="${yy}" r="${r}" fill="url(#tcp)"/>`; });
+      [[X + 8, cy - 22, 16], [X + 46, cy + 2, 12], [X - 14, cy + 18, 14], [X + 30, cy + 34, 10]].forEach(([cx, yy, r]) => { o += `<circle cx="${cx}" cy="${yy}" r="${r}" fill="#a6dd7e" opacity=".55"/>`; });
+      [[X + 74, cy + 20, 20], [X + 60, cy + 58, 60], [X + 70, cy - 4, -20]].forEach(([a, b, c]) => { o += fulla(a, b, c, 1.2); }); }
+    if (false && TS === 'a') o += `<ellipse cx="${X + 10}" cy="${bot - 2}" rx="${w + 34}" ry="12" fill="#6f9a3e"/><path d="M${X + 20} ${bot - 6} q4 -12 8 0 M${X + 44} ${bot - 4} q3 -10 6 0 M${X - 4} ${bot - 6} q3 -9 6 0" stroke="#5a8a2e" stroke-width="3" fill="none" stroke-linecap="round"/>`;   // herba al peu
+    if (M.bark) for (let i = 0; i < 10; i++) { const yy = top + 30 + i * (bot - top - 60) / 10, dx = (i % 3) * 4 + 2; o += `<path d="M${X + dx} ${yy} q3 14 -1 28" stroke="#3f2612" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>`; }
+    if (TS === 'b') for (let i = 0; i < 6; i++) { const yy = top + 50 + i * (bot - top - 80) / 6; o += `<path d="M${X + 4} ${yy} q8 6 2 16" stroke="${M.ln}" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/>`; }
+    // branques-prestatge sota cada fila
+    tr.querySelectorAll('.b1 .row, .b2 .games').forEach(el => { const r = el.getBoundingClientRect(), yb = r.bottom - R.top + 4 + bw / 2, xe = r.right - R.left - 4, x0 = X + w - 4;
+      if (TS === 'a') o += `<path d="M${x0} ${yb - bw - 6} C${x0 + 30} ${yb - bw / 2} ${x0 + 60} ${yb - bw / 2 + 2} ${xe} ${yb - 3} Q${xe + 6} ${yb} ${xe} ${yb + 3} C${x0 + 60} ${yb + bw / 2 + 2} ${x0 + 30} ${yb + bw / 2 + 4} ${x0} ${yb + bw}Z" fill="url(#tbr)"/>`
+        + `<path d="M${(x0 + xe) / 2} ${yb + 2} q14 4 22 16" stroke="${M.c3}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+      else o += `<path d="M${x0} ${yb - bw / 2} L${xe - bw / 2} ${yb - bw / 2 + 1} Q${xe + 2} ${yb} ${xe - bw / 2} ${yb + bw / 2 - 1} L${x0} ${yb + bw / 2}Z" fill="url(#tbr)"${st}/>`;
+      const L = TS === 'c' ? [[xe - 40, yb + 2, 25, .8], [xe - 6, yb - 2, -25, .8]] : TS === 'b' ? [[xe - 26, yb - 4, -30, 1.1], [xe - 6, yb + 6, 30, 1.1], [xe - 140, yb + 10, 160, .9], [(x0 + xe) / 2 + 30, yb + 12, 70, .9]] : [[xe - 30, yb + 8, 30, 1.25], [xe - 120, yb + 10, 150, 1.2], [xe - 4, yb - 2, -20, 1.3], [(x0 + xe) / 2 + 22, yb + 20, 60, 1.2]];
+      L.forEach(([a, b, c, k]) => { o += fulla(a, b, c, k); }); });
+    sv.setAttribute('viewBox', `0 0 ${W} ${H}`); sv.innerHTML = o; };
+    draw(); setTimeout(draw, 60); document.fonts && document.fonts.ready.then(draw); tr._draw = draw; };
+  const pinta = () => { const B = brot(), F = get('fets', []), nfet = ACT.filter(a => B.includes(a[0])).length;
+    const ta = $('v-arbre'), tp = $('v-apren');
+    ta.innerHTML = `<div class="tree"><svg class="tsvg" aria-hidden="true"></svg>
+      <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tmore ap tprb tapren${nfet === 6 ? ' done' : ''}" data-go="apren" href="#apren"><span class="apt">Aprèn a separar síl·labes</span><span class="apn" aria-label="${nfet} de 6 fets">${'<i class=on></i>'.repeat(nfet)}${'<i></i>'.repeat(6 - nfet)}</span></a></div></div>
+      <div class="br b2"><div class="lab jg">JUGAR</div><div class="games">${[[1, '🎲', 'Compta els cops'], [2, '🎲', 'Talla la paraula']].map(([g, ic, nm]) => `<a class="tj${F.includes(g) ? ' done' : ''}" data-go="j${g}" href="#j${g}"><span class="dau" aria-hidden="true">${ic}</span><span class="nm">${nm}</span><span class="ok" aria-hidden="true"><span class="pt">50</span></span></a>`).join('')}</div></div></div>`;
+    tp.innerHTML = `<div class="tree"><svg class="tsvg" aria-hidden="true"></svg><div class="br b1 prv"><div class="lab ap">APRÈN</div></div><div class="br b2 prv"><div class="games">${ACT.map((a, i) => `<a class="tpc" data-go="${i ? 'a' + i : 'regla'}" href="#${i ? 'a' + i : 'regla'}">${a[1]}<span>${a[2]}</span>${TIC(B.includes(a[0]))}</a>`).join('')}</div></div></div>`;
+    const nx = !B.includes('cofre') ? ta.querySelector('.tapren') : ta.querySelector('.tj:not(.done)'); if (nx) nx.classList.add('next'); };
   // NAVEGACIÓ per #: (res) arbre · #apren · #regla · #a1…#a5 · #j1 #j2
   const vista = () => { const h = location.hash.slice(1) || 'arbre'; try { treu(); } catch {} document.querySelectorAll('.v').forEach(v => v.classList.remove('on')); try { speechSynthesis.cancel(); } catch {}
     pinta(); scrollTo(0, 0);
     document.body.classList.toggle('act', h !== 'arbre' && h !== 'apren');
-    if (h === 'arbre' || h === 'apren') { $('v-' + h).classList.add('on'); $('ttl').textContent = h === 'apren' ? 'Aprèn' : T.nom; return; }
+    if (h === 'arbre' || h === 'apren') { $('v-' + h).classList.add('on'); $('ttl').textContent = h === 'apren' ? 'Aprèn' : T.nom; requestAnimationFrame(() => dibuixa($('v-' + h).querySelector('.tree'))); return; }
     $('v-act').classList.add('on'); ({regla, resum: regla, a1, a2, a3, a4, a5, j1, j2}[h] || (() => location.hash = ''))(); };
   $('back').onclick = () => { const h = location.hash.slice(1); if (!h) location.href = 'gramatica.html#acc'; else if (h === 'apren' || /^j/.test(h)) location.hash = ''; else if (h === 'resum' && sessionStorage.getItem('qsil-joc')) location.hash = sessionStorage.getItem('qsil-joc'); else location.hash = 'apren'; };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go; });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); location.hash = b.dataset.go; } });
   addEventListener('hashchange', vista);
   const A = $('v-act');
   const acaba = act => ESP.apren(FR[act], location.pathname.split('/').pop() + '?t=' + T.id + '#apren', act);
