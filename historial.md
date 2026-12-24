@@ -653,3 +653,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 24-12-2026, 17:50 (ella, a + Cc): carpetes de Reptes amb només «0/7», sense la moneda de 50 (no s'entenia). v457.
 - 24-12-2026, 17:57 (ella): a casa (els 5 mons) la pàgina es movia i a sota sortia un espai blau (el padding de la barra la feia 92 px més alta) → paisatge.html sense moure's (html/body height 100%, overflow hidden, sense padding de barra). v458.
 - 24-12-2026, 18:02 (ella, Cc): Matemàtiques: «Hora i diners» partida en dues rondes, «L'hora» (id hora) i «Els diners» (id diners), 3 nivells × 10 preguntes + cofres nous. v459.
+- 24-12-2026, 18:12 (ella): Matemàtiques: «L'hora» → «El rellotge» (id hora): Fàcil en punt i dos quarts; Mitjà en punt, un quart, dos quarts i tres quarts; Difícil barreja (matí, tarda, vespre, 24 h). Preguntes de minuts/segons d'abans, comentades. Cofres nous. Rellotge gran dibuixat a Fàcil i Mitjà, respostes en 2×2 sense dibuix. v460.

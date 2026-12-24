@@ -236,98 +236,146 @@
 🏃 | la marató
 🚶 | caminar
 #! 24-12-2026 (ella, Cc): «Hora i diners» partida en dues rondes. Els cofres d'abans, comentats:
+#! #! 24-12-2026, 18:12 (ella): «L'hora» → «El rellotge». Els cofres d'abans, comentats:
+#! ## mat:hora:0
+#! #! 🕐 | l'hora
+#! #! ⏰ | el rellotge
+#! #! ☀️ | el dia
+#! #! ⏱️ | el minut
+#! #! 🪙 | la moneda
+#! #! #€ | l'euro
+#! #! 💶 | el bitllet
+#! #! 🏷️ | valer !
+#! #! 🍽️ | dinar !
+#! #! 🕛 | el migdia
+#! #! 🌃 | la mitjanit
+#! #! 🌅 | l'alba
+#! #! #365 | l'any
+#! #! 🗓️ | el mes
+#! #! ## mat:hora:1
+#! #! #¼ | el quart
+#! #! #½ | mitja
+#! #! 🕐 | l'hora
+#! #! ⏱️ | el minut
+#! #! 🛒 | comprar
+#! #! 🥖 | el pa
+#! #! 💳 | pagar !
+#! #! 💱 | el canvi
+#! #! ↩️ | tornar
+#! #! 💶 | el bitllet
+#! #! 🪙 | la moneda
+#! #! 🌅 | el matí
+#! #! 🟢 | verd
+#! #! #€ | l'euro
+#! #! ## mat:hora:2
+#! #! #¼ | el quart
+#! #! 🌆 | el vespre
+#! #! 🕐 | l'hora
+#! #! ⏱️ | el minut
+#! #! 👕 | la samarreta
+#! #! 🏷️ | el descompte
+#! #! ⏲️ | el segon
+#! #! 💰 | cobrar
+#! #! 🗓️ | el traspàs
+#! #! #€ | l'euro !
+#! #! 🚂 | el tren
+#! #! 🏁 | arribar
+#! #! #% | el percentatge !
+#! #! ☀️ | el dia
+#! #! 🪙 | valer !
+#! #! #7 | set
 #! ## mat:hora:0
 #! 🕐 | l'hora
 #! ⏰ | el rellotge
+#! ⏰ | el despertador
 #! ☀️ | el dia
 #! ⏱️ | el minut
-#! 🪙 | la moneda
-#! #€ | l'euro
-#! 💶 | el bitllet
-#! 🏷️ | valer !
-#! 🍽️ | dinar !
+#! ⏱️ | el segon
+#! 🕐 | l'agulla
+#! 🤏 | petita
 #! 🕛 | el migdia
 #! 🌃 | la mitjanit
-#! 🌅 | l'alba
-#! #365 | l'any
-#! 🗓️ | el mes
+#! 🌅 | el matí
+#! 🌅 | el sol
+#! 🍽️ | dinar
+#! 😴 | despertar-se
 #! ## mat:hora:1
 #! #¼ | el quart
 #! #½ | mitja
 #! 🕐 | l'hora
 #! ⏱️ | el minut
-#! 🛒 | comprar
-#! 🥖 | el pa
-#! 💳 | pagar !
-#! 💱 | el canvi
-#! ↩️ | tornar
-#! 💶 | el bitllet
-#! 🪙 | la moneda
+#! 🌃 | la nit
+#! 🌃 | la mitjanit
+#! 🌇 | el vespre
 #! 🌅 | el matí
-#! 🟢 | verd
-#! #€ | l'euro
+#! ⚽ | el partit
+#! ⚽ | el futbol
+#! ☕ | el descans
+#! ⏳ | durar
+#! #24 | el format
+#! 🔢 | quants
 #! ## mat:hora:2
 #! #¼ | el quart
 #! 🌆 | el vespre
-#! 🕐 | l'hora
+#! 🕐 | les hores
 #! ⏱️ | el minut
-#! 👕 | la samarreta
-#! 🏷️ | el descompte
 #! ⏲️ | el segon
-#! 💰 | cobrar
-#! 🗓️ | el traspàs
-#! #€ | l'euro !
 #! 🚂 | el tren
 #! 🏁 | arribar
-#! #% | el percentatge !
+#! ⏳ | trigar
+#! 🗓️ | la setmana
 #! ☀️ | el dia
-#! 🪙 | valer !
-#! #7 | set
+#! 😴 | dormir
+#! #24 | el format
+#! 🌍 | Londres
+#! #½ | mitja
 ## mat:hora:0
-🕐 | l'hora
 ⏰ | el rellotge
-⏰ | el despertador
-☀️ | el dia
-⏱️ | el minut
-⏱️ | el segon
-🕐 | l'agulla
-🤏 | petita
-🕛 | el migdia
-🌃 | la mitjanit
-🌅 | el matí
-🌅 | el sol
-🍽️ | dinar
-😴 | despertar-se
-## mat:hora:1
-#¼ | el quart
-#½ | mitja
 🕐 | l'hora
-⏱️ | el minut
-🌃 | la nit
-🌃 | la mitjanit
-🌇 | el vespre
-🌅 | el matí
-⚽ | el partit
-⚽ | el futbol
-☕ | el descans
-⏳ | durar
-#24 | el format
-🔢 | quants
+🕐 | en punt !
+#½ | dos quarts
+🕐 | la una
+🕑 | les dues
+🕒 | les tres
+🕓 | les quatre
+🕔 | les cinc
+🕕 | les sis
+🕖 | les set
+🕗 | les vuit
+🕘 | les nou
+🕙 | les deu
+🕚 | les onze
+🕛 | les dotze
+## mat:hora:1
+⏰ | el rellotge
+🕐 | l'hora
+#¼ | un quart
+#½ | dos quarts
+#¾ | tres quarts
+🕕 | les sis
+🕑 | les dues
+🕒 | les tres
+🕓 | les quatre
+🕔 | les cinc
+🕗 | les vuit
+🕘 | les nou
+🕚 | les onze
+🕛 | les dotze
 ## mat:hora:2
-#¼ | el quart
+#¼ | un quart
+#½ | dos quarts
+#¾ | tres quarts
+🌅 | el matí
+☀️ | el migdia
+🌇 | la tarda !
 🌆 | el vespre
-🕐 | les hores
-⏱️ | el minut
-⏲️ | el segon
-🚂 | el tren
-🏁 | arribar
-⏳ | trigar
-🗓️ | la setmana
-☀️ | el dia
-😴 | dormir
+🌃 | la mitjanit
 #24 | el format
-🌍 | Londres
-#½ | mitja
+🕐 | les hores
+⏳ | passar
+#½ | mitja hora
+🕐 | la una
+🕛 | les dotze
 ## mat:diners:0
 💶 | l'euro
 🪙 | la moneda

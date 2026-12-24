@@ -23,6 +23,7 @@ header h1{margin:0;font:700 24px/1.1 Quicksand,sans-serif;flex:1}
 main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:560px;width:100%;margin:0 auto;gap:16px}
 .lv{align-self:center;font:800 17px Quicksand,sans-serif;background:#fff;border-radius:999px;padding:4px 16px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .q{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:16px 16px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.rell{display:block;width:min(40vw,150px);height:auto;margin:8px auto 0}.opts.rg2{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}.opts.rg2 .opt,.opts.rg2 .opt.txt{min-height:72px;padding:8px 6px;font-size:clamp(18px,5vw,21px);line-height:1.15;justify-content:center;text-align:center}
 .q p{margin:0;flex:1;font:800 clamp(22px,6.2vw,28px)/1.25 Quicksand,sans-serif}
 .q.ll{padding:12px 14px}.q.ll p{font-size:clamp(19px,5.4vw,24px);line-height:1.2}   /* 24-12-2026: preguntes llargues una mica més petites perquè tot càpiga a 360x640 */
 .q button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:#efe7ff;font-size:26px;cursor:pointer}
@@ -2486,6 +2487,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       ],
     ]},
     */
+    /* 24-12-2026, 18:12 (ella): «L’hora» → «El rellotge». La d’abans:
     {"id": "hora", "nom": "L'hora", "ico": "🕐", "q": [
       [  // 🌱 Fàcil
         ["Quina hora marca aquest rellotge? 🕒", 0, [["🕒", "les tres"], ["🕐", "la una"], ["🕘", "les nou"], ["🕖", "les set"]]],
@@ -2522,6 +2524,45 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
         ["Quantes hores té una setmana?", 0, [["", "168"], ["", "24"], ["", "70"], ["", "100"]]],
         ["Quants minuts són 2 hores i mitja?", 0, [["", "150"], ["", "230"], ["", "120"], ["", "250"]]],
         ["Si dorms de les 23:00 a les 7:00, quantes hores dorms?", 0, [["", "8"], ["", "6"], ["", "7"], ["", "16"]]],
+      ],
+    ]},
+    */
+    {"id": "hora", "nom": "El rellotge", "ico": "🕐", "q": [
+      [  // 🌱 Fàcil
+        ["Quina hora marca el rellotge? 🕒", 0, [["⏰", "les tres"], ["⏰", "les dues"], ["⏰", "les quatre"], ["⏰", "dos quarts de tres"]]],
+        ["Quina hora marca el rellotge? 🕖", 0, [["⏰", "les set"], ["⏰", "les sis"], ["⏰", "les vuit"], ["⏰", "dos quarts de set"]]],
+        ["Quina hora marca el rellotge? 🕞", 0, [["⏰", "dos quarts de quatre"], ["⏰", "dos quarts de tres"], ["⏰", "les tres"], ["⏰", "les quatre"]]],
+        ["Quina hora marca el rellotge? 🕦", 0, [["⏰", "dos quarts de dotze"], ["⏰", "dos quarts d’onze"], ["⏰", "les onze"], ["⏰", "les dotze"]]],
+        ["Quina hora marca el rellotge? 🕜", 0, [["⏰", "dos quarts de dues"], ["⏰", "dos quarts d’una"], ["⏰", "la una"], ["⏰", "les dues"]]],
+        ["Com es diu aquesta hora: 9:00?", 0, [["⏰", "les nou"], ["⏰", "les deu"], ["⏰", "dos quarts de nou"], ["⏰", "dos quarts de deu"]]],
+        ["Com es diu aquesta hora: 5:30?", 0, [["⏰", "dos quarts de sis"], ["⏰", "dos quarts de cinc"], ["⏰", "les cinc"], ["⏰", "les sis"]]],
+        ["Com es diu aquesta hora: 12:00?", 0, [["⏰", "les dotze"], ["⏰", "les onze"], ["⏰", "dos quarts de dotze"], ["⏰", "la una"]]],
+        ["Com es diu aquesta hora: 8:30?", 0, [["⏰", "dos quarts de nou"], ["⏰", "dos quarts de vuit"], ["⏰", "les vuit"], ["⏰", "les nou"]]],
+        ["Quina hora són «dos quarts de deu»?", 0, [["⏰", "9:30"], ["⏰", "10:30"], ["⏰", "10:00"], ["⏰", "9:00"]]],
+      ],
+      [  // 🌿 Mitjà
+        ["Com es diu aquesta hora: 4:15?", 0, [["⏰", "un quart de cinc"], ["⏰", "un quart de quatre"], ["⏰", "tres quarts de quatre"], ["⏰", "dos quarts de cinc"]]],
+        ["Com es diu aquesta hora: 7:45?", 0, [["⏰", "tres quarts de vuit"], ["⏰", "tres quarts de set"], ["⏰", "un quart de vuit"], ["⏰", "les vuit"]]],
+        ["Com es diu aquesta hora: 10:30?", 0, [["⏰", "dos quarts d’onze"], ["⏰", "dos quarts de deu"], ["⏰", "un quart d’onze"], ["⏰", "tres quarts d’onze"]]],
+        ["Com es diu aquesta hora: 2:15?", 0, [["⏰", "un quart de tres"], ["⏰", "un quart de dues"], ["⏰", "tres quarts de tres"], ["⏰", "dos quarts de tres"]]],
+        ["Com es diu aquesta hora: 6:00?", 0, [["⏰", "les sis"], ["⏰", "les set"], ["⏰", "un quart de sis"], ["⏰", "tres quarts de sis"]]],
+        ["Quina hora és «un quart de dues»?", 0, [["⏰", "1:15"], ["⏰", "2:15"], ["⏰", "1:45"], ["⏰", "2:45"]]],
+        ["Quina hora és «tres quarts de cinc»?", 0, [["⏰", "4:45"], ["⏰", "5:45"], ["⏰", "4:15"], ["⏰", "5:15"]]],
+        ["Quina hora és «dos quarts de vuit»?", 0, [["⏰", "7:30"], ["⏰", "8:30"], ["⏰", "7:00"], ["⏰", "8:00"]]],
+        ["Com es diu aquesta hora: 11:45?", 0, [["⏰", "tres quarts de dotze"], ["⏰", "tres quarts d’onze"], ["⏰", "un quart de dotze"], ["⏰", "dos quarts de dotze"]]],
+        ["Quina hora marca el rellotge? 🕘", 0, [["⏰", "les nou"], ["⏰", "les deu"], ["⏰", "un quart de nou"], ["⏰", "tres quarts de nou"]]],
+      ],
+      [  // 🌳 Difícil
+        ["«Tres quarts de deu del vespre», en format de 24 hores, són les…", 0, [["", "21:45"], ["", "22:45"], ["", "9:45"], ["", "21:15"]]],
+        ["«Dos quarts de set del vespre», en format de 24 hores, són les…", 0, [["", "18:30"], ["", "19:30"], ["", "18:15"], ["", "17:30"]]],
+        ["Quina hora és «un quart de dotze» del matí?", 0, [["", "11:15"], ["", "12:15"], ["", "11:45"], ["", "12:45"]]],
+        ["Com es diuen les 16:45?", 0, [["", "tres quarts de cinc"], ["", "tres quarts de quatre"], ["", "un quart de cinc"], ["", "un quart de sis"]]],
+        ["Com es diuen les 20:15?", 0, [["", "un quart de nou"], ["", "un quart de vuit"], ["", "tres quarts de nou"], ["", "dos quarts de nou"]]],
+        ["Com es diuen les 13:30?", 0, [["", "dos quarts de dues"], ["", "dos quarts d’una"], ["", "la una"], ["", "un quart de dues"]]],
+        ["Com es diuen les 00:00?", 0, [["", "mitjanit"], ["", "migdia"], ["", "la una"], ["", "les deu"]]],
+        ["Quina hora és «un quart d’una» del migdia?", 0, [["", "12:15"], ["", "13:15"], ["", "12:45"], ["", "11:15"]]],
+        ["Quina hora és «tres quarts de vuit» del matí?", 0, [["", "7:45"], ["", "8:45"], ["", "19:45"], ["", "7:15"]]],
+        ["Són dos quarts de tres i passa mitja hora. Quina hora és?", 0, [["", "les tres"], ["", "dos quarts de quatre"], ["", "un quart de tres"], ["", "tres quarts de tres"]]],
       ],
     ]},
     {"id": "diners", "nom": "Els diners", "ico": "💶", "q": [
@@ -2808,11 +2849,18 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       ps.forEach(p => { if (t < p.d) return; if (!p.land) { p.x += p.vx; p.y += p.vy; p.vy = Math.min(p.vy + .05, 4.5); p.r += .1; if (p.y >= p.floor) { p.y = p.floor; p.land = true; p.r = (Math.random() - .5) * .6; } }
         g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); });
       if (t < DUR) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+  // 24-12-2026 (ella): ronda EL RELLOTGE (Matemàtiques): a Fàcil i Mitjà, RELLOTGE GRAN dibuixat a la pregunta (en lloc de l'emoji petit) i respostes sense dibuix
+  const RELL = () => RD && RD.id === 'hora' && CK === 'mat';
+  const rellHora = q => { const e = [...q].find(c => { const n = c.codePointAt(0); return n >= 0x1F550 && n <= 0x1F567; }); if (e) { const n = e.codePointAt(0); return n <= 0x1F55B ? [n - 0x1F54F, 0] : [n - 0x1F55B, 30]; }
+    const m = q.match(/\b(\d{1,2}):(\d{2})\b/); return m && +m[1] <= 12 ? [+m[1] || 12, +m[2]] : null; };
+  const rellSVG = (h, m) => { const a = (h % 12 + m / 60) * 30, b = m * 6, R = 88, tk = [...Array(12)].map((_, i) => { const t = i * 30 * Math.PI / 180, r1 = i % 3 ? 76 : 70; return `<line x1="${100 + r1 * Math.sin(t)}" y1="${100 - r1 * Math.cos(t)}" x2="${100 + 82 * Math.sin(t)}" y2="${100 - 82 * Math.cos(t)}" stroke="#3b2a1a" stroke-width="${i % 3 ? 3 : 6}" stroke-linecap="round"/>`; }).join('');
+    return `<svg class="rell" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="${R + 6}" fill="#e07a2e"/><circle cx="100" cy="100" r="${R}" fill="#fffaf0"/>${tk}${[12, 3, 6, 9].map((n, i) => { const t = i * Math.PI / 2; return `<text x="${100 + 56 * Math.sin(t)}" y="${100 - 56 * Math.cos(t) + 9}" text-anchor="middle" font-size="26" font-weight="800" fill="#3b2a1a" font-family="Quicksand,sans-serif">${n}</text>`; }).join('')}
+      <line x1="100" y1="100" x2="${100 + 44 * Math.sin(a * Math.PI / 180)}" y2="${100 - 44 * Math.cos(a * Math.PI / 180)}" stroke="#2f5d3a" stroke-width="10" stroke-linecap="round"/><line x1="100" y1="100" x2="${100 + 70 * Math.sin(b * Math.PI / 180)}" y2="${100 - 70 * Math.cos(b * Math.PI / 180)}" stroke="#1f4f80" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="8" fill="#3b2a1a"/></svg>`; };
   function ask() { document.body.classList.add('playing'); if (Q[k].t === 'tap') return askTap();
-    lock = false; dots(); const [q, , op] = Q[k], txt = L > 0 || op.every(o => !o[0]);   // Fàcil: quadrats amb dibuix; Mitjà i Difícil: rectangles un sota l'altre (ella, 8-12-2026)
+    lock = false; dots(); const [q, , op] = Q[k], txt = L > 0 || op.every(o => !o[0]) || RELL();   // Fàcil: quadrats amb dibuix; Mitjà i Difícil: rectangles un sota l'altre (ella, 8-12-2026)
     const order = shuffle(op.map((o, i) => i));
-    main.innerHTML = `<span class="lv">${LVI[L]} ${LVN[L]} · ${k + 1} de ${Q.length}</span>${M !== 'calma' ? `<div class="bar${M === 't60' ? ' tot' : ''}" id="bar"><i></i>${M === 't60' ? '<b id="secs"></b>' : ''}</div>` : ''}<div class="q${q.length > 48 ? ' ll' : ''}"><p>${q}</p><button type="button" id="rep" aria-label="Torna-ho a escoltar">🔊</button></div>${Q[k][3] ? mapSVG(Q[k][3]) : ''}
-      <div class="opts${txt ? ' list' : ''}${Q[k][3] ? ' m2' : ''}">${order.map(i => `<button class="opt${txt ? ' txt' : ''}" type="button" data-i="${i}">${op[i][0] && L < 2 ? `<span class="e">${op[i][0]}</span>` : ''}<span>${op[i][1]}</span></button>`).join('')}</div>`;
+    main.innerHTML = `<span class="lv">${LVI[L]} ${LVN[L]} · ${k + 1} de ${Q.length}</span>${M !== 'calma' ? `<div class="bar${M === 't60' ? ' tot' : ''}" id="bar"><i></i>${M === 't60' ? '<b id="secs"></b>' : ''}</div>` : ''}<div class="q${q.length > 48 ? ' ll' : ''}"><p>${RELL() && L < 2 && rellHora(q) ? q.replace(/\s*[\u{1F550}-\u{1F567}]/u, '') : q}</p><button type="button" id="rep" aria-label="Torna-ho a escoltar">🔊</button></div>${RELL() && L < 2 && rellHora(q) ? rellSVG(...rellHora(q)) : ''}${Q[k][3] ? mapSVG(Q[k][3]) : ''}
+      <div class="opts${txt ? ' list' : ''}${Q[k][3] ? ' m2' : ''}${RELL() && L < 2 ? ' rg2' : ''}">${order.map(i => `<button class="opt${txt ? ' txt' : ''}" type="button" data-i="${i}">${op[i][0] && L < 2 && !RELL() ? `<span class="e">${op[i][0]}</span>` : ''}<span>${op[i][1]}</span></button>`).join('')}</div>`;
     $('rep').onclick = () => say(q); setTimeout(() => say(q), 250);
     if (M === 't60') { clearInterval(tm); const bi = main.querySelector('#bar i'), sc = $('secs');
       const tick = () => { const ms = tEnd - performance.now(), left = Math.max(0, ms / (TT * 1000)); bi.style.transform = `scaleX(${left})`; $('bar').classList.toggle('low', ms < 10000); sc.textContent = Math.max(0, Math.ceil(ms / 1000));
