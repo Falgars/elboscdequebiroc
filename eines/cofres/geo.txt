@@ -94,3 +94,279 @@
 🏔️ | els Pirineus
 🌿 | natural
 ⭐ | famós
+## geo:map:0
+👆 | tocar
+🗺️ | el mapa !
+🏙️ | la ciutat !
+🌊 | el mar
+🏔️ | els Pirineus
+🏞️ | el riu
+@delta | el delta
+🏙️ | Barcelona
+🏙️ | Girona
+🏙️ | Lleida
+🏙️ | Tarragona
+🏞️ | l'Ebre
+🌍 | França
+🏔️ | Andorra
+## geo:map:1
+🟠 | el punt
+〰️ | la línia
+🟧 | la zona
+🏙️ | la ciutat
+🏞️ | el riu
+🏔️ | les muntanyes
+🟠 | taronja
+🏔️ | els Pirineus
+🏔️ | els Alps
+🏔️ | els Ports
+🏙️ | Tortosa
+🏞️ | el Segre
+🏞️ | el Ter
+🏞️ | el Llobregat
+## geo:map:2
+⬆️ | el nord
+⬅️ | l'oest
+⬇️ | el sud
+🗺️ | la província
+🗺️ | la comarca
+🗺️ | la comunitat
+👥 | els habitants
+📏 | lluny
+🌊 | el mar
+🏖️ | la costa
+🏔️ | el Pirineu
+🏞️ | el riu
+🏙️ | la capital
+🔢 | quantes
+## geo:mun:0
+❄️ | la neu
+@cim | el cim
+@vall | la vall
+🌾 | la plana
+🎡 | el parc d'atraccions
+🏰 | el castell
+⚓ | el port
+🌲 | la serra
+🌳 | el bosc
+🌳 | el faig
+🌋 | el volcà
+🐐 | l'isard
+🦌 | les banyes
+🪨 | les roques
+⛷️ | l'esquí
+🏄 | el surf
+## geo:mun:1
+📏 | l'alçada
+📏 | els metres
+🔭 | l'observatori
+⭐ | els estels
+🌬️ | la tramuntana
+🌬️ | el vent
+🏞️ | la vall
+🌾 | plana
+🦅 | el trencalòs
+🦴 | els ossos
+@coll | el coll
+🥾 | el camí
+@glacera | les glaceres
+🌋 | els volcans
+⛰️ | la serralada
+🌊 | a tocar del mar
+## geo:mun:2
+🗺️ | la comarca
+⛰️ | la serralada
+🌾 | la plana
+🍴 | la forca
+@cim | el cim
+☀️ | el solell
+🌑 | l'obac
+⛰️ | la carena
+🪨 | la tartera
+🪨 | les pedres soltes
+⛰️ | el pendent
+🌲 | la serra
+🏔️ | Prelitoral
+🌊 | Litoral
+## geo:riu:0
+🏞️ | el riu
+🏞️ | l'estany
+@embassament | l'embassament
+🧱 | la paret
+🧱 | el ciment
+🌊 | el mar
+⛲ | el naixement
+@desembocadura | la desembocadura
+🌉 | el pont
+🦦 | la llúdriga
+👨 | els bigotis
+🌧️ | ploure
+📈 | créixer
+🏜️ | assecar-se
+✈️ | l'aeroport
+⛰️ | el cim
+## geo:riu:1
+@embassament | els embassaments
+🐟 | el silur
+🐦 | el blauet
+🎣 | pescar
+🏞️ | l'estany
+🚣 | el rem
+📏 | els metres
+🐦 | la gavina
+🦩 | el flamenc
+🐦 | el pardal
+🐟 | la tonyina
+🦈 | el tauró
+🌍 | França
+🏞️ | va a parar
+## geo:riu:2
+📏 | la llargada
+🌊 | l'oceà
+⛲ | néixer
+@congost | el congost
+🚣 | el ràfting
+💧 | el cabal
+@meandre | el meandre
+@afluent | la conca
+〰️ | la corba
+🏞️ | el llit
+@delta | el delta
+💧 | la quantitat
+🌍 | l'Atlàntic
+🗺️ | la comarca
+## geo:cst:0
+🏖️ | la cala
+🪨 | les roques
+⚓ | el port
+🚢 | els vaixells
+🏝️ | l'illa
+🗻 | el cap
+🦀 | el cranc
+🦀 | les pinces
+🐟 | la sardina
+🐦 | la gavina
+@marea | les marees
+🏖️ | la sorra
+🌊 | el golf
+🏖️ | la platja
+## geo:cst:1
+🏝️ | les illes
+🌿 | la posidònia
+🌿 | els prats
+🏛️ | les ruïnes
+🏛️ | gregues
+🎢 | el parc d'atraccions
+🦐 | les gambes
+🎣 | la pesca
+🎨 | pintar
+🏰 | les muralles
+🏖️ | la llengua de sorra
+@delta | el delta
+🌊 | el golf
+🏖️ | les platges
+## geo:cst:2
+🗻 | el cap
+🌍 | la península
+🏛️ | fundar
+🧂 | salat
+@evaporacio | l'evaporació
+🧱 | l'escullera
+🌊 | les onades
+@duna | les dunes
+🌬️ | el vent
+🚢 | els creuers
+🌅 | l'horitzó
+🏖️ | la badia
+@marea | la marea
+🌊 | l'onada
+## geo:par:0
+🗑️ | les escombraries
+🎒 | endur-se
+🔥 | el foc
+🔥 | l'incendi
+🦩 | el flamenc
+🦵 | les potes
+🌋 | els volcans
+🌾 | l'arròs
+🥾 | el sender
+🛣️ | l'autopista
+🌳 | protegit
+🪺 | els nius
+🌸 | la primavera
+🍂 | la tardor
+## geo:par:1
+🦌 | el cérvol
+🦌 | les banyes
+📣 | bramar
+🦆 | els aiguamolls
+🐦 | els ocells
+🌍 | la reserva de la biosfera !
+🌳 | la fageda
+@faig | els faigs
+🦎 | el tritó
+⚠️ | en perill
+🔥 | l'incendi
+🪔 | l'espelma
+🌊 | al costat del mar
+🌲 | el bosc
+## geo:par:2
+🌳 | el parc nacional
+@conglomerat | el conglomerat
+🌊 | el mar
+🏞️ | la llacuna
+🐻 | l'ós bru
+🦡 | l'ermini
+🐦 | el gall fer
+🌍 | la xarxa
+🌳 | els espais naturals
+@lava | la lava
+🌱 | créixer
+⚪ | blanc
+❄️ | l'hivern
+🛡️ | protegit
+## geo:ciu:0
+🏛️ | l'ajuntament
+📝 | empadronar-se
+🏘️ | el barri
+🛣️ | els carrers
+⭐ | la capital
+🗺️ | la comarca
+🏛️ | el govern
+✈️ | l'aeroport
+🚇 | el metro
+🚋 | el tramvia
+🚠 | el telefèric
+🚢 | el vaixell
+🏙️ | la ciutat
+🏘️ | el poble
+## geo:ciu:1
+👥 | la gent
+🔢 | la segona
+👥 | milions
+🏙️ | la capital
+🗺️ | el Vallès
+🏙️ | l'Hospitalet
+🏙️ | Sabadell
+🏙️ | Terrassa
+🏙️ | Granollers
+🏖️ | Mataró
+🏙️ | Reus
+🏔️ | Ripoll
+🏔️ | Puigcerdà
+🏔️ | Vielha
+## geo:ciu:2
+🗺️ | les comarques
+👥 | el consell comarcal
+🗺️ | les vegueries
+🏛️ | els romans
+🏛️ | la Diputació
+🗺️ | la província
+🏙️ | els districtes
+🏛️ | governar
+🏛️ | Barcino
+🏛️ | Ilerda
+🏘️ | els barris
+🔢 | quants
+🏔️ | Sort
+🌍 | els continents

@@ -37,6 +37,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 .opt.dim{opacity:.45}
 @keyframes pop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .map{width:calc(100% + 16px);margin:0 -8px;height:auto;display:block;border-radius:18px;box-shadow:0 4px 0 rgba(0,0,0,.1)}.map .oc{fill:#bfe3f5;stroke:none}.map .ct{fill:#8fcf7a;stroke:#4f8f45;stroke-width:1}.map .ct.hl{fill:#ff9f1c;stroke:#b25e00}.map .oc.hl{fill:#2f7fd0}.map.tap [data-z]{cursor:pointer}.map .good{fill:#2fbf71!important}.map .bad{fill:#ff5d5d!important}
+/* 24-12-2026: MAPA DE CATALUNYA (mapa-cat.js) */.map.mcat{width:auto;max-width:calc(100% + 16px);height:34vh;margin:0 auto}.map.mcat.tap{height:min(60vh,calc(100vw - 8px))}.map .nb{fill:#e6dfcc;stroke:#b8ad8e;stroke-width:2}.map .ctl{fill:#8fcf7a;stroke:#4f8f45;stroke-width:3}.map .pir{fill:#7a5a2a;opacity:.32}.map .pir.hl{fill:#ff9f1c;opacity:.9}.map .del{fill:#cfe9a0;stroke:#4f8f45;stroke-width:2}.map .rv{fill:none;stroke:#2f7fd0;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.map .hit{fill:none;stroke:transparent;stroke-width:32}.map .cty{fill:#fff;stroke:#3b2a1a;stroke-width:6}.map .chit{fill:transparent}.map g.hl .rv{stroke:#ff9f1c;stroke-width:12}.map g.hl .cty{fill:#ff9f1c;stroke:#b25e00}.map g.good .rv{stroke:#2fbf71;stroke-width:12}.map g.bad .rv{stroke:#ff5d5d;stroke-width:12}.map g.good .cty{fill:#2fbf71}.map g.bad .cty{fill:#ff5d5d}.map g.good .chit,.map g.bad .chit,.map g.good .hit,.map g.bad .hit{fill:transparent!important}
 .opts.list.m2{grid-template-columns:1fr 1fr}.opts.m2 .opt.txt{min-height:58px;padding:8px 10px;font-size:clamp(20px,5.6vw,24px)}   /* amb mapa: respostes 2x2 perquè tot hi càpiga a 360x640 */
 .rounds{display:grid;gap:14px;align-content:start}
 .rd{position:relative;display:flex;align-items:center;gap:16px;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:16px 18px;font:800 clamp(24px,7vw,30px)/1.1 Quicksand,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
@@ -94,7 +95,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 <main id="main"></main>
 <script src="colors-data.js"></script>
 <script src="espurnes.js"></script><script src="simbols.js"></script>
-<script src="mapa-mon.js"></script><script src="reptes-cofres.js"></script>
+<script src="mapa-mon.js"></script><script src="mapa-cat.js"></script><script src="reptes-cofres.js"></script>
 <script>
 {
   // RONDES PER NIVELL (8-12-2026, ella): 10 preguntes Fàcils 🌱, 10 Mitjanes 🌿 o 10 Difícils 🌳; l'usuari tria el nivell i el ritme (amb calma o contrarellotge).
@@ -562,7 +563,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 
   // GEOGRAFIA (8-12-2026, ella, opció a): el món, continents i oceans. Fàcil = tocar al mapa; Mitjà = mapa amb una zona pintada + 4 respostes; Difícil = curiositats.
   // Continents: 6 (Amèrica junta, com s'ensenya a Catalunya). Fronteres entre països: MAI (n'hi ha de discutides).
-  const ZN = {"af": "l'Àfrica", "am": "Amèrica", "as": "l'Àsia", "eu": "Europa", "oc": "Oceania", "an": "l'Antàrtida", "pa": "l'oceà Pacífic", "at": "l'oceà Atlàntic", "in": "l'oceà Índic", "ar": "l'oceà Àrtic"};
+  const ZN = {"bcn": "Barcelona", "gi": "Girona", "ll": "Lleida", "ta": "Tarragona", "tor": "Tortosa", "mar": "el mar Mediterrani", "pir": "els Pirineus", "ebre": "l'Ebre", "seg": "el Segre", "ter": "el Ter", "llo": "el Llobregat", "del": "el delta de l'Ebre", "fr": "França", "ad": "Andorra", "ar": "l'Aragó", "va": "la Comunitat Valenciana",   /* 24-12-2026: mapa de Catalunya */ "af": "l'Àfrica", "am": "Amèrica", "as": "l'Àsia", "eu": "Europa", "oc": "Oceania", "an": "l'Antàrtida", "pa": "l'oceà Pacífic", "at": "l'oceà Atlàntic", "in": "l'oceà Índic", "ar": "l'oceà Àrtic"};
   const GEO = [   // 23-12-2026, v443 (ella): respostes d’1 o 2 paraules (amb article si cal), mai frases; Fàcil i Mitjà amb dibuix, Difícil sense. Versió d’abans: eines/quiz-abans-v443.js
     {"id": "mon", "nom": "El món", "ico": "🌍", "q": [
       [  // 🌱 Fàcil
@@ -602,6 +603,45 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
         ["Quin mar hi ha entre el sud d’Europa i el nord de l’Àfrica?", 0, [["", "el Mediterrani"], ["", "el Carib"], ["", "el Bàltic"], ["", "el mar Roig"]]],
       ],
     ]},
+    // 24-12-2026 (ella: «A Cc»): 6 RONDES NOVES DE CATALUNYA: el mapa (dibuix meu, mapa-cat.js) i 5 temes (text a eines/quizzos/catalunya2.txt)
+    {"id": "map", "nom": "El mapa", "ico": "🗺️", "mapa": "cat", "q": [
+      [  // 🌱 Fàcil
+        {"t": "tap", "id": "bcn", "q": "Toca Barcelona"},
+        {"t": "tap", "id": "gi", "q": "Toca Girona"},
+        {"t": "tap", "id": "ll", "q": "Toca Lleida"},
+        {"t": "tap", "id": "ta", "q": "Toca Tarragona"},
+        {"t": "tap", "id": "mar", "q": "Toca el mar"},
+        {"t": "tap", "id": "pir", "q": "Toca els Pirineus"},
+        {"t": "tap", "id": "ebre", "q": "Toca el riu Ebre"},
+        {"t": "tap", "id": "del", "q": "Toca el delta de l’Ebre"},
+        {"t": "tap", "id": "fr", "q": "Toca França"},
+        {"t": "tap", "id": "ad", "q": "Toca Andorra"},
+      ],
+      [  // 🌿 Mitjà
+        ["Quina ciutat és el punt taronja?", 0, [["", "Barcelona"], ["", "Girona"], ["", "Lleida"], ["", "Tarragona"]], "bcn"],
+        ["Quina ciutat és el punt taronja?", 0, [["", "Girona"], ["", "Barcelona"], ["", "Lleida"], ["", "Tarragona"]], "gi"],
+        ["Quina ciutat és el punt taronja?", 0, [["", "Lleida"], ["", "Barcelona"], ["", "Girona"], ["", "Tarragona"]], "ll"],
+        ["Quina ciutat és el punt taronja?", 0, [["", "Tarragona"], ["", "Barcelona"], ["", "Girona"], ["", "Lleida"]], "ta"],
+        ["Quina ciutat és el punt taronja?", 0, [["", "Tortosa"], ["", "Barcelona"], ["", "Girona"], ["", "Lleida"]], "tor"],
+        ["Quin riu és la línia taronja?", 0, [["", "l’Ebre"], ["", "el Segre"], ["", "el Ter"], ["", "el Llobregat"]], "ebre"],
+        ["Quin riu és la línia taronja?", 0, [["", "el Segre"], ["", "l’Ebre"], ["", "el Ter"], ["", "el Llobregat"]], "seg"],
+        ["Quin riu és la línia taronja?", 0, [["", "el Ter"], ["", "l’Ebre"], ["", "el Segre"], ["", "el Llobregat"]], "ter"],
+        ["Quin riu és la línia taronja?", 0, [["", "el Llobregat"], ["", "l’Ebre"], ["", "el Segre"], ["", "el Ter"]], "llo"],
+        ["Quines muntanyes són la zona taronja?", 0, [["", "els Pirineus"], ["", "els Alps"], ["", "els Ports"], ["", "el Montseny"]], "pir"],
+      ],
+      [  // 🌳 Difícil
+        ["Quina d’aquestes ciutats és més al nord?", 0, [["", "Girona"], ["", "Lleida"], ["", "Barcelona"], ["", "Tarragona"]]],
+        ["Quina capital de província és més a l’oest?", 0, [["", "Lleida"], ["", "Girona"], ["", "Barcelona"], ["", "Tarragona"]]],
+        ["Quina capital de província és més al sud?", 0, [["", "Tarragona"], ["", "Girona"], ["", "Barcelona"], ["", "Lleida"]]],
+        ["Quina comarca toca França i el mar?", 0, [["", "l’Alt Empordà"], ["", "el Maresme"], ["", "el Segrià"], ["", "el Garraf"]]],
+        ["Quina comunitat hi ha a l’oest de Catalunya?", 0, [["", "l’Aragó"], ["", "Andalusia"], ["", "Galícia"], ["", "Múrcia"]]],
+        ["Quina és la província més gran de Catalunya?", 0, [["", "Lleida"], ["", "Barcelona"], ["", "Girona"], ["", "Tarragona"]]],
+        ["Quina província té més habitants?", 0, [["", "Barcelona"], ["", "Lleida"], ["", "Girona"], ["", "Tarragona"]]],
+        ["Quina capital de província és més lluny del mar?", 0, [["", "Lleida"], ["", "Girona"], ["", "Barcelona"], ["", "Tarragona"]]],
+        ["Quin riu baixa del Pirineu per l’oest i acaba a l’Ebre?", 0, [["", "el Segre"], ["", "el Ter"], ["", "el Llobregat"], ["", "el Besòs"]]],
+        ["Quantes províncies catalanes tenen costa?", 0, [["", "tres"], ["", "una"], ["", "dues"], ["", "quatre"]]],
+      ],
+    ]},
     {"id": "cat", "nom": "Catalunya", "ico": "🏞️", "q": [
       [  // 🌱 Fàcil
         ["Quina és la capital de Catalunya?", 0, [["🏙️", "Barcelona"], ["🏙️", "Girona"], ["🏙️", "Lleida"], ["🏙️", "Tarragona"]]],
@@ -638,6 +678,196 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
         ["Quin pintor de Figueres és famós per pintar rellotges que es fonen?", 0, [["", "Dalí"], ["", "Miró"], ["", "Picasso"], ["", "Gaudí"]]],
         ["Quina llengua oficial de Catalunya es parla a la Vall d’Aran, a més del català i el castellà?", 0, [["", "l’aranès"], ["", "el basc"], ["", "el gallec"], ["", "el francès"]]],
         ["Quina és la capital de la comarca del Segrià?", 0, [["", "Lleida"], ["", "Girona"], ["", "Tarragona"], ["", "Vic"]]],
+      ],
+    ]},
+    {"id": "mun", "nom": "Muntanyes", "ico": "🏔️", "q": [
+      [  // 🌱 Fàcil
+        ["A l’hivern, què cobreix els cims dels Pirineus?", 0, [["❄️", "la neu"], ["🏖️", "la sorra"], ["🌾", "el blat"], ["🍂", "les fulles"]]],
+        ["Com es diu la part més alta d’una muntanya?", 0, [["⛰️", "el cim"], ["🏞️", "la vall"], ["🌊", "el riu"], ["🌾", "la plana"]]],
+        ["Quina muntanya de Barcelona té un parc d’atraccions al cim?", 0, [["🎡", "el Tibidabo"], ["🏔️", "la Pica d’Estats"], ["🏔️", "el Cadí"], ["🌋", "el Croscat"]]],
+        ["Quina muntanya de Barcelona té un castell i mira al port?", 0, [["🏰", "Montjuïc"], ["🏔️", "el Cadí"], ["🏔️", "el Montseny"], ["🌋", "el Croscat"]]],
+        ["Quina serra hi ha entre Barcelona i el Vallès?", 0, [["🌲", "Collserola"], ["🏔️", "el Cadí"], ["🏔️", "el Montsec"], ["🏔️", "els Ports"]]],
+        ["Quina muntanya amb boscos de faigs hi ha entre Barcelona i Girona?", 0, [["🌳", "el Montseny"], ["🎡", "el Tibidabo"], ["🏰", "Montjuïc"], ["🏔️", "el Montsec"]]],
+        ["Quina serra llarga i alta del Pirineu hi ha al sud de la Cerdanya?", 0, [["🏔️", "el Cadí"], ["🌲", "Collserola"], ["🏰", "Montjuïc"], ["🎡", "el Tibidabo"]]],
+        ["Quin volcà apagat de la Garrotxa és molt conegut?", 0, [["🌋", "el Croscat"], ["🎡", "el Tibidabo"], ["🏰", "Montjuïc"], ["🌲", "Collserola"]]],
+        ["Quin animal amb banyes viu a les roques altes dels Pirineus?", 0, [["🐐", "l’isard"], ["🐫", "el camell"], ["🦓", "la zebra"], ["🐘", "l’elefant"]]],
+        ["Quin esport d’hivern es fa als Pirineus?", 0, [["⛷️", "l’esquí"], ["🏄", "el surf"], ["🚣", "el rem"], ["🤿", "el busseig"]]],
+      ],
+      [  // 🌿 Mitjà
+        ["Quina alçada té la Pica d’Estats?", 0, [["📏", "3.143 metres"], ["📏", "1.000 metres"], ["📏", "8.848 metres"], ["📏", "500 metres"]]],
+        ["Quina serra del sud de Catalunya té un parc natural i el Mont Caro?", 0, [["🏔️", "els Ports"], ["🏔️", "el Cadí"], ["🌲", "Collserola"], ["🏔️", "el Montseny"]]],
+        ["Quina serra de Lleida té un observatori per mirar els estels?", 0, [["🔭", "el Montsec"], ["🌲", "Collserola"], ["🏰", "Montjuïc"], ["🌋", "el Croscat"]]],
+        ["Com es diu el vent fred i fort que baixa del Pirineu a l’Empordà?", 0, [["🌬️", "la tramuntana"], ["🌬️", "el garbí"], ["🌬️", "el llebeig"], ["🌬️", "el xaloc"]]],
+        ["Quina comarca del Pirineu és una vall plana i ampla, amb Puigcerdà?", 0, [["🏔️", "la Cerdanya"], ["🏖️", "el Maresme"], ["🌾", "el Segrià"], ["🍇", "el Priorat"]]],
+        ["Quants volcans hi ha a la Garrotxa, més o menys?", 0, [["🌋", "uns 40"], ["🌋", "uns 4"], ["🌋", "uns 400"], ["🌋", "cap"]]],
+        ["Quin ocell gran del Pirineu menja ossos?", 0, [["🦅", "el trencalòs"], ["🐧", "el pingüí"], ["🦚", "el paó"], ["🐦", "el colibrí"]]],
+        ["Com es diu el pas entre dues muntanyes per on passa un camí?", 0, [["🥾", "el coll"], ["⛰️", "el cim"], ["🏞️", "la vall"], ["🌾", "la plana"]]],
+        ["Què va fer les valls amples del Pirineu, fa molts anys?", 0, [["🧊", "les glaceres"], ["🌋", "els volcans"], ["🌬️", "el vent"], ["🌊", "el mar"]]],
+        ["Quina serralada hi ha a tocar del mar, amb el Garraf i el Montnegre?", 0, [["⛰️", "la Serralada Litoral"], ["🏔️", "els Pirineus"], ["🏔️", "els Ports"], ["🏔️", "el Cadí"]]],
+      ],
+      [  // 🌳 Difícil
+        ["A quina comarca és la Pica d’Estats?", 0, [["", "el Pallars Sobirà"], ["", "la Cerdanya"], ["", "la Garrotxa"], ["", "el Ripollès"]]],
+        ["Quina és la muntanya més alta de Barcelona?", 0, [["", "el Tibidabo"], ["", "Montjuïc"], ["", "el Carmel"], ["", "el Putxet"]]],
+        ["Com es diu la plana gran del centre de Catalunya, entre el Pirineu i les serres de la costa?", 0, [["", "la Depressió Central"], ["", "la Serralada Litoral"], ["", "el delta"], ["", "la Costa Brava"]]],
+        ["A quina serralada és el Montseny?", 0, [["", "la Serralada Prelitoral"], ["", "la Serralada Litoral"], ["", "els Pirineus"], ["", "els Ports"]]],
+        ["A quina serralada és Collserola?", 0, [["", "la Serralada Litoral"], ["", "la Serralada Prelitoral"], ["", "els Pirineus"], ["", "els Ports"]]],
+        ["Quina muntanya del Berguedà té el cim partit en dos, com una forca?", 0, [["", "el Pedraforca"], ["", "el Montsec"], ["", "el Tibidabo"], ["", "el Croscat"]]],
+        ["Com es diu la cara d’una muntanya on gairebé no toca el sol?", 0, [["", "l’obac"], ["", "el solell"], ["", "el cim"], ["", "la vall"]]],
+        ["Quina és la muntanya més alta de les Terres de l’Ebre?", 0, [["", "el Mont Caro"], ["", "el Montsec"], ["", "el Montseny"], ["", "el Tibidabo"]]],
+        ["Com es diu un pendent de muntanya ple de pedres soltes?", 0, [["", "la tartera"], ["", "l’estany"], ["", "la cova"], ["", "el coll"]]],
+        ["Com es diu la línia de dalt d’una serra, que va de cim a cim?", 0, [["", "la carena"], ["", "la vall"], ["", "la plana"], ["", "el congost"]]],
+      ],
+    ]},
+    {"id": "riu", "nom": "Rius i llacs", "ico": "💧", "q": [
+      [  // 🌱 Fàcil
+        ["On acaba un riu?", 0, [["🌊", "al mar"], ["🏔️", "al cim"], ["☁️", "al cel"], ["🌳", "al bosc"]]],
+        ["Com es diu un llac petit de muntanya?", 0, [["🏞️", "un estany"], ["🌊", "un delta"], ["🏖️", "una platja"], ["⛰️", "un cim"]]],
+        ["Com es diu un llac fet per les persones, amb una paret de ciment?", 0, [["🧱", "un embassament"], ["🏞️", "un estany"], ["🌊", "un delta"], ["🏖️", "una cala"]]],
+        ["Quin riu passa per Tortosa?", 0, [["🏞️", "l’Ebre"], ["🏞️", "el Ter"], ["🏞️", "el Besòs"], ["🏞️", "l’Onyar"]]],
+        ["Quin riu passa per Girona, a més de l’Onyar?", 0, [["🏞️", "el Ter"], ["🏞️", "l’Ebre"], ["🏞️", "el Segre"], ["🏞️", "el Llobregat"]]],
+        ["Quin riu desemboca al costat de l’aeroport de Barcelona?", 0, [["✈️", "el Llobregat"], ["🏞️", "el Ter"], ["🏞️", "l’Ebre"], ["🏞️", "el Segre"]]],
+        ["Quin animal amb bigotis neda als rius del Pirineu?", 0, [["🦦", "la llúdriga"], ["🦈", "el tauró"], ["🐋", "la balena"], ["🐙", "el pop"]]],
+        ["Què fa un riu quan plou molt?", 0, [["📈", "creix"], ["🏜️", "s’asseca"], ["💨", "vola"], ["🫥", "desapareix"]]],
+        ["Com es diu el lloc on neix un riu?", 0, [["⛰️", "el naixement"], ["🌊", "la desembocadura"], ["🌉", "el pont"], ["🏖️", "la platja"]]],
+        ["Com es diu el lloc on un riu arriba al mar?", 0, [["🌊", "la desembocadura"], ["⛰️", "el naixement"], ["🌉", "el pont"], ["⛰️", "el cim"]]],
+      ],
+      [  // 🌿 Mitjà
+        ["Quin riu passa per Manresa?", 0, [["🏞️", "el Cardener"], ["🏞️", "el Ter"], ["🏞️", "el Segre"], ["🏞️", "l’Ebre"]]],
+        ["Quin riu té els embassaments de Sau i Susqueda?", 0, [["🏞️", "el Ter"], ["🏞️", "el Segre"], ["🏞️", "l’Ebre"], ["🏞️", "el Besòs"]]],
+        ["Quin riu passa per la Seu d’Urgell?", 0, [["🏞️", "el Segre"], ["🏞️", "el Ter"], ["🏞️", "el Llobregat"], ["🏞️", "el Besòs"]]],
+        ["Quin riu neix a la Vall d’Aran i va cap a França?", 0, [["🏞️", "la Garona"], ["🏞️", "el Segre"], ["🏞️", "el Ter"], ["🏞️", "la Muga"]]],
+        ["Quin riu passa per Olot?", 0, [["🏞️", "el Fluvià"], ["🏞️", "el Segre"], ["🏞️", "l’Ebre"], ["🏞️", "el Llobregat"]]],
+        ["A quin riu va a parar el Segre?", 0, [["🏞️", "a l’Ebre"], ["🏞️", "al Ter"], ["🏞️", "al Llobregat"], ["🏞️", "al Besòs"]]],
+        ["Quin riu passa per Ripoll?", 0, [["🏞️", "el Ter"], ["🏞️", "el Segre"], ["🏞️", "l’Ebre"], ["🏞️", "el Llobregat"]]],
+        ["Quin peix molt gran viu a l’Ebre i pot fer més de 2 metres?", 0, [["🐟", "el silur"], ["🦈", "el tauró"], ["🐟", "la tonyina"], ["🐟", "la sardina"]]],
+        ["Quin ocell blau i taronja pesca als rius?", 0, [["🐦", "el blauet"], ["🐦", "el pardal"], ["🐦", "la gavina"], ["🦩", "el flamenc"]]],
+        ["A quina ciutat hi ha un estany gran on es fa rem?", 0, [["🚣", "Banyoles"], ["🏙️", "Lleida"], ["🏙️", "Reus"], ["🏙️", "Manresa"]]],
+      ],
+      [  // 🌳 Difícil
+        ["Quina llargada té l’Ebre, més o menys?", 0, [["", "uns 900 km"], ["", "uns 90 km"], ["", "uns 9.000 km"], ["", "uns 9 km"]]],
+        ["A quin oceà arriba l’aigua de la Garona?", 0, [["", "a l’Atlàntic"], ["", "al Pacífic"], ["", "a l’Índic"], ["", "a l’Àrtic"]]],
+        ["A quina comarca neix el Llobregat?", 0, [["", "el Berguedà"], ["", "el Ripollès"], ["", "la Cerdanya"], ["", "el Bages"]]],
+        ["On neix l’Ebre?", 0, [["", "a Cantàbria"], ["", "a Andorra"], ["", "a França"], ["", "al Montseny"]]],
+        ["Quin riu passa per Castelló d’Empúries?", 0, [["", "la Muga"], ["", "el Segre"], ["", "el Cardener"], ["", "la Garona"]]],
+        ["Quin riu passa pel congost de Mont-rebei?", 0, [["", "la Noguera Ribagorçana"], ["", "la Noguera Pallaresa"], ["", "el Segre"], ["", "la Garona"]]],
+        ["Quin riu passa per Sort i és famós pel ràfting?", 0, [["", "la Noguera Pallaresa"], ["", "la Noguera Ribagorçana"], ["", "el Ter"], ["", "el Besòs"]]],
+        ["Com es diu la quantitat d’aigua que porta un riu?", 0, [["", "el cabal"], ["", "el llit"], ["", "la conca"], ["", "el meandre"]]],
+        ["Com es diu la corba que fa un riu?", 0, [["", "el meandre"], ["", "el cabal"], ["", "la conca"], ["", "el delta"]]],
+        ["Com es diu tota la terra d’on arriba l’aigua a un riu?", 0, [["", "la conca"], ["", "el llit"], ["", "el cabal"], ["", "el meandre"]]],
+      ],
+    ]},
+    {"id": "cst", "nom": "La costa", "ico": "🏖️", "q": [
+      [  // 🌱 Fàcil
+        ["Com es diu una platja petita entre roques?", 0, [["🏖️", "una cala"], ["🌊", "un delta"], ["🏞️", "un estany"], ["⛰️", "un cim"]]],
+        ["Quina costa de Tarragona té platges llargues de sorra?", 0, [["🏖️", "la Costa Daurada"], ["🪨", "la Costa Brava"], ["🌊", "la Costa Blava"], ["🌿", "la Costa Verda"]]],
+        ["Com es diu el lloc on paren els vaixells?", 0, [["⚓", "el port"], ["🏖️", "la cala"], ["🗻", "el cap"], ["🏝️", "l’illa"]]],
+        ["Com es diu un tros de terra envoltat d’aigua?", 0, [["🏝️", "una illa"], ["🗻", "un cap"], ["🏖️", "una cala"], ["🌊", "un golf"]]],
+        ["Com es diu la punta de terra que entra dins del mar?", 0, [["🗻", "un cap"], ["🏖️", "una cala"], ["🌊", "un golf"], ["🏝️", "una illa"]]],
+        ["Quin animal amb pinces viu a les roques de la costa?", 0, [["🦀", "el cranc"], ["🐫", "el camell"], ["🦒", "la girafa"], ["🐘", "l’elefant"]]],
+        ["Quin peix petit es pesca molt a la costa catalana?", 0, [["🐟", "la sardina"], ["🐟", "el salmó"], ["🐟", "el bacallà"], ["🐟", "la truita"]]],
+        ["Quin ocell blanc vola sempre per la costa?", 0, [["🐦", "la gavina"], ["🐧", "el pingüí"], ["🦚", "el paó"], ["🦉", "el mussol"]]],
+        ["El punt més a l’est de Catalunya és el cap de…", 0, [["🗻", "Creus"], ["🗻", "Salou"], ["🗻", "Tossa"], ["🗻", "Begur"]]],
+        ["Al mar Mediterrani, com són les marees?", 0, [["🌊", "petites"], ["🌊", "enormes"], ["🌊", "altíssimes"]]],
+      ],
+      [  // 🌿 Mitjà
+        ["Quines illes petites hi ha davant de l’Estartit?", 0, [["🏝️", "les Medes"], ["🏝️", "les Balears"], ["🏝️", "les Canàries"], ["🏝️", "les Columbretes"]]],
+        ["Quina planta fa prats sota l’aigua del Mediterrani?", 0, [["🌿", "la posidònia"], ["🌵", "el cactus"], ["🌻", "el gira-sol"], ["🌾", "el blat"]]],
+        ["Quina comarca té moltes platges entre Barcelona i Girona?", 0, [["🏖️", "el Maresme"], ["🌾", "el Segrià"], ["🏔️", "la Cerdanya"], ["🍇", "el Priorat"]]],
+        ["Quines ruïnes gregues i romanes hi ha a l’Escala?", 0, [["🏛️", "Empúries"], ["🏛️", "Tàrraco"], ["🏛️", "Barcino"], ["🏛️", "Ilerda"]]],
+        ["Quina ciutat de la Costa Daurada té un parc d’atraccions molt gran?", 0, [["🎢", "Salou"], ["🏙️", "Lleida"], ["🏙️", "Vic"], ["🏙️", "Olot"]]],
+        ["Quin port de pesca és famós per les seves gambes?", 0, [["🦐", "Palamós"], ["🏙️", "Lleida"], ["🏙️", "Manresa"], ["🏙️", "Vic"]]],
+        ["Quin poble blanc de pescadors, al cap de Creus, va pintar molt Dalí?", 0, [["🎨", "Cadaqués"], ["🏙️", "Lleida"], ["🏙️", "Vic"], ["🏙️", "Manresa"]]],
+        ["Al nord de la Costa Brava hi ha el golf de…", 0, [["🌊", "Roses"], ["🌊", "Mèxic"], ["🌊", "Biscaia"], ["🌊", "Lleó"]]],
+        ["Quin poble de la Costa Brava té una vila amb muralles a tocar del mar?", 0, [["🏰", "Tossa"], ["🏙️", "Lleida"], ["🏙️", "Vic"], ["🏙️", "Olot"]]],
+        ["El Trabucador és una llengua de sorra del delta de quin riu?", 0, [["🏞️", "l’Ebre"], ["🏞️", "el Ter"], ["🏞️", "el Llobregat"], ["🏞️", "la Muga"]]],
+      ],
+      [  // 🌳 Difícil
+        ["El punt més a l’est de la península Ibèrica és el cap de…", 0, [["", "Creus"], ["", "Salou"], ["", "Begur"], ["", "Tossa"]]],
+        ["Quin poble va fundar Empúries?", 0, [["", "els grecs"], ["", "els romans"], ["", "els fenicis"], ["", "els ibers"]]],
+        ["Com es diu la part del Mediterrani que hi ha davant de Catalunya?", 0, [["", "el mar Balear"], ["", "el mar Egeu"], ["", "el mar Adriàtic"], ["", "el mar Tirrè"]]],
+        ["Per què el Mediterrani és molt salat?", 0, [["", "l’evaporació"], ["", "la pluja"], ["", "els rius"], ["", "el gel"]]],
+        ["Com es diu la paret de grans pedres que protegeix un port de les onades?", 0, [["", "l’escullera"], ["", "la duna"], ["", "la cala"], ["", "la platja"]]],
+        ["Com es diuen els turons de sorra que fa el vent a la platja?", 0, [["", "les dunes"], ["", "les cales"], ["", "les esculleres"], ["", "les illes"]]],
+        ["Quin port de Catalunya rep més vaixells de creuers?", 0, [["", "Barcelona"], ["", "Palamós"], ["", "Roses"], ["", "l’Ametlla"]]],
+        ["A quina comarca és el cap de Creus?", 0, [["", "l’Alt Empordà"], ["", "el Maresme"], ["", "el Garraf"], ["", "el Montsià"]]],
+        ["Com es diu la línia on sembla que s’ajunten el mar i el cel?", 0, [["", "l’horitzó"], ["", "la costa"], ["", "la marea"], ["", "l’onada"]]],
+        ["Quina comarca té el delta de l’Ebre i la badia dels Alfacs?", 0, [["", "el Montsià"], ["", "el Maresme"], ["", "el Garraf"], ["", "l’Alt Empordà"]]],
+      ],
+    ]},
+    {"id": "par", "nom": "Parcs naturals", "ico": "🌲", "q": [
+      [  // 🌱 Fàcil
+        ["Què has de fer amb les escombraries quan vas a la muntanya?", 0, [["🎒", "endur-te-les"], ["🗑️", "llençar-les"], ["🔥", "cremar-les"], ["🕳️", "enterrar-les"]]],
+        ["Què no es pot fer al bosc a l’estiu, perquè hi ha perill d’incendi?", 0, [["🔥", "fer foc"], ["🚶", "caminar"], ["📷", "fer fotos"], ["🪑", "seure"]]],
+        ["Quin ocell rosa, amb les potes llargues, viu al delta de l’Ebre?", 0, [["🦩", "el flamenc"], ["🐧", "el pingüí"], ["🦚", "el paó"], ["🦉", "el mussol"]]],
+        ["Quin parc natural té volcans apagats?", 0, [["🌋", "la Garrotxa"], ["🏖️", "el Maresme"], ["🌾", "el Segrià"], ["🏙️", "el Barcelonès"]]],
+        ["El parc del delta de quin riu té camps d’arròs?", 0, [["🌾", "l’Ebre"], ["🏞️", "el Ter"], ["🏞️", "el Besòs"], ["🏞️", "el Llobregat"]]],
+        ["Com es diu un camí marcat per caminar per la muntanya?", 0, [["🥾", "un sender"], ["🛣️", "una autopista"], ["🏖️", "una platja"], ["🌉", "un pont"]]],
+        ["Quin parc natural és dins de Barcelona?", 0, [["🌲", "Collserola"], ["🏔️", "el Cadí"], ["🌋", "la Garrotxa"], ["🏔️", "els Ports"]]],
+        ["Què és un parc natural?", 0, [["🌳", "un espai protegit"], ["🎡", "una fira"], ["⚽", "un estadi"], ["🏙️", "una ciutat"]]],
+        ["Per on s’ha de caminar en un parc natural?", 0, [["🥾", "pels camins"], ["🏞️", "pels estanys"], ["🪺", "pels nius"]]],
+        ["En quina estació hi ha més flors als prats?", 0, [["🌸", "la primavera"], ["❄️", "l’hivern"], ["🍂", "la tardor"]]],
+      ],
+      [  // 🌿 Mitjà
+        ["Quin animal gran amb banyes brama a la tardor als boscos del Pirineu?", 0, [["🦌", "el cérvol"], ["🐫", "el camell"], ["🦒", "la girafa"], ["🦓", "la zebra"]]],
+        ["Quin parc natural de Girona té aiguamolls plens d’ocells?", 0, [["🦆", "l’Empordà"], ["🌋", "la Garrotxa"], ["🌳", "el Montseny"], ["🌲", "Collserola"]]],
+        ["Quin parc natural del Pirineu té la serra del Cadí?", 0, [["🏔️", "Cadí-Moixeró"], ["🌲", "Collserola"], ["🌳", "el Montseny"], ["🏔️", "els Ports"]]],
+        ["Quina muntanya és una reserva de la biosfera, a prop de Barcelona i Girona?", 0, [["🌳", "el Montseny"], ["🎡", "el Tibidabo"], ["🏰", "Montjuïc"], ["🌋", "el Croscat"]]],
+        ["Quin parc natural és a prop d’Amposta, al costat del mar?", 0, [["🌾", "el Delta"], ["🌲", "Collserola"], ["🌳", "el Montseny"], ["🏔️", "l’Alt Pirineu"]]],
+        ["Quin és el parc natural més gran de Catalunya?", 0, [["🏔️", "l’Alt Pirineu"], ["🌲", "Collserola"], ["🌋", "la Garrotxa"], ["🌳", "el Montseny"]]],
+        ["Quin bosc de faigs molt conegut hi ha a la Garrotxa?", 0, [["🌳", "la Fageda"], ["🌲", "Collserola"], ["🌴", "el palmerar"], ["🌵", "el desert"]]],
+        ["Quin parc natural té el Mont Caro?", 0, [["🏔️", "els Ports"], ["🌲", "Collserola"], ["🌋", "la Garrotxa"], ["🦆", "l’Empordà"]]],
+        ["Quin animal petit, que només viu al Montseny, està en perill?", 0, [["🦎", "el tritó"], ["🐺", "el llop"], ["🐻", "l’ós"], ["🐐", "l’isard"]]],
+        ["Com es diu un foc molt gran al bosc?", 0, [["🔥", "un incendi"], ["🪔", "una espelma"], ["💡", "un llum"], ["🌅", "una posta"]]],
+      ],
+      [  // 🌳 Difícil
+        ["En quin any es va crear Aigüestortes, l’únic parc nacional de Catalunya?", 0, [["", "el 1955"], ["", "el 1999"], ["", "el 1900"], ["", "el 2015"]]],
+        ["Quin parc natural té muntanyes de conglomerat, a prop de Barcelona?", 0, [["", "Montserrat"], ["", "els Ports"], ["", "el Delta"], ["", "l’Empordà"]]],
+        ["El Parc Natural del Cap de Creus protegeix la terra i també…", 0, [["", "el mar"], ["", "el cel"], ["", "el desert"], ["", "la ciutat"]]],
+        ["Quina és la llacuna més gran del delta de l’Ebre?", 0, [["", "l’Encanyissada"], ["", "Banyoles"], ["", "Ivars"], ["", "Montcortès"]]],
+        ["Quin animal gran es va tornar a portar al Pirineu als anys noranta?", 0, [["", "l’ós bru"], ["", "el lleó"], ["", "l’elefant"], ["", "el camell"]]],
+        ["Quin animal petit del Pirineu es torna blanc a l’hivern?", 0, [["", "l’ermini"], ["", "el cérvol"], ["", "l’isard"], ["", "la guineu"]]],
+        ["Quin ocell gros del bosc alt del Pirineu està protegit?", 0, [["", "el gall fer"], ["", "el gall dindi"], ["", "el paó"], ["", "l’estruç"]]],
+        ["Com es diu la xarxa europea d’espais naturals?", 0, [["", "Natura 2000"], ["", "Europa 3000"], ["", "Terra 100"], ["", "Bosc 50"]]],
+        ["Sobre què va créixer la Fageda d’en Jordà?", 0, [["", "la lava"], ["", "la sorra"], ["", "el gel"], ["", "el mar"]]],
+        ["Aigüestortes és un parc…", 0, [["", "nacional"], ["", "urbà"], ["", "temàtic"], ["", "aquàtic"]]],
+      ],
+    ]},
+    {"id": "ciu", "nom": "Ciutats i comarques", "ico": "🏙️", "q": [
+      [  // 🌱 Fàcil
+        ["Com es diu el lloc on vas a empadronar-te quan arribes a un poble?", 0, [["🏛️", "l’ajuntament"], ["🏫", "l’escola"], ["🛒", "el mercat"], ["🏖️", "la platja"]]],
+        ["Com es diu una part d’una ciutat, amb els seus carrers?", 0, [["🏘️", "un barri"], ["🗺️", "una comarca"], ["🗺️", "una província"], ["🌍", "un país"]]],
+        ["Com es diu la ciutat principal d’una comarca?", 0, [["⭐", "la capital"], ["🏘️", "el barri"], ["🛣️", "el carrer"], ["🏠", "la casa"]]],
+        ["Com es diu el govern de Catalunya?", 0, [["🏛️", "la Generalitat"], ["🏛️", "l’ajuntament"], ["🏘️", "el barri"], ["🗺️", "la comarca"]]],
+        ["Quin és l’aeroport més gran de Catalunya?", 0, [["✈️", "el Prat"], ["✈️", "Girona"], ["✈️", "Reus"], ["✈️", "Lleida"]]],
+        ["Quin tren passa per sota de Barcelona?", 0, [["🚇", "el metro"], ["🚋", "el tramvia"], ["🚠", "el telefèric"], ["🚢", "el vaixell"]]],
+        ["Quina és la capital del Bages?", 0, [["🏙️", "Manresa"], ["🏙️", "Vic"], ["🏙️", "Olot"], ["🏙️", "Figueres"]]],
+        ["Quina és la capital d’Osona?", 0, [["🏙️", "Vic"], ["🏙️", "Manresa"], ["🏙️", "Olot"], ["🏙️", "Figueres"]]],
+        ["Quina és la capital de l’Alt Empordà?", 0, [["🏙️", "Figueres"], ["🏙️", "Vic"], ["🏙️", "Manresa"], ["🏙️", "Olot"]]],
+        ["Quina és la capital de la Garrotxa?", 0, [["🌋", "Olot"], ["🏙️", "Figueres"], ["🏙️", "Manresa"], ["🏙️", "Vic"]]],
+      ],
+      [  // 🌿 Mitjà
+        ["Quina és la segona ciutat de Catalunya amb més gent?", 0, [["🏙️", "l’Hospitalet"], ["🏙️", "Girona"], ["🏙️", "Lleida"], ["🏙️", "Figueres"]]],
+        ["Quanta gent viu a Barcelona, més o menys?", 0, [["👥", "1,6 milions"], ["👥", "16 milions"], ["👥", "160.000"], ["👥", "16.000"]]],
+        ["Terrassa i quina altra ciutat són la capital del Vallès Occidental?", 0, [["🏙️", "Sabadell"], ["🏙️", "Granollers"], ["🏙️", "Mataró"], ["🏙️", "Badalona"]]],
+        ["Quina és la capital del Vallès Oriental?", 0, [["🏙️", "Granollers"], ["🏙️", "Sabadell"], ["🏙️", "Mataró"], ["🏙️", "Reus"]]],
+        ["Quina és la capital del Maresme?", 0, [["🏖️", "Mataró"], ["🏙️", "Granollers"], ["🏙️", "Reus"], ["🏙️", "Sabadell"]]],
+        ["Quina és la capital del Baix Camp?", 0, [["🏙️", "Reus"], ["🏙️", "Mataró"], ["🏙️", "Granollers"], ["🏙️", "Ripoll"]]],
+        ["Quina és la capital del Ripollès?", 0, [["🏔️", "Ripoll"], ["🏙️", "Reus"], ["🏙️", "Mataró"], ["🏔️", "Puigcerdà"]]],
+        ["Quina és la capital de la Cerdanya?", 0, [["🏔️", "Puigcerdà"], ["🏔️", "Ripoll"], ["🏔️", "Vielha"], ["🏙️", "Reus"]]],
+        ["Quina és la capital de la Vall d’Aran?", 0, [["🏔️", "Vielha"], ["🏔️", "Puigcerdà"], ["🏔️", "Ripoll"], ["🏙️", "Mataró"]]],
+        ["Quina és la capital de l’Alt Urgell?", 0, [["🏔️", "la Seu d’Urgell"], ["🏔️", "Vielha"], ["🏔️", "Puigcerdà"], ["🏙️", "Reus"]]],
+      ],
+      [  // 🌳 Difícil
+        ["Quantes comarques té Catalunya?", 0, [["", "43"], ["", "4"], ["", "12"], ["", "100"]]],
+        ["Com es diu el grup de persones que governa una comarca?", 0, [["", "el consell comarcal"], ["", "l’ajuntament"], ["", "la Generalitat"], ["", "el Parlament"]]],
+        ["Com es diuen les grans regions en què la Generalitat divideix Catalunya?", 0, [["", "les vegueries"], ["", "els barris"], ["", "els districtes"], ["", "els continents"]]],
+        ["Com es deia Lleida en temps dels romans?", 0, [["", "Ilerda"], ["", "Barcino"], ["", "Tàrraco"], ["", "Gerunda"]]],
+        ["Com es deia Barcelona en temps dels romans?", 0, [["", "Barcino"], ["", "Ilerda"], ["", "Tàrraco"], ["", "Gerunda"]]],
+        ["Com es diu l’organisme que governa una província?", 0, [["", "la Diputació"], ["", "l’ajuntament"], ["", "el consell comarcal"], ["", "el barri"]]],
+        ["Com es diuen les grans parts en què es divideix la ciutat de Barcelona?", 0, [["", "els districtes"], ["", "les comarques"], ["", "les províncies"], ["", "les vegueries"]]],
+        ["Quants districtes té Barcelona?", 0, [["", "deu"], ["", "dos"], ["", "cent"], ["", "quaranta"]]],
+        ["Quina és la capital del Pallars Sobirà?", 0, [["", "Sort"], ["", "Vielha"], ["", "Puigcerdà"], ["", "Ripoll"]]],
+        ["Quina província de Catalunya és la més gran?", 0, [["", "Lleida"], ["", "Barcelona"], ["", "Girona"], ["", "Tarragona"]]],
       ],
     ]},
   ];
@@ -2133,7 +2363,14 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   }
 
   // MAPA (8-12-2026): Natural Earth (domini públic). hl = zona pintada; tap = es pot tocar
-  const mapSVG = (hl, tap) => `<svg class="map${tap ? ' tap' : ''}" viewBox="0 0 ${MAPA.w} ${MAPA.h}" role="img" aria-label="Mapa del món"><rect width="${MAPA.w}" height="${MAPA.h}" rx="18" fill="#bfe3f5"/>${Object.entries(MAPA.o).map(([z, d]) => `<path class="oc${z === hl ? ' hl' : ''}" data-z="${z}" d="${d}"/>`).join('')}${Object.entries(MAPA.c).map(([z, d]) => `<path class="ct${z === hl ? ' hl' : ''}" data-z="${z}" d="${d}"/>`).join('')}</svg>`;
+  // 24-12-2026: MAPA DE CATALUNYA (mapa-cat.js, dibuix meu simplificat) per a la ronda que porta "mapa": "cat"
+  const catSVG = (hl, tap) => { const M = MAPC, h = z => z === hl ? ' hl' : '';
+    return `<svg class="map mcat${tap ? ' tap' : ''}" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Mapa de Catalunya"><defs><clipPath id="clcat"><path d="${M.cat}"/></clipPath></defs>`
+      + ['fr', 'ar', 'va'].map(z => `<path class="nb${h(z)}" data-z="${z}" d="${M.zona[z]}"/>`).join('') + `<path class="oc${h('mar')}" data-z="mar" d="${M.zona.mar}"/>`
+      + `<path class="ctl" d="${M.cat}"/><path class="del${h('del')}" data-z="del" d="${M.del}"/><path class="pir${h('pir')}" data-z="pir" clip-path="url(#clcat)" d="${M.pir}"/><path class="nb${h('ad')}" data-z="ad" d="${M.zona.ad}" style="fill:#e8c98a"/>`
+      + Object.entries(M.riu).map(([z, d]) => `<g class="rg${h(z)}" data-z="${z}"><path class="hit" d="${(M.riuhit || {})[z] || d}"/><path class="rv" d="${d}"/></g>`).join('')
+      + Object.entries(M.ciu).filter(([z]) => !(tap && z === 'tor')).map(([z, [x, y]]) => `<g class="cg${h(z)}" data-z="${z}"><circle class="chit" cx="${x}" cy="${y}" r="40"/><circle class="cty" cx="${x}" cy="${y}" r="${z === hl ? 24 : 18}"/></g>`).join('') + '</svg>'; };
+  const mapSVG = (hl, tap) => RD && RD.mapa === 'cat' && typeof MAPC !== 'undefined' ? catSVG(hl, tap) : `<svg class="map${tap ? ' tap' : ''}" viewBox="0 0 ${MAPA.w} ${MAPA.h}" role="img" aria-label="Mapa del món"><rect width="${MAPA.w}" height="${MAPA.h}" rx="18" fill="#bfe3f5"/>${Object.entries(MAPA.o).map(([z, d]) => `<path class="oc${z === hl ? ' hl' : ''}" data-z="${z}" d="${d}"/>`).join('')}${Object.entries(MAPA.c).map(([z, d]) => `<path class="ct${z === hl ? ' hl' : ''}" data-z="${z}" d="${d}"/>`).join('')}</svg>`;
   function askTap() { const it = Q[k]; lock = false; dots();
     main.innerHTML = `<span class="lv">${LVI[L]} ${LVN[L]} · ${k + 1} de ${Q.length}</span><div class="q"><p>${it.q}</p><button type="button" id="rep" aria-label="Torna-ho a escoltar">🔊</button></div>${mapSVG('', true)}`;
     $('rep').onclick = () => say(it.q); setTimeout(() => say(it.q), 250);
