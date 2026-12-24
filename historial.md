@@ -635,3 +635,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 24-12-2026 · v451
 - Cofres de paraules a TOTS els quizzos de Reptes (ella: «fer-ho a tots… a cada nivell… l'estructura ben feta»): 150 cofres, 2.220 paraules, criteri d'Aiguamolls (preguntes sobretot; a Difícil també respostes). Dades a eines/cofres/*.txt, comprovador build.py → reptes-cofres.js. ~200 dibuixos meus provisionals (cos humà, plantes, espai, temps, roques, formes, dinosaures…), xifres en requadre (#) i minimapes del món (%). Provat: els 150 cofres s'obren sense errors a 360 px.
+
+## 24-12-2026 — v452: Reptes com els altres 3 + progrés
+- Ella: «Els reptes haurien de funcionar com funcionen els altres 3, de la mateixa manera.» Cada moneda de Reptes queda apuntada al nivell on eres (`quebiroc-reptes-nivell`, `NIV.reptesNiv`; les d'abans, al nivell d'ara). `QPUNTS.sec(k)` dona les glans del nivell k; casa, el progrés i el viatge de la gla fan servir les del nivell; la capçalera de Reptes continua amb TOTES. Passar de nivell = 10+10+10+10 (`NIV.potPassar`); la cerimònia mostra també la gla.
+- El meu progrés: més gran al nivell 2, gla a les línies dels nivells fets, barra de baix fixa, tot cap a 360x640 als 5 nivells.
+- Ella (a): treta la línia «Canvi de nivell: ⭐10 + …» a tots els nivells (ara que Reptes compta, sobra: les 4 files i el «N/40» ja ho diuen); premis del nivell actual més grans (fins al Nivell 4).

@@ -179,7 +179,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
     'Gramàtica': '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
     Reptes: '<svg viewBox="-10 -16 20 31"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>'};
   let p = 0;
-  if (typeof QPUNTS !== 'undefined') p = QPUNTS.sec()[SEC] || 0;
+  if (typeof QPUNTS !== 'undefined') p = QPUNTS.sec(SEC === 'Reptes' ? 0 : undefined)[SEC] || 0;   /* 24-12-2026: a Reptes, el número de dalt = TOTES les glans (de tots els nivells); casa i el progrés, les del nivell */
   else if (SEC === 'Reptes') { try { p = 50 * (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch {}   /* 15-12-2026: 50 per ronda */ }   // Reptes no carrega tema.js   // 9-12-2026: mateixos punts que casa (tema.js)
   const N = Math.min(10, Math.floor(p / 100));
   const st = document.createElement('style'); st.textContent = `.prem-h{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:4px}.prem{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 7px;border-radius:999px;background:rgba(0,0,0,.22);color:#ffd84a;font:800 22px/1.2 Quicksand,system-ui,sans-serif;vertical-align:middle;white-space:nowrap}.prem svg{width:28px;height:28px;display:block}@media(max-width:380px){.prem{font-size:19px}.prem svg{width:24px;height:24px}}`;

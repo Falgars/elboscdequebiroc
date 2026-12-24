@@ -7,7 +7,12 @@
 window.NIV = (() => {
   const K = 'quebiroc-nivell', CLAU = 'quebiroc';
   const n = () => { try { return Math.min(5, Math.max(1, parseInt(localStorage.getItem(K), 10) || 1)); } catch { return 1; } };
-  const posa = v => { try { localStorage.setItem(K, String(v)); localStorage.removeItem('quebiroc-cel-punts'); } catch {} };
+  // 24-12-2026 (ella: «els reptes haurien de funcionar com els altres 3»): CADA MONEDA DE REPTES ÉS DEL NIVELL ON ERES quan la vas guanyar.
+  // «quebiroc-reptes-nivell» = {id de la ronda/joc/repte: nivell}; les que encara no en tenen, s'apunten al nivell d'ara (a cada pàgina i abans de canviar de nivell).
+  const reptesNiv = () => { let F = [], M = {}; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} try { M = JSON.parse(localStorage.getItem('quebiroc-reptes-nivell')) || {}; } catch {}
+    let canvi = false; F.forEach(id => { if (!M[id]) { M[id] = n(); canvi = true; } }); if (canvi) try { localStorage.setItem('quebiroc-reptes-nivell', JSON.stringify(M)); } catch {} return M; };
+  const posa = v => { reptesNiv(); try { localStorage.setItem(K, String(v)); localStorage.removeItem('quebiroc-cel-punts'); } catch {} };
+  try { reptesNiv(); } catch {}
   // VOCABULARI: números = posició a la llista VOC de vocabulari.html (= «grup» dels temes a tema.js), en l'ordre d'ella.
   // 22 El restaurant, 23 Tràmits, 24 L'habitatge, 25 Buscar feina: temes nous, encara «Aviat».
   const VOC = [[1, 2, 3, 4, 0],   /* 21 Salutacions i cortesia: tret (ella, 23-12-2026: és a Comunicació, no a Vocabulari) */ [7, 9, 5, 10, 22], [6, 11, 8, 23, 24], [13, 25, 12, 20, 19], [18, 17, 14, 15, 16]];
@@ -91,10 +96,12 @@ window.NIV = (() => {
   const secret = el => { if (!el) return; let c = 0, t = 0; el.addEventListener('click', () => { const a = Date.now(); c = a - t < 1500 ? c + 1 : 1; t = a; if (c >= 5) { c = 0; canvi(); } }); };
   // PASSAR DE NIVELL (ella, 23-12-2026, «Sí cc»): amb 10 + 10 + 10 (Vocabulari, Comunicació i Gramàtica del nivell on ets), a casa surt la CERIMÒNIA
   // i un botó per pujar al nivell següent. Reptes no hi compta. (Avui ningú no hi pot arribar: Comunicació encara no dona punts.)
-  const potPassar = () => { if (n() >= 5 || typeof QPUNTS === 'undefined') return false; const P = QPUNTS.sec(n()); return ['Vocabulari', 'Comunicació', 'Gramàtica'].every(k => (P[k] || 0) >= 1000); };
+  // 24-12-2026 (ella, camí del mig): també REPTES compta: 10 + 10 + 10 + 10 (omple casa i passes)
+  const potPassar = () => { if (n() >= 5 || typeof QPUNTS === 'undefined') return false; const P = QPUNTS.sec(n()); return ['Vocabulari', 'Comunicació', 'Gramàtica', 'Reptes'].every(k => (P[k] || 0) >= 1000); };
   const IC = ['<svg viewBox="0 0 100 100"><path d="M50 7L62 37L94 39L69 59L77 91L50 73L23 91L31 59L6 39L38 37Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="5" stroke-linejoin="round"/></svg>',
     '<svg viewBox="-17 -17 34 34">' + [0, 1, 2, 3, 4, 5].map(i => `<ellipse cy="-7.4" rx="4.6" ry="7.4" transform="rotate(${i * 60})" fill="#b48be3" stroke="#7b55b8" stroke-width=".8"/>`).join('') + '<circle r="3.9" fill="#f6f2ff"/></svg>',
-    '<svg viewBox="-20 -20 40 40"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>'];
+    '<svg viewBox="-20 -20 40 40"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
+    '<svg viewBox="-10 -16 20 31"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>'];   /* + la gla (Reptes) */
   const cerimonia = (prova) => { posaCss(); const k = n(), E = typeof ESP !== 'undefined' ? ESP : null, d = document.createElement('div'); d.className = 'niv-cer';
     d.innerHTML = `<div class="nc-in"><div class="nc-f">Felicitats!</div><div class="nc-med"><b>${k}</b><i>✓</i></div><div class="nc-t">Nivell ${k}</div><div class="nc-ic">${IC.map(x => `<span><i>${x}</i>10</span>`).join('')}</div>
       <button type="button" class="nc-go">${k < 5 ? `Puja al Nivell ${k + 1} ➜` : '✓'}</button></div>`;
@@ -115,5 +122,5 @@ window.NIV = (() => {
     const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + (document.body.scrollTop || scrollY) - hh() - 12));
     const sobra = innerHeight - hh() - 12 - (box.getBoundingClientRect().bottom - h.getBoundingClientRect().top); if (sobra > 0) box.style.paddingBottom = (parseFloat(getComputedStyle(box).paddingBottom) || 0) + sobra + 'px';   // l'últim nivell també ha de poder pujar fins a dalt
     try { history.scrollRestoration = 'manual'; } catch {} go(); };   /* 23-12-2026 (ella: «la barra de sota fa un salt estrany»): un sol salt, de seguida (abans 3 salts: ara, al cap d'un instant i als 150 ms) i el navegador ja no hi torna a posar la pàgina on era */
-  return {ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
+  return {reptesNiv, ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
 })();
