@@ -649,3 +649,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Catalunya = la carpeta de sempre (clau geo) sense la ronda del món. El món (clau mon): Continents i oceans, On és? (punts al mapa del món), Països i capitals, Muntanyes, Volcans, Rius i llacs, Deserts, Selves, Els pols i el gel, Mars, Illes. 300 preguntes noves i 30 cofres. Fora: banderes, fronteres discutides, capitals en conflicte, «arc de Sant Martí» (→ arc iris). PER REVISAR PER ELLA.
 
 - 24-12-2026, 17:36 (ella): «Deixa arc de Sant Martí» → tornat a «l'arc de Sant Martí» a Els pols i el gel (Mitjà) i al seu cofre (per publicar).
+- 24-12-2026, 17:45 (ella): fora els 3 simbolets 🌱🌿🌳 de les carpetes de Reptes («més aviat molesten»; comentats a reptes.html). v456.
