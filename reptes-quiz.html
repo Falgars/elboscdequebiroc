@@ -41,6 +41,13 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 .rounds{display:grid;gap:14px;align-content:start}
 .rd{position:relative;display:flex;align-items:center;gap:16px;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:16px 18px;font:800 clamp(24px,7vw,30px)/1.1 Quicksand,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
 .rd b{font-size:48px;line-height:1}.rd small{display:block;font:700 15px Quicksand,sans-serif;color:#6b5a8a}.rd.soon{opacity:.6;cursor:default}
+/* 24-12-2026 (ella): COFRE DE PARAULES dels reptes (prova: Aiguamolls · Fàcil). Paraules difícils de les preguntes i les respostes, amb dibuix; tocar = la veu. */
+.lvrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mode .lvrow button{min-width:0}.mode .cof{flex-direction:column;justify-content:center;gap:2px;background:#fff7e0;border-color:#e8b04a;color:#7a4a00;padding:6px 4px !important;font-size:clamp(15px,4.3vw,18px);text-align:center}.mode .cof svg{width:44px;height:44px;flex:none}.mode .cof.buit{filter:grayscale(1);opacity:.45;cursor:default}
+.cofre{display:grid;gap:12px;align-content:start}.cofre .ct{margin:0;text-align:center;font:800 22px/1.2 Quicksand,sans-serif;color:#7a4a00}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cw{display:grid;justify-items:center;gap:2px;padding:8px 4px 10px;border:3px solid #f1d9a6;border-radius:18px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.08);font:800 clamp(16px,4.6vw,19px)/1.1 Quicksand,sans-serif;color:var(--ink);cursor:pointer;text-align:center}
+.cw .e{font-size:clamp(36px,11vw,46px);line-height:1.1}.cw.on{background:#fff6d6;border-color:#e8b04a}
+.cofre .go{margin-top:4px}
 .mode{flex:1;display:grid;align-content:center;gap:18px}
 .mode button{display:flex;align-items:center;gap:14px;border:3px solid transparent;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);padding:14px 18px;font:800 clamp(22px,6.4vw,27px)/1.1 Quicksand,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
 .mode button b{font-size:40px;line-height:1}
@@ -2027,6 +2034,11 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   const TAG = ['🐢', '⏱️ 15 s', '⚡ 70 s']; let tEnd = 0; if (get('mode', 'calma') === 'crono') M = 'q15';
   const MODES = [['calma', '🐢', 'Sense rellotge'], ['q15', '⏱️', '15 s per pregunta'], ['t60', '⚡', '60 s per a tot']];
   const dots = () => { $('dots').innerHTML = Q.map((_, i) => `<i class="${res[i] === true ? 'ok' : res[i] === false ? 'ko' : i === k ? 'cur' : ''}"></i>`).join(''); };
+  /* 24-12-2026 (ella): COFRES DE PARAULES. Clau = carpeta:ronda:nivell (0 Fàcil, 1 Mitjà, 2 Difícil). Màxim 20 paraules; les difícils de les preguntes i de les respostes, barrejades. PROVA: només Aiguamolls · Fàcil. */
+  const COFRES = {
+    'animals:aiguamolls:0': [['🦩', 'el flamenc'], ['🦆', "l'ànec"], ['🦢', 'el cigne'], ['🐢', 'la tortuga'], ['🦟', 'el mosquit'], ['🐍', 'la serp'], ['🦞', 'el cranc'], ['🦫', 'el castor'], ['🐸', 'la granota'], ['🪿', "l'oca"], ['🏞️', "l'estany"], ['💧', 'la bassa'], ['🪵', 'el tronc'], ['🌿', 'la branca'], ['🧱', 'la presa'], ['🌾', "l'arrossar"], ['🥚', "l'ou"]]
+  };
+  const CH = '<svg class="chest" viewBox="0 0 100 90" aria-hidden="true"><rect x="6" y="34" width="88" height="50" rx="8" fill="#a8652c" stroke="#5c3510" stroke-width="4"/><path d="M6 40 Q6 8 50 8 Q94 8 94 40 Z" fill="#c07a3a" stroke="#5c3510" stroke-width="4"/><rect x="6" y="36" width="88" height="8" fill="#e7b43a"/><rect x="42" y="38" width="16" height="22" rx="3" fill="#e7b43a" stroke="#5c3510" stroke-width="3"/><circle cx="50" cy="47" r="3" fill="#5c3510"/></svg>';
   // UNA SOLA PANTALLA PER TRIAR: el nivell i el ritme, i «Som-hi!»
   // LLISTA DE RONDES (Al mar, A la granja…): només les que tenen preguntes es poden obrir
   function rounds() { document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm); RD = null;
@@ -2038,10 +2050,15 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   // 9-12-2026 (ella): ✓ verd a cada nivell ja fet d'aquesta ronda (✓ = activitat feta; la gla = ronda/carpeta)
   const FET = i => { try { return (JSON.parse(get('fets', '[]')) || []).includes(CK + ':' + RD.id + ':' + i); } catch { return false; } };
   function choose() { document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm);
-    const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<i class="ck">${i === L ? '✓' : ''}</i>${FET(i) ? '<span class="lvok" aria-label="Fet">✓</span>' : ''}</button>`).join('')}</div>
+    // 24-12-2026 (ella): a cada nivell, el botó a mitja amplada i el COFRE de les paraules a la dreta (gris si encara no en té)
+    const CW = i => COFRES[CK + ':' + RD.id + ':' + i];
+    const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<div class="lvrow"><button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<i class="ck">${i === L ? '✓' : ''}</i>${FET(i) ? '<span class="lvok" aria-label="Fet">✓</span>' : ''}</button><button type="button" class="cof${CW(i) ? '' : ' buit'}" data-c="${i}"${CW(i) ? '' : ' disabled'} aria-label="Les paraules del nivell ${n}">${CH}<span>Les paraules</span></button></div>`).join('')}</div>
       <button type="button" class="go" id="go">Som-hi!</button></div>`;
       main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = +b.dataset.l; paint(); });
-      
+      main.querySelectorAll('.cof[data-c]').forEach(c => c.onclick = () => { L = +c.dataset.c; const W = CW(L);   // el cofre: paraula + dibuix; tocar = la veu; «Som-hi!» comença el repte d'aquest nivell
+        main.innerHTML = `<div class="cofre"><p class="ct">${LVI[L]} ${LVN[L]} · Toca i escolta</p><div class="cgrid">${W.map(([e, w], i) => `<button type="button" class="cw" data-i="${i}"><span class="e">${e}</span>${w.replace("'", '’')}</button>`).join('')}</div><button type="button" class="go" id="go2">Som-hi!</button></div>`;
+        main.querySelectorAll('.cw').forEach(b => b.onclick = () => { main.querySelectorAll('.cw.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); say(W[+b.dataset.i][1]); });
+        $('go2').onclick = () => { paint(); $('go').click(); }; scrollTo(0, 0); });
       $('go').onclick = () => { M = ['calma', 'q15', 't60'][L]; put('nivell', L); Q = shuffle([...R[L]]); k = 0; ok = 0; res = []; tEnd = M === 't60' ? performance.now() + TT * 1000 : 0; ask(); }; };
     paint(); }
   function ask() { document.body.classList.add('playing'); if (Q[k].t === 'tap') return askTap();
