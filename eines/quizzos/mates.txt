@@ -1,0 +1,205 @@
+// MATEMÀTIQUES (24-12-2026). La primera resposta és la bona.
+## nombres|Els nombres|🔢
+# 0
+Quantes pomes hi ha? 🍎🍎🍎 | 3️⃣ tres | 2️⃣ dues | 4️⃣ quatre | 5️⃣ cinc
+Quantes flors hi ha? 🌸🌸🌸🌸🌸 | 5️⃣ cinc | 4️⃣ quatre | 6️⃣ sis | 3️⃣ tres
+Quin nombre ve després del 7? | 8️⃣ vuit | 6️⃣ sis | 9️⃣ nou | 7️⃣ set
+Quin nombre ve abans del 5? | 4️⃣ quatre | 6️⃣ sis | 3️⃣ tres | 5️⃣ cinc
+Quin és el nombre més gran? | 9️⃣ nou | 2️⃣ dos | 5️⃣ cinc | 7️⃣ set
+Quin és el nombre més petit? | 1️⃣ un | 8️⃣ vuit | 4️⃣ quatre | 6️⃣ sis
+Quants dits tenim a les dues mans? | 🔟 deu | 5️⃣ cinc | 8️⃣ vuit | 2️⃣ dos
+Quantes rodes té una bicicleta? | 2️⃣ dues | 4️⃣ quatre | 3️⃣ tres | 1️⃣ una
+Quantes potes té un gos? | 4️⃣ quatre | 2️⃣ dues | 6️⃣ sis | 8️⃣ vuit
+Quants ulls té una persona? | 2️⃣ dos | 1️⃣ un | 3️⃣ tres | 4️⃣ quatre
+# 1
+Quin nombre ve després del 19? | 🔢 vint | 🔢 divuit | 🔢 trenta | 🔢 vint-i-u
+Quin nombre ve abans del 50? | 🔢 quaranta-nou | 🔢 cinquanta-u | 🔢 quaranta | 🔢 seixanta
+Quants són dues desenes? | 🔢 vint | 🔢 dotze | 🔢 dos | 🔢 dues-centes
+Quin nombre és parell? | 🔢 vuit | 🔢 set | 🔢 cinc | 🔢 tres
+Quin nombre és senar? | 🔢 nou | 🔢 sis | 🔢 deu | 🔢 quatre
+Quants ous hi ha en una dotzena? | 🥚 dotze | 🥚 deu | 🥚 sis | 🥚 vint
+Quin és el nombre més gran: 89, 98, 79 o 97? | 🔢 98 | 🔢 89 | 🔢 97 | 🔢 79
+Quants anys té un segle? | 📅 cent | 📅 deu | 📅 mil | 📅 cinquanta
+Quin nombre ve després del 99? | 🔢 cent | 🔢 noranta | 🔢 mil | 🔢 noranta-vuit
+Quants dies té una setmana? | 📅 set | 📅 cinc | 📅 deu | 📅 trenta
+# 2
+Quantes desenes té el nombre 340? | 34 | 3 | 4 | 340
+Com s'escriu en xifres «mil dos-cents cinc»? | 1.205 | 1.250 | 12.005 | 125
+Quin és el nombre que ve després del 999? | 1.000 | 900 | 9.999 | 1.001
+Quants zeros té un milió? | sis | tres | nou | dotze
+Com s'escriu el 4 en nombres romans? | IV | VI | II | XL
+Quin nombre és primer? | 7 | 9 | 15 | 21
+Quina és la meitat de 50? | 25 | 20 | 10 | 5
+Quant és el doble de 35? | 70 | 60 | 53 | 37
+Quin nombre falta: 2, 4, 6, __, 10? | 8 | 7 | 9 | 5
+Quin nombre falta: 5, 10, 15, __, 25? | 20 | 16 | 18 | 30
+## sumes|Sumes i restes|➕
+# 0
+🍎🍎 + 🍎 = ? | 3️⃣ tres | 2️⃣ dues | 4️⃣ quatre | 5️⃣ cinc
+🌸🌸🌸 + 🌸🌸 = ? | 5️⃣ cinc | 4️⃣ quatre | 6️⃣ sis | 3️⃣ tres
+Quant és 2 + 2? | 4️⃣ quatre | 3️⃣ tres | 5️⃣ cinc | 2️⃣ dos
+Quant és 5 + 1? | 6️⃣ sis | 5️⃣ cinc | 7️⃣ set | 4️⃣ quatre
+Quant és 3 + 4? | 7️⃣ set | 6️⃣ sis | 8️⃣ vuit | 1️⃣ un
+🍪🍪🍪🍪 − 🍪 = ? | 3️⃣ tres | 4️⃣ quatre | 5️⃣ cinc | 2️⃣ dues
+Quant és 5 − 2? | 3️⃣ tres | 2️⃣ dos | 7️⃣ set | 4️⃣ quatre
+Quant és 10 − 5? | 5️⃣ cinc | 4️⃣ quatre | 6️⃣ sis | 🔟 deu
+Tens 2 pomes i te'n donen 2 més. Quantes en tens? | 4️⃣ quatre | 2️⃣ dues | 3️⃣ tres | 6️⃣ sis
+Tens 6 caramels i te'n menges 1. Quants en queden? | 5️⃣ cinc | 6️⃣ sis | 7️⃣ set | 4️⃣ quatre
+# 1
+Quant és 12 + 8? | 🔢 20 | 🔢 18 | 🔢 22 | 🔢 4
+Quant és 25 + 25? | 🔢 50 | 🔢 40 | 🔢 55 | 🔢 30
+Quant és 30 − 12? | 🔢 18 | 🔢 22 | 🔢 12 | 🔢 42
+Quant és 100 − 1? | 🔢 99 | 🔢 101 | 🔢 90 | 🔢 10
+Quant és 45 + 15? | 🔢 60 | 🔢 50 | 🔢 65 | 🔢 30
+A l'autobús hi ha 20 persones. En baixen 5. Quantes en queden? | 🚌 15 | 🚌 25 | 🚌 5 | 🚌 10
+Tens 10 euros i gastes 3. Quants te'n queden? | 💶 7 | 💶 13 | 💶 3 | 💶 6
+A classe hi ha 14 nenes i 12 nens. Quants són en total? | 👧 26 | 👧 24 | 👧 2 | 👧 28
+Quant és 9 + 9? | 🔢 18 | 🔢 16 | 🔢 19 | 🔢 81
+Quant és 50 − 25? | 🔢 25 | 🔢 75 | 🔢 30 | 🔢 20
+# 2
+Quant és 125 + 75? | 200 | 190 | 150 | 210
+Quant és 1.000 − 250? | 750 | 850 | 650 | 1.250
+Quant és 348 + 152? | 500 | 490 | 400 | 510
+Quant és 600 − 375? | 225 | 275 | 325 | 235
+Avui és dia 25. Quants dies falten per al 31? | 6 | 5 | 7 | 56
+Tens 3 bitllets de 20 euros. Quants euros tens? | 60 | 23 | 40 | 80
+Quant és 99 + 99? | 198 | 188 | 199 | 189
+La meva àvia té 78 anys i jo en tinc 30. Quants anys de diferència tenim? | 48 | 58 | 108 | 38
+Quant és 1.500 + 1.500? | 3.000 | 2.500 | 15.000 | 1.000
+Quant és 72 − 27? | 45 | 55 | 54 | 35
+## multiplicar|Multiplicar|✖️
+# 0
+Tres cistells amb 2 pomes cadascun. Quantes pomes hi ha? 🧺🧺🧺 | 6️⃣ sis | 5️⃣ cinc | 3️⃣ tres | 2️⃣ dues
+Quant és 2 × 2? | 4️⃣ quatre | 2️⃣ dos | 6️⃣ sis | 8️⃣ vuit
+Quant és 5 × 2? | 🔟 deu | 7️⃣ set | 3️⃣ tres | 8️⃣ vuit
+Quant és 3 × 3? | 9️⃣ nou | 6️⃣ sis | 3️⃣ tres | 8️⃣ vuit
+Tenim 6 galetes per a 2 persones. Quantes en toquen a cadascuna? | 3️⃣ tres | 2️⃣ dues | 4️⃣ quatre | 6️⃣ sis
+Tenim 8 caramels per a 4 nens. Quants en toquen a cadascun? | 2️⃣ dos | 4️⃣ quatre | 1️⃣ un | 8️⃣ vuit
+Quant és 4 × 1? | 4️⃣ quatre | 1️⃣ un | 5️⃣ cinc | 0️⃣ zero
+Quant és 10 ÷ 2? | 5️⃣ cinc | 2️⃣ dos | 8️⃣ vuit | 🔟 deu
+Quant és 2 × 4? | 8️⃣ vuit | 6️⃣ sis | 2️⃣ dos | 4️⃣ quatre
+Quantes rodes tenen 2 cotxes? 🚗🚗 | 8️⃣ vuit | 4️⃣ quatre | 6️⃣ sis | 2️⃣ dues
+# 1
+Quant és 6 × 7? | 🔢 42 | 🔢 36 | 🔢 48 | 🔢 13
+Quant és 8 × 5? | 🔢 40 | 🔢 35 | 🔢 45 | 🔢 13
+Quant és 9 × 9? | 🔢 81 | 🔢 72 | 🔢 18 | 🔢 99
+Quant és 20 ÷ 4? | 🔢 5 | 🔢 4 | 🔢 6 | 🔢 16
+Quant és 36 ÷ 6? | 🔢 6 | 🔢 5 | 🔢 7 | 🔢 30
+Quant és 7 × 10? | 🔢 70 | 🔢 17 | 🔢 700 | 🔢 77
+Una caixa té 6 ous. Quants ous hi ha en 3 caixes? | 🥚 18 | 🥚 9 | 🥚 12 | 🥚 24
+Repartim 24 euros entre 3 persones. Quants euros toquen a cadascuna? | 💶 8 | 💶 6 | 💶 7 | 💶 12
+Quant és 12 × 2? | 🔢 24 | 🔢 14 | 🔢 22 | 🔢 10
+Quin és el doble de 15? | 🔢 30 | 🔢 25 | 🔢 20 | 🔢 45
+# 2
+Quant és 12 × 12? | 144 | 124 | 112 | 24
+Quant és 100 ÷ 4? | 25 | 20 | 40 | 400
+Quant és 15 × 4? | 60 | 54 | 45 | 19
+Quant és 81 ÷ 9? | 9 | 8 | 7 | 90
+Quant és 25 × 10? | 250 | 2.500 | 35 | 25
+Quant és la meitat de 130? | 65 | 60 | 75 | 260
+Un bitllet de tren val 4 euros. Quant valen 7 bitllets? | 28 | 11 | 24 | 32
+Quants minuts hi ha en 3 hores? | 180 | 300 | 120 | 30
+Quant és un quart de 100? | 25 | 4 | 50 | 75
+Quant és 0 × 100? | 0 | 100 | 1 | 10
+## formes|Les formes|🔺
+# 0
+Quina forma té una pilota? | ⚽ rodona | 🔺 triangular | 🟦 quadrada | ➖ plana
+Quina forma té una roda? | ⭕ un cercle | 🔺 un triangle | 🟦 un quadrat | ⭐ un estel
+Quina forma té aquest dibuix? 🔺 | 🔺 un triangle | ⭕ un cercle | 🟦 un quadrat | ➖ una línia
+Quina forma té aquest dibuix? 🟦 | 🟦 un quadrat | ⭕ un cercle | 🔺 un triangle | ➖ una línia
+Quants costats té un triangle? | 3️⃣ tres | 4️⃣ quatre | 2️⃣ dos | 5️⃣ cinc
+Quants costats té un quadrat? | 4️⃣ quatre | 3️⃣ tres | 5️⃣ cinc | 6️⃣ sis
+Quina forma té una porta, normalment? | 🚪 un rectangle | 🔺 un triangle | ⭕ un cercle | ⭐ un estel
+Quina forma té un dau? | 🎲 un cub | ⚽ una esfera | 🔺 un triangle | ⭕ un cercle
+Quina forma té una pizza sencera? | 🍕 rodona | 🔺 triangular | 🟦 quadrada | ➖ allargada
+Quina forma té un tros de pizza? | 🍕 triangular | ⭕ rodona | 🟦 quadrada | ➖ plana
+# 1
+Quants costats té un pentàgon? | 5️⃣ cinc | 4️⃣ quatre | 6️⃣ sis | 8️⃣ vuit
+Quants costats té un hexàgon, com les cel·les de les abelles? | 6️⃣ sis | 5️⃣ cinc | 8️⃣ vuit | 4️⃣ quatre
+Quina forma té una llauna de tomàquet? | 🥫 un cilindre | 🎲 un cub | 🔺 una piràmide | ⚽ una esfera
+Quina forma té un gelat de cucurutxo? | 🍦 un con | 🎲 un cub | ⚽ una esfera | 🥫 un cilindre
+Quina forma té la Terra? | 🌍 una esfera | 🎲 un cub | 🔺 una piràmide | 🥫 un cilindre
+Quantes cares té un cub? | 🎲 sis | 🎲 quatre | 🎲 vuit | 🎲 dotze
+Quina figura té quatre costats iguals i quatre angles rectes? | 🟦 el quadrat | 🔺 el triangle | ⭕ el cercle | 🥚 l'oval
+Quants costats té un octàgon, com el senyal de stop? | 🛑 vuit | 🛑 sis | 🛑 deu | 🛑 cinc
+Com es diu una línia que no s'acaba mai i no fa corbes? | 📏 una recta | 〰️ una corba | ⭕ un cercle | 🔺 un triangle
+Quantes puntes té aquest estel? ⭐ | ⭐ cinc | ⭐ sis | ⭐ quatre | ⭐ deu
+# 2
+Quants graus té un angle recte? | 90 | 180 | 45 | 360
+Quants graus sumen els angles d'un triangle? | 180 | 90 | 360 | 270
+Quants graus té una volta sencera? | 360 | 180 | 100 | 90
+Com es diu un triangle amb els tres costats iguals? | equilàter | isòsceles | escalè | rectangle
+Com es diu la línia que passa pel centre d'un cercle i el talla en dos? | el diàmetre | el radi | el perímetre | l'àrea
+Com es diu la distància del centre del cercle a la vora? | el radi | el diàmetre | l'angle | el costat
+Com es diu la mida de la vora d'una figura? | el perímetre | l'àrea | el volum | el radi
+Quin és el perímetre d'un quadrat de 5 cm de costat? | 20 cm | 25 cm | 10 cm | 15 cm
+Quina és l'àrea d'un quadrat de 5 cm de costat? | 25 cm² | 20 cm² | 10 cm² | 15 cm²
+Quantes arestes té un cub? | 12 | 6 | 8 | 4
+## mesures|Les mesures|📏
+# 0
+Amb què mesurem quant fa de llarg una taula? | 📏 el metre | ⚖️ la balança | 🌡️ el termòmetre | ⏰ el rellotge
+Amb què mesurem quant pesem? | ⚖️ la balança | 📏 el metre | 🌡️ el termòmetre | ⏰ el rellotge
+Amb què mesurem la febre? | 🌡️ el termòmetre | ⚖️ la balança | 📏 el metre | ⏰ el rellotge
+Amb què mesurem el temps? | ⏰ el rellotge | ⚖️ la balança | 📏 el metre | 🌡️ el termòmetre
+Què pesa més? | 🐘 un elefant | 🐭 un ratolí | 🐦 un ocell | 🦋 una papallona
+Què és més llarg? | 🚂 un tren | 🚲 una bici | 👟 una sabata | ✏️ un llapis
+En què es mesura la llet, a la botiga? | 🥛 en litres | 📏 en metres | ⏰ en hores | 🌡️ en graus
+En què es mesura el pes de les patates? | 🥔 en quilos | 🥛 en litres | 📏 en metres | ⏰ en hores
+Què és més pesat, un quilo de pomes o mig quilo de pomes? | 🍎 un quilo | 🍏 mig quilo | ⚖️ igual
+Què és més alt? | 🏢 un edifici | 🏠 una caseta | 🌷 una flor | 🐈 un gat
+# 1
+Quants centímetres té un metre? | 📏 cent | 📏 deu | 📏 mil | 📏 cinquanta
+Quants grams té un quilo? | ⚖️ mil | ⚖️ cent | ⚖️ deu | ⚖️ un milió
+Quants metres té un quilòmetre? | 📏 mil | 📏 cent | 📏 deu | 📏 deu mil
+Quants mil·lilitres té un litre? | 🥛 mil | 🥛 cent | 🥛 deu | 🥛 un milió
+Què és mig litre? | 🥛 500 ml | 🥛 50 ml | 🥛 5 ml | 🥛 250 ml
+Què és un quart de quilo? | ⚖️ 250 grams | ⚖️ 400 grams | ⚖️ 25 grams | ⚖️ 500 grams
+Quant mesura, més o menys, una porta d'alt? | 🚪 2 metres | 🚪 20 metres | 🚪 20 centímetres | 🚪 2 quilòmetres
+Quant pesa, més o menys, una persona adulta? | ⚖️ 70 quilos | ⚖️ 7 quilos | ⚖️ 700 quilos | ⚖️ 7 grams
+Quanta aigua cap en una ampolla gran, normalment? | 🧴 1,5 litres | 🧴 15 litres | 🧴 150 litres | 🧴 1,5 ml
+Amb quin aparell mesurem la velocitat d'un cotxe? | 🚗 el velocímetre | 🌡️ el termòmetre | ⚖️ la balança | 🧭 la brúixola
+# 2
+Quants centímetres té un decímetre? | 10 | 100 | 1.000 | 1
+Quants litres té un decímetre cúbic? | un | deu | cent | mil
+Quant pesa un litre d'aigua, més o menys? | un quilo | cent grams | deu quilos | un gram
+Quantes tones té un quilo? | una mil·lèsima | mil | cent | deu
+Quants metres quadrats té una habitació de 3 per 4 metres? | 12 | 7 | 14 | 34
+Quina és la unitat de temperatura que fem servir aquí? | el grau Celsius | el metre | el litre | el quilo
+Quants quilòmetres fa una marató? | uns 42 | uns 10 | uns 100 | uns 5
+Si camino 5 quilòmetres en una hora, quant camino en 3 hores? | 15 km | 8 km | 5 km | 35 km
+Quant és el 50% de 80? | 40 | 50 | 30 | 8
+Quant és el 10% de 200? | 20 | 10 | 2 | 100
+## hora|Hora i diners|🕐
+# 0
+Quina hora marca aquest rellotge? 🕒 | 🕒 les tres | 🕐 la una | 🕘 les nou | 🕖 les set
+Quina hora marca aquest rellotge? 🕗 | 🕗 les vuit | 🕓 les quatre | 🕙 les deu | 🕛 les dotze
+Quantes hores té un dia? | 🕐 24 | 🕐 12 | 🕐 10 | 🕐 60
+Quants minuts té una hora? | ⏰ 60 | ⏰ 100 | ⏰ 30 | ⏰ 24
+Quina és la moneda d'Espanya i d'Andorra? | 💶 l'euro | 💵 el dòlar | 💷 la lliura | 💴 el ien
+Quants cèntims té un euro? | 💶 cent | 💶 deu | 💶 mil | 💶 cinquanta
+Què val més, un bitllet de 10 € o un de 5 €? | 💶 el de 10 | 💶 el de 5 | ⚖️ igual
+Quan dinem, normalment? | 🕐 al migdia | 🕛 a mitjanit | 🌅 a l'alba | 🌃 de nit
+Quants dies té un any? | 📅 365 | 📅 100 | 📅 30 | 📅 12
+Quants mesos té un any? | 📅 dotze | 📅 deu | 📅 trenta | 📅 set
+# 1
+Què vol dir «dos quarts de quatre»? | 🕞 3:30 | 🕓 4:00 | 🕝 2:30 | 🕟 4:30
+Què vol dir «un quart de cinc»? | ⏰ 4:15 | ⏰ 5:00 | ⏰ 5:15 | ⏰ 1:00
+Quants minuts té mitja hora? | ⏰ 30 | ⏰ 15 | ⏰ 50 | ⏰ 60
+Quants minuts té un quart d'hora? | ⏰ 15 | ⏰ 25 | ⏰ 30 | ⏰ 4
+Compres un pa d'1 € i pagues amb 2 €. Quant canvi et tornen? | 💶 1 € | 💶 2 € | 💶 3 € | 💶 0 €
+Compres una cosa de 3,50 € i pagues amb 5 €. Quant canvi et tornen? | 💶 1,50 € | 💶 2,50 € | 💶 1 € | 💶 8,50 €
+Quants bitllets de 5 € fan 20 €? | 💶 quatre | 💶 cinc | 💶 dos | 💶 tres
+Quantes monedes de 50 cèntims fan un euro? | 🪙 dues | 🪙 cinc | 🪙 deu | 🪙 cinquanta
+Si són les 9 del matí, quina hora serà d'aquí a 3 hores? | 🕛 les 12 | 🕙 les 10 | 🕕 les 6 | 🕐 la 1
+Quin bitllet d'euro és de color verd? | 💶 el de 100 | 💶 el de 5 | 💶 el de 10 | 💶 el de 20
+# 2
+Quina hora és «tres quarts de deu del vespre», en format de 24 hores? | 21:45 | 22:45 | 9:45 | 10:15
+Quantes hores són 180 minuts? | 3 | 18 | 1,8 | 30
+Una samarreta val 20 € i fan un 25% de descompte. Quant val ara? | 15 € | 5 € | 25 € | 18 €
+Quants segons té una hora? | 3.600 | 60 | 600 | 360
+Si cobres 10 € l'hora, quant guanyes en 8 hores? | 80 € | 18 € | 108 € | 800 €
+Quants dies té el febrer d'un any de traspàs? | 29 | 28 | 30 | 31
+Què vol dir «dos quarts de set del vespre»? | 18:30 | 19:30 | 18:15 | 17:30
+Quants anys té una dècada? | 10 | 100 | 1.000 | 12
+Quants cèntims són 2,75 €? | 275 | 27 | 2.750 | 75
+Si un tren surt a les 10:40 i triga 35 minuts, a quina hora arriba? | 11:15 | 11:05 | 11:25 | 11:35

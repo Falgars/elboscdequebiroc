@@ -1,0 +1,205 @@
+// PLANTES (24-12-2026). La primera resposta és la bona. Revisat fet per fet.
+## arbres|Els arbres|🌳
+# 0
+Quin arbre fa glans? | 🌳 el roure | 🌲 el pi | 🌴 la palmera | 🫒 l'olivera
+Quin arbre fa olives? | 🫒 l'olivera | 🌳 el roure | 🌲 el pi | 🌴 la palmera
+Quin arbre fa pinyes? | 🌲 el pi | 🫒 l'olivera | 🌴 la palmera | 🍎 la pomera
+Quin arbre fa pomes? | 🍎 la pomera | 🍐 la perera | 🍊 el taronger | 🍋 el llimoner
+Quin arbre fa taronges? | 🍊 el taronger | 🍋 el llimoner | 🍎 la pomera | 🍒 el cirerer
+Quin arbre fa dàtils i creix en llocs calents? | 🌴 la palmera | 🌲 el pi | 🌳 el roure | 🍎 la pomera
+Quina part de l'arbre és dura i el sosté dret? | 🪵 el tronc | 🍃 les fulles | 🌸 les flors | 🍎 els fruits
+Quina part de l'arbre és sota terra? | 🌱 les arrels | 🍃 les fulles | 🪵 el tronc | 🌸 les flors
+En quina estació cauen les fulles de molts arbres? | 🍂 la tardor | 🌸 la primavera | ☀️ l'estiu | ❄️ l'hivern
+Quin fruit sec ens dona el castanyer? | 🌰 la castanya | 🥜 el cacauet | 🍎 la poma | 🫒 l'oliva
+# 1
+Quin d'aquests arbres no perd les fulles a l'hivern? | 🌲 el pi | 🌳 el castanyer | 🌳 el plàtan | 🍂 el pollancre
+Els arbres que perden les fulles a la tardor són de fulla… | 🍂 caduca | 🌲 perenne | 🌵 punxent | 🌸 florida
+Què ens diuen els anells del tronc d'un arbre tallat? | 🎂 l'edat | 📏 l'alçada | 🍎 els fruits | 🎨 el color
+Quants anells fa el tronc d'un arbre cada any, normalment? | 1️⃣ un | 2️⃣ dos | 🔟 deu | 4️⃣ quatre
+Quin gas fan els arbres que nosaltres respirem? | 🌬️ l'oxigen | 💨 el fum | 🧂 la sal | 🍬 el sucre
+Quin arbre de fulla dura, que no cau, és molt típic dels boscos mediterranis? | 🌳 l'alzina | 🌴 la palmera | 🍁 l'auró | 🌳 el faig
+De quin arbre es treu el suro? | 🌳 l'alzina surera | 🌲 el pi | 🫒 l'olivera | 🍊 el taronger
+Quin arbre de Califòrnia és dels més alts del món? | 🌲 la sequoia | 🌴 la palmera | 🫒 l'olivera | 🌳 el roure
+Quin arbre pot viure més de mil anys i fa un oli molt bo? | 🫒 l'olivera | 🍊 el taronger | 🍎 la pomera | 🌴 la palmera
+Com es diu el líquid enganxós que surt del tronc dels pins? | 🍯 la resina | 🥛 la llet | 🍬 el sucre | 🧈 la mantega
+# 2
+Què fa servir l'arbre per fer el seu aliment, a més d'aigua i aire? | la llum | la sorra | la sal | el vent
+Per on xuclen l'aigua els arbres? | les arrels | les fulles | les flors | l'escorça
+Quina substància verda perden les fulles a la tardor, i per això es tornen grogues i vermelles? | la clorofil·la | la resina | la saba | el suro
+Quin arbre és l'ésser viu més gran del món, pel volum? | la sequoia gegant | el baobab | el roure | l'olivera
+Quin arbre africà guarda molta aigua dins el tronc gruixut? | el baobab | el pi | el faig | el bedoll
+Com es diu la capa que protegeix el tronc per fora? | l'escorça | la saba | l'arrel | la fulla
+Quins arbres tenen les fulles en forma d'agulla? | els pins | els roures | els faigs | els plàtans
+Quin arbre fa les garrofes? | el garrofer | el pi | el roure | el castanyer
+Quina part de l'arbre porta l'aigua des de les arrels fins a les fulles? | el tronc | les flors | els fruits | les llavors
+Com es diu la ciència que estudia les plantes? | la botànica | la zoologia | la geologia | l'astronomia
+## flors|Les flors|🌸
+# 0
+Quin insecte va de flor en flor i fa mel? | 🐝 l'abella | 🐜 la formiga | 🦟 el mosquit | 🪰 la mosca
+Quina flor gran i groga té moltes pipes al mig? | 🌻 el gira-sol | 🌷 la tulipa | 🌹 la rosa | 🌼 la margarida
+Quina flor té punxes a la tija? | 🌹 la rosa | 🌻 el gira-sol | 🌷 la tulipa | 🌼 la margarida
+Quin insecte de colors, amb ales grans, xucla el nèctar de les flors? | 🦋 la papallona | 🐜 la formiga | 🐞 la marieta | 🦗 el grill
+En quina estació surten més flors noves? | 🌸 la primavera | ❄️ l'hivern | 🍂 la tardor
+Quina part de la planta es converteix en fruit? | 🌸 la flor | 🍃 la fulla | 🌱 l'arrel | 🪵 la tija
+Què necessiten les flors per viure, a més de llum? | 💧 aigua | 🧂 sal | 🍬 sucre | 🔥 foc
+De quin color són les flors de l'espígol? | 🟣 lila | 🔴 vermell | ⚫ negre | 🟢 verd
+Quina flor de bulb és molt famosa als Països Baixos? | 🌷 la tulipa | 🌻 el gira-sol | 🌹 la rosa | 🌼 la margarida
+Quines llavors surten de la flor del gira-sol? | 🌻 les pipes | 🌰 les castanyes | 🥜 els cacauets | 🫒 les olives
+# 1
+Com es diu la pols groga que hi ha dins de les flors? | 🟡 el pol·len | 🍯 la mel | 🧂 la sal | 🏖️ la sorra
+Què atrauen moltes flors amb els seus colors vius? | 🐝 els insectes | 🐟 els peixos | 🐍 les serps | 🐄 les vaques
+Com es diu el líquid dolç que fan les flors? | 🍯 el nèctar | 🥛 la llet | 🧂 la sal | 🫒 l'oli
+Com es diuen les parts de colors d'una flor? | 🌸 els pètals | 🌱 les arrels | 🪵 la tija | 🍃 les fulles
+Quin ocell petit beu el nèctar de les flors mentre vola quiet? | 🐦 el colibrí | 🦉 el mussol | 🦆 l'ànec | 🦅 l'àguila
+Què fan les abelles quan porten pol·len d'una flor a una altra? | 🐝 pol·linitzen | 🍳 cuinen | 😴 dormen | 🎨 pinten
+Quines flors blanques i grogues veiem sovint als prats? | 🌼 les margarides | 🌹 les roses | 🌷 les tulipes | 🌻 els gira-sols
+Quin arbre fa flors blanques o rosades a finals d'hivern, abans que gairebé tots? | 🌸 l'ametller | 🌲 el pi | 🌴 la palmera | 🍊 el taronger
+Què guarden els fruits a dins? | 🌰 les llavors | 🪨 pedres | 🐛 cucs | 🧂 sal
+Què fan moltes flors quan es fa fosc? | 🌕 es tanquen | 🎶 canten | 🏃 caminen | 💡 s'encenen
+# 2
+Com es diu la part femenina de la flor? | el pistil | l'estam | el pètal | el sèpal
+Com es diu la part masculina de la flor, que fa el pol·len? | l'estam | el pistil | el sèpal | la tija
+Com es diu el viatge del pol·len d'una flor a una altra? | la pol·linització | la fotosíntesi | la germinació | la digestió
+Quina flor gegant d'Indonèsia fa olor de carn podrida? | la rafflèsia | la rosa | la tulipa | la margarida
+Quins insectes atrauen les flors que fan olor de carn podrida? | les mosques | les abelles | les papallones | les marietes
+Quina llum veuen les abelles que nosaltres no veiem? | l'ultraviolada | la vermella | la groga | la blanca
+Quin mamífer pol·linitza moltes flors volant de nit? | el rat-penat | el mussol | el gat | el ratolí
+Com es diuen les fulletes verdes que protegeixen la flor abans d'obrir-se? | els sèpals | els pètals | els estams | les arrels
+Cap a on miren els gira-sols quan ja són grans? | l'est | l'oest | el nord | el sud
+Quina part de la flor del safrà fem servir per cuinar? | els estigmes | els pètals | les arrels | les fulles
+## part|Què mengem?|🥕
+# 0
+Quina part de la planta és la pastanaga? | 🌱 l'arrel | 🍃 la fulla | 🌸 la flor | 🍎 el fruit
+Quina part de la planta mengem de l'enciam? | 🍃 les fulles | 🌱 l'arrel | 🌸 la flor | 🌰 la llavor
+Quina part de la planta és la poma? | 🍎 el fruit | 🌱 l'arrel | 🍃 la fulla | 🌸 la flor
+Quina part de la planta mengem del bròquil? | 🌸 les flors | 🌱 l'arrel | 🍎 el fruit | 🌰 la llavor
+Quina part del gira-sol són les pipes? | 🌰 les llavors | 🍃 les fulles | 🌱 les arrels | 🪵 la tija
+Quina part de la planta mengem dels espinacs? | 🍃 les fulles | 🌱 l'arrel | 🍎 el fruit | 🌰 la llavor
+Quina part de la planta és la taronja? | 🍎 el fruit | 🌱 l'arrel | 🍃 la fulla | 🌸 la flor
+Quina part de la planta és el rave? | 🌱 l'arrel | 🍃 la fulla | 🌸 la flor | 🌰 la llavor
+Quina part de la planta són els cigrons? | 🌰 les llavors | 🍃 les fulles | 🌱 les arrels | 🌸 les flors
+Quina part de la planta mengem de la coliflor? | 🌸 les flors | 🌱 l'arrel | 🍎 el fruit | 🌰 la llavor
+# 1
+La patata creix sota terra, però no és una arrel. Què és? | 🪵 una tija | 🌸 una flor | 🍎 un fruit | 🌰 una llavor
+Quina part de la planta és el tomàquet? | 🍎 el fruit | 🌱 l'arrel | 🍃 la fulla | 🌸 la flor
+Quina part de la planta és la ceba? | 🧅 el bulb | 🌸 la flor | 🍎 el fruit | 🌰 la llavor
+Quina part de la planta és el nap? | 🌱 l'arrel | 🍃 la fulla | 🌸 la flor | 🍎 el fruit
+Quina part de la planta mengem de la carxofa? | 🌸 la flor | 🌱 l'arrel | 🍎 el fruit | 🌰 la llavor
+Quina part de la planta són les llenties? | 🌰 les llavors | 🍃 les fulles | 🌱 les arrels | 🌸 les flors
+Quina part de la planta és el pebrot? | 🍎 el fruit | 🌱 l'arrel | 🍃 la fulla | 🌸 la flor
+Quina part de la planta és la remolatxa? | 🌱 l'arrel | 🍃 la fulla | 🌸 la flor | 🌰 la llavor
+Quina part de l'arbre és la canyella? | 🪵 l'escorça | 🌸 la flor | 🌱 l'arrel | 🌰 la llavor
+Quina part de la planta és la mongeta tendra, la beina sencera? | 🍎 el fruit | 🌱 l'arrel | 🍃 la fulla | 🌸 la flor
+# 2
+Quina part de la planta mengem dels espàrrecs? | la tija | l'arrel | la flor | el fruit
+Quina part de la planta és el gingebre? | el rizoma | el fruit | la flor | la fulla
+Quina part de la planta és el clau, l'espècia? | la flor | l'arrel | la fulla | la tija
+Quina part de la planta del cacau fem servir per fer xocolata? | les llavors | les fulles | les arrels | les flors
+Quina part de la planta del cafè torrem per fer cafè? | les llavors | les fulles | les arrels | l'escorça
+Quina part de la planta és el gra de pebre negre? | el fruit | l'arrel | la fulla | la flor
+Quina part de la planta és la vainilla? | el fruit | l'arrel | la fulla | la tija
+Quina part de la canya de sucre té el sucre? | la tija | la flor | el fruit | la llavor
+Quina part de la planta és el moniato? | l'arrel | la flor | el fruit | la llavor
+Quina part de la planta és l'all, que creix sota terra? | el bulb | el fruit | la flor | la llavor
+## viu|Com viuen|🌱
+# 0
+Què necessita una planta per viure? | 💧 aigua | 🧂 sal | 🍬 sucre | 🥛 llet
+Què necessita una planta, a més d'aigua? | ☀️ llum | 🔥 foc | ❄️ gel | 🥛 llet
+Què surt d'una llavor quan la plantem? | 🌱 una planta | 🐣 un pollet | 🪨 una pedra | 🐛 un cuc
+Quina part de la planta xucla l'aigua de la terra? | 🌱 les arrels | 🌸 les flors | 🍃 les fulles | 🍎 els fruits
+De quin color són la majoria de fulles? | 🟢 verd | 🔵 blau | 🔴 vermell | ⚫ negre
+Què li passa a una planta sense aigua? | 🥀 s'asseca | 🌱 creix | 🌸 floreix | 🍎 fa fruits
+Com es diu el terreny on el pagès fa créixer plantes? | 🌾 el camp | 🌊 el mar | ☁️ el núvol | 🛣️ la carretera
+Amb què reguem les plantes del balcó? | 💧 la regadora | 🔨 el martell | ✂️ les tisores | 🧹 l'escombra
+On posem una planta, a casa? | 🪴 un test | 🍳 una paella | 👟 una sabata | 🧊 la nevera
+Quina part de la planta aguanta les fulles i les flors? | 🌿 la tija | 🌱 l'arrel | 🌰 la llavor | 🍎 el fruit
+# 1
+Com es diu quan una llavor comença a créixer? | 🌱 germinar | 🌸 florir | 🍂 caure | ❄️ glaçar
+Cap a on creixen les arrels? | ⬇️ avall | ⬆️ amunt | ↔️ de costat | 🔄 en rodona
+Cap a on es giren les plantes que són a prop d'una finestra? | ☀️ la llum | 🧱 la paret | 🚪 la porta | 🛏️ el llit
+Què fan les plantes amb la llum del sol? | 🍃 el seu aliment | 🔥 foc | 🎵 música | 💡 llum
+Com es diu la substància verda de les fulles? | 🟢 la clorofil·la | 🍯 la mel | 🧂 la sal | 🟡 el pol·len
+Què fa el vent amb moltes llavors? | 🌬️ les escampa | 🔥 les crema | 🧊 les glaça | 🍳 les cou
+Quina planta té llavors amb una mena de paracaigudes per volar? | 🌼 el pixallits | 🌰 el castanyer | 🥜 el cacauet | 🍎 la pomera
+Quin animal escampa llavors perquè enterra glans i se n'oblida? | 🐿️ l'esquirol | 🐟 el peix | 🐌 el cargol | 🦋 la papallona
+Què perden les plantes per les fulles quan fa calor? | 💧 aigua | 🪨 pedres | 🌰 llavors | 🍎 fruits
+Què agafen les arrels de la terra, a més d'aigua? | 🪨 minerals | 🍕 pizza | 🍬 caramels | 🥛 llet
+# 2
+Quina part de la planta fa la fotosíntesi, sobretot? | les fulles | les arrels | les flors | les llavors
+Com es diuen els forats petitíssims de les fulles per on entra i surt l'aire? | els estomes | els pètals | els estams | les arrels
+Com es diu el líquid que porta l'aliment per dins de la planta? | la saba | la resina | el nèctar | la mel
+Què fabrica la planta amb la fotosíntesi, a més de l'oxigen? | sucre | sal | fum | llet
+Les plantes respiren de dia i també de nit? | sí | no | mai
+Com es diu el creixement d'una planta cap a la llum? | el fototropisme | la fotosíntesi | la germinació | la pol·linització
+Quin element de la terra porten molts adobs per fer créixer les plantes? | el nitrogen | l'or | el plom | l'heli
+Quina part de la llavor alimenta la planteta quan neix? | els cotiledons | els pètals | els estams | les espines
+Qui fa gran part de l'oxigen de la Terra, a més de les plantes de terra? | les algues | els bolets | els cucs | les roques
+Els bolets no són plantes. Què són? | fongs | animals | roques | insectes
+## plcat|A Catalunya|🌲
+# 0
+Quin fruit sec torrem a la tardor i venen als carrers, calent? | 🌰 la castanya | 🍎 la poma | 🍊 la taronja | 🍌 el plàtan
+Què anem a buscar al bosc a la tardor, després de ploure? | 🍄 bolets | 🐚 petxines | ❄️ neu | 🌴 palmeres
+Quin arbre fa ametlles? | 🌸 l'ametller | 🌲 el pi | 🌳 el roure | 🍊 el taronger
+Quin arbre fa avellanes? | 🌰 l'avellaner | 🫒 l'olivera | 🌴 la palmera | 🍋 el llimoner
+Quina planta de flors liles fa molt bona olor als camps secs? | 💜 l'espígol | 🌵 el cactus | 🌻 el gira-sol | 🌴 la palmera
+Quina herba aromàtica del bosc fem servir per cuinar? | 🌿 la farigola | 🌵 el cactus | 🍄 el bolet | 🌴 la palmera
+Quin arbre fa figues? | 🌳 la figuera | 🌲 el pi | 🫒 l'olivera | 🌴 la palmera
+Quin arbre fa cireres? | 🍒 el cirerer | 🍊 el taronger | 🌲 el pi | 🫒 l'olivera
+Quina fruita es cultiva molt a les terres de Lleida? | 🍐 la pera | 🍍 la pinya | 🥥 el coco | 🍌 el plàtan
+Quina ceba tendra i llarga fem a la brasa i mengem amb romesco? | 🧅 el calçot | 🥕 la pastanaga | 🍆 l'albergínia | 🥔 la patata
+# 1
+Quin arbre fa el bosc de la Fageda d'en Jordà, a la Garrotxa? | 🌳 el faig | 🌴 la palmera | 🫒 l'olivera | 🌵 el cactus
+Quina muntanya de Catalunya és Reserva de la Biosfera, amb faigs i avets? | 🏔️ el Montseny | 🏔️ el Tibidabo | 🏔️ Montjuïc | 🏔️ el Garraf
+Quina planta de flors grogues omple els marges a la primavera i fa molta olor? | 💛 la ginesta | 🌹 la rosa | 🌷 la tulipa | 🌵 el cactus
+Quina planta enfiladissa de fulles verdes cobreix parets i arbres? | 🌿 l'heura | 🌵 el cactus | 🌴 la palmera | 🍄 el bolet
+Quina planta de flors blanques fa una olor molt bona a les nits d'estiu? | 🤍 el gessamí | 🌵 el cactus | 🍄 el bolet | 🌲 el pi
+Quin bolet molt buscat a Catalunya té el barret taronja? | 🍄 el rovelló | 🍄 el xampinyó | 🍄 la múrgola | 🍄 la llenega
+Quin bolet és tan verinós que pot matar? | ⚠️ la farinera borda | 🍄 el rovelló | 🍄 el xampinyó | 🍄 el cep
+Quina planta de les dunes aguanta la sorra de la platja amb les arrels? | 🌾 el borró | 🌵 el cactus | 🌹 la rosa | 🌳 el roure
+Quin arbre fa pinyons? | 🌲 el pi pinyer | 🫒 l'olivera | 🌳 el roure | 🍊 el taronger
+Quina planta dels estanys té fulles rodones que suren a l'aigua? | 🍃 el nenúfar | 🌵 el cactus | 🌲 el pi | 🍄 el bolet
+# 2
+Quins arbres són els més abundants als boscos de Catalunya? | els pins | les palmeres | les oliveres | els tarongers
+Quina planta carnívora petita viu a les molleres del Pirineu? | la drosera | la ginesta | l'heura | el boix
+Quin arbust del bosc mediterrani fa uns fruits vermells que semblen maduixes? | l'arboç | el pi | la figuera | el garrofer
+Quin arbust de fulles petites i dures es fa servir per fer tanques als jardins? | el boix | la ginesta | l'heura | el gessamí
+Quina part de l'alzina surera fem servir per fer taps? | l'escorça | l'arrel | la fulla | la gla
+Quina flor blanca i peluda de l'alta muntanya està protegida als Pirineus? | l'edelweiss | la ginesta | la rosa | la tulipa
+Quina planta americana, amb fulles grans i punxents, s'ha escampat per les costes? | l'atzavara | l'alzina | el pi | el roure
+Què tenen els pins que fa que cremin amb tanta facilitat? | resina | aigua | sal | gel
+Quin arbre fa ombra a molts carrers i té les fulles com una mà oberta? | el plàtan | el pi | l'olivera | la palmera
+Quina planta enfiladissa fa raïms de flors liles que pengen a la primavera? | la glicina | l'heura | el boix | el pi
+## plmon|Pel món|🌵
+# 0
+Quina planta del desert té punxes i guarda aigua? | 🌵 el cactus | 🌳 el roure | 🍀 el trèvol | 🌷 la tulipa
+Quina planta alta és el menjar preferit dels pandes? | 🌿 el bambú | 🌵 el cactus | 🌹 la rosa | 🍄 el bolet
+Quin arbre fa cocos? | 🥥 el cocoter | 🍎 la pomera | 🌲 el pi | 🫒 l'olivera
+Quina fruita groga i allargada creix als països calents? | 🍌 el plàtan | 🍎 la poma | 🍐 la pera | 🍒 la cirera
+Quina fruita tropical té una corona de fulles a dalt? | 🍍 la pinya | 🍌 el plàtan | 🥥 el coco | 🍊 la taronja
+Quin arbre gruixut d'Àfrica sembla que tingui les arrels a dalt? | 🌳 el baobab | 🌲 el pi | 🌴 la palmera | 🌵 el cactus
+On creixen moltes plantes molt juntes, amb calor i pluja tot l'any? | 🌳 la selva | 🏜️ el desert | 🧊 el gel | 🌊 el mar
+Quina fruita vermella creix en una planta baixa, arran de terra? | 🍓 la maduixa | 🍎 la poma | 🥥 el coco | 🍍 la pinya
+De quin arbre treiem el cacau per fer xocolata? | 🍫 el cacauer | 🌵 el cactus | 🌲 el pi | 🌹 el roser
+Quina planta ens dona els grans de cafè? | ☕ el cafeter | 🌵 el cactus | 🌲 el pi | 🌹 el roser
+# 1
+Quina planta tanca les fulles com una boca per atrapar insectes? | 🪤 la dionea | 🌵 el cactus | 🌻 el gira-sol | 🌹 la rosa
+Quina planta pot créixer gairebé un metre en un sol dia? | 🌿 el bambú | 🌳 el roure | 🌵 el cactus | 🫒 l'olivera
+De què es fa el paper, sobretot? | 🌳 la fusta | 🌵 els cactus | 🌹 les roses | 🍄 els bolets
+De quina planta es fa la roba de cotó? | ☁️ el cotoner | 🌲 el pi | 🌵 el cactus | 🍄 el bolet
+De quin arbre es treu el cautxú per fer pneumàtics? | 🌳 l'hevea | 🌲 el pi | 🫒 l'olivera | 🌴 la palmera
+Quin arbre omple de flors rosades els parcs del Japó a la primavera? | 🌸 el cirerer | 🌴 la palmera | 🌵 el cactus | 🌲 el pi
+Quina planta fa unes mongetes amb què es fa el tofu? | 🫘 la soja | 🌵 el cactus | 🍄 el bolet | 🌹 el roser
+En quin continent és la selva de l'Amazònia? | 🌎 Amèrica | 🌍 Europa | 🌏 l'Àsia | 🧊 l'Antàrtida
+Quina planta de l'Amazònia té fulles rodones tan grans que poden aguantar un nen petit? | 🍃 el nenúfar gegant | 🌵 el cactus | 🌳 el roure | 🌻 el gira-sol
+Quin cereal mengen més a l'Àsia? | 🍚 l'arròs | 🌾 la civada | 🌾 l'ordi | 🌾 el sègol
+# 2
+L'arbre més vell que es coneix té uns 4.800 anys. Quin tipus d'arbre és? | un pi | un roure | una palmera | un baobab
+Quina planta del desert de Namíbia té només dues fulles i pot viure mil anys? | la welwitschia | el cactus | el baobab | la palmera
+Quin tipus d'arbre fa la llavor més gran del món? | una palmera | un roure | un pi | un cactus
+D'on es treu el sucre, a més de la remolatxa? | la canya | el pi | la rosa | el cactus
+Quin arbre d'Amèrica del Sud fa la quinina, que es feia servir contra la malària? | la quina | l'olivera | el pi | la palmera
+Com es diuen les plantes que viuen sobre altres plantes sense fer-los mal? | les epífites | les carnívores | les paràsites | les aquàtiques
+Quina planta d'Àsia ens dona les fulles del te? | la camèlia | el cactus | el pi | el bambú
+De les fulles de quin arbre australià s'alimenten els coales? | l'eucaliptus | el pi | el roure | el baobab
+Què són, en realitat, les punxes dels cactus? | fulles | arrels | flors | llavors
+Quantes espècies de plantes coneixem, més o menys? | unes 400.000 | unes 50 | unes 500 | unes 5.000

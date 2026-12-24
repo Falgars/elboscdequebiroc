@@ -1,0 +1,35 @@
+// CATALUNYA (ronda de Geografia, 24-12-2026). La primera resposta és la bona.
+## cat|Catalunya|🏞️
+# 0
+Quina és la capital de Catalunya? | 🏙️ Barcelona | 🏙️ Girona | 🏙️ Lleida | 🏙️ Tarragona
+Quantes províncies té Catalunya? | 4️⃣ quatre | 2️⃣ dues | 🔟 deu | 1️⃣ una
+Quin mar banya la costa de Catalunya? | 🌊 el Mediterrani | 🌊 el Cantàbric | 🌊 el Bàltic | 🌊 el mar Roig
+Quines muntanyes hi ha al nord de Catalunya? | 🏔️ els Pirineus | 🏔️ els Alps | 🏔️ els Andes | 🏔️ l'Himàlaia
+Quin és el riu amb més aigua que passa per Catalunya? | 🏞️ l'Ebre | 🏞️ el Ter | 🏞️ el Llobregat | 🏞️ el Besòs
+Quina ciutat catalana té un riu, l'Onyar, amb cases de colors? | 🏙️ Girona | 🏙️ Lleida | 🏙️ Tarragona | 🏙️ Reus
+Quin país hi ha al nord de Catalunya? | 🌍 França | 🌍 Itàlia | 🌍 Portugal | 🌍 Alemanya
+Quina llengua és pròpia de Catalunya? | 🗣️ el català | 🗣️ el francès | 🗣️ l'anglès | 🗣️ l'alemany
+Quin petit país dels Pirineus té el català com a llengua oficial? | 🏔️ Andorra | 🌍 Suïssa | 🌍 Mònaco | 🌍 Bèlgica
+Quina ciutat catalana té moltes restes romanes, com un amfiteatre? | 🏛️ Tarragona | 🏙️ Lleida | 🏙️ Girona | 🏙️ Vic
+# 1
+Quina és la muntanya més alta de Catalunya? | 🏔️ la Pica d'Estats | 🏔️ el Montseny | 🏔️ el Tibidabo | 🏔️ el Canigó
+Quina muntanya de formes estranyes, feta de conglomerat, hi ha prop de Barcelona? | 🏔️ Montserrat | 🏔️ el Montseny | 🏔️ el Tibidabo | 🏔️ Montjuïc
+Quina comarca té molts volcans apagats? | 🌋 la Garrotxa | 🏖️ el Maresme | 🌾 el Segrià | 🏔️ la Cerdanya
+Quin riu passa per Lleida? | 🏞️ el Segre | 🏞️ el Ter | 🏞️ el Llobregat | 🏞️ l'Onyar
+On és el Delta de l'Ebre? | 🦆 al sud | 🏔️ al nord | 🌅 a l'est | 🌇 a l'oest
+Quin arquitecte va fer la Pedrera i el Park Güell? | 🏛️ Gaudí | 🎨 Dalí | 🎨 Miró | 🎨 Picasso
+Com es diuen les divisions de Catalunya, més petites que les províncies? | 🗺️ les comarques | 🗺️ els estats | 🗺️ els continents | 🗺️ les illes
+Quantes comarques té Catalunya, més o menys? | 🗺️ unes 40 | 🗺️ unes 4 | 🗺️ unes 400 | 🗺️ unes 10
+Quina és la costa rocosa de Girona? | 🌊 la Costa Brava | 🌊 la Costa Daurada | 🌊 la Costa Blava | 🌊 la Costa Verda
+En quina comarca hi ha la ciutat d'Olot? | 🌋 la Garrotxa | 🏖️ el Maresme | 🌾 el Segrià | 🏔️ l'Alt Urgell
+# 2
+Quina vall catalana té la seva pròpia llengua, l'aranès, una forma de l'occità? | la Vall d'Aran | la Cerdanya | el Pallars | la Garrotxa
+Quantes persones viuen a Catalunya, més o menys? | uns 8 milions | uns 800.000 | uns 80 milions | uns 80.000
+Quin parc nacional hi ha als Pirineus catalans? | Aigüestortes | Doñana | Ordesa | el Teide
+Quin riu passa per Girona i desemboca a l'Estartit? | el Ter | el Segre | l'Ebre | el Llobregat
+Quina és la comarca més gran de Catalunya? | la Noguera | el Barcelonès | el Maresme | el Garraf
+Quina és la comarca més petita, però amb més gent? | el Barcelonès | el Pallars Sobirà | la Garrotxa | el Priorat
+Quin estany natural és el més gran de Catalunya? | Banyoles | Sant Maurici | Ivars | Montcortès
+Quin pintor de Figueres és famós per pintar rellotges que es fonen? | Dalí | Miró | Picasso | Gaudí
+Quina llengua oficial de Catalunya es parla a la Vall d'Aran, a més del català i el castellà? | l'aranès | el basc | el gallec | el francès
+Quina és la capital de la comarca del Segrià? | Lleida | Girona | Tarragona | Vic
