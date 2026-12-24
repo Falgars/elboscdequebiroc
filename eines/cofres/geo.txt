@@ -370,3 +370,49 @@
 🔢 | quants
 🏔️ | Sort
 🌍 | els continents
+#! 24-12-2026 (ella): cofre Fàcil de Festes = les festes EN ORDRE DEL CALENDARI (de gener a desembre)
+## geo:fes:0
+🍇 | Cap d'Any
+👑 | els Reis
+🎭 | Carnestoltes
+🧅 | la calçotada
+🍫 | la mona de Pasqua
+🌹 | Sant Jordi
+🔥 | Sant Joan
+🎆 | la revetlla !
+🎉 | la festa major !
+🎆 | la Mercè !
+🌰 | la Castanyada
+🪵 | el tió
+🍲 | Nadal
+🥟 | Sant Esteve !
+## geo:fes:1
+📅 | el 23 d'abril
+📅 | el 23 de juny
+🎆 | la revetlla
+🎎 | el gegant
+🔥 | el correfoc
+😈 | els diables
+💥 | els petards
+🌰 | els panellets
+🍩 | el tortell
+🍰 | la coca
+👑 | la cavalcada
+🚚 | les carrosses
+🥣 | el romesco
+🎉 | la festa major
+## geo:fes:2
+📅 | el 24 de setembre
+🎆 | la Mercè
+🥟 | Sant Esteve
+🥟 | els canelons
+🍲 | l'escudella
+🍇 | el raïm
+🍫 | la mona
+👨 | el padrí
+🎭 | els capgrossos
+🎎 | els gegants
+🏰 | els castells
+🧱 | les torres
+🌰 | la Castanyada
+📅 | el 31 d'octubre
