@@ -647,3 +647,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## 24-12-2026 — v454: Geografia → dues carpetes, Catalunya i El món
 - Ella: una ronda per tema («deserts, una sola carpeta; selves, una sola carpeta…»); triat a: carpetes «Catalunya» i «El món», títols curts (a) + Cc.
 - Catalunya = la carpeta de sempre (clau geo) sense la ronda del món. El món (clau mon): Continents i oceans, On és? (punts al mapa del món), Països i capitals, Muntanyes, Volcans, Rius i llacs, Deserts, Selves, Els pols i el gel, Mars, Illes. 300 preguntes noves i 30 cofres. Fora: banderes, fronteres discutides, capitals en conflicte, «arc de Sant Martí» (→ arc iris). PER REVISAR PER ELLA.
+
+- 24-12-2026, 17:36 (ella): «Deixa arc de Sant Martí» → tornat a «l'arc de Sant Martí» a Els pols i el gel (Mitjà) i al seu cofre (per publicar).

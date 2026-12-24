@@ -2,7 +2,7 @@
 ☁️ | el núvol
 🌧️ | ploure
 ☂️ | el paraigua
-🌈 | l'arc iris
+🌈 | l'arc de Sant Martí
 💧 | la gota
 🌥️ | gris
 🥾 | les botes
@@ -14,7 +14,7 @@
 🌅 | el matí
 🦶 | el peu
 ## tem:pluja:1
-🌈 | l'arc iris
+🌈 | l'arc de Sant Martí
 🎨 | el color
 ♨️ | evaporar
 🌊 | el mar

@@ -3,24 +3,24 @@
 # 0
 Què cau dels núvols quan plou? | 💧 aigua | 🪨 pedres | 🍬 sucre | 🔥 foc
 Què fem servir per no mullar-nos quan plou? | ☂️ el paraigua | 🕶️ les ulleres | 🧤 els guants | 🧣 la bufanda
-Què surt al cel quan fa sol i plou alhora? | 🌈 l'arc iris | 🌕 la Lluna | ✨ els estels | ⚡ un llamp
+Què surt al cel quan fa sol i plou alhora? | 🌈 l'arc de Sant Martí | 🌕 la Lluna | ✨ els estels | ⚡ un llamp
 De què són fets els núvols? | 💧 gotetes d'aigua | 🍬 sucre | 💨 fum | 🪶 plomes
 De quin color són els núvols quan ha de ploure molt? | ⚫ grisos foscos | ⚪ blancs | 🟡 grocs | 🟢 verds
 Què ens posem als peus quan plou? | 🥾 botes d'aigua | 🩴 xancletes | 🧦 mitjons | 🎿 esquís
 Què es forma a terra quan plou molt? | 💧 bassals | 🏔️ muntanyes | 🌳 arbres | 🏠 cases
 Què es posa a l'herba al matí, d'hora, sense ploure? | 💧 la rosada | ❄️ la neu | 🍯 la mel | 🧂 la sal
-Com es diu quan l'aire es fa blanc i no hi veiem bé? | 🌫️ la boira | 🌈 l'arc iris | ⚡ el llamp | ☀️ el sol
+Com es diu quan l'aire es fa blanc i no hi veiem bé? | 🌫️ la boira | 🌈 l'arc de Sant Martí | ⚡ el llamp | ☀️ el sol
 Què ens diu el temps que farà demà, a la tele? | 📺 la previsió | 🎬 la pel·lícula | ⚽ el futbol | 🎵 la música
 # 1
-Quants colors té l'arc iris? | 🌈 set | 🌈 tres | 🌈 dos | 🌈 vint
+Quants colors té l'arc de Sant Martí? | 🌈 set | 🌈 tres | 🌈 dos | 🌈 vint
 Què fa la calor del sol amb l'aigua del mar? | ☀️ l'evapora | 🧊 la glaça | 🧂 l'endolceix | 🎨 la pinta
 Com es diu el camí de l'aigua: mar, núvol, pluja, riu i mar? | 🔄 el cicle | 🛣️ la carretera | 🎢 la muntanya | 🚂 el tren
 Amb quin aparell mesurem quanta pluja ha caigut? | 🧪 el pluviòmetre | 🌡️ el termòmetre | ⚖️ la balança | 🧭 la brúixola
-Què separa la llum del sol en colors per fer l'arc iris? | 💧 les gotes | 🌕 la Lluna | ⚡ els llamps | 💨 el vent
-Per veure l'arc iris, què hem de tenir a l'esquena? | ☀️ el Sol | 🌕 la Lluna | 🌧️ la pluja | 🌬️ el vent
+Què separa la llum del sol en colors per fer l'arc de Sant Martí? | 💧 les gotes | 🌕 la Lluna | ⚡ els llamps | 💨 el vent
+Per veure l'arc de Sant Martí, què hem de tenir a l'esquena? | ☀️ el Sol | 🌕 la Lluna | 🌧️ la pluja | 🌬️ el vent
 Com es diu la pluja molt fina? | 💧 el plugim | ⛈️ la tempesta | 🧊 la calamarsa | ❄️ la neu
 Quin núvol té forma de cotó i es veu els dies de bon temps? | ☁️ el cúmul | ⛈️ el cumulonimbus | 🌫️ la boira | 🌪️ el tornado
-Com es diu quan no plou durant molt de temps? | 🏜️ la sequera | 🌊 la inundació | ❄️ la nevada | 🌈 l'arc iris
+Com es diu quan no plou durant molt de temps? | 🏜️ la sequera | 🌊 la inundació | ❄️ la nevada | 🌈 l'arc de Sant Martí
 Com es diu quan l'aigua d'un riu surt i cobreix els carrers? | 🌊 una inundació | 🏜️ una sequera | ❄️ una nevada | 🌫️ una boira
 # 2
 Com es diuen els núvols prims i alts, com plomes? | els cirrus | els cúmuls | els estrats | els nimbus
@@ -35,7 +35,7 @@ Quin vent porta la pluja a Catalunya, sovint, venint del mar? | el llevant | la 
 De què estan fetes les gotes de pluja, al principi, dins el núvol? | vapor d'aigua | sucre | sal | fum
 ## tempestes|Tempestes i vent|⛈️
 # 0
-Què veiem al cel durant una tempesta, com una línia de llum? | ⚡ un llamp | 🌈 l'arc iris | 🌕 la Lluna | ✨ un estel
+Què veiem al cel durant una tempesta, com una línia de llum? | ⚡ un llamp | 🌈 l'arc de Sant Martí | 🌕 la Lluna | ✨ un estel
 Quin soroll fa una tempesta? | 🔊 el tro | 🎶 una cançó | 🐶 un lladruc | 🔔 una campana
 Què mou les fulles dels arbres i els núvols? | 💨 el vent | 🌕 la Lluna | 🔥 el foc | 🧊 el gel
 Què fem volar quan fa vent? | 🪁 un estel | 🚗 un cotxe | 🏠 una casa | 🪨 una pedra
@@ -43,7 +43,7 @@ Què fa girar el vent? | 🌀 els molins | 🚗 els cotxes | 🏠 les cases | �
 Què cau, a vegades, en una tempesta, com boles de gel? | 🧊 calamarsa | 🍬 caramels | 🪨 pedres | 🌰 castanyes
 Si hi ha llamps i som al camp, què hem de buscar? | 🏠 un refugi | 🌳 un arbre alt | 🏊 una piscina | 🪁 un estel
 Què arriba primer, el llamp o el tro? | ⚡ el llamp | 🔊 el tro | ⚖️ alhora
-Com es diu un vent molt fort que fa remolins? | 🌪️ un tornado | 🌈 un arc iris | 🌫️ una boira | 💧 un plugim
+Com es diu un vent molt fort que fa remolins? | 🌪️ un tornado | 🌈 un arc de Sant Martí | 🌫️ una boira | 💧 un plugim
 Què mou els vaixells de vela? | 💨 el vent | 🐟 els peixos | 🌕 la Lluna | ☀️ el sol
 # 1
 Què viatja més de pressa, la llum o el so? | 💡 la llum | 🔊 el so | ⚖️ igual
@@ -114,7 +114,7 @@ De quin color és el contenidor del paper i el cartró? | 🔵 blau | 🟢 verd 
 De quin color és el contenidor de les restes de menjar? | 🟤 marró | 🟢 verd | 🟡 groc | 🔵 blau
 Què passa amb el gel dels pols si fa més calor? | 💧 es fon | 🧊 creix | 🎨 es pinta | 🔥 crema
 # 1
-Com es diu l'escalfament del planeta per culpa de les persones? | 🌍 el canvi climàtic | 🌈 l'arc iris | 🌫️ la boira | ❄️ la nevada
+Com es diu l'escalfament del planeta per culpa de les persones? | 🌍 el canvi climàtic | 🌈 l'arc de Sant Martí | 🌫️ la boira | ❄️ la nevada
 Què passa amb el nivell del mar quan es fon el gel? | 🌊 puja | ⬇️ baixa | 🟰 no canvia | 🎨 es tenyeix
 Què cremem, que escalfa el planeta? | ⛽ el petroli | 💧 l'aigua | 🌬️ el vent | ☀️ el sol
 Com es diu el clima d'aquí, amb estius secs i hiverns suaus? | ☀️ mediterrani | 🧊 polar | 🌴 tropical | 🏜️ desèrtic

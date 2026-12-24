@@ -2,9 +2,9 @@
 ## sol|El Sol i la Lluna|☀️
 # 0
 Què ens dona llum i calor de dia? | ☀️ el Sol | 🌕 la Lluna | ☁️ els núvols | 💡 una bombeta
-Què veiem sovint al cel de nit, rodona i blanca? | 🌕 la Lluna | ☀️ el Sol | 🌈 l'arc iris | 🌧️ la pluja
+Què veiem sovint al cel de nit, rodona i blanca? | 🌕 la Lluna | ☀️ el Sol | 🌈 l'arc de Sant Martí | 🌧️ la pluja
 Per on surt el Sol al matí? | 🌅 per l'est | 🌇 per l'oest | ⬆️ pel nord | ⬇️ pel sud
-Què ve quan el Sol se'n va? | 🌃 la nit | ☀️ el dia | 🌈 l'arc iris | 🌊 el mar
+Què ve quan el Sol se'n va? | 🌃 la nit | ☀️ el dia | 🌈 l'arc de Sant Martí | 🌊 el mar
 El Sol és molt… | 🔥 calent | 🧊 fred | 💧 mullat | 🤏 petit
 És perillós mirar el Sol directament? | ⚠️ sí | ✅ no
 Què ens posem a la pell perquè el Sol no ens cremi? | 🧴 crema solar | 🧈 mantega | 💧 aigua | 🧂 sal
@@ -18,7 +18,7 @@ D'on ve la llum de la Lluna? | ☀️ del Sol | 💡 de bombetes | 🔥 d'un foc
 Quant de temps triga la Lluna a fer una volta a la Terra, més o menys? | 🌕 un mes | 🌕 un dia | 🌕 un any | 🌕 una hora
 Hi ha aire per respirar a la Lluna? | 🚫 no | ✅ sí
 Què va deixar l'astronauta a la Lluna, que encara hi és? | 👣 petjades | 🌳 un arbre | 🏠 una casa | 🐕 un gos
-Com es diu el fenomen quan la Lluna tapa el Sol? | ⚫ un eclipsi | 🌈 l'arc iris | ⚡ un llamp | 🌪️ un tornado
+Com es diu el fenomen quan la Lluna tapa el Sol? | ⚫ un eclipsi | 🌈 l'arc de Sant Martí | ⚡ un llamp | 🌪️ un tornado
 Quin any va arribar la primera persona a la Lluna? | 🚀 1969 | 🚀 1900 | 🚀 2010 | 🚀 1492
 Què mou l'aigua del mar amunt i avall, les marees? | 🌕 la Lluna | 💨 el vent | 🐋 les balenes | 🚢 els vaixells
 Quants dies triga la Terra a fer la volta al Sol? | 📅 365 | 📅 30 | 📅 100 | 📅 1.000
@@ -69,7 +69,7 @@ Com es diu la lluna més gran de Júpiter? | Ganimedes | Tità | Fobos | la Llun
 Quin planeta té més aigua líquida a la superfície? | la Terra | Mart | Venus | Júpiter
 ## estels|El cel de nit|✨
 # 0
-Què veiem al cel de nit, com punts de llum? | ✨ els estels | ☀️ el Sol | 🌈 l'arc iris | ☁️ els núvols
+Què veiem al cel de nit, com punts de llum? | ✨ els estels | ☀️ el Sol | 🌈 l'arc de Sant Martí | ☁️ els núvols
 Què no ens deixa veure els estels de dia? | ☀️ la llum | 😴 la son | 🌧️ la pluja | 🌬️ el vent
 On es veuen més estels? | 🌾 al camp | 🏙️ a ciutat | ⚖️ igual
 Quin estel és el més proper a la Terra? | ☀️ el Sol | 🌕 la Lluna | 🔴 Mart | ✨ el Carro
@@ -81,7 +81,7 @@ Com es diu la persona que estudia el cel i els estels? | 🔭 l'astrònom | 🩺
 De quin color és el cel de nit, sense lluna? | ⚫ negre | 🔵 blau clar | 🟡 groc | 🟢 verd
 # 1
 Què és un estel fugaç? | ☄️ un meteor | ✨ un estel | 🌕 una lluna | 🛩️ un avió
-Com es diu la faixa blanca d'estels que es veu al cel fosc? | 🌌 la Via Làctia | 🌈 l'arc iris | ☁️ un núvol | 🌫️ la boira
+Com es diu la faixa blanca d'estels que es veu al cel fosc? | 🌌 la Via Làctia | 🌈 l'arc de Sant Martí | ☁️ un núvol | 🌫️ la boira
 Quin estel ens indica el nord? | ✨ la Polar | ☀️ el Sol | ✨ Sírius | 🔴 Mart
 Com es diu el grup d'estels amb forma de carro, al nord? | ✨ l'Óssa Major | ✨ Orió | ✨ l'Escorpí | ✨ el Lleó
 Què té un cometa que el fa especial? | ☄️ una cua | 🪐 uns anells | 🌕 una lluna | 🌳 arbres

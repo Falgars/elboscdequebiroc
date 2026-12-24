@@ -97,7 +97,7 @@ Quin voltatge tenen els endolls de casa, a Europa? | uns 230 volts | uns 2 volts
 Quins materials deixen passar l'electricitat? | els conductors | els aïllants | els imants | els gasos
 El plàstic i la fusta són… | aïllants | conductors | imants | metalls
 Quines partícules es mouen pel cable quan hi passa electricitat? | els electrons | els protons | els àtoms | els neutrons
-Com es diu la llum de colors que es veu prop dels pols, per culpa del camp magnètic? | l'aurora | l'arc iris | el llamp | l'eclipsi
+Com es diu la llum de colors que es veu prop dels pols, per culpa del camp magnètic? | l'aurora | l'arc de Sant Martí | el llamp | l'eclipsi
 Quina científica va guanyar dos premis Nobel? | Marie Curie | Ada Lovelace | Rosalind Franklin | Jane Goodall
 Quin metall atrauen els imants, a més del ferro? | el níquel | l'or | el coure | l'alumini
 Com es diu l'electricitat que fa que el cabell s'aixequi amb un globus? | l'estàtica | la solar | l'eòlica | la nuclear
