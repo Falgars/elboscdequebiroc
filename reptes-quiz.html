@@ -2078,7 +2078,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     // els mateixos sons que el compte enrere dels jocs de Vocabulari (colors-joc.js): un tic per número i «Som-hi!» amb quatre notes que pugen
     const so = (fs, type, len, vol) => { try { const A = tone.a || (tone.a = new (window.AudioContext || window.webkitAudioContext)()); if (A.state === 'suspended') A.resume();
       fs.forEach((f, i) => { const o = A.createOscillator(), g = A.createGain(), t = A.currentTime + i * .1; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(A.destination); o.start(t); o.stop(t + len + .05); }); } catch {} };
-    const som = () => { const o = document.createElement('div'); o.className = 'cdn'; document.body.appendChild(o); let c = [5, 4, 3][L];
+    const som = () => { const o = document.createElement('div'); o.className = 'cdn'; document.body.appendChild(o); let c = [4, 3, 3][L];   /* 24-12-2026 (ella): unificat a tota l'app, Fàcil 4, Mitjà i Difícil 3 (abans 5/4/3) */
       const pas = () => { if (c) { o.innerHTML = `<b>${c}</b>`; so([1200], 'square', .05, .05); c--; setTimeout(pas, 1000); }
         else { o.innerHTML = '<b class="som">Som-hi!</b>'; so([523, 659, 784, 1047], 'triangle', .3, .16); setTimeout(() => { o.remove(); start(); }, 700); } }; pas(); };
     const start = () => { stopFan(); FINAL = null; M = ['calma', 'q15', 't60'][L]; put('nivell', L); Q = shuffle([...R[L]]); k = 0; ok = 0; res = []; tEnd = M === 't60' ? performance.now() + TT * 1000 : 0; ask(); };

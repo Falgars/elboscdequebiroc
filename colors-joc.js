@@ -542,7 +542,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     // Tots els jocs: compte enrere segons el ritme (Fàcil 5-4-3-2-1, Mitjà 4-3-2-1, Difícil 3-2-1), un número per segon com un rellotge de veritat
     // botó comú «Torna a començar»: no a tots ni falta (en tenen un de propi), ni al duel (dos jugadors), ni a pluja (el dit hi passa per moure la cistella)
     const TC = G.lv !== undefined, gap = TC ? 1000 : 650;
-    let k = G.cd || (TC ? 5 - G.lv : 3);   /* cd: compte enrere propi (Sopa Mitjà i Difícil: 5) */ const cn = $('countn'); $('count').hidden = false; $('grst').hidden = true;
+    let k = TC ? (G.lv ? 3 : 4) : 3;   /* 24-12-2026 (ella): UNIFICAT a tota l'app: Fàcil 4, Mitjà i Difícil 3 (abans G.cd || (TC ? 5 - G.lv : 3): 5/4/3, i la Sopa de lletres 5) */   /* cd: compte enrere propi (Sopa Mitjà i Difícil: 5) */ const cn = $('countn'); $('count').hidden = false; $('grst').hidden = true;
     $('counthow').textContent = G.how || ''; if (G.how) say(G.how);   // què s'ha de fer, escrit i dit per la veu
     { const cr = $('countrec'), rb = !G.duel && G.lv === 1 ? store.get(recKey(G, G.lv)) : null; cr.hidden = rb === null;
       if (rb !== null) cr.textContent = `🏆 El teu rècord: ${G.lower ? dec(rb) : rb}${G.Q ? ' de ' + G.Q : ''}`;

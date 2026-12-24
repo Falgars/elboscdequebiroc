@@ -67,10 +67,10 @@ body.auto.paused .paused-tag{display:block}
 .pill.ok{background:#2fbf71;color:#fff}.pill.ok .mic{background:#fff}.pill.ok .mic path{stroke:#2fbf71}
 .pill.ko{background:#fff3b0}
 @keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,93,93,.25)}}
-.cd{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#8a63ff}
+.cd{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#2f5d3a}   /* 24-12-2026 (ella): compte enrere unificat, VERD BOSC ple (abans lila #8a63ff) */
 .cd.show{display:grid}
-.cd b{font:700 clamp(120px,40vw,200px)/1 Quicksand,sans-serif;color:#fff;text-shadow:0 10px 0 rgba(0,0,0,.25);animation:cdpop .5s}
-.cd b.go{font-size:clamp(60px,18vw,96px)}
+.cd b{display:grid;place-items:center;width:170px;height:170px;border-radius:50%;background:#ff9f1c;border:8px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.2);font:900 110px/1 Quicksand,sans-serif;color:#fff;animation:cdpop .5s}   /* cercle taronja (abans número blanc sol) */
+.cd b.go{width:auto;height:auto;padding:22px 30px;border-radius:999px;font-size:clamp(46px,14vw,60px)}
 @keyframes cdpop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.big.say,.cd b,.pill.hear .mic{animation:none}}
 </style>
@@ -186,10 +186,13 @@ body.auto.paused .paused-tag{display:block}
   function countdown(then) {
     const box = $('cd'), num = $('cdn');
     const beep = (fs, len) => { try { const a = new (window.AudioContext || window.webkitAudioContext)(); fs.forEach((f, k) => { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + k * .08; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.15, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(g).connect(a.destination); o.start(t); o.stop(t + len + .05); }); } catch {} };
-    box.classList.add('show'); let k = 3;
+    // els mateixos sons que la resta de l'app: tic (quadrat 1200 Hz) i «Som-hi!» (4 notes)
+    const so = (fs, type, len, vol) => { try { const X = so.a || (so.a = new (window.AudioContext || window.webkitAudioContext)()); if (X.state === 'suspended') X.resume(); fs.forEach((f, i) => { const os = X.createOscillator(), gn = X.createGain(), t = X.currentTime + i * .1; os.type = type; os.frequency.value = f; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(vol, t + .015); gn.gain.exponentialRampToValueAtTime(.001, t + len); os.connect(gn).connect(X.destination); os.start(t); os.stop(t + len + .05); }); } catch {} };
+    const tic = () => so([1200], 'square', .05, .05), somhi = () => so([523, 659, 784, 1047], 'triangle', .3, .16);
+    box.classList.add('show'); let k = 4;   /* 24-12-2026 (ella): unificat, 4 (com Fàcil); abans 3 a 650 ms */
     const step = () => { num.className = ''; void num.offsetWidth;
-      if (k > 0) { num.textContent = k; beep([784], .1); k--; setTimeout(step, 650); }
-      else { num.textContent = 'Som-hi!'; num.className = 'go'; beep([523, 659, 784, 1047], .25); setTimeout(() => { box.classList.remove('show'); then(); }, 550); } };
+      if (k > 0) { num.textContent = k; tic(); k--; setTimeout(step, 1000); }
+      else { num.textContent = 'Som-hi!'; num.className = 'go'; somhi(); setTimeout(() => { box.classList.remove('show'); then(); }, 700); } };
     step();
   }
   mark();

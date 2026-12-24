@@ -624,3 +624,11 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Cofre d'Als aiguamolls · Fàcil refet amb el criteri d'ella: sobretot paraules de les preguntes (la pota, el bec, el coll, la closca, el sol, la vora, l'ou, el crustaci, l'arrossar, el tronc, la branca, la presa, la bassa, l'estany, la parella) + el cigne, el castor, el cranc. Dibuixos meus provisionals (SVG, part en groc) per a pota, bec, coll, closca, vora, presa, bassa. La llúdriga, al cofre de Mitjà quan es faci.
 - Compte enrere: fons verd bosc ple (ella: verd) i número en cercle taronja (ella: a), igual als quizzos i als jocs de Vocabulari.
 - Pendent de parlar: els temps de tots els comptes enrere (ella: Fàcil 4, Mitjà/Difícil 3) i la frase «Tens N segons…».
+
+## 24-12-2026 · decisió (sense publicar)
+- Ella: Reptes COMPTA per passar de nivell (camí del mig): omple casa (40) i passes; val qualsevol cosa de Reptes; glans sobrants al progrés. Pendent de fer quan toquin els nivells.
+
+## 24-12-2026 · v450
+- Compte enrere unificat a tota l'app (ella: «arregla-ho i unifica-ho»): Fàcil 4, Mitjà/Difícil 3, verd bosc + cercle taronja + sons, també als jocs de Gramàtica (ara també a Tranquil) i a les activitats d'Aprendre (abans lila, 3). Sopa de lletres també 3 (abans 5).
+- El meu progrés: fila de glans (Reptes) al nivell actual, /40, canvi de nivell amb 4 premis; treta la targeta de glans del costat del TOTAL.
+- Capçalera de Reptes sense decimals: glans senceres + moneda petita.
