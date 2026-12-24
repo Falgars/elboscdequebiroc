@@ -619,3 +619,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## 24-12-2026 · v448
 - Cofre d'Als aiguamolls · Fàcil: 18 paraules (+ la llúdriga). Norma d'ella: sempre un nombre parell.
 - Pantalla final dels quizzos igual que la dels jocs de Vocabulari: frases sobre 10, pluja d'or i música amb 9-10, només el número, cap número amb 0, sense «Prova el Mitjà», «Repassa» (cofre) al costat de «Torna a jugar». Del cofre, la fletxa torna a la pantalla final (ella: c) i «Som-hi!» torna a començar.
+
+## 24-12-2026 · v449
+- Cofre d'Als aiguamolls · Fàcil refet amb el criteri d'ella: sobretot paraules de les preguntes (la pota, el bec, el coll, la closca, el sol, la vora, l'ou, el crustaci, l'arrossar, el tronc, la branca, la presa, la bassa, l'estany, la parella) + el cigne, el castor, el cranc. Dibuixos meus provisionals (SVG, part en groc) per a pota, bec, coll, closca, vora, presa, bassa. La llúdriga, al cofre de Mitjà quan es faci.
+- Compte enrere: fons verd bosc ple (ella: verd) i número en cercle taronja (ella: a), igual als quizzos i als jocs de Vocabulari.
+- Pendent de parlar: els temps de tots els comptes enrere (ella: Fàcil 4, Mitjà/Difícil 3) i la frase «Tens N segons…».
