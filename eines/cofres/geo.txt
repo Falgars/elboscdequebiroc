@@ -1,4 +1,4 @@
-## geo:mon:0
+## mon:mon:0
 👆 | tocar
 %af | l'Àfrica
 %am | Amèrica
@@ -13,7 +13,7 @@
 %ar | l'oceà Àrtic
 🌍 | el continent !
 🗺️ | el mapa !
-## geo:mon:1
+## mon:mon:1
 🌍 | el continent
 🌊 | l'oceà
 🟠 | taronja
@@ -28,7 +28,7 @@
 %at | l'Atlàntic
 %in | l'Índic
 %ar | l'Àrtic
-## geo:mon:2
+## mon:mon:2
 🌍 | el continent
 🌊 | l'oceà
 👥 | la gent

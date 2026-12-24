@@ -1,0 +1,450 @@
+## mon:onn:0
+👆 | tocar
+🗺️ | el mapa !
+🏔️ | l'Everest
+🏜️ | el Sàhara
+🌳 | l'Amazònia
+🏞️ | el Nil
+🧭 | el pol Nord
+🧭 | el pol Sud
+🏔️ | els Andes
+🧊 | Groenlàndia
+🐒 | Madagascar
+🏞️ | Catalunya
+🌍 | el món !
+⚪ | el punt !
+## mon:onn:1
+🟠 | el punt
+🟠 | taronja
+🏔️ | l'Everest
+🏜️ | el Sàhara
+🌳 | l'Amazònia
+🏞️ | el Nil
+🧭 | el pol Nord
+🧭 | el pol Sud
+🏔️ | els Andes
+🧊 | Groenlàndia
+🐒 | Madagascar
+🏞️ | Catalunya
+🗺️ | el mapa !
+❓ | què
+## mon:onn:2
+@equador | l'equador
+〰️ | la línia
+🌍 | el continent
+🧭 | el meridià
+🧭 | els paral·lels
+🧭 | el tròpic
+🧭 | el pol
+🧭 | la brúixola
+🗺️ | les coordenades
+🗺️ | el mapa
+☀️ | l'estiu
+❄️ | l'hivern
+🌍 | l'hemisferi
+🧭 | el nord
+## mon:pai:0
+⭐ | la capital
+🌍 | el país !
+🗼 | París
+🏛️ | Roma
+🏙️ | Londres
+🏙️ | Lisboa
+🏙️ | Rabat
+🏙️ | Pequín
+🏯 | Tòquio
+🏙️ | Dakar
+🏔️ | Quito
+🏙️ | Berlín
+🏙️ | Alger
+🏙️ | Bogotà
+## mon:pai:1
+⭐ | la capital
+🏙️ | Islamabad
+🏙️ | Bogotà
+🏙️ | Brasília
+🏙️ | Canberra
+🏙️ | Ottawa
+🏙️ | Ankara
+🏙️ | el Caire
+🏙️ | Bucarest
+🏙️ | Lima
+🏙️ | Alger
+🌍 | el Pakistan
+🌍 | Colòmbia
+🌍 | el Perú
+## mon:pai:2
+🌍 | el país
+👥 | els habitants
+📏 | gran
+🌍 | el continent
+⭐ | la capital
+🌍 | Rússia
+🌍 | l'Índia
+🌍 | Algèria
+🌍 | el Brasil
+🏙️ | Abuja
+🏙️ | Dhaka
+🏙️ | Accra
+🏙️ | Tegucigalpa
+🏙️ | Tbilisi
+## mon:mun:0
+🏔️ | la muntanya
+⛰️ | el cim
+🏔️ | la serralada
+❄️ | la neu
+🦙 | la llama
+🐑 | la llana
+🐼 | el panda
+🐻 | l'ós
+🧗 | l'alpinista
+🌬️ | l'aire
+🥶 | fred
+🏔️ | l'Everest
+🏔️ | l'Himàlaia
+🏔️ | els Alps
+## mon:mun:1
+📏 | els metres
+🏔️ | l'Aconcagua
+🏔️ | el Mont Blanc
+🏔️ | els Urals
+🏔️ | l'Atles
+🐂 | el iac
+🐂 | pelut
+🫁 | respirar
+🫁 | l'oxigen
+@glacera | la glacera
+🧊 | el gel
+🌏 | el continent
+🏔️ | la península
+🏔️ | separar
+## mon:mun:2
+🔢 | quantes
+🏔️ | el K2
+📅 | l'any
+📈 | créixer
+📏 | llarga
+🌊 | el fons del mar
+🏔️ | el Mauna Kea
+🔺 | la piràmide
+🏔️ | el Cerví
+⛰️ | el cim culminant
+@coll | el coll
+@vall | la vall
+@congost | el congost
+🌍 | l'Argentina
+## mon:vol:0
+🌋 | el volcà
+🌋 | l'erupció
+@lava | la lava
+@crater | el cràter
+🔥 | calenta
+🔴 | vermella
+📳 | tremolar
+🪨 | la roca
+🧊 | refredar-se
+🏝️ | les illes
+🌋 | l'Etna
+🗻 | el Fuji
+🌋 | el Vesuvi
+🌋 | el Teide
+## mon:vol:1
+💤 | extint
+🔥 | actiu
+😴 | adormit
+@gueiser | el guèiser
+💧 | el doll
+💍 | l'anell
+🔥 | el foc
+🪨 | el basalt
+@magma | el magma
+@pedratosca | la pedra tosca
+🧑‍🔬 | el vulcanòleg
+@cendra | la cendra
+🛟 | surar
+🧊 | Islàndia
+## mon:vol:2
+🌋 | el Mauna Loa
+💥 | l'explosió
+🌋 | el Krakatoa
+✈️ | els avions
+🪐 | el planeta
+🌫️ | el núvol
+🌫️ | el gas
+@plaques | les plaques
+🌍 | l'escorça
+🌡️ | la temperatura
+🌡️ | els graus
+🌋 | l'estratovolcà
+🌋 | el con
+🗺️ | la comarca
+## mon:riu:0
+🏞️ | el riu
+🏞️ | el Nil
+🌳 | l'Amazones
+🗼 | el Sena
+🏞️ | el Tàmesi
+🏛️ | el Tíber
+🐊 | el cocodril
+🦷 | les dents
+@cascada | la cascada
+🌧️ | la pluja
+🦫 | el castor
+@presa | la presa
+🌿 | les branques
+💧 | dolça
+## mon:riu:1
+🏞️ | el Danubi
+🏞️ | el llac
+🌊 | el mar Caspi
+🏞️ | el Mississipí
+@cascada | les cascades
+🌊 | el Niàgara
+🏞️ | el Victòria
+🏞️ | el Baikal
+📏 | profund
+🏞️ | el Níger
+🏞️ | el Congo
+🏞️ | el Vístula
+🐬 | el dofí
+🌸 | rosa
+## mon:riu:2
+💧 | l'aigua dolça
+🏞️ | el Superior
+@delta | el delta
+🏞️ | els braços
+@desembocadura | desembocar
+🏞️ | el Volga
+🏞️ | el Titicaca
+🏜️ | el Gran Canyó
+🏞️ | el Colorado
+@afluent | l'aiguabarreig
+@meandre | el meandre
+🏞️ | la conca
+🌍 | els països
+⛲ | la font
+## mon:des:0
+🏜️ | el desert
+🏜️ | el Sàhara
+🐪 | el camell
+🐪 | el gep
+🌴 | l'oasi
+🌴 | les palmeres
+@duna | les dunes
+🏖️ | la sorra
+🌵 | el cactus
+📍 | les punxes
+☀️ | sec
+🦊 | el fennec
+🌴 | els dàtils
+💧 | l'aigua
+## mon:des:1
+🏜️ | l'Atacama
+🏜️ | el Gobi
+🏜️ | el Namib
+🧊 | l'Antàrtida
+🪨 | la roca
+🌂 | ploure
+🌵 | la tija
+🧈 | el greix
+🐪 | el gep
+🌍 | un terç
+🔴 | vermelles
+🧭 | els pols
+🌏 | el continent
+💧 | guardar
+## mon:des:2
+🏜️ | el Mojave
+🏜️ | el Thar
+🏜️ | la desertificació
+🌾 | el Sahel
+🌾 | l'herba
+☁️ | els núvols
+👀 | el miratge
+👀 | la il·lusió
+🌿 | verda
+🐪 | el dromedari
+🐪 | el gep
+🧭 | el pol
+🏖️ | les dunes
+🏜️ | avançar
+## mon:sel:0
+🌳 | la selva
+🌳 | l'Amazònia
+🦜 | el lloro
+🗣️ | imitar
+🦥 | el peresós
+🦍 | el goril·la
+🐅 | el tigre
+🐅 | les ratlles
+💧 | humit
+🌧️ | la pluja
+🍌 | el plàtan
+🐍 | la serp
+🫁 | respirar
+🫁 | l'oxigen
+## mon:sel:1
+🐆 | el jaguar
+🐆 | el felí
+🦧 | l'orangutan
+🐸 | les granotes
+⚠️ | avisar
+🌳 | el dosser
+🐘 | la trompa
+🪓 | la tala
+🐍 | l'anaconda
+🐍 | pesada
+🍫 | la xocolata
+🍫 | el cacau
+🌎 | Amèrica
+🌍 | l'Àfrica
+## mon:sel:2
+🌺 | les epífites
+🌺 | les orquídies
+🐟 | la piranya
+🐦 | el tucà
+🐦 | el bec
+🌱 | el sotabosc
+🐆 | la pantera
+🐆 | el lleopard
+🛞 | el cautxú
+🛞 | els pneumàtics
+🌫️ | el CO₂
+🌴 | tropical
+@equador | l'equador
+🏝️ | Borneo
+## mon:pol:0
+🧭 | el pol
+🐻‍❄️ | l'ós polar
+🐧 | el pingüí
+@iceberg | l'iceberg
+🧊 | el gel
+🦭 | la morsa
+🦷 | els ullals
+🌑 | el sol
+🐋 | la balena
+🛖 | l'iglú
+💧 | fondre's !
+🧊 | l'Antàrtida
+🌊 | surar
+❄️ | l'hivern
+## mon:pol:1
+🌌 | l'aurora
+🧊 | la banquisa
+@glacera | la glacera
+🦌 | el ren
+🦌 | les banyes
+🧊 | el desglaç
+🌊 | el nivell del mar
+🐧 | l'emperador
+📏 | el gruix
+💧 | l'aigua dolça
+🧭 | Amundsen
+🌊 | l'oceà
+🧊 | gelat
+🌈 | l'arc iris
+## mon:pol:2
+🌡️ | la temperatura
+☀️ | les hores de llum
+⭕ | el cercle polar
+🐦 | el xatrac àrtic
+🫧 | les bombolles
+🧑‍🔬 | els científics
+🧊 | el permagel
+🌿 | la tundra
+🌿 | la molsa
+🦄 | el narval
+🦷 | la dent
+❄️ | l'hivern
+🧊 | gairebé tota
+🧭 | l'Àrtic
+## mon:mar:0
+🌊 | el mar
+🧂 | salada
+🐙 | el pop
+🐙 | els braços
+🦈 | el tauró
+🦈 | l'aleta
+@marea | la marea
+🐬 | el dofí
+⚓ | el mariner
+🚢 | el vaixell
+🐢 | la tortuga
+🥚 | els ous
+🌊 | la medusa
+🌊 | el submarí
+## mon:mar:1
+🌊 | el Carib
+🔴 | el mar Roig
+⚫ | el mar Negre
+🧭 | el mar del Nord
+🪸 | l'escull de corall
+🪸 | la Gran Barrera
+🌍 | l'oceà
+🐋 | la balena blava
+🕳️ | la fossa
+📏 | profunda
+🌿 | les algues
+🫁 | l'oxigen
+🌏 | Àfrica
+🏝️ | les illes
+## mon:mar:2
+📏 | la fondària
+🌊 | el corrent
+🌊 | l'estret
+🚢 | el canal
+🌊 | Gibraltar
+🚢 | Suez
+🚢 | Panamà
+🌕 | la Lluna
+@marea | les marees
+🦠 | el plàncton
+🧴 | els plàstics
+🧂 | salada
+🌿 | les algues
+🌊 | els Sargassos
+## mon:ill:0
+🏝️ | l'illa
+🏝️ | l'arxipèlag
+🧊 | Groenlàndia
+🏝️ | les Balears
+🐒 | Madagascar
+🐒 | els lèmurs
+🏝️ | Mallorca
+🏝️ | la Gran Bretanya
+🌋 | Sicília
+🌴 | Cuba
+🦘 | Austràlia
+🏝️ | Còrsega
+🌍 | el continent
+🌊 | el Mediterrani
+## mon:ill:1
+🏝️ | Java
+👥 | els habitants
+🧊 | Islàndia
+🐢 | la tortuga gegant
+🏝️ | les Galápagos
+@atol | l'atol
+💍 | l'anell
+🪸 | el corall
+🦎 | el llangardaix
+🦎 | el drac
+🗿 | les estàtues
+🗿 | Rapa Nui
+🏝️ | Sri Lanka
+🏝️ | Indonèsia
+## mon:ill:2
+🏝️ | Nova Guinea
+🌋 | els volcans
+🏝️ | la península
+🏝️ | l'arxipèlag
+🌊 | l'estret
+🌊 | l'oceà
+🏝️ | les Maldives
+🌊 | el nivell del mar
+⚠️ | el perill
+🌊 | el canal
+🌊 | la Mànega
+🏝️ | Honshu
+🏝️ | l'illot
+🌴 | Cuba

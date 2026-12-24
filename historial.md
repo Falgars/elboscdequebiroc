@@ -643,3 +643,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 24-12-2026 — v453: Geografia de Catalunya, 6 rondes noves
 - Ella: «Reptes geografia jo veig pobre. A Catalunya, hi podrien haver apartats» → triada la «a» + Cc. Noves: El mapa (mapa de Catalunya per tocar; dibuix meu simplificat, mapa-cat.js), Muntanyes, Rius i llacs, La costa, Parcs naturals, Ciutats i comarques. 3 nivells × 10 preguntes, 18 cofres. Comprovats a la xarxa: 43 comarques (Lluçanès 2023), Aigüestortes 1955, l'Alt Pirineu és el parc natural més gran, Mont Caro 1.441 m, l'Encanyissada és la llacuna més gran del delta. Tret el «riu més llarg de Catalunya» (les fonts no coincideixen). Tot PER REVISAR PER ELLA.
+
+## 24-12-2026 — v454: Geografia → dues carpetes, Catalunya i El món
+- Ella: una ronda per tema («deserts, una sola carpeta; selves, una sola carpeta…»); triat a: carpetes «Catalunya» i «El món», títols curts (a) + Cc.
+- Catalunya = la carpeta de sempre (clau geo) sense la ronda del món. El món (clau mon): Continents i oceans, On és? (punts al mapa del món), Països i capitals, Muntanyes, Volcans, Rius i llacs, Deserts, Selves, Els pols i el gel, Mars, Illes. 300 preguntes noves i 30 cofres. Fora: banderes, fronteres discutides, capitals en conflicte, «arc de Sant Martí» (→ arc iris). PER REVISAR PER ELLA.

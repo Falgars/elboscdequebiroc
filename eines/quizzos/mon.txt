@@ -1,0 +1,309 @@
+// EL MÓN: carpeta nova de Reptes (24-12-2026, ella: «A Cc»). La primera resposta és la bona.
+// Fora: banderes, fronteres discutides, països o capitals en conflicte, religions i política.
+// (Les rondes «Continents i oceans» i «On és?» porten mapa i són a part.)
+## pai|Països i capitals|🏙️
+# 0
+Quina és la capital de França? | 🗼 París | 🏙️ Roma | 🏙️ Londres | 🏙️ Lisboa
+Quina és la capital d'Itàlia? | 🏛️ Roma | 🗼 París | 🏙️ Berlín | 🏙️ Lisboa
+Quina és la capital del Marroc? | 🏙️ Rabat | 🏙️ Casablanca | 🏙️ Tunis | 🏙️ Alger
+Quina és la capital de la Xina? | 🏙️ Pequín | 🏙️ Tòquio | 🏙️ Seül | 🏙️ Manila
+Quina és la capital del Japó? | 🏯 Tòquio | 🏙️ Pequín | 🏙️ Seül | 🏙️ Manila
+Quina és la capital de Portugal? | 🏙️ Lisboa | 🏙️ Roma | 🏙️ Berlín | 🗼 París
+Quina és la capital del Senegal? | 🏙️ Dakar | 🏙️ Bamako | 🏙️ Rabat | 🏙️ Accra
+Quina és la capital de l'Equador? | 🏔️ Quito | 🏙️ Lima | 🏙️ Bogotà | 🏙️ Caracas
+Quina és la capital del Regne Unit? | 🏙️ Londres | 🗼 París | 🏙️ Berlín | 🏛️ Roma
+Quina és la capital d'Alemanya? | 🏙️ Berlín | 🏙️ Londres | 🏛️ Roma | 🏙️ Lisboa
+# 1
+Quina és la capital del Pakistan? | 🏙️ Islamabad | 🏙️ Karachi | 🏙️ Dhaka | 🏙️ Lahore
+Quina és la capital de Colòmbia? | 🏙️ Bogotà | 🏙️ Lima | 🏔️ Quito | 🏙️ Caracas
+Quina és la capital del Brasil? | 🏙️ Brasília | 🏙️ São Paulo | 🏙️ Lima | 🏔️ Quito
+Quina és la capital d'Austràlia? | 🏙️ Canberra | 🏙️ Sydney | 🏙️ Melbourne | 🏙️ Perth
+Quina és la capital del Canadà? | 🏙️ Ottawa | 🏙️ Toronto | 🏙️ Montreal | 🏙️ Vancouver
+Quina és la capital de Turquia? | 🏙️ Ankara | 🏙️ Istanbul | 🏙️ Atenes | 🏙️ Sofia
+Quina és la capital d'Egipte? | 🏙️ el Caire | 🏙️ Alexandria | 🏙️ Tunis | 🏙️ Rabat
+Quina és la capital de Romania? | 🏙️ Bucarest | 🏙️ Budapest | 🏙️ Sofia | 🏙️ Belgrad
+Quina és la capital del Perú? | 🏙️ Lima | 🏔️ Quito | 🏙️ Bogotà | 🏙️ Caracas
+Quina és la capital d'Algèria? | 🏙️ Alger | 🏙️ Tunis | 🏙️ Rabat | 🏙️ Trípoli
+# 2
+Quin és el país més gran del món? | Rússia | el Canadà | la Xina | el Brasil
+Quin és el país amb més habitants del món? | l'Índia | la Xina | Indonèsia | el Brasil
+Quin és el país més gran d'Àfrica? | Algèria | Nigèria | Egipte | el Marroc
+Quin és el país més gran de Sud-amèrica? | el Brasil | l'Argentina | el Perú | Colòmbia
+Quina és la capital de Nigèria? | Abuja | Lagos | Accra | Dakar
+Quina és la capital de Bangladesh? | Dhaka | Islamabad | Karachi | Manila
+Quina és la capital de Ghana? | Accra | Abuja | Bamako | Dakar
+Quina és la capital d'Hondures? | Tegucigalpa | Managua | Caracas | Lima
+Quina és la capital de Geòrgia? | Tbilisi | Bucarest | Sofia | Ankara
+En quin continent és Mongòlia? | l'Àsia | Europa | l'Àfrica | Oceania
+## mun|Muntanyes|🏔️
+# 0
+Quina és la muntanya més alta del món? | 🏔️ l'Everest | 🏔️ el Kilimanjaro | 🏔️ el Mont Blanc | 🏔️ l'Aconcagua
+En quina serralada és l'Everest? | 🏔️ l'Himàlaia | 🏔️ els Andes | 🏔️ els Alps | 🏔️ els Pirineus
+Quines muntanyes molt llargues hi ha a Sud-amèrica? | 🦙 els Andes | 🏔️ els Alps | 🏔️ l'Himàlaia | 🏔️ els Pirineus
+Quines muntanyes hi ha entre França, Suïssa i Itàlia? | 🏔️ els Alps | 🦙 els Andes | 🏔️ l'Himàlaia | 🏔️ l'Atles
+Què hi ha tot l'any al cim de les muntanyes molt altes? | ❄️ la neu | 🏖️ la sorra | 🌴 les palmeres | 🌵 els cactus
+Quin animal amb llana viu als Andes? | 🦙 la llama | 🐫 el camell | 🦘 el cangur | 🐧 el pingüí
+Quin ós blanc i negre viu a les muntanyes de la Xina? | 🐼 el panda | 🐻‍❄️ l'ós polar | 🐨 el coala | 🦝 l'ós rentador
+Com es diu la persona que puja muntanyes molt altes? | 🧗 l'alpinista | ⚓ el mariner | 🧑‍🍳 el cuiner | ✈️ el pilot
+Com és l'aire a dalt d'una muntanya alta? | 🥶 més fred | 🥵 més calent | 🧂 més salat
+Quina és la muntanya més alta d'Àfrica? | 🏔️ el Kilimanjaro | 🏔️ l'Everest | 🏔️ el Mont Blanc | 🏔️ l'Aconcagua
+# 1
+Quants metres fa l'Everest, més o menys? | 📏 8.849 metres | 📏 3.143 metres | 📏 4.808 metres | 📏 15.000 metres
+Quina és la muntanya més alta d'Amèrica? | 🏔️ l'Aconcagua | 🏔️ el Kilimanjaro | 🏔️ l'Everest | 🏔️ el Mont Blanc
+Quina és la muntanya més alta dels Alps? | 🏔️ el Mont Blanc | 🏔️ l'Aconcagua | 🏔️ el Kilimanjaro | 🏔️ l'Everest
+Quina serralada de Rússia separa Europa i l'Àsia? | 🏔️ els Urals | 🏔️ els Alps | 🦙 els Andes | 🏔️ l'Atles
+Quina serralada hi ha al Marroc i a Algèria? | 🏔️ l'Atles | 🏔️ els Urals | 🦙 els Andes | 🏔️ els Alps
+Quin animal pelut, com una vaca gran, viu a l'Himàlaia? | 🐂 el iac | 🦘 el cangur | 🐫 el camell | 🦓 la zebra
+Per què costa respirar dalt d'una muntanya molt alta? | 🫁 menys oxigen | 💨 massa vent | 🌧️ massa pluja | 🧂 massa sal
+En quin continent hi ha les muntanyes més altes? | 🌏 l'Àsia | 🌍 l'Àfrica | 🌍 Europa | 🌏 Oceania
+Com es diu el gel que baixa molt a poc a poc per una muntanya? | 🧊 la glacera | 🌋 la lava | 🌊 la cascada | 🏜️ la duna
+Quina serralada separa la península Ibèrica de França? | 🏔️ els Pirineus | 🏔️ els Alps | 🏔️ els Urals | 🏔️ l'Atles
+# 2
+Quantes muntanyes del món fan més de 8.000 metres? | 14 | 4 | 40 | 140
+Quina és la segona muntanya més alta del món? | el K2 | el Kilimanjaro | l'Aconcagua | el Mont Blanc
+En quin any es va pujar l'Everest per primera vegada? | el 1953 | el 1853 | el 1999 | el 1900
+L'Himàlaia continua creixent una mica cada any? | sí | no
+Quina és la serralada més llarga de la Terra, sense comptar el mar? | els Andes | l'Himàlaia | els Alps | els Urals
+Quina muntanya és la més alta si la mesurem des del fons del mar? | el Mauna Kea | l'Everest | el K2 | el Mont Blanc
+En quin país és l'Aconcagua? | l'Argentina | el Perú | Mèxic | el Canadà
+Quina muntanya dels Alps té forma de piràmide? | el Cerví | el Mont Blanc | el K2 | l'Aconcagua
+Com es diu el cim més alt d'una serralada? | el cim culminant | el coll | la vall | el congost
+A quina serralada hi ha el Kilimanjaro? | a cap | als Andes | als Alps | a l'Himàlaia
+## vol|Volcans|🌋
+# 0
+Què surt d'un volcà quan entra en erupció? | 🌋 la lava | ❄️ la neu | 🧊 el gel | 🍯 la mel
+Quin volcà d'Itàlia, a Sicília, està actiu? | 🌋 l'Etna | 🗻 el Fuji | 🌋 el Teide | 🌋 el Kilauea
+Quin volcà famós té neu al cim i és al Japó? | 🗻 el Fuji | 🌋 l'Etna | 🌋 el Vesuvi | 🌋 el Teide
+Quin volcà va enterrar la ciutat romana de Pompeia? | 🌋 el Vesuvi | 🗻 el Fuji | 🌋 el Teide | 🌋 el Kilauea
+Com es diu el forat de dalt d'un volcà? | 🕳️ el cràter | 🏞️ la vall | 🌊 el delta | ⛰️ el coll
+Quines illes d'Espanya, davant d'Àfrica, són volcàniques? | 🏝️ les Canàries | 🏝️ les Balears | 🏝️ les Medes | 🏝️ les Açores
+De quin color és la lava calenta? | 🔴 vermella | 🔵 blava | 🟢 verda | ⚪ blanca
+Què fa a vegades la terra prop d'un volcà? | 📳 tremola | 🎶 canta | 🕊️ vola | 😴 dorm
+En què es converteix la lava quan es refreda? | 🪨 roca | 💧 aigua | 🧊 gel | 🏖️ sorra
+Quin volcà de les Canàries és la muntanya més alta d'Espanya? | 🌋 el Teide | 🌋 l'Etna | 🗻 el Fuji | 🌋 el Vesuvi
+# 1
+Com es diu un volcà que no farà mai més erupcions? | 💤 extint | 🔥 actiu | 😴 adormit | 🥵 calent
+Quin país del nord té molts volcans i guèisers? | 🧊 Islàndia | 🏜️ Egipte | 🌴 Cuba | 🏙️ Portugal
+Com es diu el doll d'aigua calenta que surt de terra? | ⛲ el guèiser | 🌊 la cascada | 🏞️ el riu | 💧 la font
+Els volcans del voltant del Pacífic formen l'anell de… | 🔥 foc | 🧊 gel | 🌬️ vent | 🏖️ sorra
+Quin volcà molt actiu hi ha a Hawaii? | 🌋 el Kilauea | 🌋 l'Etna | 🌋 el Vesuvi | 🌋 el Teide
+Quina roca fosca fa molt sovint la lava quan es refreda? | 🪨 el basalt | 🪨 el marbre | 🪨 el guix | 🪨 el granit
+Com es diu la roca fosa que hi ha a dins de la Terra? | 🔥 el magma | 🧊 el gel | 🏖️ la sorra | 🪨 el marbre
+Quina pedra volcànica sura a l'aigua? | 🪨 la pedra tosca | 🪨 el marbre | 🪨 el granit | 🪨 el basalt
+Com es diu el científic que estudia els volcans? | 🧑‍🔬 el vulcanòleg | 🦷 el dentista | 🧑‍🍳 el cuiner | ✈️ el pilot
+Què surt d'un volcà, a més de lava? | 🌫️ cendra | ❄️ neu | 🍯 mel | 🌸 flors
+# 2
+Quin és el volcà actiu més gran de la Terra? | el Mauna Loa | l'Etna | el Vesuvi | el Teide
+Quin volcà d'Indonèsia va fer una explosió enorme l'any 1883? | el Krakatoa | el Fuji | l'Etna | el Teide
+Quin volcà d'Islàndia va aturar molts avions a Europa el 2010? | l'Eyjafjallajökull | el Vesuvi | el Kilauea | el Fuji
+Quin és el volcà actiu més alt d'Europa, sense comptar les illes de l'Atlàntic? | l'Etna | el Vesuvi | l'Hekla | el Krakatoa
+Quin planeta té el volcà més gran del sistema solar? | Mart | Venus | la Terra | Júpiter
+Com es diu el núvol de gas calent i cendra que baixa molt ràpid per un volcà? | el flux piroclàstic | el guèiser | la boira | la tramuntana
+La majoria de volcans són a la vora de quines peces de l'escorça terrestre? | les plaques | les illes | les glaceres | les dunes
+Quina temperatura pot tenir la lava? | uns 1.000 graus | uns 100 graus | uns 50 graus | uns 10 graus
+Quina comarca catalana té volcans apagats? | la Garrotxa | el Maresme | el Segrià | el Priorat
+Com es diu un volcà alt en forma de con, fet de capes de lava i cendra? | l'estratovolcà | el delta | la duna | el meandre
+## riu|Rius i llacs|💧
+# 0
+Quin riu molt llarg passa per Egipte? | 🏞️ el Nil | 🏞️ l'Amazones | 🏞️ el Danubi | 🏞️ el Sena
+Quin riu travessa la gran selva del Brasil? | 🌳 l'Amazones | 🏞️ el Nil | 🏞️ el Sena | 🏞️ el Tàmesi
+Quin riu passa per París? | 🗼 el Sena | 🏞️ el Tàmesi | 🏞️ el Tíber | 🏞️ el Nil
+Quin riu passa per Londres? | 🏞️ el Tàmesi | 🗼 el Sena | 🏞️ el Tíber | 🏞️ el Danubi
+Quin riu passa per Roma? | 🏛️ el Tíber | 🗼 el Sena | 🏞️ el Tàmesi | 🏞️ el Nil
+Quin animal gran, amb moltes dents, viu al Nil? | 🐊 el cocodril | 🐧 el pingüí | 🐻‍❄️ l'ós polar | 🐫 el camell
+Com es diu un lloc on l'aigua del riu cau des de dalt? | 🌊 una cascada | 🏖️ una platja | 🏝️ una illa | 🏜️ una duna
+Què dona aigua als rius? | 🌧️ la pluja | 🏖️ la sorra | 🔥 el foc | 🌬️ el vent
+Quin animal fa preses amb branques als rius? | 🦫 el castor | 🐊 el cocodril | 🦆 l'ànec | 🐸 la granota
+Com és l'aigua dels rius? | 💧 dolça | 🧂 salada | 🔥 bullent
+# 1
+Quin riu passa per Viena, Budapest i Belgrad? | 🏞️ el Danubi | 🏞️ el Nil | 🗼 el Sena | 🏞️ el Tàmesi
+Quin és el llac més gran del món? | 🌊 el mar Caspi | 🏞️ el Victòria | 🏞️ el Titicaca | 🏞️ el Baikal
+Quin riu gran travessa els Estats Units de nord a sud? | 🏞️ el Mississipí | 🏞️ el Danubi | 🏞️ el Níger | 🏞️ el Volga
+Quines cascades famoses hi ha entre el Canadà i els Estats Units? | 🌊 el Niàgara | 🏞️ el Danubi | 🏞️ el Volga | 🏞️ el Níger
+Quin és el llac més gran d'Àfrica? | 🏞️ el Victòria | 🏞️ el Titicaca | 🏞️ el Baikal | 🏞️ el Superior
+Quin és el llac més profund del món? | 🏞️ el Baikal | 🏞️ el Victòria | 🏞️ el Titicaca | 🏞️ el Superior
+Quin riu passa per Bamako i per Niamey? | 🏞️ el Níger | 🏞️ el Nil | 🏞️ el Danubi | 🏞️ el Volga
+Quin riu d'Àfrica és el més profund del món? | 🏞️ el Congo | 🏞️ el Níger | 🏞️ el Nil | 🏞️ el Danubi
+Quin riu passa per Varsòvia? | 🏞️ el Vístula | 🏞️ el Danubi | 🗼 el Sena | 🏞️ el Tíber
+Quin animal rosa viu al riu Amazones? | 🐬 el dofí rosat | 🐊 el cocodril | 🦫 el castor | 🐧 el pingüí
+# 2
+Quin riu porta més aigua del món? | l'Amazones | el Nil | el Danubi | el Volga
+Per quants països passa el Danubi? | 10 | 2 | 25 | 50
+Quin llac té més aigua dolça del món? | el Baikal | el Superior | el Victòria | el Titicaca
+Quin és el llac d'aigua dolça més gran del món? | el Superior | el Baikal | el Titicaca | el Caspi
+Com es diu la zona on un riu es divideix en braços abans d'arribar al mar? | el delta | la conca | el meandre | la font
+En quin país desemboca l'Amazones? | el Brasil | el Perú | Colòmbia | l'Equador
+Quin és el riu més llarg d'Europa? | el Volga | el Danubi | el Rin | el Sena
+Quin llac molt alt comparteixen el Perú i Bolívia? | el Titicaca | el Victòria | el Baikal | el Superior
+Quin riu va fer el Gran Canyó, als Estats Units? | el Colorado | el Mississipí | el Níger | el Volga
+Com es diu el lloc on un riu s'ajunta amb un altre? | l'aiguabarreig | el delta | el meandre | la font
+## des|Deserts|🏜️
+# 0
+Quin és el desert calent més gran del món? | 🏜️ el Sàhara | 🏜️ el Gobi | 🏜️ l'Atacama | 🏜️ el Namib
+Quin animal amb gep viatja pel desert? | 🐪 el camell | 🐧 el pingüí | 🐋 la balena | 🐸 la granota
+Com es diu un lloc amb aigua i palmeres al desert? | 🌴 un oasi | 🏝️ una illa | 🌋 un volcà | 🏞️ un estany
+Com es diuen els turons de sorra del desert? | 🏜️ les dunes | 🏔️ els cims | 🏞️ les valls | 🌊 les onades
+Quina planta amb punxes viu al desert? | 🌵 el cactus | 🌻 el gira-sol | 🌹 la rosa | 🌾 el blat
+Com és el temps al desert? | ☀️ sec | 🌧️ molt plujós | 🌫️ molt humit
+De nit, al desert, quin temps fa? | 🥶 fred | 🥵 molta calor | 🌧️ pluja forta
+Quin animal petit, amb orelles grans, viu al Sàhara? | 🦊 el fennec | 🐻‍❄️ l'ós polar | 🐧 el pingüí | 🦫 el castor
+Quin arbre amb dàtils creix als oasis? | 🌴 la palmera | 🌲 el pi | 🌳 el roure | 🍎 la pomera
+Què és el més important per creuar un desert? | 💧 l'aigua | ❄️ el gel | 🪵 la llenya | 🌸 les flors
+# 1
+Quin desert de Xile és el més sec del món, sense comptar els pols? | 🏜️ l'Atacama | 🏜️ el Sàhara | 🏜️ el Gobi | 🏜️ el Namib
+Quin desert hi ha entre la Xina i Mongòlia? | 🏜️ el Gobi | 🏜️ l'Atacama | 🏜️ el Namib | 🏜️ el Sàhara
+Quin desert d'Àfrica té dunes vermelles molt altes, a prop del mar? | 🏜️ el Namib | 🏜️ el Gobi | 🏜️ l'Atacama | 🏜️ el Thar
+Quin és el desert més gran del món, si comptem els freds? | 🧊 l'Antàrtida | 🏜️ el Sàhara | 🏜️ el Gobi | 🏜️ l'Atacama
+De què és la major part del Sàhara? | 🪨 de roca | 🏖️ de sorra | 🧊 de gel | 🌳 de bosc
+Quant plou en un desert? | 🌂 molt poc | ☔ molt | 🌧️ cada dia
+Quina part del cactus guarda l'aigua? | 🌵 la tija | 🌸 les flors | 📍 les punxes
+Què guarda el camell al gep? | 🧈 greix | 💧 aigua | 🏖️ sorra | 🥛 llet
+En quin continent és el desert del Gobi? | 🌏 l'Àsia | 🌍 l'Àfrica | 🌎 Amèrica | 🌏 Oceania
+Quina part de la terra del planeta és desert, més o menys? | 🌍 un terç | 🌍 tota | 🌍 la meitat | 🌍 res
+# 2
+Quin desert dels Estats Units té la Vall de la Mort? | el Mojave | el Gobi | el Thar | el Namib
+Quin desert hi ha entre el Pakistan i l'Índia? | el Thar | el Gobi | el Mojave | el Namib
+Com es diu quan el desert avança sobre terres bones? | la desertificació | la fotosíntesi | la condensació | l'evaporació
+Com es diu la franja seca amb herba que hi ha al sud del Sàhara? | el Sahel | el Gobi | el Thar | el Namib
+Per què de nit fa tant de fred al desert? | pocs núvols | molta pluja | molts arbres | molt vent
+Com es diu una il·lusió d'aigua que es veu de lluny al desert? | un miratge | un oasi | una duna | un guèiser
+Fa uns 6.000 anys, com era bona part del Sàhara? | verda | gelada | nevada
+Quin animal del desert té un sol gep? | el dromedari | el camell | la llama | el cavall
+Quin desert és el més gran del nord, al voltant del pol? | l'Àrtic | l'Atacama | el Gobi | el Sàhara
+Quina part del Sàhara està coberta de dunes, més o menys? | una quarta part | tota | cap | gairebé tota
+## sel|Selves|🌳
+# 0
+Quina és la selva més gran del món? | 🌳 l'Amazònia | 🌳 el Congo | 🌳 Borneo | 🌲 el Montseny
+Quin ocell de colors pot imitar la veu de les persones? | 🦜 el lloro | 🐧 el pingüí | 🦉 el mussol | 🐦 el pardal
+Quin animal molt lent viu penjat dels arbres? | 🦥 el peresós | 🐆 el jaguar | 🐒 el mico | 🐍 la serp
+Quin animal molt fort i gran viu a les selves d'Àfrica? | 🦍 el goril·la | 🐧 el pingüí | 🐫 el camell | 🦘 el cangur
+Quin felí amb ratlles viu a les selves d'Àsia? | 🐅 el tigre | 🦁 el lleó | 🐈 el gat | 🦊 la guineu
+Com és l'aire de la selva? | 💧 humit | 🏜️ sec | 🧊 gelat | 🌬️ ventós
+Quanta pluja cau a la selva? | ☔ molta | 🌂 poca | ☀️ cap
+Quina fruita groga creix als països de selva? | 🍌 el plàtan | 🍎 la poma | 🍐 la pera | 🍒 la cirera
+Quin animal llarg, sense potes, viu als arbres de la selva? | 🐍 la serp | 🐊 el cocodril | 🦎 el llangardaix | 🐸 la granota
+Què fan els arbres de la selva que ens ajuda a respirar? | 🫁 oxigen | 🏜️ sorra | ❄️ neu | 💨 vent
+# 1
+En quin continent és l'Amazònia? | 🌎 Amèrica | 🌍 l'Àfrica | 🌏 l'Àsia | 🌏 Oceania
+Quin felí tacat viu a l'Amazònia? | 🐆 el jaguar | 🐅 el tigre | 🦁 el lleó | 🐈 el gat
+Quina selva gran hi ha al centre d'Àfrica? | 🌳 la del Congo | 🌳 l'Amazònia | 🌳 Borneo | 🌲 el Montseny
+Quin animal de pèl taronja viu als arbres de Borneo? | 🦧 l'orangutan | 🦍 el goril·la | 🐼 el panda | 🦊 la guineu
+Per què algunes granotes de la selva tenen colors molt vius? | ⚠️ per avisar | 🎉 per jugar | 😴 per dormir | 🏊 per nedar
+Com es diu la capa d'arbres alts que tapa el sol a la selva? | 🌳 el dosser | 🌱 el sotabosc | 🏖️ la platja | 🏞️ la vall
+Quin animal amb trompa viu a les selves d'Àsia i d'Àfrica? | 🐘 l'elefant | 🦒 la girafa | 🦓 la zebra | 🐪 el camell
+Què fa desaparèixer moltes selves? | 🪓 la tala | 🌧️ la pluja | 🐦 els ocells | 🌸 les flors
+Quina és la serp més pesada, que viu a l'Amazònia? | 🐍 l'anaconda | 🐍 l'escurçó | 🐍 la cobra | 🦎 el llangardaix
+Quin aliment dolç es fa amb el cacau, un arbre de la selva? | 🍫 la xocolata | 🧀 el formatge | 🍞 el pa | 🧂 la sal
+# 2
+Quin país té la part més gran de l'Amazònia? | el Brasil | el Perú | Colòmbia | Veneçuela
+Quina illa gran de selva comparteixen Indonèsia i Malàisia? | Borneo | Madagascar | Cuba | Sicília
+Com es diuen les plantes que viuen damunt d'altres arbres, com moltes orquídies? | les epífites | les algues | els cactus | els bolets
+Quin peix de l'Amazònia té les dents molt afilades? | la piranya | la sardina | el salmó | la truita
+Quin ocell de bec enorme i de colors viu a la selva? | el tucà | el pingüí | el pardal | la gavina
+Com es diu la capa de la selva que rep menys llum? | el sotabosc | el dosser | el cel
+Com es diu el lleopard o el jaguar de color negre? | la pantera | el lleó | el guepard | el linx
+Quina substància d'un arbre de la selva serveix per fer pneumàtics? | el cautxú | la resina | la saba | el suro
+Quin gas agafen de l'aire els arbres de la selva? | el CO₂ | l'oxigen | l'heli | el neó
+Com es diu la selva calenta i humida que hi ha a prop de l'equador? | tropical | polar | alpina | desèrtica
+## pol|Els pols i el gel|🧊
+# 0
+Quin animal gran i blanc viu al pol Nord? | 🐻‍❄️ l'ós polar | 🐼 el panda | 🐫 el camell | 🦁 el lleó
+Quin ocell que no vola viu a l'Antàrtida? | 🐧 el pingüí | 🦜 el lloro | 🦩 el flamenc | 🦉 el mussol
+Quin pol té pingüins? | 🧭 el pol Sud | 🧭 el pol Nord
+Com es diu un tros gran de gel que sura al mar? | 🧊 un iceberg | 🏝️ una illa | 🏜️ una duna | 🌋 un volcà
+Quin animal gros, amb ullals llargs, viu al pol Nord? | 🦭 la morsa | 🐊 el cocodril | 🐘 l'elefant | 🐫 el camell
+A l'hivern, al pol Nord, el sol… | 🌑 no surt | ☀️ crema | 🥵 fa calor
+Quin animal molt gran neda als mars freds? | 🐋 la balena | 🐊 el cocodril | 🦫 el castor | 🐸 la granota
+Com es diu la casa de gel d'alguns pobles de l'Àrtic? | 🛖 l'iglú | 🏰 el castell | 🏢 el pis | ⛺ la tenda
+Què passa amb el gel si fa més calor? | 💧 es fon | 📈 creix | 🕊️ vola
+Quin continent del sud està cobert de gel? | 🧊 l'Antàrtida | 🌍 l'Àfrica | 🌏 Oceania | 🌍 Europa
+# 1
+Com es diu la llum de colors que es veu al cel prop dels pols? | 🌌 l'aurora | 🌈 l'arc iris | ⚡ el llamp | 🌅 la posta
+Quina part de l'aigua dolça de la Terra és gel? | 🧊 la majoria | 💧 molt poca | ❌ res
+Qui va arribar primer al pol Sud, l'any 1911? | 🧭 Amundsen | 🧭 Colom | 🧭 Cook | 🧭 Darwin
+Quin pol és un oceà gelat, sense terra a sota? | 🧭 el pol Nord | 🧭 el pol Sud
+Com es diu el gel de mar que cobreix l'oceà Àrtic? | 🧊 la banquisa | 🏜️ la duna | 🌊 el delta | 🏖️ la cala
+Com es diu el riu de gel que baixa molt a poc a poc? | 🧊 la glacera | 🌋 la lava | 🌊 la cascada | 🏞️ el meandre
+Quin animal de l'Àrtic té banyes i fa viatges molt llargs? | 🦌 el ren | 🐻‍❄️ l'ós polar | 🦭 la morsa | 🐧 el pingüí
+Què fa pujar el nivell del mar? | 🧊 el desglaç | 🐟 els peixos | 🌊 les onades | ⛵ els vaixells
+Quin és el pingüí més gran? | 🐧 l'emperador | 🐧 el reial | 🐧 l'adèlia
+Quin gruix té el gel de l'Antàrtida en alguns llocs? | 🧊 uns 4 km | 🧊 uns 4 cm | 🧊 uns 4 m
+# 2
+Quina és la temperatura més baixa mesurada a la Terra, a l'Antàrtida? | uns -89 °C | uns -10 °C | uns -30 °C | uns -200 °C
+Quantes hores de llum té el pol a l'estiu, cada dia? | 24 | 8 | 12 | 0
+Com es diu la línia imaginària al voltant de la zona del pol Nord? | el cercle polar | l'equador | el tròpic | el meridià
+Quin ocell fa el viatge més llarg, de l'Àrtic a l'Antàrtida? | el xatrac àrtic | la cigonya | l'oreneta | el pingüí
+Què estudien els científics a les bombolles del gel antic? | l'aire antic | la sorra | el foc | la sal
+Com es diu el terra que està sempre gelat? | el permagel | el desert | el delta | el pantà
+Quin paisatge fred, sense arbres i amb molsa, hi ha al nord? | la tundra | la sabana | la selva | el desert
+Quina estació és al pol Sud quan aquí és estiu? | l'hivern | l'estiu | la primavera
+Quina part de l'Antàrtida està coberta de gel? | gairebé tota | la meitat | molt poca
+Quin animal de l'Àrtic té una dent llarga com una banya? | el narval | la morsa | la foca | l'ós polar
+## mar|Mars|🌊
+# 0
+Per què no podem beure l'aigua del mar? | 🧂 és salada | 🔥 és calenta | 🧊 és gelada | 🟢 és verda
+Quin animal de mar té vuit braços? | 🐙 el pop | 🦈 el tauró | 🐬 el dofí | 🐟 la sardina
+Quin peix gran té moltes dents i una aleta a l'esquena? | 🦈 el tauró | 🐙 el pop | 🦀 el cranc | 🐢 la tortuga
+Com es diu l'aigua del mar que puja i baixa cada dia? | 🌊 la marea | 🌧️ la pluja | 🏞️ el riu | ❄️ la neu
+Quin animal del mar és molt intel·ligent i salta? | 🐬 el dofí | 🐟 la sardina | 🦀 el cranc | 🐙 el pop
+Quin mar hi ha a Barcelona? | 🌊 el Mediterrani | 🌊 el Carib | 🌊 el mar Roig | 🌊 el Bàltic
+Com es diu la persona que treballa en un vaixell? | ⚓ el mariner | ✈️ el pilot | 🧑‍🍳 el cuiner | 🧑‍🌾 el pagès
+Les tortugues de mar ponen els ous a la… | 🏖️ platja | ❄️ neu | 🏔️ muntanya | 🛣️ carretera
+Quin animal de mar és transparent i pica? | 🌊 la medusa | 🐬 el dofí | 🐢 la tortuga | 🐟 la sardina
+Com es diu el vaixell que va per sota de l'aigua? | 🌊 el submarí | ⛵ el veler | 🚤 la llanxa | 🛳️ el creuer
+# 1
+Quin mar càlid hi ha entre Amèrica Central i moltes illes? | 🌊 el Carib | 🌊 el Bàltic | 🌊 el mar Roig | 🌊 el mar Negre
+Quin mar molt salat hi ha entre Àfrica i Aràbia? | 🌊 el mar Roig | 🌊 el Carib | 🌊 el Bàltic | 🌊 el mar Negre
+Entre la Gran Bretanya i Noruega hi ha el mar del… | 🧭 Nord | 🧭 Sud | 🌊 Carib | 🔴 Roig
+Quin mar té el nom d'un color fosc i és a l'est d'Europa? | ⚫ el mar Negre | 🔴 el mar Roig | 🌊 el Carib | 🌊 el Bàltic
+De què estan fets els esculls de corall? | 🪸 d'animals | 🪨 de pedra | 🧴 de plàstic | 🧊 de gel
+Quin és l'escull de corall més gran del món, a Austràlia? | 🪸 la Gran Barrera | 🌊 el Carib | 🏝️ les Medes | 🏝️ les Balears
+Quina part de la Terra està coberta d'oceà, més o menys? | 🌍 el 70% | 🌍 el 10% | 🌍 el 30% | 🌍 el 99%
+Quin és l'animal més gran que ha existit mai? | 🐋 la balena blava | 🦕 el diplodoc | 🐘 l'elefant | 🦈 el tauró blanc
+La fossa més profunda del món es diu fossa de les… | 🌊 Marianes | 🏝️ Canàries | 🏝️ Balears | 🏝️ Medes
+Quin gas fan les algues petites del mar? | 🫁 l'oxigen | 🎈 l'heli | 🧂 la sal | 🌫️ el fum
+# 2
+Quina fondària té la fossa de les Marianes, més o menys? | uns 11.000 metres | uns 1.000 metres | uns 100 metres | uns 100.000 metres
+El corrent calent que va del golf de Mèxic cap a Europa es diu corrent del… | Golf | Nord | Sud | Pacífic
+El mar sense costes, al mig de l'Atlàntic i ple d'algues, és el mar dels… | Sargassos | Corals | Pops | Taurons
+Quin estret separa Europa i Àfrica? | Gibraltar | Suez | Panamà | Bòsfor
+Quin canal uneix el Mediterrani i el mar Roig? | Suez | Panamà | Gibraltar | Bòsfor
+Quin canal uneix l'Atlàntic i el Pacífic? | Panamà | Suez | Gibraltar | Bòsfor
+Què fa pujar i baixar les marees? | la Lluna | el vent | els peixos | els vaixells
+Com es diuen els éssers molt petits que suren al mar? | el plàncton | el corall | la posidònia | la sorra
+Quin problema tenen els oceans per culpa de les persones? | els plàstics | els peixos | la sal | les onades
+Quina part de l'aigua de la Terra és salada? | gairebé tota | la meitat | molt poca
+## ill|Illes|🏝️
+# 0
+Quina és l'illa més gran del món? | 🧊 Groenlàndia | 🏝️ Mallorca | 🏝️ Cuba | 🏝️ Sicília
+Com es diu un grup d'illes? | 🏝️ un arxipèlag | 🏞️ un estany | 🌊 un golf | 🏔️ una serralada
+Quines illes hi ha al Mediterrani, a l'est de Catalunya? | 🏝️ les Balears | 🏝️ les Canàries | 🏝️ les Açores | 🏝️ les Medes
+Quina illa gran d'Àfrica té lèmurs? | 🐒 Madagascar | 🏝️ Cuba | 🏝️ Sicília | 🏝️ Mallorca
+Quina és l'illa més gran de les Balears? | 🏝️ Mallorca | 🏝️ Menorca | 🏝️ Eivissa | 🏝️ Formentera
+Quina illa gran té la ciutat de Londres? | 🏝️ la Gran Bretanya | 🏝️ Islàndia | 🏝️ Sicília | 🏝️ Còrsega
+Quina illa italiana té el volcà Etna? | 🌋 Sicília | 🏝️ Còrsega | 🏝️ Mallorca | 🏝️ Cuba
+Quina illa del Carib té la ciutat de l'Havana? | 🌴 Cuba | 🏝️ Sicília | 🏝️ Mallorca | 🏝️ Madagascar
+Quin continent és també una illa enorme? | 🦘 Austràlia | 🌍 Europa | 🌏 l'Àsia | 🌍 l'Àfrica
+Quina illa francesa hi ha al Mediterrani? | 🏝️ Còrsega | 🏝️ Sicília | 🏝️ Mallorca | 🏝️ Cuba
+# 1
+Quina és l'illa amb més habitants del món? | 🏝️ Java | 🧊 Groenlàndia | 🏝️ Cuba | 🏝️ Sicília
+Quantes illes té Indonèsia, més o menys? | 🏝️ unes 17.000 | 🏝️ unes 17 | 🏝️ unes 170 | 🏝️ unes 1.700.000
+Quina illa del nord té volcans i glaceres? | 🧊 Islàndia | 🌴 Cuba | 🏝️ Mallorca | 🏝️ Java
+Quin animal molt gran viu a les illes Galápagos? | 🐢 la tortuga gegant | 🐘 l'elefant | 🦒 la girafa | 🐫 el camell
+Quines illes del Pacífic va visitar Darwin? | 🏝️ les Galápagos | 🏝️ les Balears | 🏝️ les Canàries | 🏝️ les Medes
+Quina és l'illa més gran del Mediterrani? | 🌋 Sicília | 🏝️ Mallorca | 🏝️ Còrsega | 🏝️ Menorca
+Com es diu una illa de corall en forma d'anell? | 🪸 un atol | 🏝️ un arxipèlag | 🌊 un golf | 🗻 un cap
+Quina illa d'Indonèsia té un llangardaix enorme, el drac? | 🦎 Komodo | 🏝️ Java | 🏝️ Cuba | 🏝️ Sicília
+Quina illa del Pacífic té estàtues de pedra enormes, els moais? | 🗿 Rapa Nui | 🏝️ Java | 🌴 Cuba | 🧊 Islàndia
+Quina illa gran hi ha al sud de l'Índia? | 🏝️ Sri Lanka | 🏝️ Java | 🐒 Madagascar | 🌴 Cuba
+# 2
+Quina és la segona illa més gran del món? | Nova Guinea | Borneo | Madagascar | Cuba
+Com es van formar moltes illes del Pacífic, com Hawaii? | per volcans | per glaceres | per rius | per dunes
+Quina és l'illa més gran d'Europa? | la Gran Bretanya | Islàndia | Sicília | Irlanda
+Com es diu un tros de terra gairebé envoltat d'aigua, però unit al continent? | una península | un arxipèlag | un atol | un estret
+Quina és l'illa més gran del Carib? | Cuba | Jamaica | Mallorca | Sicília
+En quin oceà són les illes Maldives? | l'Índic | l'Atlàntic | el Pacífic | l'Àrtic
+Si el nivell del mar puja, quines illes estan més en perill? | les baixes | les altes | les volcàniques
+Quin canal separa la Gran Bretanya de França? | la Mànega | Suez | Panamà | Gibraltar
+Quina és l'illa més gran del Japó? | Honshu | Java | Cuba | Sicília
+Com es diu una illa petita? | un illot | un delta | un meandre | un cap

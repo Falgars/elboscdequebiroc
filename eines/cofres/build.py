@@ -20,7 +20,7 @@ def stem(w):
     return st
 # text de cada nivell (preguntes + respostes), tret de reptes-quiz.html
 js = r"""
-const s=require('fs').readFileSync(process.argv[1],'utf8');const K={RONDES:'animals',GEO:'geo',PLANTES:'pla',COS:'cos',ESPAI:'esp',TEMPS:'tem',MATERIA:'mtr',TERRA:'ter',MATES:'mat',DINOS:'din'};const o={};
+const s=require('fs').readFileSync(process.argv[1],'utf8');const K={RONDES:'animals',GEO:'geo',MON:'mon',PLANTES:'pla',COS:'cos',ESPAI:'esp',TEMPS:'tem',MATERIA:'mtr',TERRA:'ter',MATES:'mat',DINOS:'din'};const o={};
 for(const n in K){const i=s.indexOf('const '+n+' = [');let j=s.indexOf('[',i),d=0,k=j;for(;k<s.length;k++){const c=s[k];if(c==='['||c==='{')d++;else if(c===']'||c==='}'){d--;if(!d)break}}
 for(const r of eval('('+s.slice(j,k+1)+')')){if(!r.q)continue;r.q.forEach((lv,L)=>{o[K[n]+':'+r.id+':'+L]=lv.map(q=>JSON.stringify(q)).join(' ')})}}
 console.log(JSON.stringify(o));"""
