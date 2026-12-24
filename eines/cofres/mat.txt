@@ -421,3 +421,48 @@
 💰 | guardar
 💵 | el dòlar
 💷 | la lliura
+## mat:temps:0
+⏱️ | el segon
+⏱️ | el minut
+🕐 | l'hora
+☀️ | el dia
+🗓️ | la setmana
+🗓️ | el mes
+🗓️ | l'any
+#½ | mitja
+⏳ | durar
+📏 | curt
+❄️ | el febrer
+⏱️ | el cronòmetre
+🏃 | la cursa
+🔢 | quants
+## mat:temps:1
+#¼ | un quart
+❄️ | el febrer
+🗓️ | el traspàs
+🔟 | la dècada
+💯 | el segle
+🗓️ | la setmana
+🍂 | el setembre
+🗓️ | el mes
+⏱️ | el segon
+⏱️ | el minut
+🕐 | les hores
+🗓️ | l'any
+🔢 | cada
+🔢 | quants
+## mat:temps:2
+⏱️ | el segon
+🕐 | l'hora
+#1000 | el mil·lenni
+💯 | el segle
+🗓️ | el traspàs
+❄️ | el febrer
+☀️ | el dia
+🗓️ | la setmana
+⏱️ | el minut
+#½ | mitja
+🗓️ | l'any
+#XXI | el segle XXI !
+🔢 | quants
+🗓️ | normal !

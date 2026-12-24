@@ -273,6 +273,41 @@ Com es diuen les 00:00? | mitjanit | migdia | la una | les deu
 Quina hora és «un quart d'una» del migdia? | 12:15 | 13:15 | 12:45 | 11:15
 Quina hora és «tres quarts de vuit» del matí? | 7:45 | 8:45 | 19:45 | 7:15
 Són dos quarts de tres i passa mitja hora. Quina hora és? | les tres | dos quarts de quatre | un quart de tres | tres quarts de tres
+## temps|Segons, minuts, hores…|⏳
+// 24-12-2026, 18:35 (ella): ronda nova amb les preguntes de temps que no són del rellotge (segons, minuts, hores, dies, anys, traspàs, segle, mil·lenni)
+# 0
+Quants segons té un minut? | ⏱️ 60 | ⏱️ 100 | ⏱️ 10 | ⏱️ 30
+Quants minuts té una hora? | ⏰ 60 | ⏰ 100 | ⏰ 30 | ⏰ 24
+Quantes hores té un dia? | ☀️ 24 | ☀️ 12 | ☀️ 10 | ☀️ 60
+Quants dies té una setmana? | 🗓️ 7 | 🗓️ 5 | 🗓️ 10 | 🗓️ 30
+Quants mesos té un any? | 🗓️ dotze | 🗓️ deu | 🗓️ trenta | 🗓️ set
+Quants dies té un any normal? | 🗓️ 365 | 🗓️ 100 | 🗓️ 30 | 🗓️ 12
+Què dura més, un minut o una hora? | ⏳ una hora | ⏱️ un minut | ⚖️ igual
+Quants minuts té mitja hora? | ⏰ 30 | ⏰ 15 | ⏰ 50 | ⏰ 60
+Quin és el mes més curt de l'any? | ❄️ el febrer | ❄️ el gener | ☀️ l'agost | 🌸 el maig
+Com es diu el rellotge que compta els segons d'una cursa? | ⏱️ el cronòmetre | ⏰ el despertador | 🗓️ el calendari | 🌡️ el termòmetre
+# 1
+Quants minuts té un quart d'hora? | ⏰ 15 | ⏰ 25 | ⏰ 30 | ⏰ 4
+Quants dies té el febrer en un any normal? | ❄️ 28 | ❄️ 29 | ❄️ 30 | ❄️ 31
+Com es diu un any que té 366 dies? | 🗓️ de traspàs | 🗓️ de vacances | 🗓️ de sol | 🗓️ de pluja
+Cada quants anys hi ha un any de traspàs? | 🗓️ cada 4 | 🗓️ cada 2 | 🗓️ cada 10 | 🗓️ cada 100
+Quants anys té una dècada? | 🔟 10 | 🔟 100 | 🔟 1.000 | 🔟 12
+Quants anys té un segle? | 💯 100 | 💯 10 | 💯 1.000 | 💯 50
+Quants minuts són 2 hores? | ⏰ 120 | ⏰ 200 | ⏰ 60 | ⏰ 100
+Quantes setmanes té un any, més o menys? | 🗓️ 52 | 🗓️ 12 | 🗓️ 30 | 🗓️ 100
+Quants dies té el mes de setembre? | 🍂 30 | 🍂 31 | 🍂 28 | 🍂 29
+Quants segons són 2 minuts? | ⏱️ 120 | ⏱️ 200 | ⏱️ 60 | ⏱️ 100
+# 2
+Quants segons té una hora? | 3.600 | 60 | 600 | 360
+Quants segons són 3 hores? | 10.800 | 180 | 3.600 | 1.080
+Quants anys té un mil·lenni? | 1.000 | 100 | 10 | 10.000
+Quants dies té el febrer en un any de traspàs? | 29 | 28 | 30 | 31
+En quin segle som l'any 2026? | el XXI | el XX | el XXII | el XIX
+Quants minuts té un dia? | 1.440 | 240 | 3.600 | 100
+Quantes hores té una setmana? | 168 | 24 | 70 | 100
+Quants dies té un any de traspàs? | 366 | 365 | 364 | 360
+Quants minuts són 2 hores i mitja? | 150 | 230 | 120 | 250
+Quin d'aquests anys és de traspàs? | 2028 | 2026 | 2027 | 2029
 ## diners|Els diners|💶
 # 0
 Quina és la moneda d'Espanya i d'Andorra? | 💶 l'euro | 💵 el dòlar | 💷 la lliura | 💴 el ien
