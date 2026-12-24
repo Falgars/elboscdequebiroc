@@ -611,3 +611,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 24-12-2026 · v446
 - Cofres de paraules als quizzos de Reptes (idea d'ella): cada nivell amb el seu cofre a la dreta del botó (ella va proposar els 3 cofres; abans jo un sol botó llarg). Prova: Als aiguamolls · Fàcil, 17 paraules amb dibuix i veu. Mitjà i Difícil, cofres grisos fins que en tinguin.
+
+## 24-12-2026 · v447
+- Cofre dels quizzos: 2 paraules per renglera (més grans); «Som-hi!» igual que el de la pàgina dels nivells.
+- Compte enrere a tots els «Som-hi!» dels quizzos (ella): Fàcil 5-4-3-2-1, Mitjà 4-3-2-1, Difícil 3-2-1, cercle taronja, amb els sons dels jocs de Vocabulari (tic + «Som-hi!»).
