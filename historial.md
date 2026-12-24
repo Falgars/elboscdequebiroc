@@ -615,3 +615,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## 24-12-2026 · v447
 - Cofre dels quizzos: 2 paraules per renglera (més grans); «Som-hi!» igual que el de la pàgina dels nivells.
 - Compte enrere a tots els «Som-hi!» dels quizzos (ella): Fàcil 5-4-3-2-1, Mitjà 4-3-2-1, Difícil 3-2-1, cercle taronja, amb els sons dels jocs de Vocabulari (tic + «Som-hi!»).
+
+## 24-12-2026 · v448
+- Cofre d'Als aiguamolls · Fàcil: 18 paraules (+ la llúdriga). Norma d'ella: sempre un nombre parell.
+- Pantalla final dels quizzos igual que la dels jocs de Vocabulari: frases sobre 10, pluja d'or i música amb 9-10, només el número, cap número amb 0, sense «Prova el Mitjà», «Repassa» (cofre) al costat de «Torna a jugar». Del cofre, la fletxa torna a la pantalla final (ella: c) i «Som-hi!» torna a començar.
