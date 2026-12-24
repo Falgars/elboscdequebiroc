@@ -110,7 +110,7 @@ const ESP = (() => {
     return o; };
   // 23-12-2026 (ella, Cc): a Reptes, quan la 2a moneda completa una GLA, després de veure la moneda, cap a Reptes (?gla=1), on les dues monedes s'ajunten, surt la gla i vola fins al número de dalt
   // 23-12-2026 (ella, b): fins a la gla 10, el viatge va directe a CASA (s'encén la gla al roure; el número de Reptes canvia sol); a partir de l'11, a Reptes (?gla=1)
-  const glaDesti = () => { let n = 0; try { n = (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch {} try { if (typeof QPUNTS !== 'undefined') n = Math.round((QPUNTS.sec().Reptes || 0) / 50); } catch {}   /* 24-12-2026: les glans del NIVELL on ets */ return Math.floor(n / 2) <= 10 ? 'paisatge.html?cel=1' : 'reptes.html?gla=1'; };
+  const glaDesti = () => { let n = 0; try { n = (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch {} try { if (typeof QPUNTS !== 'undefined') n = Math.round((QPUNTS.sec().Reptes || 0) / 50); } catch {}   /* 24-12-2026: les glans del NIVELL on ets */ return Math.floor(n / 2) <= 10 ? 'paisatge.html?cel=1' : 'reptes.html?nou=1'; };   /* 24-12-2026 (ella, a, v463): fins a la gla 10 del nivell, viatge a casa; després, a Reptes amb la fila que brilla. Abans: 'reptes.html?gla=1' (les dues monedes s'ajunten al número, ara amagat) */
   const glaVa = (ms = 2800) => setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = glaDesti(); }, 420); }, ms);
   return {glaVa, glaDesti, fly, burst, centre, calm, prize, done, COIN, CHECK, NOGLA, ding, estel, apren, brotSvg, brotFet};
 })();

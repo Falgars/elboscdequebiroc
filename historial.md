@@ -656,3 +656,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 24-12-2026, 18:12 (ella): Matemàtiques: «L'hora» → «El rellotge» (id hora): Fàcil en punt i dos quarts; Mitjà en punt, un quart, dos quarts i tres quarts; Difícil barreja (matí, tarda, vespre, 24 h). Preguntes de minuts/segons d'abans, comentades. Cofres nous. Rellotge gran dibuixat a Fàcil i Mitjà, respostes en 2×2 sense dibuix. v460.
 - 24-12-2026, 18:35 (ella, «Cc a tot»): Matemàtiques: ronda nova «Segons, minuts, hores…» (id temps) amb les preguntes de temps que havien sortit del rellotge + traspàs, dècada, segle, mil·lenni; 3 nivells × 10 i cofres. v461.
 - 24-12-2026, 20:26 (ella: «B», «Cc»): Catalunya, ronda nova FESTES (id fes): 3 nivells × 10, cofre Fàcil amb les festes en ordre del calendari. Les festes s'expliquen pel que fa la gent, no per la religió; fora la Diada i la Setmana Santa; res de porc ni alcohol. Excepció apuntada a la norma de festes religioses. v462.
+
+
+## 24-12-2026 — v463
+- Reptes (ella: «A la capçalera de Reptes hi tornaria a posar la fila de 10 glans grises. Queda millor»; opció a): torna la fila de 10 glans a dalt de Reptes, les del NIVELL on ets (com Vocabulari, Comunicació, Gramàtica i casa). El número de glans i l'animació de les monedes que s'ajunten al número, amagats (tabbar.js). La gla nova: fins a la 10 del nivell, viatge a casa; després, reptes.html?nou=1 (la fila brilla). Les glans de més, al progrés.
