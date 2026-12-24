@@ -1,0 +1,96 @@
+## geo:mon:0
+👆 | tocar
+%af | l'Àfrica
+%am | Amèrica
+%as | l'Àsia
+%eu | Europa
+%oc | Oceania
+%an | l'Antàrtida
+🌊 | l'oceà
+%pa | l'oceà Pacífic
+%at | l'oceà Atlàntic
+%in | l'oceà Índic
+%ar | l'oceà Àrtic
+🌍 | el continent !
+🗺️ | el mapa !
+## geo:mon:1
+🌍 | el continent
+🌊 | l'oceà
+🟠 | taronja
+🔵 | blau fosc
+%af | l'Àfrica
+%am | Amèrica
+%as | l'Àsia
+%eu | Europa
+%oc | Oceania
+%an | l'Antàrtida
+%pa | el Pacífic
+%at | l'Atlàntic
+%in | l'Índic
+%ar | l'Àrtic
+## geo:mon:2
+🌍 | el continent
+🌊 | l'oceà
+👥 | la gent
+🧊 | el gel
+@equador | l'equador
+🌎 | la Terra
+💧 | l'aigua
+⬇️ | el sud
+⬆️ | el nord
+%as | l'Àsia
+%af | l'Àfrica
+%oc | Oceania
+%an | l'Antàrtida
+%at | l'Atlàntic
+%pa | el Pacífic
+%ar | l'Àrtic
+## geo:cat:0
+🗺️ | la província
+🌊 | el mar
+🏖️ | la costa
+🏔️ | la muntanya
+⬆️ | el nord
+🏞️ | el riu
+🏙️ | la ciutat
+🏠 | la casa
+🎨 | el color
+🌍 | el país
+🗣️ | la llengua
+🤏 | petit
+🏟️ | l'amfiteatre
+🏛️ | romà
+## geo:cat:1
+🏔️ | la muntanya
+🗺️ | la comarca
+🗺️ | la província
+🌋 | el volcà
+🏞️ | el riu
+@delta | el delta
+⬇️ | el sud
+⬆️ | el nord
+➡️ | l'est
+⬅️ | l'oest
+📐 | l'arquitecte
+🏖️ | la costa
+🪨 | rocós
+🏙️ | la ciutat
+🏝️ | l'illa
+🌍 | el continent
+## geo:cat:2
+⛰️ | la vall
+🗣️ | la llengua
+🧑 | la persona
+🌲🏔️ | el parc nacional
+@meandre | el riu
+@desembocadura | desembocar
+🗺️ | la comarca
+🏞️ | l'estany
+👥 | la gent
+🧑‍🎨 | el pintor
+🕰️ | el rellotge
+🫠 | fondre's !
+🏛️ | la capital
+🏔️ | els Pirineus
+🌿 | natural
+⭐ | famós

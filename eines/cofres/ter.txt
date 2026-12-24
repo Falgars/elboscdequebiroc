@@ -1,0 +1,188 @@
+## ter:volcans:0
+🌋 | el volcà
+@lava | la lava
+@terratremol | el terratrèmol
+🔺 | la forma
+@cendra | la cendra
+🏠 | la casa
+🌊 | l'onada
+♨️ | calent
+🥶 | fred
+🪨 | la roca
+⛰️ | la muntanya
+🟫 | la terra
+🪟 | la finestra
+🛗 | l'ascensor
+## ter:volcans:1
+@magma | el magma
+🕳️ | el forat
+@craterv | el cràter
+🏙️ | la ciutat
+@sismograf | el sismògraf
+@terratremol | el terratrèmol
+%as | l'Àsia
+⛲ | la font
+💨 | el vapor
+@gueiser | el guèiser
+🏝️ | l'illa
+🧑‍🔬 | el científic
+🌋 | l'erupció
+⚠️ | l'avís
+## ter:volcans:2
+@plaques | la placa
+@hipocentre | l'hipocentre
+@epicentre | l'epicentre
+@craterv | el cràter
+@nucli | el nucli
+💍 | l'anell
+🔥 | el foc
+%pa | el Pacífic
+%eu | Europa
+@lava | la lava
+🌡️ | el grau
+@obsidiana | l'obsidiana
+@marbre | el marbre
+@pedratosca | la pedra tosca
+@granit | el granit
+🛟 | surar
+## ter:roques:0
+🏖️ | la platja
+🪨 | la roca
+@sorra | la sorra
+🧂 | la sal
+@marbre | el marbre
+💍 | l'anell
+@or | l'or
+@pissarra | la pissarra
+🏫 | l'escola
+@guix | el guix
+@mina | la mina
+💎 | el diamant
+🚂 | el tren
+🫙 | el vidre
+## ter:roques:1
+⛰️ | la muntanya
+@conglomerat | el conglomerat
+⛏️ | el geòleg
+@granit | el granit
+🍳 | la cuina
+@fossil | el fòssil
+🥫 | la llauna
+🪟 | la finestra
+@mina | la mina
+🧂 | la sal
+☠️ | tòxic
+@cova | la cova
+@estalactita | l'estalactita
+@estalagmita | l'estalagmita
+## ter:roques:2
+🪨 | la roca
+@magma | el magma
+@sorra | la sorra
+@fang | el fang
+🥵 | la calor
+@marbre | el marbre
+💎 | el diamant
+@guix | el guix
+💅 | l'ungla
+🔩 | el ferro
+@or | l'or
+🏖️ | la platja
+🌍 | la Terra
+💧 | la gota
+@estalactita | l'estalactita
+🚪 | la porta
+## ter:interior:0
+🦶 | el peu
+⛏️ | cavar !
+🟫 | la terra
+♨️ | calent
+🏗️ | la màquina
+🕳️ | el forat
+🥄 | la cullera
+🍴 | la forquilla
+@c_escorca | l'escorça
+@nucli | el nucli
+🌊 | el mar
+🪨 | la roca
+⛲ | la font
+📚 | el llibre
+## ter:interior:1
+@nucli | el nucli
+@c_escorca | l'escorça
+@mantell | el mantell
+🧥 | l'abric
+🔩 | el ferro
+🧲 | l'imant
+@falla | la falla
+🪨 | la roca
+⛰️ | la muntanya
+🗺️ | el continent
+🌕 | la Lluna
+☀️ | el Sol
+🌊 | l'oceà
+🌬️ | l'aire
+## ter:interior:2
+🌡️ | la temperatura
+@nucli | el nucli
+🧊 | sòlid
+💧 | líquid
+💨 | el gas
+🧑‍🔬 | el científic
+🗺️ | el continent
+@plaques | la placa
+📏 | el centímetre
+🌊 | l'oceà
+%at | l'Atlàntic
+🏔️ | l'Himàlaia
+🌋 | el volcà
+🌧️ | la pluja
+@atmosfera | l'atmosfera
+@mantell | el mantell
+## ter:paisatges:0
+🏝️ | l'illa
+@sorra | la sorra
+🌧️ | la pluja
+🏜️ | el desert
+⛰️ | la muntanya
+@cova | la cova
+@cascada | la cascada
+🏞️ | el llac
+@vall | la vall
+@cim | el cim
+@vora | la vora
+🏖️ | la platja
+💨 | el vent
+@duna | la duna
+## ter:paisatges:1
+🏞️ | el riu
+🌊 | el mar
+@delta | el delta
+@vall | la vall
+@congost | el congost
+🏜️ | el desert
+🏝️ | l'illa
+🏔️ | la serralada
+@altipla | l'altiplà
+🪨🌊 | la costa
+@sorra | la sorra
+@embassament | l'embassament
+💧 | l'aigua
+🌋 | el volcà
+## ter:paisatges:2
+🏙️ | la ciutat
+🏞️ | el llac
+🌿 | natural
+@meandre | el riu
+📏 | la mesura
+@congost | el canó
+@vall | la vall
+🏜️ | el desert
+🌲🏔️ | el parc nacional
+🏔️ | els Pirineus
+@cascada | la cascada
+🏝️ | l'illa
+@atol | l'atol
+💍 | l'anell
+@duna | la duna
+@craterv | el cràter

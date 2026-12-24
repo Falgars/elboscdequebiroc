@@ -1,0 +1,188 @@
+## tem:pluja:0
+☁️ | el núvol
+🌧️ | ploure
+☂️ | el paraigua
+🌈 | l'arc iris
+💧 | la gota
+🌥️ | gris
+🥾 | les botes
+@bassal | el bassal
+🌿 | l'herba
+@rosada | la rosada
+🌫️ | la boira
+📺 | la tele
+🌅 | el matí
+🦶 | el peu
+## tem:pluja:1
+🌈 | l'arc iris
+🎨 | el color
+♨️ | evaporar
+🌊 | el mar
+@cicle | el cicle
+@pluviometre | el pluviòmetre
+💧 | la gota
+☀️ | el sol
+@h_columna | l'esquena
+🌦️ | el plugim
+☁️ | el cúmul
+@coto | el cotó
+🏜️ | la sequera
+🌊🏘️ | la inundació
+## tem:pluja:2
+@cirrus | el cirrus
+⛈️ | el cumulonimbus
+🪶 | la ploma
+💧 | l'aigua dolça
+🌍 | la Terra
+🌬️ | l'aire
+♨️ | el vapor
+@condensacio | la condensació
+@evaporacio | l'evaporació
+🧑‍🔬 | el meteoròleg
+🌦️ | el temps
+🌊 | el mar
+🌬️🌊 | el llevant
+🌧️ | la pluja
+💨 | el fum
+🧂 | la sal
+## tem:tempestes:0
+⚡ | el llamp
+⛈️ | la tempesta
+🔊 | el tro
+💨 | el vent
+🍃 | la fulla
+🪁 | l'estel
+@moli | el molí
+🧊 | la calamarsa
+🏠 | el refugi
+🌳 | l'arbre
+🌪️ | el tornado
+⛵ | la vela
+🚢 | el vaixell
+🌾 | el camp
+## tem:tempestes:1
+💡 | la llum
+🔊 | el so
+@parallamps | el parallamps
+🏢 | l'edifici
+🌬️ | la tramuntana
+@anemometre | l'anemòmetre
+@penell | el penell
+@aerogenerador | l'aerogenerador
+⚡ | l'electricitat
+🌀 | l'huracà
+👁️ | l'ull
+🏠 | la casa
+🧭 | el sud-est
+🌍 | l'Àfrica
+## tem:tempestes:2
+🌡️ | la temperatura
+⚡ | el llamp
+⏱️ | el segon
+📏 | la distància
+🔊 | el so
+🔢 | comptar
+🗺️ | el mapa
+🌀 | el tifó
+🌧️ | la pluja
+🌏 | l'Àsia
+🔥 | la calor
+🌕 | la Lluna
+🐦 | l'ocell
+@delta | el delta
+🔌 | l'electricitat
+🧲 | el magnetisme
+## tem:fred:0
+❄️ | la neu
+🥶 | el fred
+⛄ | el ninot
+🧊 | glaçar-se
+🧤 | els guants
+🧣 | la bufanda
+✋ | la mà
+@h_coll | el coll
+🔥 | la calefacció
+⛷️ | esquiar
+🏔️ | el Pirineu
+💧 | fondre's !
+🌡️ | el termòmetre
+🏠 | la casa
+## tem:fred:1
+🌡️ | la temperatura
+🧊 | el gel
+♨️ | bullir
+@gebrada | la gebrada
+@glacera | la glacera
+🏔️ | la muntanya
+@iceberg | l'iceberg
+🌊 | el mar
+❄️ | el cristall
+⚠️ | l'allau
+🧂 | la sal
+🛣️ | la carretera
+🌃 | la nit
+🌋 | el volcà
+## tem:fred:2
+❄️ | el floc
+🧊 | el gel
+🛟 | surar
+@ampolla | l'ampolla
+@pista | la pista
+🌡️ | la temperatura
+%eu | Europa
+0️⃣ | el zero
+💧 | l'aigua dolça
+⛄ | l'hivern
+☀️ | el Sol
+🌕 | la Lluna
+💨 | el vent
+@glacera | el riu de gel
+%ar | l'Àrtic
+@iceberg | l'iceberg
+## tem:clima:0
+🏜️ | el desert
+🥵 | la calor
+🌴🌳 | la selva
+🌧️ | la pluja
+🧊 | el pol
+@equador | l'equador
+🌍 | el planeta
+💨 | el fum
+🏭 | contaminar
+🚲 | la bici
+@contenidor | el contenidor
+🫙 | el vidre
+🧴 | el plàstic
+📦 | el cartró
+## tem:clima:1
+🌍🔥 | l'escalfament
+🌡️ | el canvi climàtic
+🌊 | el mar
+🧊 | el gel
+🔥 | cremar
+🛢️ | el petroli
+🌦️ | el clima
+🏖️ | l'estiu
+@placasolar | l'energia solar
+@aerogenerador | el molí de vent
+🌳 | l'arbre
+🌱 | plantar
+🫙 | el vidre
+♻️ | reciclar
+## tem:clima:2
+🌍 | la Terra
+@hivernacle | l'efecte hivernacle
+🪞 | el mirall
+🦋 | la papallona
+%pa | l'oceà Pacífic
+🕳️ | el forat
+%an | l'Antàrtida
+🌴🌳 | la selva
+@equador | l'equador
+🏜️ | el desert
+🥶 | fred
+♻️ | reciclar
+@carbo | el carbó
+⛽ | el combustible
+☁️ | el núvol
+🤝 | l'acord

@@ -1,0 +1,284 @@
+## mat:nombres:0
+🍎 | la poma
+🌸 | la flor
+➡️ | després
+⬅️ | abans
+🔢 | el nombre
+☝️ | el dit
+✋ | la mà
+🚲 | la bicicleta
+🐾 | la pota
+🐕 | el gos
+👁️ | l'ull
+🧑 | la persona
+🐘 | gran
+🤏 | petit
+## mat:nombres:1
+➡️ | després
+⬅️ | abans
+#10 | la desena
+#2 4 6 | parell
+#1 3 5 | senar
+🥚 | l'ou
+#12 | la dotzena
+🗓️ | l'any
+☀️ | el dia
+#7 | la setmana
+🔢 | el nombre
+🐘 | gran
+#20 | vint
+#100 | cent
+## mat:nombres:2
+#10 | la desena
+#123 | la xifra
+#1.000 | mil
+0️⃣ | el zero
+#1.000.000 | el milió
+#IV | romà
+#2 3 5 7 | primer
+#½ | la meitat
+#×2 | el doble
+🔢 | el nombre
+#6 | sis
+#3 | tres
+#9 | nou
+#12 | dotze
+## mat:sumes:0
+🍎 | la poma
+🌸 | la flor !
+#+ | més
+#− | menys !
+#= | igual !
+🍪 | la galeta !
+🤲 | donar !
+😋 | menjar
+🍬 | el caramel
+#2 | dos
+#3 | tres
+#4 | quatre
+#5 | cinc
+#6 | sis
+## mat:sumes:1
+#+ | més !
+#− | menys !
+➕ | la suma !
+➖ | la resta !
+🚌 | l'autobús
+🧑 | la persona
+⬇️ | baixar
+#€ | l'euro
+💸 | gastar
+🏫 | la classe
+👧 | la nena
+👦 | el nen
+🧮 | el total
+🔢 | comptar !
+## mat:sumes:2
+☀️ | el dia
+⏳ | faltar
+💶 | el bitllet
+#€ | l'euro
+👵 | l'àvia
+🗓️ | l'any
+#78−30 | la diferència
+🙋 | jo
+➕ | la suma !
+➖ | la resta !
+#+ | més !
+#− | menys !
+#= | igual !
+#100 | cent !
+#1.000 | mil !
+#31 | trenta-u !
+## mat:multiplicar:0
+🧺 | el cistell
+🍎 | la poma
+#× | per !
+🍪 | la galeta
+🧑 | la persona
+🍬 | el caramel
+👦 | el nen
+#÷ | dividit !
+🚗^26,72 | la roda
+🚗 | el cotxe
+#2 | dos
+#4 | quatre
+#6 | sis
+#8 | vuit
+## mat:multiplicar:1
+#× | per !
+#÷ | dividit !
+📦 | la caixa
+🥚 | l'ou
+🤲 | repartir
+#€ | l'euro
+🧑 | la persona
+#×2 | el doble
+#7 | set !
+#9 | nou !
+#10 | deu !
+#12 | dotze !
+#6 | sis !
+#5 | cinc !
+## mat:multiplicar:2
+#× | per !
+#÷ | dividit !
+#½ | la meitat
+🎫 | el bitllet
+🚂 | el tren
+#€ | l'euro
+🏷️ | valer
+⏱️ | el minut
+🕐 | l'hora
+#¼ | el quart
+0️⃣ | el zero !
+#100 | cent !
+#4 | quatre !
+#10 | deu !
+#3 | tres !
+#7 | set !
+## mat:formes:0
+🔷 | la forma
+⚽ | la pilota
+⚪ | rodó
+🚗^26,72 | la roda
+⭕ | el cercle
+🔺 | el triangle
+🟦 | el quadrat
+@costat | el costat
+🚪 | la porta
+#▭ | el rectangle
+🎲 | el dau
+@cub | el cub
+🍕 | la pizza
+🖍️ | el dibuix
+## mat:formes:1
+@costat | el costat
+#⬠ | el pentàgon
+#⬡ | l'hexàgon
+🐝 | l'abella
+🥫 | la llauna
+🍦 | el cucurutxo
+@cilindre | el cilindre
+@con | el con
+@esfera | l'esfera
+🌍 | la Terra
+@cub | el cub
+@cara | la cara
+🛑 | l'octàgon
+📏 | la línia
+〰️ | la corba
+⭐^50,12 | la punta
+## mat:formes:2
+#90° | el grau
+@angle | l'angle
+🔺 | el triangle
+➕ | sumar
+🔄 | la volta
+@costat | el costat
+#= | igual
+#⊙ | el centre
+⭕ | el cercle
+@diametre | el diàmetre
+@radi | el radi
+@perimetre | el perímetre
+@area | l'àrea
+🟦 | el quadrat
+@aresta | l'aresta
+@cub | el cub
+## mat:mesures:0
+📐 | mesurar
+↔️ | llarg
+🤒 | la febre
+⏳ | el temps
+🥛 | la llet
+🏪 | la botiga
+🥔 | la patata
+#kg | el quilo
+🍎 | la poma
+#½ | mig
+↕️ | alt
+📏 | el metre
+⏰ | el rellotge
+⚖️ | la balança
+## mat:mesures:1
+#cm | el centímetre
+📏 | el metre
+#g | el gram
+#kg | el quilo
+#km | el quilòmetre
+#ml | el mil·lilitre
+@litre | el litre
+#½ | mig
+#¼ | el quart
+🚪 | la porta
+↕️ | alt
+⚖️ | pesar
+🧑 | la persona
+@ampolla | l'ampolla
+🏎️ | la velocitat
+🚗 | el cotxe
+## mat:mesures:2
+#cm | el centímetre
+#dm | el decímetre
+@litre | el litre
+#dm³ | cúbic
+⚖️ | pesar
+💧 | l'aigua
+#kg | el quilo
+#g | el gram
+#t | la tona
+#m² | el metre quadrat
+🛏️ | l'habitació
+🌡️ | la temperatura
+#°C | el grau
+#km | el quilòmetre
+🏃 | la marató
+🚶 | caminar
+## mat:hora:0
+🕐 | l'hora
+⏰ | el rellotge
+☀️ | el dia
+⏱️ | el minut
+🪙 | la moneda
+#€ | l'euro
+💶 | el bitllet
+🏷️ | valer !
+🍽️ | dinar !
+🕛 | el migdia
+🌃 | la mitjanit
+🌅 | l'alba
+#365 | l'any
+🗓️ | el mes
+## mat:hora:1
+#¼ | el quart
+#½ | mitja
+🕐 | l'hora
+⏱️ | el minut
+🛒 | comprar
+🥖 | el pa
+💳 | pagar !
+💱 | el canvi
+↩️ | tornar
+💶 | el bitllet
+🪙 | la moneda
+🌅 | el matí
+🟢 | verd
+#€ | l'euro
+## mat:hora:2
+#¼ | el quart
+🌆 | el vespre
+🕐 | l'hora
+⏱️ | el minut
+👕 | la samarreta
+🏷️ | el descompte
+⏲️ | el segon
+💰 | cobrar
+🗓️ | el traspàs
+#€ | l'euro !
+🚂 | el tren
+🏁 | arribar
+#% | el percentatge !
+☀️ | el dia
+🪙 | valer !
+#7 | set

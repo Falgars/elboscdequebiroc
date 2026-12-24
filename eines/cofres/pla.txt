@@ -1,0 +1,284 @@
+## pla:arbres:0
+@gla | la gla
+🫒 | l'oliva
+@pinya | la pinya
+🍎 | la poma
+🍊 | la taronja
+@datil | el dàtil
+@tronc | el tronc
+@arrelarbre | l'arrel
+🍃 | la fulla
+🍂 | la tardor
+🌰 | la castanya
+@roure | el roure
+🌲 | el pi
+🌴 | la palmera
+## pla:arbres:1
+❄️ | l'hivern
+🍂 | la tardor
+@anells | l'anell
+🪓 | tallar
+@tronc | el tronc
+🫁 | respirar
+🌲🌳 | el bosc
+@suro | el suro
+@oli | l'oli
+@resina | la resina
+🌲 | el pi
+🍃 | la fulla
+🎂 | l'edat
+@olivera | l'olivera
+## pla:arbres:2
+☀️ | la llum
+💧 | l'aigua
+🌬️ | el vent
+@arrelarbre | l'arrel
+🍃 | la fulla
+🌸 | la flor
+@escorca | l'escorça
+🟢 | la clorofil·la
+@resina | la resina
+@suro | el suro
+🌲 | el pi
+🪡 | l'agulla
+@tronc | el tronc
+@llavor | la llavor
+🔬 | la ciència
+🪴 | la planta
+## pla:flors:0
+🍯 | la mel
+@pipes | la pipa
+🌹^58,72 | la punxa
+@tija | la tija
+🌸 | la primavera
+🍎 | el fruit
+☀️ | la llum
+@espigol | l'espígol
+🧅 | el bulb
+@llavor | la llavor
+🌻 | el gira-sol
+🌷 | la tulipa
+🟡 | groc
+🦋 | la papallona
+## pla:flors:1
+@polen | el pol·len
+🐞 | l'insecte
+🎨 | el color
+🍬 | dolç
+@nectar | el nèctar
+@petal | el pètal
+🐦 | l'ocell
+🐝 | l'abella
+🌼 | la margarida
+🍎 | el fruit
+@llavor | la llavor
+⚫ | fosc
+❄️ | l'hivern
+🌸 | la flor
+## pla:flors:2
+@pistil | el pistil
+@estam | l'estam
+@petal | el pètal
+@sepal | el sèpal
+@polen | el pol·len
+🐝🌸 | la pol·linització
+🌱 | la germinació
+🥩 | la carn
+🪰 | la mosca
+🐝 | l'abella
+💡 | la llum
+🦇 | el rat-penat
+➡️ | l'est
+⬅️ | l'oest
+@estigma | l'estigma
+@tija | la tija
+## pla:part:0
+🥕 | la pastanaga
+🥬 | l'enciam
+🍎 | la poma
+🥦 | el bròquil
+@pipes | la pipa
+@espinacs | els espinacs
+🍊 | la taronja
+@rave | el rave
+@cigro | el cigró
+@coliflor | la coliflor
+🌻 | el gira-sol
+🪴 | la planta
+@arrel | l'arrel
+@llavor | la llavor
+## pla:part:1
+🥔 | la patata
+🍅 | el tomàquet
+🧅 | la ceba
+@nap | el nap
+@carxofa | la carxofa
+@llenties | la llentia
+🫑 | el pebrot
+@remolatxa | la remolatxa
+@canyella | la canyella
+@mongeta | la mongeta tendra
+🫛 | la beina
+@tija | la tija
+@escorca | l'escorça
+@arrel | l'arrel
+## pla:part:2
+@esparrec | l'espàrrec
+@gingebre | el gingebre
+🍫 | la xocolata
+☕ | el cafè
+@canya | la canya
+🍠 | el moniato
+🧄 | l'all
+@tija | la tija
+@arrel | l'arrel
+🌸 | la flor
+🍎 | el fruit
+@llavor | la llavor
+🍃 | la fulla
+@escorca | l'escorça
+@sucre | el sucre
+🔥 | torrar
+## pla:viu:0
+@llavor | la llavor
+🌱 | plantar
+@arrel | l'arrel
+🍃 | la fulla
+🟢 | verd
+🥀 | assecar-se
+🧑‍🌾 | el pagès
+🌾 | el camp
+💦 | regar
+@regadora | la regadora
+🪴 | el test
+@tija | la tija
+🌸 | la flor
+☀️ | la llum
+## pla:viu:1
+@llavor | la llavor
+🌱 | germinar
+@arrel | l'arrel
+⬇️ | avall
+🪟 | la finestra
+☀️ | la llum
+🟢 | la clorofil·la
+🌬️ | el vent
+🪂 | el paracaigudes
+@pixallits | el pixallits
+🐿️ | l'esquirol
+@gla | la gla
+🥵 | la calor
+🪨 | el mineral
+## pla:viu:2
+@fotosintesi | la fotosíntesi
+🍃 | la fulla
+@estomes | l'estoma
+@saba | la saba
+🍯 | la mel
+@sucre | el sucre
+🧂 | la sal
+💨 | el fum
+🥛 | la llet
+☀️ | el dia
+🌃 | la nit
+🌱 | el cotiledó
+@llavor | la llavor
+@alga | l'alga
+🍄 | el bolet
+🪨 | la roca
+## pla:plcat:0
+🌰 | la castanya
+🔥 | torrar
+🍄 | el bolet
+🌧️ | ploure
+@ametlla | l'ametlla
+@avellana | l'avellana
+@espigol | l'espígol
+👃 | l'olor
+🌿 | la farigola
+🧑‍🍳 | cuinar
+@figa | la figa
+🍒 | la cirera
+🍐 | la pera
+@calcot | el calçot
+## pla:plcat:1
+@faig | el faig
+🌲 | l'avet
+@ginesta | la ginesta
+@heura | l'heura
+🧱 | la paret
+@gessami | el gessamí
+@rovello | el rovelló
+🍄^50,30 | el barret
+☠️ | verinós
+@farinera | la farinera borda
+@borro | el borró
+🏜️ | la duna
+🏖️ | la platja
+@pinyons | el pinyó
+@nenufar | el nenúfar
+🛟 | surar !
+## pla:plcat:2
+🌲 | el pi
+🌲🌳 | el bosc
+@drosera | la planta carnívora
+🍓 | la maduixa
+@arbos | l'arboç
+@boix | el boix
+@suro | el tap
+@escorca | l'escorça
+@edelweiss | l'edelweiss
+@atzavara | l'atzavara
+🔥 | cremar
+@resina | la resina
+⛱️ | l'ombra
+✋ | la mà
+@platan | el plàtan
+@glicina | la glicina
+## pla:plmon:0
+🏜️ | el desert
+🌵 | la punxa
+🐼 | el panda
+@bambu | el bambú
+🥥 | el coco
+🍍 | la pinya
+👑 | la corona
+@baobab | el baobab
+🌴🌳 | la selva
+🌧️ | la pluja
+🍓 | la maduixa
+🍫 | la xocolata
+☕ | el cafè
+🍌 | el plàtan
+## pla:plmon:1
+👄 | la boca
+🪰 | l'insecte
+@bambu | el bambú
+📏 | el metre
+📄 | el paper
+🪵 | la fusta
+👕 | la roba
+@coto | el cotó
+🌸 | la primavera
+🫘 | la mongeta
+🧒 | el nen
+@nenufar | el nenúfar
+🍚 | l'arròs
+@dionea | la dionea
+## pla:plmon:2
+🌲 | el pi
+🌴 | la palmera
+@roure | el roure
+@baobab | el baobab
+🌵 | el cactus
+🏜️ | el desert
+🍃 | la fulla
+@llavor | la llavor
+@sucre | el sucre
+@remolatxa | la remolatxa
+@canya | la canya
+🍵 | el te
+🐨 | el coala
+@arrel | l'arrel
+🌸 | la flor
+@bambu | el bambú

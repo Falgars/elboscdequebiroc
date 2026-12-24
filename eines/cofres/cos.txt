@@ -1,0 +1,190 @@
+## cos:ossos:0
+🧠 | el cervell
+🚶 | caminar
+🦵 | la cama
+✋ | la mà
+🦴 | l'os
+☝️ | el dit
+@h_cap | el cap
+@h_coll | el coll
+💪 | el múscul
+@h_genoll | el genoll
+@h_bras | el braç
+@h_colze | el colze
+@h_columna | la columna vertebral
+💀 | el crani
+## cos:ossos:1
+@h_costelles | la costella
+@h_pit | el pit
+❤️ | el cor
+🫁 | el pulmó
+@h_femur | el fèmur
+💪 | el múscul
+🥛 | la llet
+🙂 | la cara
+@h_mandibula | la mandíbula
+@moll | el moll
+🩸 | la sang
+🏃 | l'exercici
+@h_colze | l'articulació
+😋 | mastegar
+## cos:ossos:2
+🧑 | l'adult
+👶 | el nadó
+@estrep | l'estrep
+👂 | l'orella
+💪 | el bíceps
+@h_genoll | la ròtula
+@vertebra | la vèrtebra
+@h_columna | la columna vertebral
+@h_colze | el colze
+@diafragma | el diafragma
+🫁 | el pulmó
+👃 | el nas
+🥛 | el calci
+@h_femur | el fèmur
+❤️ | el cor
+🦴 | l'os
+## cos:cor:0
+❤️ | el cor
+@h_pit | el pit
+🩸 | la sang
+💓 | el batec
+😮‍💨 | respirar
+🫁 | el pulmó
+🌬️ | l'aire
+🏃 | córrer
+@h_canell | el canell
+🤕 | la ferida
+🩹 | la tireta
+🧑‍⚕️ | el metge
+👂 | escoltar
+🔴 | vermell
+## cos:cor:1
+🩺 | el fonendoscopi
+@vasos | el vas sanguini
+🫁 | el pulmó
+🧠 | el cervell
+🤔 | pensar
+⏱️ | el minut
+🤒 | la febre
+🌡️ | el termòmetre
+🚭 | fumar
+🚶 | caminar
+💉 | la vacuna
+@h_bras | el braç
+🧑‍⚕️ | el metge
+🩸 | la sang
+## cos:cor:2
+❤️ | el cor
+@cor4 | la cavitat
+@arteria | l'artèria
+@vena | la vena
+@globulv | el glòbul vermell
+@globulb | el glòbul blanc
+🦠 | el microbi
+🤕 | la ferida
+@litre | el litre
+@maneguet | el maneguet
+@h_bras | el braç
+🤒 | la febre
+⚖️ | el pes
+📏 | l'alçada
+⏱️ | el minut
+🩸 | la sang
+## cos:sentits:0
+👀 | veure !
+🔊 | el so
+👃 | l'olor
+👅 | el gust
+🍽️ | el menjar
+♨️ | calent
+🥶 | fred
+👓 | les ulleres
+🎧 | escoltar
+🎵 | la música
+📖 | llegir
+@sucre | el sucre
+👂 | l'oïda
+👁️ | la vista
+## cos:sentits:1
+🍋 | la llimona
+☕ | el cafè
+👆 | tocar !
+@u_iris | l'iris
+🧑‍⚕️ | el metge
+🦻 | l'audiòfon
+🦯 | cega
+⠿ | el braille
+☝️ | el dit
+@u_parpella | la parpella
+@u_pestanya | la pestanya
+@u_pupilla | la pupil·la
+💡 | la llum
+🤧 | moquejar
+## cos:sentits:2
+🕳️ | el forat
+👁️ | l'ull
+@u_pupilla | la pupil·la
+@retina | la retina
+@u_iris | l'iris
+🖼️ | la imatge
+🤸 | l'equilibri
+🧀 | el formatge
+🍲 | el brou
+🧠 | el cervell
+✉️ | el missatge
+👂 | l'orella
+👃 | el nas
+🌶️ | el picant
+😣 | el dolor
+🔴 | el vermell
+## cos:salut:0
+🦷 | la dent
+🧼 | rentar
+🪥 | el raspall
+🥤 | beure
+💧 | l'aigua
+😴 | dormir
+🕐 | l'hora
+🫧 | el sabó
+@sucre | el sucre
+☀️ | el sol
+🧴 | la crema solar
+😷 | tossir
+🚑 | l'emergència
+🔢 | el número
+## cos:salut:1
+🦷 | la dent
+🧑 | l'adult
+🥛 | la llet
+🧒 | l'infant
+@sucre | el sucre
+@caries | la càries
+@esmalt | l'esmalt
+🍎 | la fruita
+💉 | la vacuna
+🤒 | la malaltia
+🔥 | cremar-se
+♨️ | calent
+🧑‍⚕️ | el metge
+💊 | el medicament
+📄 | el paper
+📝 | la recepta
+## cos:salut:2
+🦷 | la dent
+@d_incisiva | l'incisiva
+@d_molar | la molar
+@d_canina | la canina
+🦠 | el microbi
+@virus | el virus
+@bacteri | el bacteri
+💊 | l'antibiòtic
+☀️ | el sol
+🍊 | la taronja
+🥝 | el kiwi
+@intesti | l'intestí
+@rony | el ronyó
+🩸 | la sang
+❤️ | el cor
+🧒 | l'infant

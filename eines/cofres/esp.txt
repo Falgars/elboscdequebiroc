@@ -1,0 +1,188 @@
+## esp:sol:0
+☀️ | el Sol
+💡 | la llum
+🥵 | la calor
+🌤️ | el cel
+🌃 | la nit
+⚪ | rodó
+🌅 | el matí
+⚠️ | perillós
+🧴 | la crema solar
+🧑‍🚀 | l'astronauta
+🌕 | la Lluna
+🚀 | la nau
+🌌 | l'espai
+🌍 | la Terra
+## esp:sol:1
+✨ | l'estel
+🪐 | el planeta
+☄️ | el cometa
+🌇 | pondre's !
+⬅️ | l'oest
+🌆 | el vespre
+🔄 | la volta
+🗓️ | el mes
+🌬️ | l'aire
+👣 | la petjada
+@eclipsi | l'eclipsi
+@marea | la marea
+🌊 | el mar
+☀️ | el dia
+## esp:sol:2
+💡 | la llum
+⏱️ | el minut
+@tacasol | la taca solar
+@crater | el cràter
+🌋 | el volcà
+🏞️ | el llac
+🌝 | la cara
+🧑‍🚀 | l'astronauta
+🚀 | viatjar
+🌌 | l'espai
+🧑 | la persona
+🌡️ | el grau
+⚖️ | pesar
+🌍 | la Terra
+☀️ | el Sol
+🌕 | la Lluna
+## esp:planetes:0
+🪐 | el planeta
+🌍 | la Terra
+🪐^22,58 | l'anell
+🔴 | vermell
+☀️ | el Sol
+🔄 | girar !
+🎨 | el color
+🌌 | l'espai
+🔵 | blau
+🌊 | el mar
+☁️ | el núvol
+🌱 | la vida
+🔷 | la forma
+⚪ | rodó
+## esp:planetes:1
+@sistemasolar | el sistema solar
+🪐 | el planeta
+🥵 | calent
+@jupiter | la taca
+⛈️ | la tempesta
+@rovellferro | el rovell
+🌕 | la lluna
+🤖 | el robot
+🪨 | la roca
+@asteroide | l'asteroide
+☄️ | el cometa
+✨ | l'estel
+🪐^22,58 | l'anell
+🔥 | el foc
+## esp:planetes:2
+🌞 | el dia
+🌕 | la lluna
+🪐^22,58 | l'anell
+🧊 | el gel
+🔥 | el foc
+🏖️ | la sorra
+🌋 | el volcà
+@hivernacle | l'hivernacle
+@galaxia | la galàxia
+@asteroide | l'asteroide
+☄️ | el cometa
+🛰️ | el satèl·lit
+💧 | l'aigua
+@eclipsi | l'eclipsi
+@marea | la marea
+✨ | l'estel
+## esp:estels:0
+🌌 | el cel
+🌃 | la nit
+💡 | la llum
+✨ | l'estel
+🌾 | el camp
+🏙️ | la ciutat
+🌟 | brillar
+🌕 | el satèl·lit
+🔭 | el telescopi
+@constel | la constel·lació
+🧑‍🔬 | l'astrònom
+⚫ | negre
+☀️ | el dia
+😴 | la son
+## esp:estels:1
+🌠 | l'estel fugaç
+🌌 | la Via Làctia
+🌫️ | la boira
+🧭 | el nord
+@ossamajor | l'Óssa Major
+☄️ | el cometa
+☄️^70,30 | la cua
+🌍 | la Terra
+🔭 | el telescopi
+@galaxia | la galàxia
+📷 | la foto
+🧑‍🌾 | el pastor
+🌬️ | l'aire
+🏙️💡 | la contaminació lumínica
+## esp:estels:2
+💡 | la llum
+⏱️ | el segon
+⏲️ | el minut
+💥 | la supernova
+☄️ | el cometa
+@asteroide | l'asteroide
+@foratnegre | el forat negre
+@nebulosa | la nebulosa
+🛰️ | el satèl·lit
+☁️ | el núvol
+🔵 | blau
+🔴 | vermell
+📏 | el metre
+@galaxia | la galàxia
+🌌 | l'univers
+@constel | la constel·lació
+## esp:terra:0
+🔄 | girar
+@orbita | la volta
+🕐 | l'hora
+🌸☀️🍂❄️ | les estacions
+🌸 | la primavera
+🏖️ | l'estiu
+⛄ | l'hivern
+🍂 | la tardor
+🍎⬇️ | la gravetat
+🧑‍🚀 | l'astronauta
+🚀 | la nau
+🛰️ | l'estació espacial
+🌌 | l'espai
+☀️ | el dia
+## esp:terra:1
+@inclinacio | la inclinació
+🏖️ | l'estiu
+⛄ | l'hivern
+🗓️ | el traspàs
+@equador | l'equador
+⬆️ | el nord
+⬇️ | el sud
+🍎⬇️ | la gravetat
+🎈 | flotar
+⤵️ | caure !
+🧭 | la brúixola
+🛰️ | l'estació espacial
+🧑‍🚀 | l'astronauta
+🧲 | el magnetisme
+## esp:terra:2
+☀️ | el dia
+🗓️ | el mes
+🕐 | l'hora
+⏱️ | el segon
+@eix | l'eix
+🌬️ | l'aire
+💨 | el fum
+☁️ | el núvol
+🌫️ | la boira
+🧑‍🔬 | el científic
+🍎 | la poma
+🍎⬇️ | la gravetat
+@atmosfera | l'atmosfera
+@mart | Mart
+⛄ | l'hivern
+🏖️ | l'estiu

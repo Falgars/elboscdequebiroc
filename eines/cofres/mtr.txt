@@ -1,0 +1,188 @@
+## mtr:estats:0
+🧊 | el gel
+💧 | líquid
+🚰 | l'aixeta
+🍲 | l'olla
+♨️ | bullir
+@evaporacio | el vapor
+🍦 | el gelat
+☀️ | el sol
+🪨 | la pedra
+🥛 | la llet
+🪵 | la fusta
+🍫 | la xocolata
+@bassa | la bassa
+🥵 | la calor
+## mtr:estats:1
+🧊 | el sòlid
+💧 | el líquid
+💨 | el gas
+🫠 | fondre's !
+@evaporacio | evaporar-se
+🪞 | el mirall
+🛁 | el bany
+🚿 | la dutxa
+🌬️ | l'aire
+🔷 | la forma
+🥤 | el got
+🔩 | el metall
+👕 | la roba
+⛱️ | l'ombra
+## mtr:estats:2
+♨️ | bullir
+🌡️ | el grau
+🌊 | el mar
+💨 | el gas
+💧 | el líquid
+🧊 | el sòlid
+⚛️ | l'àtom
+@molecula | la molècula
+🔩 | el ferro
+⛰️ | la muntanya
+⚡ | el llamp
+🚢 | el vaixell
+⚙️ | el motor
+🧍 | el cos
+🧂 | la sal
+❄️ | la neu
+## mtr:sura:0
+🪨 | la pedra
+@enfonsa | enfonsar-se
+@surar | surar
+🪵 | la fusta
+🏐 | la pilota
+🪙 | la moneda
+🧊 | el glaçó
+🌊 | el mar
+🏞️ | el riu
+🏊 | nedar
+🛟 | el flotador
+@oli | l'oli
+🔑 | la clau
+@suro | el tap
+## mtr:sura:1
+🧂 | la sal
+🥚 | l'ou
+🥤 | el got
+🐟 | el peix
+@bufeta | la bufeta
+⬆️ | pujar
+⬇️ | baixar
+🚢 | el vaixell
+⚓ | l'àncora
+@ampolla | l'ampolla
+🐋 | la balena
+@submari | el submarí
+🎈 | el globus
+🔷 | la forma
+## mtr:sura:2
+🧑‍🔬 | el científic
+📢 | cridar
+📜 | la llegenda
+⚖️ | el pes
+@densitat | la densitat
+🪶 | la ploma
+📏 | el centímetre
+💨 | el gas
+🌬️ | l'aire
+🎈 | el globus
+🎉 | la festa
+🥤 | el got
+🧊 | el glaçó
+@iceberg | l'iceberg
+🚢 | el vaixell
+📦 | carregat
+## mtr:imants:0
+🧲 | l'imant
+🔩 | el ferro
+🔆 | la llum
+⚡ | l'electricitat
+🔌 | endollar
+📱 | el mòbil
+🔋 | la bateria
+⚠️ | perillós
+💦 | mullat
+🧭 | la brúixola
+@nevera | la nevera
+📝 | la nota
+🚗 | el cotxe
+⛽ | la gasolina
+## mtr:imants:1
+🧲 | l'imant
+@imantpols | el pol
+🟰 | igual
+🔩 | el metall
+@cable | el cable
+🧴 | el plàstic
+☀️ | el sol
+@placasolar | la placa solar
+⚡ | el llamp
+🏠 | la casa
+🌍 | la Terra
+🧭 | la brúixola
+💡 | el llum
+🛏️ | l'habitació
+## mtr:imants:2
+💡 | la bombeta
+🔌 | l'endoll
+%eu | Europa
+🧴 | el plàstic
+🪵 | la fusta
+🧲 | l'imant
+@cable | el cable
+⚛️ | l'àtom
+🔆 | la llum
+@imantpols | el pol
+🌌 | l'aurora
+🌈 | l'arc iris
+🏅 | el premi
+👩‍🔬 | la científica
+💇 | el cabell
+🎈 | el globus
+## mtr:llum:0
+🌃 | la nit
+💡 | el llum
+@ombra | l'ombra
+🪞 | el mirall
+📻 | la ràdio
+🔊 | l'altaveu
+📢 | cridar
+@eco | l'eco
+✈️ | l'avió
+🔍 | la lupa
+🔦 | la llanterna
+🕛 | el migdia
+🎸 | l'instrument
+🥁 | el tambor
+## mtr:llum:1
+🔆 | la llum
+🔊 | el so
+🌌 | l'espai
+🎨 | el color
+🍎 | la poma
+🦇 | el rat-penat
+@eco | l'eco
+🔍 | la lent
+@prisma | el prisma
+🌬️ | l'aire
+👂 | l'orella
+🖌️ | la pintura
+⚫ | negre
+🔥 | escalfar-se
+## mtr:llum:2
+🏎️ | la velocitat
+📢 | el soroll
+🐕 | el gos
+👂 | l'orella
+👂^52,82 | el lòbul
+💇 | el cabell
+📳 | vibrar
+💧 | l'aigua
+@refraccio | la refracció
+🌤️ | el cel
+🎨 | el color
+🔥 | escalfar
+🧑‍⚕️ | el metge
+🦴 | l'os
+@raigsx | els raigs X
+🔍 | la lupa

@@ -1,0 +1,188 @@
+## din:que:0
+🦕 | el dinosaure
+🌍 | la Terra
+🥚 | l'ou
+🪨 | la roca
+🦴 | l'os
+⏪ | abans
+⏩ | després
+🧑 | la persona
+🦕^30,30 | el coll
+🦷 | la dent
+🦖^45,55 | el braç
+🐦 | l'ocell
+🏛️ | el museu
+🧑‍🔬 | el paleontòleg
+## din:que:1
+#1.000.000 | el milió
+@fossil | el fòssil
+🪨 | la pedra
+🌿 | herbívor
+🦖 | carnívor
+🪴 | la planta
+@triceratops | el triceratops
+@estegosaure | l'estegosaure
+🦎 | el rèptil
+@pterosaure | el pterosaure
+🌊 | el mar
+⏳ | l'època
+🦅 | volar
+🥩 | la carn
+## din:que:2
+🐦 | l'ocell
+🐊 | el cocodril
+🦎 | el llangardaix
+🐍 | la serp
+🔬 | la ciència
+🗺️ | el continent
+@petjadadino | la petjada
+@fossil | el fòssil
+☄️ | el meteorit
+💎 | el cristall
+🎨 | el color
+@anquilosaure | l'anquilosaure
+🦴 | l'os
+🧊 | la congelació
+🌍 | la Terra
+🦕 | el dinosaure
+## din:gegants:0
+🦕 | el diplodoc
+🐘 | l'elefant
+🐾 | la pota
+🚶 | caminar
+🦕^30,30 | el coll
+🪴 | la planta
+🌳^50,30 | la copa
+🦕^85,62 | la cua
+🥚 | l'ou
+🐢 | lent
+👥 | el grup
+🦒 | la girafa
+@petjadadino | la petjada
+⚡ | ràpid
+## din:gegants:1
+🦕 | el sauròpode
+@braquiosaure | el braquiosaure
+🐾 | la pota
+🪨 | la pedra
+🍽️ | el menjar
+📏 | el metre
+🦕^18,18 | el cap
+🥚 | l'ou
+🤏 | petit
+⚖️ | pesar
+@petjadadino | la petjada
+🦖 | el tiranosaure
+@triceratops | el triceratops
+🦕 | el diplodoc
+## din:gegants:2
+⚖️ | pesar
+#t | la tona
+@fossil | el fòssil
+@petjadadino | la petjada
+🏔️ | el Pirineu
+⛏️ | el jaciment
+⏳ | l'època
+🥚 | l'ou
+🪙 | la moneda
+🧸 | la joguina
+🌬️ | l'aire
+@branquies | les brànquies
+🦕^85,62 | la cua
+🦴 | l'os
+🕳️ | el forat
+🔪 | el ganivet
+## din:cacadors:0
+🦖 | el tiranosaure
+🥩 | la carn
+🐾 | la pota
+🦖^45,55 | el braç
+🤏 | curt
+🦷 | la dent
+🦅^50,85 | l'urpa
+⚡ | ràpid
+🎬 | la pel·lícula
+🪶 | la ploma
+👃 | l'olfacte
+🍌 | el plàtan
+🦕 | el diplodoc
+@triceratops | el triceratops
+## din:cacadors:1
+🦖 | el teròpode
+📏 | el metre
+⛵ | la vela
+🐟 | el peix
+🦃 | el gall dindi
+🪶 | la ploma
+🦖^85,70 | la cua
+🤸 | l'equilibri
+%am | Amèrica
+🦅^50,85 | l'urpa
+🏃 | córrer
+🐔 | el pollastre
+🐜 | l'insecte
+🦎 | la sargantana
+## din:cacadors:2
+⚖️ | pesar
+#t | la tona
+#kg | el quilo
+🦷 | la dent
+#cm | el centímetre
+%am | Amèrica
+🐦 | l'ocell
+🦖 | el teròpode
+🦴 | l'os
+@branquies | les brànquies
+🐾 | la pota
+🦁 | el lleó
+🪶 | la ploma
+⏳ | el temps
+#1.000.000 | el milió
+@estegosaure | l'estegosaure
+## din:fi:0
+🌤️ | el cel
+@asteroide | l'asteroide
+⚫ | fosc
+🐀 | el mamífer
+@fossil | el fòssil
+🧑‍🔬 | el paleontòleg
+🪨 | la roca
+🔨 | el martell
+🦴 | l'os
+🥚 | l'ou
+🐦 | l'ocell
+📷 | la foto
+📺 | la televisió
+🦕 | el dinosaure
+## din:fi:1
+@asteroide | l'asteroide
+↔️ | ample
+#km | el quilòmetre
+@craterv | el cràter
+🐀 | el mamífer
+🦴 | l'os
+👁️ | l'ull
+🫀 | el cor
+💩 | la caca
+🌋 | el volcà
+🌪️ | el tornado
+🔬 | la ciència
+⏳ | antic
+🔍 | la paleontologia
+## din:fi:2
+#¾ | el quart
+🪨 | la roca
+🌍 | el món
+@asteroide | l'asteroide
+@or | l'or
+🔩 | el ferro
+🌋 | el volcà
+🦎 | el rèptil
+🐊 | el cocodril
+🐢 | la tortuga
+🐦 | l'ocell
+🐀 | el mamífer
+🧑‍🔬 | el científic
+🎂 | l'edat
+@c_escorca | l'escorça
+⚖️ | el pes

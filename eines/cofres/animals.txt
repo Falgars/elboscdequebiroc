@@ -1,0 +1,576 @@
+## animals:mar:0
+🐙^78,80 | el braç
+🦷 | la dent
+🥚 | l'ou
+🏖️ | la platja
+@tinta | la tinta
+🌊 | el mar
+🏊 | nedar
+🔴 | vermell
+🦑 | el calamar
+🐧 | el pingüí
+🦈 | el tauró
+🦐 | la gamba
+🐚 | el cargol
+🐬 | el dofí
+## animals:mar:1
+🦀^22,35 | la pinça
+🐄 | el mamífer
+@branquies | les brànquies
+🦐 | el crustaci
+🐋 | la balena
+🐟 | la sardina
+🐟🐟🐟 | el grup
+🧠 | el cervell
+🗡️ | l'espasa
+⚽ | la pilota
+😨 | la por
+🎨 | el color
+🐡 | el peix globus
+🐙 | el pop
+## animals:mar:2
+🐋 | la balena blava
+🦑 | el calamar
+❤️ | el cor
+@forat | el forat
+🐋^85,60 | la cua
+🐬^45,25 | l'aleta
+🔊 | el so
+💡 | la llum
+👃 | l'olfacte
+🦑^50,88 | el tentacle
+🐚 | la closca
+@cavallet | el cavallet de mar
+♂️ | el mascle
+♀️ | la femella
+🌊 | l'oceà
+🦈 | el tauró
+## animals:riu:0
+🏞️ | el riu
+🥚 | l'ou
+🐦 | l'ocell
+🎣 | pescar
+🐱^22,62 | els bigotis
+🐈 | el gat
+🟢 | verd
+🦀^22,35 | la pinça
+@taques | les taques
+⛰️ | la muntanya
+🌊 | el mar
+🦦 | la llúdriga
+🐦 | el blauet
+🦆 | l'ànec collverd
+## animals:riu:1
+💧 | l'aigua
+@afluent | l'afluent
+🌧️ | la pluja
+🦦 | la llúdriga
+🥶 | el fred
+🌿 | la branca
+@desembocadura | la desembocadura
+@meandre | el meandre
+@presa | la presa
+⛲ | la font
+☁️ | el núvol
+⛵ | la barca
+🐟 | el peix
+🏜️ | el desert
+## animals:riu:2
+👃 | l'olor
+🌊 | l'oceà
+@meandre | el meandre
+@cascada | la cascada
+🌉 | el pont
+@presa | la presa
+@libelula | la libèl·lula
+@delta | el delta
+🦫 | el castor
+@bassa | la bassa
+❄️ | la neu
+📏 | el metre
+🌕 | la lluna
+🚢 | el vaixell
+🐝 | l'abella
+🌋 | el volcà
+## animals:aiguamolls:0
+@pota | la pota
+@bec | el bec
+@coll | el coll
+@closca | la closca
+☀️ | el sol
+@vora | la vora
+🥚 | l'ou
+🦐 | el crustaci
+🌾 | l'arrossar
+🪵 | el tronc
+🌿 | la branca
+@presa | la presa
+@bassa | la bassa
+🏞️ | l'estany
+🐸🐸 | la parella
+🦢 | el cigne
+🦫 | el castor
+🦞 | el cranc
+## animals:aiguamolls:1
+@canya | la canya
+@delta | el delta
+🧽 | l'esponja
+❄️ | l'hivern
+@capgros | el capgròs
+@branquies | les brànquies
+🌾 | el cereal
+🍚 | l'arròs
+🦷 | la dent
+🌳 | l'arbre
+🪓 | tallar
+🦦 | la llúdriga
+☀️ | el sol
+🦩 | el flamenc
+🩷 | rosa
+🐦 | l'ocell
+## animals:aiguamolls:2
+🦦 | la llúdriga
+🐅 | el tigre
+🐧 | el pingüí
+🐸 | l'amfibi
+🐍 | la serp
+🧂 | la sal
+🧊 | el gel
+@fang | el fang
+🪺 | el niu
+@bernat | el bernat pescaire
+@becplaner | el becplaner
+🥄 | la cullera
+@bec | el bec
+🌿 | la planta
+🐟 | el peix
+🌡️ | el canvi climàtic
+## animals:bosc:0
+@gla | la gla
+🌰 | el fruit sec
+❄️ | l'hivern
+🦔^40,30 | la punxa
+🌃 | la nit
+🦌^35,18 | la banya
+😴 | dormir
+@capgros | el capgròs
+🐺 | udolar
+@rastre | el rastre
+🦇 | el rat-penat
+🦔 | l'eriçó
+🦌 | el cérvol
+🦉 | el mussol
+## animals:bosc:1
+🌰 | el fruit sec
+🍂 | la fulla
+@eco | l'eco
+🕳️ | el forat
+🪵 | el tronc
+@bec | el bec
+@picot | el picot
+🍁 | la tardor
+♀️ | la femella
+🦡 | el teixó
+🧹 | escombrar
+🧣 | abrigar-se
+🕷️ | l'aranya
+🦴 | l'os
+👄 | la boca
+🌕 | la lluna
+## animals:bosc:2
+❤️ | el cor
+🐻 | l'ós bru
+🐸 | l'amfibi
+🦎 | el rèptil
+@salamandra | la salamandra
+@gla | la gla
+🐿️ | l'esquirol
+🥚 | l'ou
+🪺 | el niu
+👁️ | l'ull
+🕷️ | l'aranya
+🦴 | l'os
+🐜 | la formiga
+🧵 | la seda
+🦎 | la sargantana
+🦎^85,75 | la cua
+## animals:muntanya:0
+🪨 | la roca
+🐐^40,18 | la banya
+👀 | la vista
+🦅 | l'àguila
+🔔 | l'esquella
+☠️ | verinós
+🐍 | la serp
+🦋 | la papallona
+🐴^66,30 | la crinera
+🐻 | l'ós bru
+🐺 | el llop
+⚪ | blanc
+🟤 | marró
+🐕 | el gos
+## animals:muntanya:1
+🏔️ | els Pirineus
+🦴 | l'os
+😴 | hivernar
+⚠️ | el perill
+😗 | xiular
+@peulla | la peülla
+🧲 | l'imant
+🌳 | l'arbre
+📏 | el metre
+⛰️ | la muntanya
+🔔 | l'esquella
+🐄 | la vaca
+🥶 | el fred
+🪨 | la roca
+## animals:muntanya:2
+🦴 | l'os
+@fang | el fang
+❄️ | la neu
+🩸 | la sang
+🪶 | la ploma
+🟠 | taronja
+👃 | el nas
+🐘^22,60 | la trompa
+🦫 | el castor
+🐀 | la rata
+🌡️ | el grau
+🌡️ | la temperatura
+🫁 | respirar
+🌲 | el pi
+🌴 | la palmera
+🏞️ | el riu
+## animals:granja:0
+🧶 | la llana
+@estomac | l'estómac
+😴 | dormir
+🦃^80,40 | la cua
+🪨 | la roca
+🏊 | nedar
+🎶 | cantar
+☀️ | el dia
+🦷 | la dent
+🧑‍🌾 | el pastor
+🐑 | l'ovella
+🐁 | el ratolí
+🦃 | el gall dindi
+🐐 | la cabra
+🐇 | el conill
+🐴 | el cavall
+## animals:granja:1
+👄 | la boca
+🐄 | remugar
+🦷 | mastegar
+🐣 | el pollet
+🐔🥚 | covar
+🪨 | la pedreta
+✂️ | esquilar
+🪱 | el cuc
+🐜 | l'insecte
+🐄^55,78 | la mamella
+🥛 | la llet
+🐄 | el mamífer
+🌿 | l'herba
+🗓️ | la setmana
+🐔 | la gallina
+🧶 | la llana
+## animals:granja:2
+🐁 | el rosegador
+🦘 | el marsupial
+🐣 | el pollet
+🥚 | l'ou
+@closcaou | la closca
+@clara | la clara
+@rovell | el rovell
+🐔 | la gallina
+🐓 | el gall
+⚪ | blanc
+🟤 | marró
+🐐^40,18 | la banya
+@bec | el bec
+🦷 | la dent
+🐕 | el gos
+🌡️ | la temperatura
+## animals:sabana:0
+🦒^55,35 | el coll
+🐘^22,60 | el nas
+✋ | la mà
+🦓 | les ratlles
+🦁^16,22 | la cabellera
+🦏^20,45 | la banya
+🌿 | l'herba
+🌃 | la nit
+🦷 | la dent
+🐃🐃🐃 | el ramat
+🦐 | la gamba
+🦏 | el rinoceront
+🦛 | l'hipopòtam
+🐊 | el cocodril
+## animals:sabana:1
+😴 | dormir
+🕐 | l'hora
+🪰 | la mosca
+👅 | la llengua
+📏 | el metre
+💅 | la ungla
+🦏^20,45 | la banya
+👂 | l'orella
+⚠️ | perillós
+🍃 | la fulla
+🐘 | l'elefant
+🦒 | la girafa
+🦴 | l'os
+🪵 | la fusta
+## animals:sabana:2
+🦒^55,35 | el coll
+🗓️ | el mes
+🐘 | l'elefant
+🦏 | el rinoceront
+🦛 | l'hipopòtam
+☀️ | el sol
+🐘^22,60 | la trompa
+👄 | el llavi
+👅 | la llengua
+🦓 | la ratlla
+🦴 | l'os
+🦅 | l'àguila
+🐘^60,85 | la pota
+🐘^30,45 | l'ullal
+👁️ | l'ull
+📳 | la vibració
+## animals:jungla:0
+🌳 | l'arbre
+🗣️ | la veu
+🧑 | la persona
+🐈 | el felí
+🌿 | la branca
+🐒^85,70 | la cua
+☠️ | verinós
+🐍 | la serp
+🌴🌳 | la selva
+🟠 | taronja
+🍃 | la fulla
+🦥 | el peresós
+🦍 | el goril·la
+🦧 | l'orangutan
+## animals:jungla:1
+🌸 | la flor
+🌿 | l'herba
+🎨 | el color
+🎶 | el cant
+👃 | l'olor
+📏 | la mida
+🪴 | la planta
+🥵 | la calor
+🌧️ | ploure
+👅 | la llengua
+🍄 | el fong
+🍌 | la fruita
+🦇 | el rat-penat
+🐜 | la formiga
+## animals:jungla:2
+👅 | la llengua
+🪺 | el niu
+🌆 | el vespre
+😴 | dormir
+🥚 | pondre
+☠️ | el verí
+🐍 | l'anaconda
+@bec | el bec
+⏱️ | el segon
+🌳 | l'arbre
+🗓️ | la setmana
+🛠️ | l'eina
+📏 | el metre
+☝️ | el dit
+🏃 | córrer
+🥤 | beure
+## animals:desert:0
+🐫^45,30 | el gep
+🥤 | beure
+🦂^80,25 | la cua
+☠️ | el verí
+👂 | l'orella
+🏖️ | la sorra
+🔥 | cremar-se
+🌾 | el camp
+🐢^50,40 | la closca
+🥵 | la calor
+🦂 | l'escorpí
+🌵 | el cactus
+🐪 | el dromedari
+🦎 | el llangardaix
+## animals:desert:1
+🐫^45,30 | el gep
+🥶 | el fred
+🌃 | la nit
+🪨 | la roca
+🏖️ | la sorra
+🍽️ | el menjar
+🌵 | la punxa
+🍃 | la fulla
+💧 | l'aigua
+⚖️ | el pes
+🏜️ | sec
+🚰 | l'aixeta
+🧊 | el gel
+🦂 | l'escorpí
+## animals:desert:2
+🏖️ | la sorra
+💡 | la llum
+❄️ | la neu
+✨ | brillar
+👂 | l'orella
+👁️ | l'ull
+🪲 | l'escarabat
+🐜 | la formiga
+🦟 | el mosquit
+🦋 | la papallona
+🌡️ | el grau
+🔥 | cremar-se
+🌫️ | la boira
+👃 | el nas
+🌧️ | la pluja
+🐫 | el camell
+## animals:artic:0
+🧊 | el gel
+🛷 | el trineu
+🦌^35,18 | la banya
+🦷 | la dent
+❄️ | la neu
+⛄ | l'hivern
+🐺 | udolar
+🎣 | pescar
+🧭 | el nord
+🐤 | el canari
+👂 | l'orella
+🦭 | la foca
+🐻‍❄️ | l'ós polar
+⚪ | blanc
+## animals:artic:1
+🦭 | la foca
+🌊 | l'oceà
+☀️ | el sol
+🏖️ | l'estiu
+🦷 | la dent
+🥶 | el fred
+🧭 | el pol Nord
+🐾 | la pota
+🌌 | l'aurora boreal
+💡 | la llum
+🧥 | l'abric
+🪶 | la ploma
+🍯 | la mel
+🏝️ | l'illa
+## animals:artic:2
+🐻‍❄️ | l'ós polar
+🏊 | nedar
+⏱️ | el minut
+🌡️ | el grau
+🦌 | el ren
+♀️ | la femella
+🩸 | la sang
+🐟 | el peix
+🧊 | glaçar-se
+🔥 | el foc
+🐋 | la balena
+🐬^45,25 | l'aleta
+🌃 | la nit
+🔊 | el soroll
+❄️ | la neu
+🪿 | l'oca
+## animals:antartida:0
+🚶 | caminar
+🧊 | el gel
+👄 | la boca
+🐆 | el lleopard
+🦐 | el krill
+🌍 | el continent
+🥶 | fred
+👁️ | l'ull
+🐧 | el pingüí
+🐋 | la balena
+🦭 | la foca
+🦑 | el calamar
+🐻‍❄️ | l'ós polar
+🌋 | la lava
+## animals:antartida:1
+🧭 | el pol Sud
+🧑‍🔬 | el científic
+🐧🥚 | covar
+🥚 | l'ou
+👨 | el pare
+🔥 | escalfar-se
+🦐 | la gambeta
+💧 | l'aigua dolça
+🥶 | fred
+🕳️ | el forat
+🫁 | respirar
+🎣 | el pescador
+👩 | la mare
+⛄ | l'hivern
+## animals:antartida:2
+🌡️ | el grau
+🏜️ | el desert
+🌵 | el cactus
+🐧 | el pingüí
+🩸 | la sang
+🐟 | el peix
+🧊 | el gel
+📏 | el metre
+🦶 | el peu
+🪶 | la ploma
+🧂 | la sal
+🐋 | la balena
+⚖️ | la tona
+🏖️ | l'estiu
+🌸 | la primavera
+🍂 | la tardor
+## animals:petits:0
+🍯 | la mel
+🕸️ | la teranyina
+🐛 | l'eruga
+🧑‍🌾 | el pagès
+🩸 | la sang
+🏋️ | pesat
+🪴 | la planta
+🐝 | l'abella
+🕷️ | l'aranya
+🐞 | la marieta
+🪱 | el cuc
+🦗 | el grill
+🪲 | l'escarabat
+🪰 | la mosca
+## animals:petits:1
+🐜 | l'insecte
+🕷️ | l'aràcnid
+🌸 | la flor
+♂️ | el mascle
+♀️ | la femella
+🕳️ | el forat
+🐛🦋 | la metamorfosi
+👃 | l'olor
+🐜^30,15 | l'antena
+🫁 | el pulmó
+🐛 | l'eruga
+🦋 | la papallona
+🗺️ | el mapa
+🐞 | la marieta
+## animals:petits:2
+👁️ | l'ull
+🧵 | el fil
+👄 | la boca
+⏱️ | el segon
+👅 | tastar
+@branquies | les brànquies
+🫁 | el pulmó
+👑 | la reina
+🥚 | l'ou
+@rusc | el rusc
+♀️ | la femella
+🐦 | l'ocell
+🌧️ | la pluja
+🐜 | la formiga
+🥵 | la calor
+💧 | l'aigua

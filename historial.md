@@ -632,3 +632,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Compte enrere unificat a tota l'app (ella: «arregla-ho i unifica-ho»): Fàcil 4, Mitjà/Difícil 3, verd bosc + cercle taronja + sons, també als jocs de Gramàtica (ara també a Tranquil) i a les activitats d'Aprendre (abans lila, 3). Sopa de lletres també 3 (abans 5).
 - El meu progrés: fila de glans (Reptes) al nivell actual, /40, canvi de nivell amb 4 premis; treta la targeta de glans del costat del TOTAL.
 - Capçalera de Reptes sense decimals: glans senceres + moneda petita.
+
+## 24-12-2026 · v451
+- Cofres de paraules a TOTS els quizzos de Reptes (ella: «fer-ho a tots… a cada nivell… l'estructura ben feta»): 150 cofres, 2.220 paraules, criteri d'Aiguamolls (preguntes sobretot; a Difícil també respostes). Dades a eines/cofres/*.txt, comprovador build.py → reptes-cofres.js. ~200 dibuixos meus provisionals (cos humà, plantes, espai, temps, roques, formes, dinosaures…), xifres en requadre (#) i minimapes del món (%). Provat: els 150 cofres s'obren sense errors a 360 px.
