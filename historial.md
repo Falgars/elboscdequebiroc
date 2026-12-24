@@ -651,3 +651,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 24-12-2026, 17:36 (ella): «Deixa arc de Sant Martí» → tornat a «l'arc de Sant Martí» a Els pols i el gel (Mitjà) i al seu cofre (per publicar).
 - 24-12-2026, 17:45 (ella): fora els 3 simbolets 🌱🌿🌳 de les carpetes de Reptes («més aviat molesten»; comentats a reptes.html). v456.
 - 24-12-2026, 17:50 (ella, a + Cc): carpetes de Reptes amb només «0/7», sense la moneda de 50 (no s'entenia). v457.
+- 24-12-2026, 17:57 (ella): a casa (els 5 mons) la pàgina es movia i a sota sortia un espai blau (el padding de la barra la feia 92 px més alta) → paisatge.html sense moure's (html/body height 100%, overflow hidden, sense padding de barra). v458.
