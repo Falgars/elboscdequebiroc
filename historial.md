@@ -721,3 +721,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v477
 - Cops de vent (ella, «Cc»): dibuix de la paraula a Fàcil (sempre), Mitjà (surt sol quan queden 3 vides o mig temps) i Difícil sense; teclat amb fons beix com a Dictat. Dades: reptes-vent-dib.js (496 dibuixos dels temes de Vocabulari).
+
+## 25-12-2026 — v478
+- Cops de vent (ella, «Cc a tot»): fulla més petita, «Tema: …» damunt dels quadrats, «↻ Torna a començar» + cofre sota els quadrats (abans el cofre anava al costat del tema).
+- Regla (ella: a): «Torna a començar» + cofre sempre iguals; a baix de tot, o just damunt del teclat si n'hi ha.
