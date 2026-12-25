@@ -2884,9 +2884,9 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   function choose() { stopFan(); FINAL = null; document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm);
     // 24-12-2026 (ella): a cada nivell, el botó a mitja amplada i el COFRE de les paraules a la dreta (gris si encara no en té)
     const CW = i => COFRES[CK + ':' + RD.id + ':' + i];
-    const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<div class="lvrow"><button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<i class="ck">${i === L ? '✓' : ''}</i>${FET(i) ? '<span class="lvok" aria-label="Fet">✓</span>' : ''}</button><button type="button" class="cof${CW(i) ? '' : ' buit'}" data-c="${i}"${CW(i) ? '' : ' disabled'} aria-label="Les paraules del nivell ${n}">${CH}<span>Les paraules</span></button></div>`).join('')}</div>
+    const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<div class="lvrow"><button type="button" data-l="${i}" class="g${i}"><b>${LVI[i]}</b>${n}<i class="ck"></i>${FET(i) ? '<span class="lvok" aria-label="Fet">✓</span>' : ''}</button><button type="button" class="cof${CW(i) ? '' : ' buit'}" data-c="${i}"${CW(i) ? '' : ' disabled'} aria-label="Les paraules del nivell ${n}">${CH}<span>Les paraules</span></button></div>`).join('')}</div>
       <button type="button" class="go" id="go">Som-hi!</button></div>`;
-      main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = +b.dataset.l; paint(); vaQ(); });   /* v468 (ella): tocar el nivell = començar (abans només el triava) */
+      main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = +b.dataset.l; vaQ(); });   /* v469 (ella): cap nivell marcat (abans class on + ✓ i paint) */   /* v468 (ella): tocar el nivell = començar (abans només el triava) */
       main.querySelectorAll('.cof[data-c]').forEach(c => c.onclick = () => obreCofre(+c.dataset.c));
       $('go').onclick = vaQ; };   /* #go amagat (reptes-inici.js) */
     paint(); }

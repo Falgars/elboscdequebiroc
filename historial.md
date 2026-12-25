@@ -688,3 +688,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v468
 - Ella: «Massa som-hi. El som-hi només ha d'aparèixer una vegada, abans del compte enrere. Quan clica el nivell, ja vas a la següent pantalla» + la 1a vegada instrucció sencera, després frase curta amb el compte enrere; «B Cc» (b: treure el «Som-hi!» del final del compte a tota l'app; b: també als quizzos). Fet amb reptes-inici.js (QINICI) als 5 jocs de Seguim jugant i a reptes-quiz.html; Cops de vent amb l'espai més equilibrat (fulla més gran). Sense «Som-hi!» al final del compte a colors-joc.js, gram-tema.html i colors-pres.html.
+
+
+## 25-12-2026 — v469
+- Ella: «que a cap joc estigués marcat el nivell; que quan cliques nivell ja és com si diguessis som-hi» → «Sí Cc». Vocabulari (colors-joc.js: paint sense «on»/✓, clic = start; #lgo amagat; cercles amagats), Gramàtica (gram-tema.html: sense «ok», clic = #som.click(); #som amagat), quizzos (sense «on»/✓) i Seguim jugant (reptes-inici.js treu «on» en entrar).

@@ -105,7 +105,7 @@ main{max-width:560px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-
 .exd{display:inline-flex;align-items:center;gap:10px;margin:5px 6px;padding:6px 14px;border-radius:14px;background:#fff3d1;border:3px solid #e8b04a}.exd b{font:800 clamp(22px,6.6vw,28px)/1.2 Quicksand,system-ui,sans-serif}.exd span{font:700 17px/1.2 Quicksand,system-ui,sans-serif;color:#2b7a42}.exd span.em{font-size:30px;line-height:1}
 b.dr,.dr{color:#d4600a}.syl span:has(b){display:flex;align-items:center;justify-content:center}
 /* a les activitats i als jocs: sense barra de baix ni la fila de monedes (més espai) */
-body.act .tabbar{display:none!important}.gjbar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(rgba(255,250,240,0),#fffaf0 35%)}.gjre{padding:12px 24px;border:0;border-radius:999px;background:#fff;color:#3a2a1a;font:700 19px/1.1 Quicksand,system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.14)}.gjre:active{transform:translateY(2px)}body.gj main{padding-bottom:96px!important}   /* v465 */body.act .pill{display:none}body.act main{padding-bottom:24px}
+body.act .tabbar{display:none!important}#som[hidden]{display:none!important}.gjbar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(rgba(255,250,240,0),#fffaf0 35%)}.gjre{padding:12px 24px;border:0;border-radius:999px;background:#fff;color:#3a2a1a;font:700 19px/1.1 Quicksand,system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.14)}.gjre:active{transform:translateY(2px)}body.gj main{padding-bottom:96px!important}   /* v465 */body.act .pill{display:none}body.act main{padding-bottom:24px}
 @media (prefers-reduced-motion:reduce){.syl span,.opt.bad,.tr{animation:none}}
 /* 23-12-2026 (ella: «era més maca l'estètica de Vocabulari»): L'ARBRE IGUAL QUE A VOCABULARI (estils copiats de colors-apren.html) */
 /* 22-12-2026 (ella): un sol botó «Aprèn» (cofre + nom + 6 puntets de progrés) i, a dins, «Les paraules» amb el cofre */
@@ -314,8 +314,8 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
   let CR = null;   // el rellotge en marxa
   const para = () => { if (CR) { clearInterval(CR.t); CR = null; } };
   const ritme = (g, nom, go) => { para(); $('ttl').textContent = nom; let sel = get('nivell', 0);
-    A.innerHTML = `<div class="card"><div class="pic">${M.ic[g - 1]}</div><div class="rit">${['🌱 Tranquil', '🌿 Mitjà', '🌳 Ràpid'].map((t, k) => `<button type="button" class="opt${k === sel ? ' ok' : ''}" data-l="${k}">${t}</button>`).join('')}</div><button class="go or" type="button" id="som">Som-hi!</button></div>`;
-    A.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sel = +b.dataset.l; A.querySelectorAll('[data-l]').forEach(x => x.classList.toggle('ok', x === b)); });
+    A.innerHTML = `<div class="card"><div class="pic">${M.ic[g - 1]}</div><div class="rit">${['🌱 Tranquil', '🌿 Mitjà', '🌳 Ràpid'].map((t, k) => `<button type="button" class="opt" data-l="${k}">${t}</button>`).join('')}</div><button class="go or" type="button" id="som" hidden>Som-hi!</button></div>`;   /* v469 (ella): #som amagat; tocar el ritme = Som-hi! */
+    A.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sel = +b.dataset.l; $('som').click(); });   /* v469 (ella): CAP RITME MARCAT; tocar-ne un = començar. Abans: el marcava (classe ok) i calia «Som-hi!» */
     /* abans (fins a v449): només amb rellotge, 3-2-1 dins d'una targeta: let n = 3; A.innerHTML = `<div class="card cd">…<div class="n3">3</div></div>`; setInterval(…, 900) */
     // 24-12-2026 (ella): COMPTE ENRERE UNIFICAT a tota l'app: Fàcil/Tranquil 4, Mitjà i Ràpid 3; fons VERD BOSC ple, número en CERCLE TARONJA, tic a cada número i «Som-hi!» amb 4 notes
     $('som').onclick = () => { set('nivell', sel); const sec = M.temps[g][sel]; let n = sel ? 3 : 4;

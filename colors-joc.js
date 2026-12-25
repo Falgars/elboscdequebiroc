@@ -518,9 +518,9 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     const g = GAMES[i]; window.QGID = g.id; let sel = lvNow(g); const NM = g.kind === 'pensar' || g.id === 'duel' ? LVP : LVN;   /* 15-12-2026 (ella): el Duel, Fàcil/Mitjà/Difícil */
     document.body.style.setProperty('--gc', g.c); document.body.style.setProperty('--gt', g.t || '#fff');
     $('album').hidden = true;
-    const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv${k === sel ? ' on' : ''}" data-l="${k}" aria-pressed="${k === sel}"><b>${LVI[k]}</b><span><strong>${NM[k]}</strong></span><i>${k === sel ? '✓' : ''}</i></button>`).join(''); };
+    const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv" data-l="${k}"><b>${LVI[k]}</b><span><strong>${NM[k]}</strong></span><i></i></button>`).join(''); };   /* 25-12-2026 (ella, «Sí Cc», v469): CAP NIVELL MARCAT; tocar el nivell = Som-hi! Abans: class lv on + ✓ al triat i botó #lgo */
     paint();
-    $('lvls').onclick = e => { const b = e.target.closest('.lv'); if (b) { sel = +b.dataset.l; paint(); } };
+    $('lvls').onclick = e => { const b = e.target.closest('.lv'); if (b) { sel = +b.dataset.l; ls.set(lvKey(g), sel); $('lvl').hidden = true; start(i, daily, sel); } };   /* v469: abans només el marcava (paint) */
     $('lgo').onclick = () => { ls.set(lvKey(g), sel); $('lvl').hidden = true; start(i, daily, sel); };
     $('lvl').hidden = false;
   }
