@@ -668,3 +668,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v464
 - Reptes (ella: «No està bé que reptes funcioni com els altres. Molta gent no pot fer 100 activitats de reptes» → «cada activitat dona una gla»; jo: que compti per passar; ella: «Ok Cc»): CADA ACTIVITAT de Reptes = 1 GLA (100 punts; tema.js, tabbar.js, simbols.js). Reptes continua comptant per passar de nivell (10+10+10+10): 10 activitats per nivell. La moneda de 50 de Reptes → GLA daurada/grisa (ESP.GLA/GLAG a espurnes.js; rondes, fulles de Seguim jugant, sobres de Dies anteriors, pantalles finals). Cada activitat nova fa el viatge a casa (fins a la 10a del nivell). Diapositiva de Reptes: «1 = gla» (la d'abans, comentada a index.html).
+
+
+## 25-12-2026 (sense versió)
+- Monedes vs. un premi per joc: Gramàtica/Comunicació no arriben a 10 premis per nivell amb 2 jocs per tema. Opcions a (4 jocs per tema) / b (cada joc = premi, el premi fa el moment de la moneda). Ella dubta (les monedes són atractives): «Deixem-ho apuntat».
