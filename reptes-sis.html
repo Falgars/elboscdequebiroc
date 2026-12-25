@@ -86,7 +86,7 @@ body.fi #fi{display:flex}
   <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
 
 <script src="colors-data.js"></script>
-<script src="espurnes.js"></script>
+<script src="espurnes.js"></script><script src="reptes-inici.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -149,7 +149,8 @@ body.fi #fi{display:flex}
     let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'sis:sis:' + LV, nou = !F.some(x => x.startsWith(id.replace(/[^:]*$/, ''))); /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ $('coin').hidden = !nou;
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
-  $('go').onclick = start; $('again').onclick = start; $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+  /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
+  { const va = QINICI.posa({joc: 'sis', nivell: () => LV, comenca: start, llarga: lv => `Endevina la paraula <br>de 6 lletres. <br>Escriu-ne una i toca «Prova». <br>Gla daurada: al seu lloc. <br>Vora taronja: hi és, <br>però en un altre lloc. <br>Gris: no hi és. <br>Tens ${INT[lv]} intents.`, curta: lv => `Endevina la paraula. <br>Tens ${INT[lv]} intents.`}); $('again').onclick = va; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
 </body>

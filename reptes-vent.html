@@ -29,7 +29,7 @@ header h1{margin:0;font-size:24px;flex:1}
 .go{min-height:60px;width:min(100%,340px);border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a8520c}
 #joc{flex:1;display:none;flex-direction:column;min-height:0}
 body.playing #tria{display:none}body.playing #joc{display:flex}
-.esc{position:relative;flex:0 1 46%;min-height:150px}.buit{flex:1}   /* v467: la paraula més amunt; l'espai que sobra, sota la paraula */
+.esc{position:relative;flex:1 1 auto;min-height:150px}.buit{flex:.45}   /* v468 (ella): espai més equilibrat (fulla més gran, paraula entre la fulla i el teclat); v467: .esc{flex:0 1 46%}.buit{flex:1} */   /* v467: la paraula més amunt; l'espai que sobra, sota la paraula */
 .esc svg{position:absolute;inset:0;width:100%;height:100%}
 #fulla{transform-box:view-box;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .vent path{stroke:#9cc3dd;stroke-width:5;fill:none;stroke-linecap:round;opacity:0}
@@ -98,7 +98,7 @@ body.fi #fi{display:flex}
   <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
 
 <script src="colors-data.js"></script>
-<script src="espurnes.js"></script>
+<script src="espurnes.js"></script><script src="reptes-inici.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -160,7 +160,8 @@ body.fi #fi{display:flex}
     const pas = () => { if (n) { o.innerHTML = `<p class="tens">${fh}</p><b>${n}</b>`; so([1200], 'square', .05, .05); n--; setTimeout(pas, 1000); }
       else { o.innerHTML = `<p class="tens">${fh}</p><b class="som">Som-hi!</b>`; so([523, 659, 784, 1047], 'triangle', .3, .16); setTimeout(() => { o.remove(); start(); }, 700); } };
     pas(); };
-  $('go').onclick = compte; $('again').onclick = compte; /* abans: start */ $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+  /* v468: ara amb reptes-inici.js (tocar el nivell = començar; 1a vegada, instrucció sencera). Abans: $('go').onclick = compte; $('again').onclick = compte; */
+  { const va = QINICI.posa({joc: 'vent', nivell: () => LV, comenca: start, llarga: lv => `Endevina la paraula <br>lletra a lletra. <br>Si la lletra no hi és, <br>bufa el vent <br>i la fulla es desenganxa. <br>Tens ${MAX[lv]} vides.`, curta: lv => `Endevina la paraula. <br>Tens ${MAX[lv]} vides.`}); $('again').onclick = va; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
 </body>

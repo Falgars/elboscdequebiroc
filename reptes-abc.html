@@ -102,7 +102,7 @@ body.fi #fi{display:flex}
   <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
 
 <script src="colors-data.js"></script>
-<script src="espurnes.js"></script>
+<script src="espurnes.js"></script><script src="reptes-inici.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -185,7 +185,8 @@ body.fi #fi{display:flex}
     const nou = !F.some(x => x.startsWith(id.replace(/[^:]*$/, ''))); /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ $('coin').hidden = !nou;
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
-  $('go').onclick = start; $('again').onclick = start;
+  /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
+  { const va = QINICI.posa({joc: 'abc', nivell: () => LV, comenca: start, llarga: lv => `Cada gla porta una lletra. <br>Llegeix o escolta la pista <br>i escriu la paraula. <br>Comença per aquesta lletra <br>o la porta a dins.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => `Escriu la paraula de la pista.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`}); $('again').onclick = va; }
   $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>

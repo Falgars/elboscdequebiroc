@@ -192,7 +192,7 @@ body.auto.paused .paused-tag{display:block}
     box.classList.add('show'); let k = 4;   /* 24-12-2026 (ella): unificat, 4 (com Fàcil); abans 3 a 650 ms */
     const step = () => { num.className = ''; void num.offsetWidth;
       if (k > 0) { num.textContent = k; tic(); k--; setTimeout(step, 1000); }
-      else { num.textContent = 'Som-hi!'; num.className = 'go'; somhi(); setTimeout(() => { box.classList.remove('show'); then(); }, 700); } };
+      else { /* v468 (ella): sense «Som-hi!» al final; abans num.textContent = 'Som-hi!' i 700 ms */ somhi(); box.classList.remove('show'); then(); } };
     step();
   }
   mark();

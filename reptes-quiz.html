@@ -95,7 +95,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
 </header>
 <main id="main"></main>
 <script src="colors-data.js"></script>
-<script src="espurnes.js"></script><script src="simbols.js"></script>
+<script src="espurnes.js"></script><script src="simbols.js"></script><script src="reptes-inici.js"></script>
 <script src="mapa-mon.js"></script><script src="mapa-cat.js"></script><script src="reptes-cofres.js"></script>
 <script>
 {
@@ -2886,14 +2886,14 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     const CW = i => COFRES[CK + ':' + RD.id + ':' + i];
     const paint = () => { main.innerHTML = `<div class="mode"><div class="row box">${LVN.map((n, i) => `<div class="lvrow"><button type="button" data-l="${i}" class="g${i}${i === L ? ' on' : ''}"><b>${LVI[i]}</b>${n}<i class="ck">${i === L ? '✓' : ''}</i>${FET(i) ? '<span class="lvok" aria-label="Fet">✓</span>' : ''}</button><button type="button" class="cof${CW(i) ? '' : ' buit'}" data-c="${i}"${CW(i) ? '' : ' disabled'} aria-label="Les paraules del nivell ${n}">${CH}<span>Les paraules</span></button></div>`).join('')}</div>
       <button type="button" class="go" id="go">Som-hi!</button></div>`;
-      main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = +b.dataset.l; paint(); });
+      main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { L = +b.dataset.l; paint(); vaQ(); });   /* v468 (ella): tocar el nivell = començar (abans només el triava) */
       main.querySelectorAll('.cof[data-c]').forEach(c => c.onclick = () => obreCofre(+c.dataset.c));
-      $('go').onclick = som; };
+      $('go').onclick = vaQ; };   /* #go amagat (reptes-inici.js) */
     paint(); }
   // el cofre: paraula + dibuix; tocar = la veu; «Som-hi!» comença el repte d'aquest nivell (també des de «Repassa» de la pantalla final)
   // 25-12-2026 (ella, «A Cc», v465): DURANT EL QUIZ, a baix: «↻ Torna a començar» + COFRE (les paraules d'aquest nivell en una capa; el rellotge s'atura i continua on era)
   { const b = document.createElement('div'); b.id = 'qjbar'; b.className = 'qbar'; b.innerHTML = '<button type="button" class="gjre">↻ Torna a començar</button>'; if (window.QCOFRE) b.appendChild(QCOFRE.boto()); document.body.appendChild(b);
-    b.querySelector('.gjre').onclick = () => { try { QPAUSA.neteja(); } catch {} clearInterval(tm); lock = true; try { speechSynthesis.cancel(); } catch {} som(); };
+    b.querySelector('.gjre').onclick = () => { try { QPAUSA.neteja(); } catch {} clearInterval(tm); lock = true; try { speechSynthesis.cancel(); } catch {} QINICI.compte(L, frQ(L), start); };
     const c = b.querySelector('.qcof'); if (c) c.onclick = () => { const W = COFRES[CK + ':' + RD.id + ':' + L]; if (!W) return;
       const o = QCOFRE.obreHtml(`<div class="cofre"><p class="ct">${LVI[L]} ${LVN[L]} · Toca i escolta</p><div class="cgrid">${W.map(([e, w], i) => `<button type="button" class="cw" data-i="${i}"><span class="e">${PIC(e)}</span>${w.replace("'", '’')}</button>`).join('')}</div></div>`, () => { const it = Q[k]; if (it) setTimeout(() => say(it.t === 'tap' ? it.q : it[0]), 300); });   /* 25-12-2026 (ella): en tornar, la veu torna a dir la pregunta */
       if (o) o.querySelectorAll('.cw').forEach(x => x.onclick = () => { o.querySelectorAll('.cw.on').forEach(y => y.classList.remove('on')); x.classList.add('on'); say(W[+x.dataset.i][1]); }); };
@@ -2901,7 +2901,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   function obreCofre(l) { L = l; stopFan(); const W = COFRES[CK + ':' + RD.id + ':' + L]; document.body.classList.remove('playing'); $('dots').innerHTML = '';
         main.innerHTML = `<div class="cofre"><p class="ct">${LVI[L]} ${LVN[L]} · Toca i escolta</p><div class="cgrid">${W.map(([e, w], i) => `<button type="button" class="cw" data-i="${i}"><span class="e">${PIC(e)}</span>${w.replace("'", '’')}</button>`).join('')}</div><div class="mode"><button type="button" class="go" id="go2">Som-hi!</button></div></div>`;
         main.querySelectorAll('.cw').forEach(b => b.onclick = () => { main.querySelectorAll('.cw.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); say(W[+b.dataset.i][1]); });
-        $('go2').onclick = som; scrollTo(0, 0); }
+        $('go2').onclick = vaQ; scrollTo(0, 0); }
     // 24-12-2026 (ella): compte enrere (Fàcil 5, Mitjà 4, Difícil 3) i comença; també des del cofre, damunt de les paraules
     // els mateixos sons que el compte enrere dels jocs de Vocabulari (colors-joc.js): un tic per número i «Som-hi!» amb quatre notes que pugen
     const so = (fs, type, len, vol) => { try { const A = tone.a || (tone.a = new (window.AudioContext || window.webkitAudioContext)()); if (A.state === 'suspended') A.resume();
@@ -2910,6 +2910,10 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       const pas = () => { if (c) { o.innerHTML = `<b>${c}</b>`; so([1200], 'square', .05, .05); c--; setTimeout(pas, 1000); }
         else { o.innerHTML = '<b class="som">Som-hi!</b>'; so([523, 659, 784, 1047], 'triangle', .3, .16); setTimeout(() => { o.remove(); start(); }, 700); } }; pas(); };
     const start = () => { stopFan(); FINAL = null; M = ['calma', 'q15', 't60'][L]; put('nivell', L); Q = shuffle([...R[L]]); k = 0; ok = 0; res = []; tEnd = M === 't60' ? performance.now() + TT * 1000 : 0; ask(); };
+    // 25-12-2026 (ella, v468): com comença: la 1a vegada, la instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta. Abans: som() (compte amb «Som-hi!» al final)
+    const frQ = lv => (RD && RD.mapa && lv < 2 ? 'Toca el lloc al mapa.' : 'Toca la resposta bona.') + (lv === 1 ? ' <br>Tens 15 segons <br>per pregunta.' : lv === 2 ? ' <br>Tens 70 segons per a tot.' : '');
+    const vaQ = QINICI.posa({joc: 'quiz', nivell: () => L, comenca: start, curta: frQ,
+      llarga: lv => `Llegeix o escolta la pregunta <br>i ${RD && RD.mapa && lv < 2 ? 'toca el lloc al mapa' : 'toca la resposta bona'}. <br>L’altaveu 🔊 la torna a dir.${lv === 1 ? ' <br>Tens 15 segons <br>per a cada pregunta.' : lv === 2 ? ' <br>Tens 70 segons <br>per a totes les preguntes.' : ''}`});
   // 24-12-2026 (ella): amb 9 o 10, TOT IGUAL que als jocs de Vocabulari (copiat de colors-joc.js): música de celebració (campanetes, arpa i aplaudiments, ~4,6 s; Web Audio, sense fitxers) i pluja d'or que es queda a terra
   let FAN = null;
   const stopFan = () => { if (!FAN) return; try { const A = tone.a, t = A.currentTime; FAN.gain.cancelScheduledValues(t); FAN.gain.setValueAtTime(FAN.gain.value, t); FAN.gain.linearRampToValueAtTime(0, t + .25); const f = FAN; setTimeout(() => { try { f.disconnect(); } catch {} }, 400); } catch {} FAN = null; document.querySelectorAll('.orpl').forEach(c => c.remove()); };
@@ -3022,13 +3026,13 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
     if (false && casa) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'paisatge.html'; }, 420); }, 3600);   // 9-12-2026: més temps (3,6 s) per veure la gla sencera
     say(t); if (ok >= 9 && !or) ESP.burst({x: innerWidth / 2, y: innerHeight / 3}, {n: 80, r: 200});   // (amb la nota sobre 10, «or» ja ho cobreix: pluja d'or)
     if (flor) return;   // va sola a Reptes
-    $('again').onclick = choose; $('others').onclick = () => { stopFan(); document.querySelector('header h1').textContent = CR.nom; rounds(); }; if (up) $('up').onclick = () => { L++; choose(); }; botonsFinal(); }
+    $('again').onclick = vaQ; /* v468: abans choose */ $('others').onclick = () => { stopFan(); document.querySelector('header h1').textContent = CR.nom; rounds(); }; if (up) $('up').onclick = () => { L++; choose(); }; botonsFinal(); }
   // 24-12-2026 (ella: c): «Repassa» obre el cofre; la FLETXA D'ENRERE torna a la MATEIXA PANTALLA FINAL (sense pluja ni so) i «Som-hi!» torna a començar
   let FINAL = null;
   function botonsFinal() { if (!$('rcofre')) return; $('rcofre').onclick = () => { const e = main.querySelector('.end').cloneNode(true); e.querySelectorAll('canvas').forEach(c => c.remove()); FINAL = {html: e.outerHTML, h1: document.querySelector('header h1').textContent, dots: $('dots').innerHTML}; obreCofre(L); }; }
   document.querySelector('header .back').addEventListener('click', ev => { if (!FINAL || !main.querySelector('.cofre')) return; ev.preventDefault(); stopFan();
     main.innerHTML = FINAL.html; $('dots').innerHTML = FINAL.dots; document.querySelector('header h1').textContent = FINAL.h1; FINAL = null; scrollTo(0, 0);
-    $('again').onclick = choose; $('others').onclick = () => { document.querySelector('header h1').textContent = CR.nom; rounds(); }; botonsFinal(); });
+    $('again').onclick = vaQ; /* v468: abans choose */ $('others').onclick = () => { document.querySelector('header h1').textContent = CR.nom; rounds(); }; botonsFinal(); });
   rounds();
 }
 </script>

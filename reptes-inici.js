@@ -1,0 +1,38 @@
+/* 25-12-2026 (ella, «B Cc», v468): COM COMENÇA UN JOC DE REPTES (els 5 de Seguim jugant i els quizzos).
+   · Pantalla dels nivells: tocar 🌱/🌿/🌳 = comença (sense botó «Som-hi!» en aquesta pantalla).
+   · LA PRIMERA VEGADA de cada joc: pantalla amb la Queralt i la INSTRUCCIÓ SENCERA (escrita i dita) + UN SOL botó «Som-hi!».
+   · Després (i sempre a partir de la 2a vegada): COMPTE ENRERE amb la FRASE CURTA (escrita i dita).
+   · El compte enrere acaba en «1» i el joc comença (amb el so de 4 notes); ja no surt la paraula «Som-hi!» (ella: b, a tota l'app).
+   Ús: QINICI.posa({joc, llarga: lv => html, curta: lv => html, nivell: () => LV, comenca: fn}) → torna va() (per a «Torna a jugar»). */
+(() => {
+  const st = document.createElement('style');
+  st.textContent = '#go{display:none!important}'
+    + '.qini{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px 20px max(22px,env(safe-area-inset-bottom));background:#fff7e8;text-align:center}'
+    + '.qini .qq{width:min(32vw,120px);height:min(32vw,120px)}.qini .qq svg{width:100%;height:100%;display:block}'
+    + '.qini p{margin:0;max-width:340px;color:#3a2410;font:800 clamp(19px,5.5vw,23px)/1.4 Quicksand,system-ui,sans-serif}'
+    + '.qini button{min-height:62px;width:min(100%,320px);border:0;border-radius:999px;background:#ef8a25;color:#fff;font:800 25px/1 Quicksand,system-ui,sans-serif;box-shadow:0 5px 0 #a8520c}.qini button:active{transform:translateY(3px);box-shadow:0 2px 0 #a8520c}'
+    + '.qcd{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:20px;background:#2f5d3a;text-align:center}'
+    + '.qcd .tens{margin:0;max-width:330px;color:#fff;font:800 clamp(21px,6.2vw,25px)/1.35 Quicksand,system-ui,sans-serif}'
+    + '.qcd b{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:#ff9f1c;color:#fff;border:8px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.2);font:900 96px/1 Quicksand,system-ui,sans-serif;animation:qcdp .9s ease-out both}'
+    + '@keyframes qcdp{from{transform:scale(.4);opacity:0}30%{transform:scale(1.08);opacity:1}to{transform:scale(1)}}';
+  document.head.appendChild(st);
+  const pla = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const say = t => { try { sayCa(pla(t), null, .92); } catch {} };
+  const so = (fs, type, len, vol) => { try { const X = so.a || (so.a = new (window.AudioContext || window.webkitAudioContext)()); if (X.state === 'suspended') X.resume(); fs.forEach((f, i) => { const os = X.createOscillator(), gn = X.createGain(), t = X.currentTime + i * .1; os.type = type; os.frequency.value = f; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(vol, t + .015); gn.gain.exponentialRampToValueAtTime(.001, t + len); os.connect(gn).connect(X.destination); os.start(t); os.stop(t + len + .05); }); } catch {} };
+  const compte = (lv, frase, fi) => { const o = document.createElement('div'); o.className = 'qcd'; document.body.appendChild(o); let n = lv ? 3 : 4;
+    if (frase) say(frase);
+    const pas = () => { if (n) { o.innerHTML = `${frase ? `<p class="tens">${frase}</p>` : ''}<b>${n}</b>`; so([1200], 'square', .05, .05); n--; setTimeout(pas, 1000); }
+      else { so([523, 659, 784, 1047], 'triangle', .3, .16); o.remove(); fi(); } };   /* abans: «Som-hi!» escrit 700 ms; ara el joc comença de seguida */
+    pas(); };
+  window.QINICI = {
+    compte,
+    posa(c) { const K = 'quebiroc-instr-' + c.joc;
+      const va = () => { const lv = c.nivell(); let vist = false; try { vist = !!localStorage.getItem(K); } catch {}
+        if (vist) return compte(lv, c.curta(lv), c.comenca);
+        const o = document.createElement('div'); o.className = 'qini';
+        o.innerHTML = `<div class="qq" aria-hidden="true">${(typeof ESP !== 'undefined' && ESP.QUERALT) || ''}</div><p>${c.llarga(lv)}</p><button type="button">Som-hi!</button>`;
+        document.body.appendChild(o); say(c.llarga(lv));
+        o.querySelector('button').onclick = () => { try { localStorage.setItem(K, '1'); speechSynthesis.cancel(); } catch {} o.remove(); compte(lv, '', c.comenca); };   /* la 1a vegada, el compte sense frase: ja s'ha llegit */ };
+      document.querySelectorAll('.lv').forEach(b => b.addEventListener('click', () => setTimeout(va, 0)));   /* tocar el nivell = començar */
+      return va; } };
+})();

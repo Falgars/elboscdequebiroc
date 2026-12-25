@@ -557,7 +557,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       if (G === null) return;
       cn.className = ''; void cn.offsetWidth;
       if (k > 0) { cn.textContent = k; sTick(); k--; T(step, gap); }
-      else { cn.textContent = 'Som-hi!'; cn.className = 'go'; $('countrec').hidden = true; sGo(); setTimeout(() => { $('count').hidden = true; $('grst').hidden = !!(G.duel || G.id === 'tots' || G.id === 'falta' || G.id === 'pluja'); go(); }, TC ? 700 : 550); }
+      else { /* 25-12-2026 (ella, v468): sense la paraula «Som-hi!» al final, el joc comença de seguida. Abans: cn.textContent = 'Som-hi!'; cn.className = 'go'; i 700 ms */ $('countrec').hidden = true; sGo(); setTimeout(() => { $('count').hidden = true; $('grst').hidden = !!(G.duel || G.id === 'tots' || G.id === 'falta' || G.id === 'pluja'); go(); }, 0); }
     };
     step();
   }
