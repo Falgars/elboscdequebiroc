@@ -680,3 +680,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v466
 - Ella: el botó «Juga» del cofre pujava i baixava → ara és en una franja fixa a baix (.qpeu), el contingut es mou a part (.qin / iframe) i la pàgina de sota no es mou (html.qcapa-on). Ella: a Reptes, en tornar del cofre quedava un buit → la veu torna a dir la pregunta (quizzos) i, a la resta, l'última frase dita (pausa.js guarda l'última veu).
+
+
+## 25-12-2026 — v467
+- Cops de vent (ella): compte enrere (4/3) com a tota l'app amb la frase explicativa escrita i dita; vides 10/7/4 (abans 8/6/4); quadrats en lloc de ratlles, tots en una renglera (mida segons la paraula) i més amunt; sense rellotge (ella: a).
