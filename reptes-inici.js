@@ -31,7 +31,7 @@
         if (vist) return compte(lv, c.curta(lv), c.comenca);
         const o = document.createElement('div'); o.className = 'qini';
         o.innerHTML = `<div class="qq" aria-hidden="true">${(typeof ESP !== 'undefined' && ESP.QUERALT) || ''}</div><p>${c.llarga(lv)}</p><button type="button">Som-hi!</button>`;
-        document.body.appendChild(o); say(c.llarga(lv));
+        document.body.appendChild(o); say(c.llarga(lv) + ' Som-hi!');   /* v471 (ella): la veu llegeix la instrucció i, al final, també diu «Som-hi!» (el botó) */
         o.querySelector('button').onclick = () => { try { localStorage.setItem(K, '1'); speechSynthesis.cancel(); } catch {} o.remove(); compte(lv, '', c.comenca); };   /* la 1a vegada, el compte sense frase: ja s'ha llegit */ };
       document.querySelectorAll('.lv').forEach(b => { b.classList.remove('on'); b.addEventListener('click', () => setTimeout(va, 0)); });   /* v469 (ella): CAP NIVELL MARCAT en entrar */   /* tocar el nivell = començar */
       return va; } };

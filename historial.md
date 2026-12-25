@@ -696,3 +696,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v470
 - Ella: a Cops de vent «la instrucció queda a dos llocs» → la frase de la pantalla dels nivells (#tria>p) amagada als 5 jocs de Seguim jugant (reptes-inici.js); hi queden el dibuix i els nivells. «Cc per a tots els jocs».
+
+
+## 25-12-2026 — v471
+- Ella: «es llegeix la instrucció, molt bé, però després el som-hi també hauria de dir som-hi a tots els jocs» → a la pantalla d'instrucció dels jocs de Reptes, la veu llegeix la instrucció i acaba dient «Som-hi!» (reptes-inici.js). Interpretació meva (el missatge d'aclariment es va tallar); ella: «Cc».
