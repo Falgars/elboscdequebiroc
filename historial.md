@@ -660,3 +660,11 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 24-12-2026 — v463
 - Reptes (ella: «A la capçalera de Reptes hi tornaria a posar la fila de 10 glans grises. Queda millor»; opció a): torna la fila de 10 glans a dalt de Reptes, les del NIVELL on ets (com Vocabulari, Comunicació, Gramàtica i casa). El número de glans i l'animació de les monedes que s'ajunten al número, amagats (tabbar.js). La gla nova: fins a la 10 del nivell, viatge a casa; després, reptes.html?nou=1 (la fila brilla). Les glans de més, al progrés.
+
+
+## 25-12-2026 (sense versió)
+- Ella: al Nivell 5 fent reptes no s'omple el roure. Prova: rondes noves al Nivell 5 → 3 glans enceses, el codi va bé. Causa probable: rondes repetides (una moneda per ronda en total). Opcions a/b/c; ella: «Observem». Res canviat.
+
+
+## 25-12-2026 — v464
+- Reptes (ella: «No està bé que reptes funcioni com els altres. Molta gent no pot fer 100 activitats de reptes» → «cada activitat dona una gla»; jo: que compti per passar; ella: «Ok Cc»): CADA ACTIVITAT de Reptes = 1 GLA (100 punts; tema.js, tabbar.js, simbols.js). Reptes continua comptant per passar de nivell (10+10+10+10): 10 activitats per nivell. La moneda de 50 de Reptes → GLA daurada/grisa (ESP.GLA/GLAG a espurnes.js; rondes, fulles de Seguim jugant, sobres de Dies anteriors, pantalles finals). Cada activitat nova fa el viatge a casa (fins a la 10a del nivell). Diapositiva de Reptes: «1 = gla» (la d'abans, comentada a index.html).

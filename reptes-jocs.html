@@ -49,7 +49,7 @@ main{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 14px 30px;max-
   document.getElementById('jocs').innerHTML = J.map(j => `<a class="fulla" href="${j.href}" aria-label="${j.nom}">${FULLA(j.c, j.d)}<span class="${j.nom.length > 4 ? 'll' : ''}">${j.nom}</span><i class="pr" data-fet="${j.fet() ? 1 : 0}"></i></a>`).join('')
     + Array.from({length: AVIAT}, () => `<div class="fulla off" aria-hidden="true">${FULLA('#d9cbb4', '#b3a081')}<span>🌱 Aviat</span></div>`).join('');
   // la gla de Reptes a la cantonada: grisa → daurada quan el joc s'ha fet alguna vegada
-  document.querySelectorAll('.pr').forEach(i => { try { SIMB.put(i, 'moneda', /* 23-12-2026: moneda grisa/daurada (abans 'tick') */ i.dataset.fet === '1'); } catch {} });
+  document.querySelectorAll('.pr').forEach(i => { try { SIMB.put(i, 'gla' /* v464; abans 'moneda' */, /* 23-12-2026: moneda grisa/daurada (abans 'tick') */ i.dataset.fet === '1'); } catch {} });
 })();
 </script>
 </body>

@@ -24,6 +24,6 @@
   // 9-12-2026 (ella, opció c): GLA QUE S'OMPLE de baix a dalt (frac 0-1) = punts que porta cap a la gla següent (25/50/75/100)
   SIMB.glaP = frac => { const t = Math.round((1 - Math.max(0, Math.min(1, frac))) * 100);
     return `<svg viewBox="-13 -18 26 34" aria-hidden="true"><g>${gla(false).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g><g style="clip-path:inset(${t}% 0 0 0)">${gla(true).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></svg>`; };
-  SIMB.reptesP = () => 50 * SIMB.fets().length;   // 15-12-2026: 50 per ronda (abans 25)   // punts de Reptes (25 per ronda i nivell nous)
+  SIMB.reptesP = () => 100 * SIMB.fets().length; /* 25-12-2026 (ella, Ok Cc, v464): a REPTES CADA ACTIVITAT = UNA GLA SENCERA (100 punts; abans 50 = mitja gla) */   // 15-12-2026: 50 per ronda (abans 25)   // punts de Reptes (25 per ronda i nivell nous)
   window.SIMB = SIMB;
 })();
