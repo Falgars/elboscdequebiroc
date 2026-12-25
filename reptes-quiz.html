@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<script src="porta.js"></script><script src="nivells.js"></script>
+<script src="porta.js"></script><script src="nivells.js"></script><script src="pausa.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reptes · Animals · Quebiroc</title>
 <meta name="theme-color" content="#7b4fd6">
@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:18px/1.4 Quicksand,system-ui,sans-serif;display:flex;flex-direction:column}
 /* CASETA A LES PANTALLES DE TRIAR (ella, 8-12-2026, opció a): llista de rondes, tria de nivell i final; no durant les preguntes */
-.homebtn{margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:#1f6a36;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homebtn svg{width:26px;height:26px}body.playing .homebtn{display:none}
+.homebtn{margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:#1f6a36;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}.homebtn svg{width:26px;height:26px}body.playing .homebtn{display:none}#qjbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(rgba(255,250,240,0),#fffaf0 35%)}body.playing #qjbar{display:flex}body.playing main{padding-bottom:96px}#qjbar .gjre{padding:12px 24px;border:0;border-radius:999px;background:#fff;color:#3a2a1a;font:700 19px/1.1 Quicksand,system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.14)}#qjbar .gjre:active{transform:translateY(2px)}.qcapa .cofre{padding:16px 12px 100px}   /* v465 */
 header{background:var(--c);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px}
 .back{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.2);display:grid;place-items:center}
 header h1{margin:0;font:700 24px/1.1 Quicksand,sans-serif;flex:1}
@@ -2891,6 +2891,13 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
       $('go').onclick = som; };
     paint(); }
   // el cofre: paraula + dibuix; tocar = la veu; «Som-hi!» comença el repte d'aquest nivell (també des de «Repassa» de la pantalla final)
+  // 25-12-2026 (ella, «A Cc», v465): DURANT EL QUIZ, a baix: «↻ Torna a començar» + COFRE (les paraules d'aquest nivell en una capa; el rellotge s'atura i continua on era)
+  { const b = document.createElement('div'); b.id = 'qjbar'; b.className = 'qbar'; b.innerHTML = '<button type="button" class="gjre">↻ Torna a començar</button>'; if (window.QCOFRE) b.appendChild(QCOFRE.boto()); document.body.appendChild(b);
+    b.querySelector('.gjre').onclick = () => { try { QPAUSA.neteja(); } catch {} clearInterval(tm); lock = true; try { speechSynthesis.cancel(); } catch {} som(); };
+    const c = b.querySelector('.qcof'); if (c) c.onclick = () => { const W = COFRES[CK + ':' + RD.id + ':' + L]; if (!W) return;
+      const o = QCOFRE.obreHtml(`<div class="cofre"><p class="ct">${LVI[L]} ${LVN[L]} · Toca i escolta</p><div class="cgrid">${W.map(([e, w], i) => `<button type="button" class="cw" data-i="${i}"><span class="e">${PIC(e)}</span>${w.replace("'", '’')}</button>`).join('')}</div></div>`);
+      if (o) o.querySelectorAll('.cw').forEach(x => x.onclick = () => { o.querySelectorAll('.cw.on').forEach(y => y.classList.remove('on')); x.classList.add('on'); say(W[+x.dataset.i][1]); }); };
+    const vis = () => { if (c) c.hidden = !(RD && COFRES[CK + ':' + RD.id + ':' + L]); }; new MutationObserver(vis).observe(document.body, {attributes: true, attributeFilter: ['class']}); }
   function obreCofre(l) { L = l; stopFan(); const W = COFRES[CK + ':' + RD.id + ':' + L]; document.body.classList.remove('playing'); $('dots').innerHTML = '';
         main.innerHTML = `<div class="cofre"><p class="ct">${LVI[L]} ${LVN[L]} · Toca i escolta</p><div class="cgrid">${W.map(([e, w], i) => `<button type="button" class="cw" data-i="${i}"><span class="e">${PIC(e)}</span>${w.replace("'", '’')}</button>`).join('')}</div><div class="mode"><button type="button" class="go" id="go2">Som-hi!</button></div></div>`;
         main.querySelectorAll('.cw').forEach(b => b.onclick = () => { main.querySelectorAll('.cw.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); say(W[+b.dataset.i][1]); });

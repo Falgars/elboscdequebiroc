@@ -221,13 +221,13 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
         arena.innerHTML = `<p class="bigname" id="nx"></p><div class="grid16${set.length === 10 ? ' g5' : ''}">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
         st.n = st.left16.pop(); $('nx').textContent = W[st.n]; say(W[st.n]); if (this.lv === 2) { $('slabel').textContent = TEMA.unit;   // la veu diu el color quan surt escrit
           // Difícil: botó per tornar a començar, a baix de tot
-          arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a començar</button>');
+          arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<div class="qbar"><button class="restart" id="rst" type="button">↻ Torna a començar</button>' + (window.QCOFRE ? QCOFRE.boto().outerHTML : '') + '</div>' /* v465: + cofre */);
           $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; }
         else { // Fàcil i Mitjà: el rècord d'aquest nivell, a baix de tot
           const rb = store.get(recKey(G, G.lv)); arena.querySelector('.grid16').classList.add('wbtn');
           // Fàcil i Mitjà: el rècord surt al 3-2-1, no durant el joc; tot ben gran i botó per tornar a començar
           { arena.querySelector('.grid16').classList.add(G.lv === 0 ? 'easy' : 'mid'); $('nx').classList.add('easy');
-            arena.insertAdjacentHTML('beforeend', '<button class="restart" id="rst" type="button">↻ Torna a començar</button>'); $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; } } },
+            arena.insertAdjacentHTML('beforeend', '<div class="qbar"><button class="restart" id="rst" type="button">↻ Torna a començar</button>' + (window.QCOFRE ? QCOFRE.boto().outerHTML : '') + '</div>' /* v465: + cofre */); $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; } } },
       tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); st.tried = true; if (this.first) { st.score++; if (!st.left16.length) st.score = 10; setScore(st.score); st.wrong = false; } /* 15-12-2026 (ella): els errors no penalitzen */ else if (!this.lower) { st.score++; setScore(st.score); } if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; say(W[st.n]); if (this.lower) $('tbar').style.transform = `scaleX(${st.left16.length / st.total})`; }
         else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); T(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.tried = true; st.wrong = true; if (this.pen) frz(); /* abans: restava o sumava segons */ } },
       frame() { if (!this.lower) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },   // segons que queden, de 30 cap a 0

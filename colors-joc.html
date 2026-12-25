@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<script src="porta.js"></script><script src="nivells.js"></script>
+<script src="porta.js"></script><script src="nivells.js"></script><script src="pausa.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jocs dels colors · Quebiroc</title>
 <meta name="theme-color" content="#ff8a2b">
@@ -443,7 +443,7 @@ body.lv0 #sm{font-size:28px}
     <div class="score" id="gscore"><b id="score">0</b><small id="slabel">punts</small></div>
   </header>
   <div class="arena" id="arena"></div>
-  <button class="restart grst" id="grst" type="button" hidden>↻ Torna a començar</button>
+  <div class="qbar gbar"><button class="restart grst" id="grst" type="button" hidden>↻ Torna a començar</button><button type="button" class="qcof" id="gcof" aria-label="El cofre: repassa les paraules"></button></div>   <!-- 25-12-2026 (ella, v465): cofre al costat de «Torna a començar» -->
 </section>
 <div class="flash" id="flash"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -481,6 +481,13 @@ body.lv0 #sm{font-size:28px}
 <script src="colors-missio.js"></script>
 <script src="espurnes.js"></script>
 <script src="colors-joc.js"></script>
+<style>/* 25-12-2026 (ella, v465): COFRE DURANT EL JOC, al costat de «Torna a començar» */
+.gbar{align-self:center;margin:0 0 max(14px,env(safe-area-inset-bottom))}.gbar .grst{margin:0}.gbar:has(.grst[hidden]){display:none}.qbar .restart{margin:0}
+</style>
+<script>(() => { const c = document.getElementById('gcof'); if (c && window.QCOFRE) c.innerHTML = QCOFRE.SVG;
+  /* el cofre del tema en una capa: el joc s'atura i, en tancar-lo, continua on era */
+  document.addEventListener('click', e => { if (!e.target.closest('.qcof') || !window.QCOFRE) return; e.preventDefault(); const u = TEMA.u('colors-llista.html'); QCOFRE.obre(u + (u.includes('?') ? '&' : '?') + 'capa=1'); });
+})();</script>
 <script>/* 15-12-2026 (ella): el títol de la llista de jocs = el nom del tema, com a l'arbre («Nombres 1-10», «Colors-10», «Mamífers-20») */
 (() => { const f = () => { const h = document.querySelector('.mh h1'); if (!h || typeof TEMA === 'undefined') return; const mida = (TEMA.etiqOff || TEMA.etiq || '').match(/\d+/); h.textContent = TEMA.nom + (TEMA.un && mida ? '-' + mida[0] : ''); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(f, 0)); else f(); })();</script>
