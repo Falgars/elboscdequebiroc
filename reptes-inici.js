@@ -6,7 +6,7 @@
    Ús: QINICI.posa({joc, llarga: lv => html, curta: lv => html, nivell: () => LV, comenca: fn}) → torna va() (per a «Torna a jugar»). */
 (() => {
   const st = document.createElement('style');
-  st.textContent = '#go{display:none!important}'
+  st.textContent = '#go{display:none!important}#tria>p{display:none!important}'   /* v470 (ella: «la instrucció queda a dos llocs»): la frase de la pantalla dels nivells s'amaga; ja la diu la pantalla d'instrucció */
     + '.qini{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px 20px max(22px,env(safe-area-inset-bottom));background:#fff7e8;text-align:center}'
     + '.qini .qq{width:min(32vw,120px);height:min(32vw,120px)}.qini .qq svg{width:100%;height:100%;display:block}'
     + '.qini p{margin:0;max-width:340px;color:#3a2410;font:800 clamp(19px,5.5vw,23px)/1.4 Quicksand,system-ui,sans-serif}'

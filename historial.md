@@ -692,3 +692,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v469
 - Ella: «que a cap joc estigués marcat el nivell; que quan cliques nivell ja és com si diguessis som-hi» → «Sí Cc». Vocabulari (colors-joc.js: paint sense «on»/✓, clic = start; #lgo amagat; cercles amagats), Gramàtica (gram-tema.html: sense «ok», clic = #som.click(); #som amagat), quizzos (sense «on»/✓) i Seguim jugant (reptes-inici.js treu «on» en entrar).
+
+
+## 25-12-2026 — v470
+- Ella: a Cops de vent «la instrucció queda a dos llocs» → la frase de la pantalla dels nivells (#tria>p) amagada als 5 jocs de Seguim jugant (reptes-inici.js); hi queden el dibuix i els nivells. «Cc per a tots els jocs».
