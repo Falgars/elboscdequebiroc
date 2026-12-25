@@ -710,3 +710,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v474
 - Cops de vent (ella, «CC»): els 4 elements repartits igual (espais .sp, viewBox de la fulla retallat a 228) i, quan l'endevines, passa sol a la següent paraula als 1,8 s (si la fulla cau, es manté «Següent ➜» per poder llegir la paraula).
+
+
+## 25-12-2026 — v475
+- Cops de vent (ella, «A Cc… Cc»): paraules dels TEMES DE VOCABULARI (reptes-vent-data.js, 512 paraules de 28 temes, article ja escrit); cofre de 20 del tema durant el joc (capa, el temps s'atura); rellotge per paraula Mitjà 40 s / Difícil 30 s (Fàcil sense temps); 5 paraules, nota sobre 10 (2 per paraula); vides al mig, més separades i per sobre de la branca («massa enganxades»).

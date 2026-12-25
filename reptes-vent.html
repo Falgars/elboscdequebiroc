@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<script src="porta.js"></script><script src="nivells.js"></script>
+<script src="porta.js"></script><script src="nivells.js"></script><script src="pausa.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cops de vent · Quebiroc</title>
 <meta name="theme-color" content="#e8f3fb"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
@@ -29,13 +29,13 @@ header h1{margin:0;font-size:24px;flex:1}
 .go{min-height:60px;width:min(100%,340px);border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a8520c}
 #joc{flex:1;display:none;flex-direction:column;min-height:0}
 body.playing #tria{display:none}body.playing #joc{display:flex}
-.esc{position:relative;flex:0 0 auto;height:min(36vh,250px);min-height:150px}.buit{flex:1}.sp{flex:1}.sp.sm{flex:.45}   /* v474 (ella): els 4 elements (fulla, tema, quadrats, teclat) REPARTITS IGUAL: tres espais iguals (.sp) a dalt, entre la fulla i el tema, i entre els quadrats i el teclat. v468: .esc{flex:1 1 auto}.buit{flex:.45} */   /* v468 (ella): espai més equilibrat (fulla més gran, paraula entre la fulla i el teclat); v467: .esc{flex:0 1 46%}.buit{flex:1} */   /* v467: la paraula més amunt; l'espai que sobra, sota la paraula */
+.esc{position:relative;flex:0 0 auto;height:min(36vh,250px);min-height:150px;padding-top:30px}.esc svg{top:30px!important;height:calc(100% - 30px)!important}.buit{flex:1}.sp{flex:1}.sp.sm{flex:.45}   /* v474 (ella): els 4 elements (fulla, tema, quadrats, teclat) REPARTITS IGUAL: tres espais iguals (.sp) a dalt, entre la fulla i el tema, i entre els quadrats i el teclat. v468: .esc{flex:1 1 auto}.buit{flex:.45} */   /* v468 (ella): espai més equilibrat (fulla més gran, paraula entre la fulla i el teclat); v467: .esc{flex:0 1 46%}.buit{flex:1} */   /* v467: la paraula més amunt; l'espai que sobra, sota la paraula */
 .esc svg{position:absolute;inset:0;width:100%;height:100%}
 #fulla{transform-box:view-box;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .vent path{stroke:#9cc3dd;stroke-width:5;fill:none;stroke-linecap:round;opacity:0}
 .vent.bufa path{animation:bufa .8s ease-out}
 @keyframes bufa{0%{opacity:0;transform:translateX(-60px)}30%{opacity:1}100%{opacity:0;transform:translateX(90px)}}
-.forca{position:absolute;right:12px;top:8px;display:flex;gap:4px}.forca i{width:14px;height:22px;border-radius:7px;background:#5aa646}.forca i.off{background:#cfdfe9}
+.forca{position:absolute;left:0;right:0;top:0;display:flex;justify-content:center;gap:9px}.forca i{width:13px;height:21px;border-radius:7px;background:#5aa646;box-shadow:0 2px 0 rgba(0,0,0,.12)}   /* v475 (ella: «massa enganxades»): les vides al mig, més separades i lluny de la branca. Abans: right:12px;top:8px;gap:4px, 14x22 */.forca i.off{background:#cfdfe9}
 .pista{flex:none;text-align:center;font-weight:800;font-size:20px;color:#1e4a66;margin:2px 0}
 .pista span{background:#fff;border-radius:999px;padding:4px 14px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .slots{flex:none;display:flex;flex-wrap:nowrap;justify-content:center;gap:var(--g,5px);padding:8px 8px 4px}   /* v467: abans flex-wrap:wrap (la paraula es partia en dues ratlles) */
@@ -61,6 +61,10 @@ body.fi #fi{display:flex}
 #again{background:#ef8a25;color:#fff;box-shadow:0 4px 0 #a8520c}#tomenu{background:#fff;color:#1e4a66;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 /* v467: COMPTE ENRERE, igual que a tota l'app: fons verd bosc, número en cercle taronja, la frase a dalt */
 .cdn{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:20px;background:#2f5d3a;text-align:center}.cdn .tens{margin:0;max-width:330px;color:#fff;font:800 clamp(21px,6.2vw,25px)/1.35 Quicksand,sans-serif}.cdn b{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:#ff9f1c;color:#fff;border:8px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.2);font:900 96px/1 Quicksand,sans-serif;animation:cdp .9s ease-out both}.cdn b.som{width:auto;height:auto;padding:20px 30px;border-radius:999px;font-size:clamp(44px,13vw,56px)}@keyframes cdp{from{transform:scale(.4);opacity:0}30%{transform:scale(1.08);opacity:1}to{transform:scale(1)}}
+/* v475 (ella): cofre del tema al costat del tema; article ja escrit davant dels quadrats; barra de temps */
+.pista{display:flex;align-items:center;justify-content:center;gap:10px}.pista .qcof{width:50px;height:44px;border-radius:13px}.pista .qcof svg{width:34px;height:31px}
+.sl.fix.art{border:0;background:none;box-shadow:none;width:auto;padding:0 4px 0 0;font-size:calc(var(--cw,38px) * .62);color:#1e4a66}
+#joc{position:relative}.tb{position:absolute;left:14px;right:14px;top:6px;height:12px;border-radius:6px;background:#cfdfe9;z-index:2}.tb[hidden]{display:none}.tb i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#ef8a25;width:100%}.tb b{position:absolute;top:-9px;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:#fff;color:#7a3e08;font:800 16px/30px Quicksand,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.2);transform:translateX(-50%)}.tb.urg i{background:#e5383b}.tb.urg b{color:#b3191c;animation:tbp .5s ease-in-out infinite alternate}@keyframes tbp{to{transform:translateX(-50%) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.vent.bufa path{animation:none}#fulla{transition:none}}
 </style>
 </head>
@@ -78,6 +82,7 @@ body.fi #fi{display:flex}
 </section>
 
 <section id="joc">
+  <div class="tb" id="tb" hidden><i></i><b></b></div>   <!-- v475: rellotge (Mitjà 40 s, Difícil 30 s per paraula) -->
   <div class="sp"></div>
   <div class="esc">
     <svg viewBox="0 0 360 228" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="overflow:visible"><!-- v474: abans viewBox 0 0 360 260 (espai buit sota la fulla) -->
@@ -89,7 +94,7 @@ body.fi #fi{display:flex}
     <div class="forca" id="forca" aria-label="Força de la fulla"></div>
   </div>
   <div class="sp sm"></div>
-  <div class="pista"><span id="pista"></span></div>
+  <div class="pista"><span id="pista"></span><button type="button" class="qcof" id="vcof" aria-label="El cofre del tema: 20 paraules"></button></div>
   <div class="slots" id="slots" aria-live="polite"></div>
   <button type="button" class="nx" id="nx">Següent ➜</button>
   <div class="buit"></div>
@@ -99,7 +104,7 @@ body.fi #fi{display:flex}
 <div id="fi"><div class="q" id="fq"></div><div class="big" id="nota"></div><p id="frase"></p><div class="coin" id="coin" hidden></div>
   <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
 
-<script src="colors-data.js"></script>
+<script src="colors-data.js"></script><script src="reptes-vent-data.js"></script>
 <script src="espurnes.js"></script><script src="reptes-inici.js"></script>
 <script>
 (() => {
@@ -116,7 +121,9 @@ body.fi #fi{display:flex}
     'Transports': ['bicicleta', 'autobús', 'vaixell', 'avió', 'tren', 'cotxe', 'moto', 'metro'],
     'Professions': ['metge', 'mestra', 'cuiner', 'bomber', 'pagès', 'fuster', 'perruquer', 'pintor']
   };
-  const ALL = Object.entries(P).flatMap(([c, ws]) => ws.map(w => ({c, w})));
+  /* const ALL = Object.entries(P).flatMap(([c, ws]) => ws.map(w => ({c, w})));   v474 i abans: la llista P d'aquí dalt (feta per mi, no de Vocabulari) */
+  const ALL = (window.VENT || []).map(([t, a, w]) => ({t, a, w, c: (window.VENT_NOM || {})[t] || ''}));   /* v475 (ella, «A Cc»: «és més coherent»): les paraules dels TEMES DE VOCABULARI */
+  const TT = [0, 40, 30];   /* v475 (ella): Fàcil sense temps, Mitjà 40 s per paraula, Difícil 30 s per paraula; amb el cofre obert, el temps s'atura (pausa.js) */
   const MAX = [10, 7, 4];   // cops de vent que aguanta la fulla (vides). 25-12-2026 (ella, v467): 10/7/4; abans [8, 6, 4]
   const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const say = t => { try { sayCa(t, null, .95); } catch {} };
@@ -133,14 +140,21 @@ body.fi #fi{display:flex}
   const leaf = () => { const f = err / MAX[LV]; $('fulla').style.transform = `rotate(${f * 38}deg) translateX(${f * 14}px)`; };
   const slots = (sol, nouIdx) => { $('slots').classList.toggle('sol', !!sol);
     { const n = [...word.w].length, g = n > 9 ? 3 : 5, cw = Math.max(20, Math.min(40, Math.floor((Math.min(innerWidth, 460) - 16 - g * (n - 1)) / n))); $('slots').style.setProperty('--cw', cw + 'px'); $('slots').style.setProperty('--g', g + 'px'); }   /* v467: tots en una renglera */
-    $('slots').innerHTML = [...word.w].map((ch, i) => /[a-zàèéíïòóúüç]/i.test(ch) ? `<span class="sl${nouIdx && nouIdx.includes(i) ? ' nou' : ''}" data-c="${ch}">${got.has(nrm(ch)) ? ch : ''}</span>` : `<span class="sl fix">${ch}</span>`).join(''); };
+    $('slots').innerHTML = (word.a ? `<span class="sl fix art">${word.a.trim()}</span>` : '') + [...word.w].map((ch, i) => /[a-zàèéíïòóúüç]/i.test(ch) ? `<span class="sl${nouIdx && nouIdx.includes(i) ? ' nou' : ''}" data-c="${ch}">${got.has(nrm(ch)) ? ch : ''}</span>` : `<span class="sl fix">${ch}</span>`).join(''); };
   const start = () => { document.body.classList.remove('fi', 'entre'); document.body.classList.add('playing'); W = mix(ALL).slice(0, 5); pos = 0; res = []; show(); };
   const show = () => { word = W[pos]; got = new Set(['·']); err = 0; lock = false; document.body.classList.remove('entre');
     $('fulla').style.transition = 'none'; $('fulla').style.transform = ''; $('fulla').style.opacity = 1; void $('fulla').getBoundingClientRect(); $('fulla').style.transition = '';
-    document.querySelectorAll('.k').forEach(k => k.classList.remove('si', 'no')); $('pista').textContent = word.c; slots(); forca(); dots(); };
+    document.querySelectorAll('.k').forEach(k => k.classList.remove('si', 'no')); $('pista').textContent = word.c; slots(); forca(); dots(); rell(); };
+  // v475: RELLOTGE PER PARAULA (Mitjà 40 s, Difícil 30 s); si s'acaba, la fulla cau i surt la paraula
+  let RT = 0; const paraRell = () => { cancelAnimationFrame(RT); RT = 0; };
+  const rell = () => { paraRell(); const tb = $('tb'), sec = TT[LV]; tb.hidden = !sec; if (!sec) return; const t0 = performance.now();
+    const pas = () => { if (lock) { paraRell(); return; } const q = Math.max(0, sec - (performance.now() - t0) / 1000), f = q / sec; tb.querySelector('i').style.width = (f * 100) + '%'; const bb = tb.querySelector('b'); bb.style.left = (f * 100) + '%'; bb.textContent = Math.ceil(q); tb.classList.toggle('urg', q <= 5);
+      if (q <= 0) { err = MAX[LV]; leaf(); forca(); finish(false); return; } RT = requestAnimationFrame(pas); }; pas(); };
+  $('vcof').innerHTML = (window.QCOFRE && QCOFRE.SVG) || '';
+  $('vcof').onclick = () => { if (!word || lock || !window.QCOFRE) return; QCOFRE.obre('colors-llista.html?t=' + encodeURIComponent(word.t) + '&capa=1'); };   /* v475 (ella): «es posa el cofre de 20» del tema; el joc i el temps s'aturen */
   const done = () => [...word.w].every(ch => !/[a-zàèéíïòóúüç]/i.test(ch) || got.has(nrm(ch)));
-  const finish = ok => { lock = true; res[pos] = ok ? 'be' : 'mal'; dots();
-    if (ok) { try { ESP.ding(); } catch {} say(word.w); } else { slots(true); const f = $('fulla'); f.style.transition = 'transform 1.6s ease-in, opacity 1.6s ease-in'; f.style.transform = 'translate(60px, 260px) rotate(220deg)'; f.style.opacity = .2; setTimeout(() => say(word.w), 600); }
+  const finish = ok => { lock = true; paraRell(); res[pos] = ok ? 'be' : 'mal'; dots();
+    if (ok) { try { ESP.ding(); } catch {} say((word.a || '') + word.w); } else { slots(true); const f = $('fulla'); f.style.transition = 'transform 1.6s ease-in, opacity 1.6s ease-in'; f.style.transform = 'translate(60px, 260px) rotate(220deg)'; f.style.opacity = .2; setTimeout(() => say((word.a || '') + word.w), 600); }
     setTimeout(() => { if (pos === W.length - 1) end(); else if (ok) { pos++; show(); } /* v474 (ella): si l'endevines, s'espera una mica i passa SOL a la següent (sense «Següent») */ else document.body.classList.add('entre'); }, ok ? 1800 : 1700); };
   const key = k => { if (lock || !word) return; const b = document.querySelector(`.k[data-k="${k}"]`); if (!b || b.classList.contains('si') || b.classList.contains('no')) return;
     const hits = [...word.w].map((ch, i) => nrm(ch) === k ? i : -1).filter(i => i >= 0);
@@ -163,7 +177,7 @@ body.fi #fi{display:flex}
       else { o.innerHTML = `<p class="tens">${fh}</p><b class="som">Som-hi!</b>`; so([523, 659, 784, 1047], 'triangle', .3, .16); setTimeout(() => { o.remove(); start(); }, 700); } };
     pas(); };
   /* v468: ara amb reptes-inici.js (tocar el nivell = començar; 1a vegada, instrucció sencera). Abans: $('go').onclick = compte; $('again').onclick = compte; */
-  { const va = QINICI.posa({joc: 'vent', nivell: () => LV, comenca: start, llarga: lv => `Endevina la paraula <br>lletra a lletra. <br>Si la lletra no hi és, <br>bufa el vent <br>i la fulla es desenganxa. <br>Tens ${MAX[lv]} vides.`, curta: lv => `Endevina la paraula. <br>Tens ${MAX[lv]} vides.`}); $('again').onclick = va; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+  { const va = QINICI.posa({joc: 'vent', nivell: () => LV, comenca: start, llarga: lv => `Endevina la paraula <br>lletra a lletra. <br>Si la lletra no hi és, <br>bufa el vent <br>i la fulla es desenganxa. <br>Tens ${MAX[lv]} vides.${TT[lv] ? ` <br>Tens ${TT[lv]} segons per paraula.` : ''} <br>El cofre t’ajuda.`, curta: lv => `Endevina la paraula. <br>Tens ${MAX[lv]} vides.${TT[lv] ? ` <br>${TT[lv]} segons per paraula.` : ''}`}); $('again').onclick = va; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
 </body>
