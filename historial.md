@@ -718,3 +718,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v476
 - Cops de vent (ella, «Cc»): sense «Següent» en cap cas; si la fulla cau, s'espera 3,8 s (es veu la paraula) i passa sola a la següent.
+
+## 25-12-2026 — v477
+- Cops de vent (ella, «Cc»): dibuix de la paraula a Fàcil (sempre), Mitjà (surt sol quan queden 3 vides o mig temps) i Difícil sense; teclat amb fons beix com a Dictat. Dades: reptes-vent-dib.js (496 dibuixos dels temes de Vocabulari).
