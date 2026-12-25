@@ -706,3 +706,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v473
 - Ella: el «Som-hi!» amb entonació d'animació i, quan el diu, que entri sol a la pantalla → reptes-inici.js: «Som-hi!» amb pitch 1,45 i rate 1,12; en acabar (o als 2,5 s), clica sol el botó i comença el compte enrere. El número de glans per joc de Seguim jugant (1, 2, 3…) i com s'omple el roure: «deixem-ho per més endavant» (apuntat a CLAUDE.md).
+
+
+## 25-12-2026 — v474
+- Cops de vent (ella, «CC»): els 4 elements repartits igual (espais .sp, viewBox de la fulla retallat a 228) i, quan l'endevines, passa sol a la següent paraula als 1,8 s (si la fulla cau, es manté «Següent ➜» per poder llegir la paraula).

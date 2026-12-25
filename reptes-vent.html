@@ -29,7 +29,7 @@ header h1{margin:0;font-size:24px;flex:1}
 .go{min-height:60px;width:min(100%,340px);border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a8520c}
 #joc{flex:1;display:none;flex-direction:column;min-height:0}
 body.playing #tria{display:none}body.playing #joc{display:flex}
-.esc{position:relative;flex:1 1 auto;min-height:150px}.buit{flex:.45}   /* v468 (ella): espai més equilibrat (fulla més gran, paraula entre la fulla i el teclat); v467: .esc{flex:0 1 46%}.buit{flex:1} */   /* v467: la paraula més amunt; l'espai que sobra, sota la paraula */
+.esc{position:relative;flex:0 0 auto;height:min(36vh,250px);min-height:150px}.buit{flex:1}.sp{flex:1}.sp.sm{flex:.45}   /* v474 (ella): els 4 elements (fulla, tema, quadrats, teclat) REPARTITS IGUAL: tres espais iguals (.sp) a dalt, entre la fulla i el tema, i entre els quadrats i el teclat. v468: .esc{flex:1 1 auto}.buit{flex:.45} */   /* v468 (ella): espai més equilibrat (fulla més gran, paraula entre la fulla i el teclat); v467: .esc{flex:0 1 46%}.buit{flex:1} */   /* v467: la paraula més amunt; l'espai que sobra, sota la paraula */
 .esc svg{position:absolute;inset:0;width:100%;height:100%}
 #fulla{transform-box:view-box;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .vent path{stroke:#9cc3dd;stroke-width:5;fill:none;stroke-linecap:round;opacity:0}
@@ -78,8 +78,9 @@ body.fi #fi{display:flex}
 </section>
 
 <section id="joc">
+  <div class="sp"></div>
   <div class="esc">
-    <svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <svg viewBox="0 0 360 228" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="overflow:visible"><!-- v474: abans viewBox 0 0 360 260 (espai buit sota la fulla) -->
       <defs><g id="fl"><path d="M100 8 C118 8 124 26 120 38 C136 28 156 34 154 54 C152 66 140 70 136 74 C154 70 172 80 168 100 C165 116 150 118 142 120 C160 122 172 136 164 154 C158 168 142 166 134 164 C144 178 140 196 122 198 C112 199 106 192 104 188 L104 214 L96 214 L96 188 C94 192 88 199 78 198 C60 196 56 178 66 164 C58 166 42 168 36 154 C28 136 40 122 58 120 C50 118 35 116 32 100 C28 80 46 70 64 74 C60 70 48 66 46 54 C44 34 64 28 80 38 C76 26 82 8 100 8Z" fill="#5aa646" stroke="#2e6b25" stroke-width="5" stroke-linejoin="round"/><path d="M100 30 V200 M100 70 L130 52 M100 70 L70 52 M100 110 L140 92 M100 110 L60 92 M100 150 L132 138 M100 150 L68 138" stroke="#2e6b25" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/></g></defs>
       <path d="M-10 40 Q120 20 250 38 T380 30" stroke="#6b3f1a" stroke-width="16" fill="none" stroke-linecap="round"/>
       <g class="vent" id="vent"><path d="M20 120 q40 -14 80 0 t80 0"/><path d="M40 170 q40 -14 80 0 t70 0"/><path d="M10 215 q30 -10 60 0"/></g>
@@ -87,6 +88,7 @@ body.fi #fi{display:flex}
     </svg>
     <div class="forca" id="forca" aria-label="Força de la fulla"></div>
   </div>
+  <div class="sp sm"></div>
   <div class="pista"><span id="pista"></span></div>
   <div class="slots" id="slots" aria-live="polite"></div>
   <button type="button" class="nx" id="nx">Següent ➜</button>
@@ -139,7 +141,7 @@ body.fi #fi{display:flex}
   const done = () => [...word.w].every(ch => !/[a-zàèéíïòóúüç]/i.test(ch) || got.has(nrm(ch)));
   const finish = ok => { lock = true; res[pos] = ok ? 'be' : 'mal'; dots();
     if (ok) { try { ESP.ding(); } catch {} say(word.w); } else { slots(true); const f = $('fulla'); f.style.transition = 'transform 1.6s ease-in, opacity 1.6s ease-in'; f.style.transform = 'translate(60px, 260px) rotate(220deg)'; f.style.opacity = .2; setTimeout(() => say(word.w), 600); }
-    setTimeout(() => { if (pos === W.length - 1) end(); else document.body.classList.add('entre'); }, ok ? 900 : 1700); };
+    setTimeout(() => { if (pos === W.length - 1) end(); else if (ok) { pos++; show(); } /* v474 (ella): si l'endevines, s'espera una mica i passa SOL a la següent (sense «Següent») */ else document.body.classList.add('entre'); }, ok ? 1800 : 1700); };
   const key = k => { if (lock || !word) return; const b = document.querySelector(`.k[data-k="${k}"]`); if (!b || b.classList.contains('si') || b.classList.contains('no')) return;
     const hits = [...word.w].map((ch, i) => nrm(ch) === k ? i : -1).filter(i => i >= 0);
     if (hits.length) { got.add(k); b.classList.add('si'); slots(false, hits); if (done()) finish(true); }
