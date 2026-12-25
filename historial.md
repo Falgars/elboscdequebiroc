@@ -725,3 +725,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## 25-12-2026 — v478
 - Cops de vent (ella, «Cc a tot»): fulla més petita, «Tema: …» damunt dels quadrats, «↻ Torna a començar» + cofre sota els quadrats (abans el cofre anava al costat del tema).
 - Regla (ella: a): «Torna a començar» + cofre sempre iguals; a baix de tot, o just damunt del teclat si n'hi ha.
+
+## 25-12-2026 — v479
+- Cops de vent (ella, «Cc»): les paraules llargues ja no surten de la pantalla (la mida dels quadrats compta l'article). Comprovades les 512 paraules a 360 i 390 px.
