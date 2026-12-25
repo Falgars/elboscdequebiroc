@@ -702,3 +702,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Ella: «es llegeix la instrucció, molt bé, però després el som-hi també hauria de dir som-hi a tots els jocs» → a la pantalla d'instrucció dels jocs de Reptes, la veu llegeix la instrucció i acaba dient «Som-hi!» (reptes-inici.js). Interpretació meva (el missatge d'aclariment es va tallar); ella: «Cc».
 
 - v472 (ella): «Quan acaba de llegir la instrucció, s'espera un moment i diu: som-hi!» → instrucció amb onend + 0,8 s + «Som-hi!» (només si la pantalla encara hi és).
+
+
+## 25-12-2026 — v473
+- Ella: el «Som-hi!» amb entonació d'animació i, quan el diu, que entri sol a la pantalla → reptes-inici.js: «Som-hi!» amb pitch 1,45 i rate 1,12; en acabar (o als 2,5 s), clica sol el botó i comença el compte enrere. El número de glans per joc de Seguim jugant (1, 2, 3…) i com s'omple el roure: «deixem-ho per més endavant» (apuntat a CLAUDE.md).

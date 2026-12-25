@@ -33,7 +33,11 @@
         o.innerHTML = `<div class="qq" aria-hidden="true">${(typeof ESP !== 'undefined' && ESP.QUERALT) || ''}</div><p>${c.llarga(lv)}</p><button type="button">Som-hi!</button>`;
         document.body.appendChild(o);   /* v472 (ella): la veu llegeix la instrucció; quan acaba, S'ESPERA UN MOMENT i diu «Som-hi!» (si encara no s'ha tocat). Abans (v471): say(llarga + ' Som-hi!') tot seguit */
         try { const v = typeof CA !== 'undefined' && CA.voice; if (v) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(pla(c.llarga(lv))); u.voice = v; u.lang = v.lang; u.rate = .92;
-          u.onend = () => setTimeout(() => { if (o.isConnected) say('Som-hi!'); }, 800); speechSynthesis.speak(u); } } catch {}
+          u.onend = () => setTimeout(() => { if (!o.isConnected) return;
+            /* v473 (ella): «Som-hi!» amb ENTONACIÓ ANIMADA (més agut i més ràpid) i, quan l'acaba de dir, ENTRA SOL al joc (sense tocar res) */
+            const g = new SpeechSynthesisUtterance('Som-hi!'); g.voice = v; g.lang = v.lang; g.rate = 1.12; g.pitch = 1.45; g.volume = 1;
+            let fet = false; const entra = () => { if (fet) return; fet = true; setTimeout(() => { const b = o.isConnected && o.querySelector('button'); if (b) b.click(); }, 250); };
+            g.onend = entra; g.onerror = entra; setTimeout(entra, 2500); speechSynthesis.speak(g); }, 800); speechSynthesis.speak(u); } } catch {}
         o.querySelector('button').onclick = () => { try { localStorage.setItem(K, '1'); speechSynthesis.cancel(); } catch {} o.remove(); compte(lv, '', c.comenca); };   /* la 1a vegada, el compte sense frase: ja s'ha llegit */ };
       document.querySelectorAll('.lv').forEach(b => { b.classList.remove('on'); b.addEventListener('click', () => setTimeout(va, 0)); });   /* v469 (ella): CAP NIVELL MARCAT en entrar */   /* tocar el nivell = començar */
       return va; } };
