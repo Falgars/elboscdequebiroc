@@ -714,3 +714,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v475
 - Cops de vent (ella, «A Cc… Cc»): paraules dels TEMES DE VOCABULARI (reptes-vent-data.js, 512 paraules de 28 temes, article ja escrit); cofre de 20 del tema durant el joc (capa, el temps s'atura); rellotge per paraula Mitjà 40 s / Difícil 30 s (Fàcil sense temps); 5 paraules, nota sobre 10 (2 per paraula); vides al mig, més separades i per sobre de la branca («massa enganxades»).
+
+
+## 25-12-2026 — v476
+- Cops de vent (ella, «Cc»): sense «Següent» en cap cas; si la fulla cau, s'espera 3,8 s (es veu la paraula) i passa sola a la següent.

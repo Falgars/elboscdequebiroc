@@ -155,7 +155,7 @@ body.fi #fi{display:flex}
   const done = () => [...word.w].every(ch => !/[a-zàèéíïòóúüç]/i.test(ch) || got.has(nrm(ch)));
   const finish = ok => { lock = true; paraRell(); res[pos] = ok ? 'be' : 'mal'; dots();
     if (ok) { try { ESP.ding(); } catch {} say((word.a || '') + word.w); } else { slots(true); const f = $('fulla'); f.style.transition = 'transform 1.6s ease-in, opacity 1.6s ease-in'; f.style.transform = 'translate(60px, 260px) rotate(220deg)'; f.style.opacity = .2; setTimeout(() => say((word.a || '') + word.w), 600); }
-    setTimeout(() => { if (pos === W.length - 1) end(); else if (ok) { pos++; show(); } /* v474 (ella): si l'endevines, s'espera una mica i passa SOL a la següent (sense «Següent») */ else document.body.classList.add('entre'); }, ok ? 1800 : 1700); };
+    setTimeout(() => { if (pos === W.length - 1) end(); else { pos++; show(); } /* v476 (ella): TAMBÉ si la fulla cau, s'espera un temps per llegir la paraula (3,8 s) i passa SOLA a la següent; ja no hi ha «Següent». v474: else document.body.classList.add('entre') */ }, ok ? 1800 : 3800); };
   const key = k => { if (lock || !word) return; const b = document.querySelector(`.k[data-k="${k}"]`); if (!b || b.classList.contains('si') || b.classList.contains('no')) return;
     const hits = [...word.w].map((ch, i) => nrm(ch) === k ? i : -1).filter(i => i >= 0);
     if (hits.length) { got.add(k); b.classList.add('si'); slots(false, hits); if (done()) finish(true); }
