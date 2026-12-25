@@ -676,3 +676,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v465
 - Ella: «A tots els jocs i quiz, jo posaria un botó de torna a començar i al costat un botó de cofre» → opcions a/b/c (rellotge); ella: «A Cc» (a tots els nivells, el rellotge s'atura i continua on era). Fet amb pausa.js (rellotge virtual: performance.now, Date.now, setTimeout/setInterval, requestAnimationFrame i animacions s'aturen). Vocabulari: barra #grst + #gcof (i dins l'arena a Tots i Falta); Gramàtica: barra fixa .gjbar (nova, abans no hi havia «Torna a començar»); quizzos: barra fixa #qjbar (nova). Cofre en capa (iframe o HTML) amb botó «▶ Juga». Provat a 360 i 390: el rellotge queda quiet amb el cofre obert i continua en tancar-lo; «Torna a començar» reinicia net.
+
+
+## 25-12-2026 — v466
+- Ella: el botó «Juga» del cofre pujava i baixava → ara és en una franja fixa a baix (.qpeu), el contingut es mou a part (.qin / iframe) i la pàgina de sota no es mou (html.qcapa-on). Ella: a Reptes, en tornar del cofre quedava un buit → la veu torna a dir la pregunta (quizzos) i, a la resta, l'última frase dita (pausa.js guarda l'última veu).
