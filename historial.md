@@ -783,3 +783,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 26-12-2026 — v493
 - ABC (ella, «Cc»): definicions de la K a la P revisades. Canvien «lleó», «ou» i «peix» (abans també podia ser «pop»).
+
+## 26-12-2026 — v494
+- ABC (ella, «Cc»): definicions de la Q a la Z revisades. Canvien «ratolí», «sabates», «tren» i «vaixell» (podien ser «rata», «sandàlies», «tramvia» i «veler»). Totes les definicions de l'ABC queden revisades.
+- Ella: «Centrem-nos en Seguim jugant tota l'estona»; ara, joc per joc.
