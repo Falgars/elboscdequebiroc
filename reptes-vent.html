@@ -46,7 +46,11 @@ body.playing #tria{display:none}body.playing #joc{display:flex}
 .slots.sol .sl:empty::after{content:attr(data-c);color:#d62828}
 .kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#e9dfd0}   /* v477 (ella): fons BEIX com a Dictat i Escriu-ho (abans blau #d6e6f1) */
 /* v477 (ella): EL DIBUIX de la paraula, a l'esquerra de la fulla: Fàcil sempre, Mitjà surt sol com a pista, Difícil mai */
-.vdib{position:absolute;z-index:2;left:10px;top:calc(30px + 32%);width:clamp(78px,24vw,100px);aspect-ratio:1;background:#fff;border-radius:18px;box-shadow:0 3px 0 rgba(0,0,0,.12),0 0 0 3px #f2c14e;display:flex;align-items:center;justify-content:center;padding:8px}.vdib[hidden]{display:none}.vdib svg{width:100%;height:100%}.vdib.pop{animation:vpop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes vpop{from{transform:scale(0)}to{transform:scale(1)}}
+.vdib{position:absolute;z-index:2;left:10px;top:calc(30px + 32%);width:clamp(78px,24vw,100px);aspect-ratio:1;background:#fff;border-radius:18px;box-shadow:0 3px 0 rgba(0,0,0,.12),0 0 0 3px #f2c14e;display:flex;align-items:center;justify-content:center;padding:8px}.vdib[hidden]{display:none}
+/* v485: els temes de nom llarg, en una sola renglera (si no, les vides quedaven tapades en mòbils petits) */
+.pista span{white-space:nowrap}.pista span.ll{font-size:16px;padding:5px 10px}
+/* v485 (ella, 26-12-2026): a Fàcil i Mitjà, DIBUIX A L'ESQUERRA i FULLA A LA DRETA, repartits igual (centres a 27 % i 73 % de l'amplada; vegeu posaFulla) */
+.esc.amb .vdib{left:27%;top:auto;transform:translate(-50%,-50%);width:min(34vw,var(--vd,120px));padding:9px}.esc.amb .vdib.pop{animation:none}.vdib svg{width:100%;height:100%}.vdib.pop{animation:vpop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes vpop{from{transform:scale(0)}to{transform:scale(1)}}
 .kr{display:flex;justify-content:center;gap:4px}
 .k{flex:1 1 0;max-width:46px;height:clamp(44px,7vh,56px);border:0;border-radius:9px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);font:700 clamp(20px,6vw,26px)/1 Quicksand,sans-serif;color:#2a1a0e;padding:0}
 .k.si{background:#c9f2d6;color:#1f6b35;box-shadow:none}.k.no{background:#e9e2e2;color:#b5a8a8;box-shadow:none}
@@ -90,9 +94,9 @@ body.fi #fi{display:flex}
   <div class="esc"><div class="vdib" id="vdib" hidden></div>
     <svg viewBox="0 0 360 228" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="overflow:visible"><!-- v474: abans viewBox 0 0 360 260 (espai buit sota la fulla) -->
       <defs><g id="fl"><path d="M100 8 C118 8 124 26 120 38 C136 28 156 34 154 54 C152 66 140 70 136 74 C154 70 172 80 168 100 C165 116 150 118 142 120 C160 122 172 136 164 154 C158 168 142 166 134 164 C144 178 140 196 122 198 C112 199 106 192 104 188 L104 214 L96 214 L96 188 C94 192 88 199 78 198 C60 196 56 178 66 164 C58 166 42 168 36 154 C28 136 40 122 58 120 C50 118 35 116 32 100 C28 80 46 70 64 74 C60 70 48 66 46 54 C44 34 64 28 80 38 C76 26 82 8 100 8Z" fill="#5aa646" stroke="#2e6b25" stroke-width="5" stroke-linejoin="round"/><path d="M100 30 V200 M100 70 L130 52 M100 70 L70 52 M100 110 L140 92 M100 110 L60 92 M100 150 L132 138 M100 150 L68 138" stroke="#2e6b25" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/></g></defs>
-      <path d="M-10 40 Q120 20 250 38 T380 30" stroke="#6b3f1a" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M-240 34 Q-120 52 -10 40 Q120 24 250 34 Q400 46 620 26" stroke="#6b3f1a" stroke-width="16" fill="none" stroke-linecap="round"/>
       <g class="vent" id="vent"><path d="M20 120 q40 -14 80 0 t80 0"/><path d="M40 170 q40 -14 80 0 t70 0"/><path d="M10 215 q30 -10 60 0"/></g>
-      <g id="fulla" style="transform-origin:200px 30px"><g transform="translate(200 30) rotate(180) scale(.68) translate(-100 -214)"><use href="#fl"/></g></g>
+      <g id="penja"><g id="fulla" style="transform-origin:200px 30px"><g transform="translate(200 30) rotate(180) scale(.68) translate(-100 -214)"><use href="#fl"/></g></g></g>
     </svg>
     <div class="forca" id="forca" aria-label="Força de la fulla"></div>
   </div>
@@ -147,13 +151,18 @@ body.fi #fi{display:flex}
   const dots = () => $('dots').innerHTML = W.map((_, i) => `<i class="${res[i] || (i === pos ? 'now' : '')}"></i>`).join('');
   const forca = () => $('forca').innerHTML = Array.from({length: MAX[LV]}, (_, i) => `<i class="${i < MAX[LV] - err ? '' : 'off'}"></i>`).join('');
   const leaf = () => { const f = err / MAX[LV]; $('fulla').style.transform = `rotate(${f * 38}deg) translateX(${f * 14}px)`; };
+  /* v485: col·loca la fulla (al mig a Difícil; a la dreta, amb el dibuix a l'esquerra, a Fàcil i Mitjà) i el dibuix a la mateixa alçada */
+  const posaFulla = () => { const e = document.querySelector('.esc'), v = [...e.children].find(x => x.tagName.toLowerCase() === 'svg'), W0 = e.clientWidth, H0 = v.clientHeight, amb = LV < 2; if (!W0 || !H0) return; e.classList.toggle('amb', amb);
+    const k = Math.min(W0 / 360, H0 / 228); $('penja').setAttribute('transform', `translate(${amb ? 180 + .23 * W0 / k - 200 : -20} 0)`);
+    if (amb) { const mig = 30 + (H0 - 228 * k) / 2 + 120 * k, alt = 128 * k; $('vdib').style.top = mig + 'px'; e.style.setProperty('--vd', Math.round(alt) + 'px'); } else $('vdib').style.top = ''; };
+  addEventListener('resize', () => posaFulla());
   const slots = (sol, nouIdx) => { $('slots').classList.toggle('sol', !!sol);
     { const n = [...word.w].length, g = n > 8 ? 3 : 5, k = word.a ? .5 * word.a.trim().length + .1 : 0, cw = Math.max(18, Math.min(40, Math.floor((Math.min(innerWidth, 460) - 16 - g * n) / (n + k)))); $('slots').style.setProperty('--cw', cw + 'px'); $('slots').style.setProperty('--g', g + 'px'); }   /* v479 (ella: «la televisió» sortia de la pantalla): ara també compta l'espai de l'ARTICLE. v467: (amplada - g*(n-1)) / n */   /* v467: tots en una renglera */
     $('slots').innerHTML = (word.a ? `<span class="sl fix art">${word.a.trim()}</span>` : '') + [...word.w].map((ch, i) => /[a-zàèéíïòóúüç]/i.test(ch) ? `<span class="sl${nouIdx && nouIdx.includes(i) ? ' nou' : ''}" data-c="${ch}">${got.has(nrm(ch)) ? ch : ''}</span>` : `<span class="sl fix">${ch}</span>`).join(''); };
   const start = () => { document.body.classList.remove('fi', 'entre'); document.body.classList.add('playing'); W = mix(LV < 2 ? ALL.filter(dib) : ALL).slice(0, 5);   /* v477: a Fàcil i Mitjà, només paraules amb dibuix (la família no en té) */ pos = 0; res = []; show(); };
   const show = () => { word = W[pos]; got = new Set(['·']); err = 0; lock = false; document.body.classList.remove('entre');
     $('fulla').style.transition = 'none'; $('fulla').style.transform = ''; $('fulla').style.opacity = 1; void $('fulla').getBoundingClientRect(); $('fulla').style.transition = '';
-    document.querySelectorAll('.k').forEach(k => k.classList.remove('si', 'no')); $('pista').textContent = word.c; slots(); forca(); dots(); rell(); if (LV === 0) posaDib(false); else $('vdib').hidden = true; };
+    document.querySelectorAll('.k').forEach(k => k.classList.remove('si', 'no')); $('pista').textContent = word.c; $('pista').parentElement.classList.toggle('ll', word.c.length > 24); slots(); forca(); dots(); rell(); if (LV < 2) posaDib(false); else $('vdib').hidden = true; posaFulla(); };   /* v485 (ella): a Mitjà, el dibuix també surt SEMPRE (abans, només com a pista) */
   // v475: RELLOTGE PER PARAULA (Mitjà 40 s, Difícil 30 s); si s'acaba, la fulla cau i surt la paraula
   let RT = 0; const paraRell = () => { cancelAnimationFrame(RT); RT = 0; };
   const rell = () => { paraRell(); const tb = $('tb'), sec = TT[LV]; tb.hidden = !sec; if (!sec) return; const t0 = performance.now();

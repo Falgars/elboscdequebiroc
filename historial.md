@@ -754,3 +754,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Compte enrere de Seguim jugant i quizzos (ella: «no es dona temps de llegir la instrucció»; «Cc»): primer la frase, escrita i dita; els números comencen quan la veu acaba. Una sola frase per joc, sense les vides (abans, dues o tres).
 - Botó «Després ➜» tret de tot arreu (ella): amagat també a Lletres que volen.
 - Parlat, sense decidir: llocs interiors al Vocabulari (oficina, restaurant, hospital, supermercat, cinema).
+
+## 26-12-2026 — v485
+- Cops de vent (ella, «Cc»): a Mitjà el dibuix surt sempre; a Fàcil i Mitjà, dibuix a l'esquerra i fulla a la dreta, repartits igual. La branca va de banda a banda i els temes de nom llarg caben en una sola línia (abans, en mòbils petits, el rellotge tapava les vides).
