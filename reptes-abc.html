@@ -125,23 +125,23 @@ body.fi #fi{display:flex}
     ['F', 'formatge', 'Es fa amb llet. N’hi ha de molts tipus.'], ['F', 'finestra', 'Per aquí entra la llum a casa.'], ['F', 'formiga', 'Insecte molt petit que viu en grups molt grans.'],
     ['G', 'gat', 'Animal de casa que fa «mèu».'], ['G', 'girafa', 'Animal amb el coll molt llarg.'], ['G', 'gener', 'El primer mes de l’any.'],
     ['H', 'hospital', 'Hi vas quan estàs molt malalt.'], ['H', 'hivern', 'L’estació més freda de l’any.'], ['H', 'helicòpter', 'Vola amb unes pales que giren a dalt.'],
-    ['I', 'illa', 'Terra amb aigua per tots els costats.'], ['I', 'iguana', 'Rèptil verd amb una cresta a l’esquena.'],
-    ['J', 'jaqueta', 'Roba d’abric que s’obre per davant, amb botons o cremallera.'], ['J', 'juliol', 'El setè mes de l’any.'],
-    ['K', 'kiwi', 'Fruita marró per fora i verda per dins.'],
+    ['I', 'illa', 'Terra amb aigua per tots els costats.'], ['I', 'iguana', 'Rèptil verd amb una cresta a l’esquena.'], ['I', 'injecció', 'Te la posen amb una agulla, al braç o al cul.'],
+    ['J', 'jaqueta', 'Roba d’abric que s’obre per davant, amb botons o cremallera.'], ['J', 'juliol', 'El setè mes de l’any.'], ['J', 'jersei', 'Roba d’abric, sovint de llana. Te’l poses pel cap.'], ['J', 'joieria', 'Botiga on venen anells i collarets.'],
+    ['K', 'kiwi', 'Fruita marró per fora i verda per dins.'], ['K', 'karate', 'Esport de lluita que ve del Japó.'],
     ['L', 'llet', 'Beguda blanca que ens dona la vaca.'], ['L', 'llibre', 'Té fulls amb paraules per llegir.'], ['L', 'lleó', 'Animal de la sabana. El mascle té molt de pèl al voltant del cap.'],
     ['M', 'mel', 'La fan les abelles. És dolça.'], ['M', 'muntanya', 'És molt alta. A dalt de tot hi pot haver neu.'], ['M', 'mà', 'Part del cos amb cinc dits.'],
     ['N', 'nas', 'Part de la cara que serveix per olorar.'], ['N', 'neu', 'Cau del cel quan fa molt fred. És blanca.'], ['N', 'nevera', 'Hi guardem el menjar perquè estigui fred.'],
     ['O', 'ovella', 'Animal de granja que ens dona la llana.'], ['O', 'orella', 'Part del cos que serveix per escoltar.'], ['O', 'ou', 'El pon la gallina. A dins hi ha la clara i el rovell.'],
     ['P', 'pa', 'Es fa amb farina i es cou al forn.'], ['P', 'peix', 'Animal que respira dins de l’aigua i té aletes.'], ['P', 'paraigua', 'L’obres quan plou.'],
-    ['Q', 'quatre', 'El número que va després del tres.'], ['Q', 'quadre', 'Una pintura que penges a la paret.'],
+    ['Q', 'quatre', 'El número que va després del tres.'], ['Q', 'quadre', 'Una pintura que penges a la paret.'], ['Q', 'quinze', 'El número que va després del catorze.'],
     ['R', 'rellotge', 'Et diu l’hora.'], ['R', 'riu', 'Aigua que baixa de la muntanya fins al mar.'], ['R', 'ratolí', 'Animal petit de cua llarga. L’ordinador també en té un.'],
     ['S', 'sabates', 'Calçat que tapa el peu. Moltes es lliguen amb cordons.'], ['S', 'serp', 'Rèptil molt llarg i sense potes.'], ['S', 'sopa', 'Plat calent amb molt de líquid.'],
     ['T', 'tren', 'Va per la via, té molts vagons i uneix ciutats.'], ['T', 'tomàquet', 'Fruit vermell que posem a l’amanida.'], ['T', 'tortuga', 'Animal lent que porta la closca a l’esquena.'],
     ['U', 'ull', 'Part del cos que serveix per veure.'], ['U', 'ulleres', 'Les portes per veure-hi millor.'], ['U', 'ungla', 'És dura i creix a la punta dels dits.'],
     ['V', 'vaca', 'Animal de granja que ens dona llet.'], ['V', 'vaixell', 'És molt gran i porta gent o mercaderies pel mar.'], ['V', 'vent', 'Aire que es mou i fa moure les fulles.'],
-    ['W', 'kiwi', 'Fruita marró per fora i verda per dins.', 'c'],
-    ['X', 'xocolata', 'Es fa amb cacau. És dolça i marró.'], ['X', 'xandall', 'Roba còmoda per fer esport.'],
-    ['Z', 'zebra', 'Animal de la sabana amb ratlles blanques i negres.']
+    ['W', 'kiwi', 'Fruita marró per fora i verda per dins.', 'c'], ['W', 'wifi', 'Internet sense cable, a casa o al bar.'],
+    ['X', 'xocolata', 'Es fa amb cacau. És dolça i marró.'], ['X', 'xandall', 'Roba còmoda per fer esport.'], ['X', 'xemeneia', 'Per aquí surt el fum de la casa.'], ['X', 'xiulet', 'L’àrbitre el fa sonar durant el partit.'],
+    ['Z', 'zebra', 'Animal de la sabana amb ratlles blanques i negres.'], ['Z', 'zero', 'El número que va abans de l’u.']
   ];
   const LT = [...new Set(D.map(d => d[0]))];
   const T = [0, 180, 120];   // segons per nivell
@@ -159,10 +159,10 @@ body.fi #fi{display:flex}
   const GLA = l => `<svg viewBox="0 0 30 40"><path d="M15 0V6" stroke="#6b3f1a" stroke-width="2"/><path d="M5 12 Q15 2 25 12 Z" fill="#8a5a2b"/><rect x="4" y="9" width="22" height="6" rx="3" fill="#7a4a22"/><path class="cos" d="M6 15 Q6 38 15 39 Q24 38 24 15 Z" fill="#e9c38a" stroke="#8a5a2b" stroke-width="1.5"/></svg><b>${l}</b>`;
   let R = [], cur = 0, typed = '', lock = false, t0 = 0, raf = 0, ok = 0;
   const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
-    // 10 lletres a l'atzar (K i W no alhora: totes dues són «kiwi"), en ordre alfabètic, cadascuna amb una paraula a l'atzar
-    let L = mix(LT); if (L.slice(0, 10).includes('K') && L.slice(0, 10).includes('W')) L = L.filter(x => x !== 'W');
+    // 10 lletres a l'atzar en ordre alfabètic, cadascuna amb una paraula a l'atzar
+    let L = mix(LT);   /* v496: K i W ja poden sortir alhora (karate, wifi); «kiwi» mai dues vegades: ho mira la tria de paraules. Abans: if (L.slice(0, 10).includes('K') && L.slice(0, 10).includes('W')) L = L.filter(x => x !== 'W'); */
     L = L.slice(0, 10).sort((a, b) => LT.indexOf(a) - LT.indexOf(b));
-    R = L.map(l => { const o = mix(D.filter(d => d[0] === l))[0]; return {l, w: o[1], d: o[2], c: !!o[3], st: ''}; });
+    const jaHi = new Set(); R = L.map(l => { const o = mix(D.filter(d => d[0] === l && !jaHi.has(d[1])))[0]; jaHi.add(o[1]); return {l, w: o[1], d: o[2], c: !!o[3], st: ''}; });
     $('glans').innerHTML = R.map((r, i) => `<div class="gl" data-i="${i}">${GLA(r.l)}</div>`).join('');
     ok = 0; cur = -1; next(); t0 = performance.now(); cancelAnimationFrame(raf); if (T[LV]) tick(); };
   const tick = () => { const left = T[LV] - (performance.now() - t0) / 1000; QINICI.barra(left, T[LV]);
