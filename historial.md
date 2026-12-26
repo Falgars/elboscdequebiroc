@@ -768,3 +768,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - «Sis lletres» (ella, «Cc»): ara primer es tria 4, 5 o 6 lletres i després la dificultat. Nom provisional «Paraula amagada» (ella: «No li direm 6 lletres. Com li direm?»; per triar).
 - Colors: lletra al seu lloc = verda; bona però en un altre lloc = vora verda amb ratlles (abans, gla daurada i taronja). També al teclat.
 - Totes les paraules són de Vocabulari (ella): 363, tretes dels temes, comprovades al cofre de cada tema. La «ç» ara és una lletra a part (abans, una paraula amb «ç» no s'hauria pogut encertar).
+
+## 26-12-2026 — v489
+- El joc es diu «Paraula amagada», nom definitiu (ella, «Cc»). A la pantalla no canvia res: ja hi sortia.
