@@ -777,3 +777,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 26-12-2026 — v491
 - ABC (ella, «Sí Cc»): definicions de la A a la E revisades. Canvien «cavall» (abans també podia ser «camell») i «escola» (abans només parlava de nens).
+
+## 26-12-2026 — v492
+- ABC (ella, «Cc»): definicions de la F a la J revisades. Canvia «jaqueta» (abans també podia ser «jersei»).
