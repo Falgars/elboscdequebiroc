@@ -787,3 +787,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## 26-12-2026 — v494
 - ABC (ella, «Cc»): definicions de la Q a la Z revisades. Canvien «ratolí», «sabates», «tren» i «vaixell» (podien ser «rata», «sandàlies», «tramvia» i «veler»). Totes les definicions de l'ABC queden revisades.
 - Ella: «Centrem-nos en Seguim jugant tota l'estona»; ara, joc per joc.
+
+## 26-12-2026 — v495
+- ABC (ella, «Cc a tot»): paraula endevinada = gla verda amb un ✓ petit (abans daurada); no endevinada = gla vermella.
+- ABC, nivell Fàcil: surt el dibuix de la paraula i hi ha una segona oportunitat (les lletres es queden i es poden corregir; si torna a fallar, solució i gla vermella). Mitjà i Difícil, com abans.
+- Pendent, proposat: més paraules a l'ABC (ara 64); ella revisaria les definicions.

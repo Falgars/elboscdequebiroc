@@ -38,7 +38,7 @@ body.playing #tria{display:none}body.playing #joc{display:flex}
 .gl b{position:absolute;left:-4px;right:-4px;top:40%;text-align:center;font-weight:900;font-size:clamp(16px,5vw,22px);color:#4a2a00}
 .gl.cur{animation:balla 1.2s ease-in-out infinite}
 @keyframes balla{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.08)}}
-.gl.be .cos{fill:#f2c14e}.gl.mal .cos{fill:#e5383b}.gl.mal b{color:#fff}.gl.cur .cos{fill:#ffd9a0}
+/* 26-12-2026 (ella): paraula encertada = gla VERDA (abans daurada, #f2c14e); no encertada = vermella */.gl.be .cos{fill:#2f9e44;stroke:#1f6b2e}.gl.be b{color:#fff}.gl.be::after{content:'✓';position:absolute;left:50%;bottom:-13px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;color:#1f6b2e;border:2px solid #2f9e44;box-sizing:border-box;font:900 12px/14px system-ui,sans-serif;text-align:center}.gl.mal .cos{fill:#e5383b}.gl.mal b{color:#fff}.gl.cur .cos{fill:#ffd9a0}
 .tbar{height:8px;margin:0 16px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;flex:none;position:relative}
 .tbar i{position:absolute;inset:0;background:#2f9e44;transform-origin:0 50%}
 .tbar.low i{background:#d62828}
@@ -56,6 +56,9 @@ header h1{flex:none}header .tbar{flex:1!important;margin:0 22px 0 8px!important}
 .slots.be .sl{border-color:#2fbf71;background:#dcf6e5}.slots.mal .sl{border-color:#d62828;background:#ffe1e1}.slots.sol .sl{border-color:#2f9e44;background:#fff;color:#1f6b35}
 .desp[hidden]{display:none}
 .sl.fix{background:#ffe3bf;border-color:#ef8a25;color:#a8520c}   /* v483: la lletra de la gla, ja escrita */
+.card .dib{float:right;width:88px;height:88px;margin:4px -44px 0 10px}.card .dib[hidden]{display:none}.card .dib svg{width:100%;height:100%;display:block}.card.ambd{min-height:152px}@media(max-height:600px){.card .dib{width:62px;height:62px;margin-right:-46px;margin-top:2px}.card.ambd{min-height:126px}.def{gap:6px;padding-top:0;padding-bottom:0}}   /* v495: el dibuix (Fàcil), a la dreta, sota l'altaveu */
+.slots.trem{animation:trem .45s}.slots.trem .sl:not(.fix),.slots.corr .sl:not(.fix){border-color:#d62828;background:#ffe1e1}@keyframes trem{0%,100%{transform:none}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.kb.corr .del{animation:dbat .8s ease-in-out infinite}@keyframes dbat{50%{background:#ef8a25;color:#fff}}
 .sl.pop{animation:slp .35s}@keyframes slp{50%{transform:scale(1.2)}}
 .desp{min-height:46px;padding:0 20px;border-radius:999px;border:3px solid #ef8a25;background:#fff;color:#a8520c;font-weight:800;font-size:18px}
 .kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#e9dfd0}   /* v481: el mateix beix que Cops de vent i Dictat (abans #f1e2cc) */
@@ -95,7 +98,7 @@ body.fi #fi{display:flex}
 <section id="joc">
   <div class="branca"><svg class="br" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 14 Q90 2 180 12 T370 10" stroke="#6b3f1a" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#4ea55a"><ellipse cx="40" cy="8" rx="16" ry="7" transform="rotate(-20 40 8)"/><ellipse cx="150" cy="4" rx="16" ry="7" transform="rotate(15 150 4)"/><ellipse cx="260" cy="6" rx="16" ry="7" transform="rotate(-15 260 6)"/><ellipse cx="330" cy="4" rx="14" ry="6" transform="rotate(20 330 4)"/></g></svg><div class="glans" id="glans"></div></div>
   <div class="def">
-    <div class="card"><div class="lt"><span id="lletra">A</span><em id="pista" style="font-style:normal">Comença per A</em></div><p id="dtxt"></p><button class="spk" id="spk" type="button" aria-label="Escolta-ho">🔊</button></div>
+    <div class="card"><div class="lt"><span id="lletra">A</span><em id="pista" style="font-style:normal">Comença per A</em></div><div class="dib" id="dib" hidden></div><p id="dtxt"></p><button class="spk" id="spk" type="button" aria-label="Escolta-ho">🔊</button></div>
     <div class="slots" id="slots"></div>
     <button type="button" class="desp" id="desp" hidden>Després ➜</button>   <!-- v483 (ella): tret (amagat) -->
   </div>
@@ -107,7 +110,7 @@ body.fi #fi{display:flex}
   <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
 
 <script src="colors-data.js"></script>
-<script src="espurnes.js"></script><script src="reptes-inici.js"></script>
+<script src="espurnes.js"></script><script src="reptes-abc-dib.js"></script><script src="reptes-inici.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -167,7 +170,8 @@ body.fi #fi{display:flex}
   const next = () => { const n = R.length; for (let k = 1; k <= n; k++) { const i = (cur + k) % n; if (!R[i].st) { show(i); return; } } end(); };
   const show = i => { cur = i; typed = ''; lock = false; const r = R[i];
     document.querySelectorAll('.gl').forEach(g => g.classList.toggle('cur', +g.dataset.i === i));
-    $('lletra').textContent = r.l; $('pista').textContent = (r.c ? 'Conté la ' : 'Comença per ') + r.l; $('dtxt').textContent = r.d; slots(); say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
+    $('lletra').textContent = r.l; $('pista').textContent = (r.c ? 'Conté la ' : 'Comença per ') + r.l; $('dtxt').textContent = r.d; r.vist = 0; $('kb').classList.remove('corr');
+    { const o = LV === 0 && (window.ABC_DIB || {})[r.w]; $('dib').hidden = !o; $('dib').innerHTML = o || ''; $('dib').parentElement.classList.toggle('ambd', !!o); }   /* v495 (ella): a Fàcil, també el dibuix */ slots(); say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
   /* v483 (ella, 26-12-2026): LA LLETRA DE LA GLA JA SURT ESCRITA al seu quadrat (la primera, o on sigui si «Conté la…»); l'alumne escriu la resta */
   const fixa = r => [...r.w].findIndex(ch => nrm(ch) === nrm(r.l)), lliures = r => { const f = fixa(r); return [...r.w].map((_, i) => i).filter(i => i !== f); };
   const sencera = () => { const r = R[cur], f = fixa(r), o = [...r.w].map((ch, i) => i === f ? ch : ''); lliures(r).forEach((p, k) => { o[p] = typed[k] || ''; }); return o; };
@@ -176,9 +180,10 @@ body.fi #fi{display:flex}
   const mark = (st) => { R[cur].st = st; const g = document.querySelector(`.gl[data-i="${cur}"]`); g.classList.remove('cur'); g.classList.add(st); };
   const check = () => { const r = R[cur]; lock = true;
     if (nrm(sencera().join('')) === nrm(r.w)) { ok++; mark('be'); slots('be'); try { ESP.ding(); } catch {} say(r.w); setTimeout(next, 1100); }
+    else if (LV === 0 && !r.vist) { r.vist = 1; slots('trem'); setTimeout(() => { slots('corr'); $('kb').classList.add('corr'); lock = false; }, 500); }   /* v495 (ella): SEGONA OPORTUNITAT a Fàcil: tremola, les lletres es queden i es pot corregir amb ⌫ (que batega); si torna a fallar, gla vermella i solució */
     else { mark('mal'); slots('mal'); setTimeout(() => { slots('sol'); say(r.w); }, 700); setTimeout(next, 2600); } };
   const key = k => { if (lock || cur < 0) return; const r = R[cur];
-    if (k === '⌫') { typed = typed.slice(0, -1); slots(); return; }
+    if (k === '⌫') { $('kb').classList.remove('corr'); typed = typed.slice(0, -1); slots(); return; }
     const L = lliures(r), p = L[typed.length], f = fixa(r); if (typed.length >= L.length) return;
     if (p > f && nrm(k) === nrm(r.l) && nrm(r.w[p]) !== nrm(k) && [...r.w].slice(f, p).every(x => nrm(x) === nrm(k)))   { const e = $('slots').children[f]; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); return; }   /* si torna a escriure la lletra que ja hi és, no es compta: la casella fa un petit salt */
     typed += k; slots(); if (typed.length === L.length) check(); };
