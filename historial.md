@@ -819,3 +819,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - ABC: tres glans petites a cada nivell, una per partida; marrons quan s'aconsegueixen (ella).
 - ABC: hi ha la Y, «Conté la Y»: aranya, pinya, banyera, tonyina. Trossos: A-J, K-T, Q-Z.
 - ABC (ella): una paraula escrita sense accent compta com a bona; ara surt ben escrita, amb la lletra accentuada marcada (abans es quedava escrita sense accent).
+
+## 27-12-2026 — v502
+- Quizzos (ella, «Que surtin en el mateix ordre. Cc»): «↻ Torna a començar» repeteix les preguntes i les respostes en el mateix ordre. «Torna a jugar», al final, les barreja de nou.
