@@ -133,7 +133,7 @@ body.fi #fi{display:flex}
   /* const ALL = Object.entries(P).flatMap(([c, ws]) => ws.map(w => ({c, w})));   v474 i abans: la llista P d'aquí dalt (feta per mi, no de Vocabulari) */
   const ALL = (window.VENT || []).map(([t, a, w]) => ({t, a, w, c: (window.VENT_NOM || {})[t] || ''}));   /* v475 (ella, «A Cc»: «és més coherent»): les paraules dels TEMES DE VOCABULARI */
   const TT = [0, 40, 30];   /* v475 (ella): Fàcil sense temps, Mitjà 40 s per paraula, Difícil 30 s per paraula; amb el cofre obert, el temps s'atura (pausa.js) */
-  const MAX = [10, 7, 4];
+  const MAX = [10, 7, 5];   /* v487 (ella, 26-12-2026): Difícil 5 (abans 4) */
   const DIB = window.VENT_DIB || {}, dib = w => DIB[w.t + '|' + w.w];
   /* v477 (ella): Mitjà = el dibuix surt sol quan queden 3 vides o la meitat del temps */
   const posaDib = pop => { const v = $('vdib'), d = word && dib(word); if (!d) { v.hidden = true; return; } v.innerHTML = d; v.hidden = false; if (pop) { v.classList.remove('pop'); void v.offsetWidth; v.classList.add('pop'); } };

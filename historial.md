@@ -760,3 +760,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 26-12-2026 — v486
 - Compte enrere (ella: «Apareix dues vegades»; «B a tots els jocs i provem. Cc»): una sola pantalla a Vocabulari, Gramàtica, Seguim jugant i quizzos. La frase surt, la veu la diu i es queda quieta; després, a sota, els números. (v484 ensenyava la frase sola i després la repetia damunt dels números; a Vocabulari i Gramàtica, frase i números anaven alhora.) A Gramàtica ara la veu també diu la frase. A PROVA.
+
+## 26-12-2026 — v487
+- Cops de vent (ella, «Cc»): a Difícil, 5 vides (abans 4).
