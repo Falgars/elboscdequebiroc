@@ -85,7 +85,9 @@ body.fi #fi{display:flex}
   const T = [0, 30, 20], N = 5, PANT = 1;   // 26-12-2026 (ella, v482): 5 PARELLES (1 pantalla), Mitjà 30 s, Difícil 20 s. Abans: 10 parelles (2 pantalles), 90 s i 60 s
   const FCOL = ['#ff9f1c', '#3d7bf0', '#2f8a4c', '#7c5cff', '#1d8f8a', '#e0a100', '#ff5d5d', '#d65cd6'];
   const say = t => { try { sayCa(t, null, .95); } catch {} };
-  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let mateixa = false, llavor = 1, dau = 1;   /* v501 (ella, 27-12-2026): «↻ Torna a començar» = LA MATEIXA PARTIDA («quan torno a començar, ho vull superar»); «Torna a jugar» = una de nova */
+  const rnd = () => { dau = (dau * 48271) % 2147483647; return dau / 2147483647; };   // daus que es poden repetir: mateixa llavor = mateixa partida
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const bad = (a, b) => X.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
   $('fq').innerHTML = ESP.QUERALT;
   let LV = 0; try { LV = +(localStorage.getItem('quebiroc-temes-nivell') || 0); } catch {}
@@ -106,8 +108,9 @@ body.fi #fi{display:flex}
       if (fets === N * (pant + 1)) { pant++; if (pant >= PANT) return setTimeout(fin, 500); setTimeout(ronda, 600); } }
     else { [a, b].forEach(x => { x.classList.remove('mal'); void x.offsetWidth; x.classList.add('mal'); }); frz = true; setTimeout(() => frz = false, 500); } };   // equivocar-se: tremola i mig segon quiet, sense penalitzar
   const tick = () => { const left = T[LV] - (performance.now() - t0) / 1000; QINICI.barra(left, T[LV]); if (left <= 0) return fin(); if (!over) raf = requestAnimationFrame(tick); };
+  let abans = [];
   const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
-    pant = 0; fets = 0; sel = null; frz = false; over = false; dots(); ronda(); cancelAnimationFrame(raf); t0 = performance.now(); if (T[LV]) tick(); };
+    if (!mateixa) llavor = 1 + Math.floor(Math.random() * 2147483000); dau = llavor; if (mateixa) usats = abans.slice(); else abans = usats.slice(); mateixa = false; pant = 0; fets = 0; sel = null; frz = false; over = false; dots(); ronda(); cancelAnimationFrame(raf); t0 = performance.now(); if (T[LV]) tick(); };
   const fin = () => { if (over) return; over = true; cancelAnimationFrame(raf); document.body.classList.add('fi'); const n = Math.round(fets / (N * PANT) * 10), top = n >= 9;   // nota sobre 10 (v482: 2 per parella)
     $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
@@ -115,7 +118,7 @@ body.fi #fi{display:flex}
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
-  { const va = QINICI.posa({joc: 'temes', unica: true, nivell: () => LV, comenca: start, llarga: lv => `Toca una paraula <br>i després la carpeta del seu tema.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => T[lv] ? `Tens ${T[lv]} segons <br>per unir cada paraula <br>amb el seu tema.` : 'Uneix cada paraula <br>amb el seu tema.'}); $('again').onclick = va; $('vre').onclick = () => { over = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+  { const va = QINICI.posa({joc: 'temes', unica: true, nivell: () => LV, comenca: start, llarga: lv => `Toca una paraula <br>i després la carpeta del seu tema.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => T[lv] ? `Tens ${T[lv]} segons <br>per unir cada paraula <br>amb el seu tema.` : 'Uneix cada paraula <br>amb el seu tema.'}); $('again').onclick = va; $('vre').onclick = () => { mateixa = true; over = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
 </body>

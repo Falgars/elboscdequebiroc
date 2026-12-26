@@ -813,3 +813,9 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - ABC (ella, «Totes dues cc»): les glans són un fragment ordenat de l'abecedari, un tros per partida: A-J, K-T, P-Z.
 - Quizzos: sempre la pantalla verda amb la frase i el compte enrere, com Seguim jugant; ja no surt la Queralt ni «Som-hi!».
 - ABC (ella, «Treu-les. Cc»): les glans verdes, sense ✓.
+
+## 27-12-2026 — v501
+- Seguim jugant, els 5 jocs (ella): «↻ Torna a començar» repeteix la mateixa partida exacta («quan m'enfado i dic torno a començar ho vull superar»). «Torna a jugar», al final, en fa una de nova.
+- ABC: tres glans petites a cada nivell, una per partida; marrons quan s'aconsegueixen (ella).
+- ABC: hi ha la Y, «Conté la Y»: aranya, pinya, banyera, tonyina. Trossos: A-J, K-T, Q-Z.
+- ABC (ella): una paraula escrita sense accent compta com a bona; ara surt ben escrita, amb la lletra accentuada marcada (abans es quedava escrita sense accent).

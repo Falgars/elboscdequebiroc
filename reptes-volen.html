@@ -94,7 +94,9 @@ body.fi #fi{display:flex}
   const W = window.VOLEN || [];   // 17-12-2026 (ella): QUALSEVOL dibuix de Vocabulari (abans: només paraules de 5 lletres; la versió antiga és a reptes-volen-antic.html)
   const NW = 5, T = [0, 150, 120], V = [22, 34, 44], EXTRA = [0, 2, 4];   // velocitat de les lletres (px/s)
   const say = t => { try { sayCa(t, null, .95); } catch {} };
-  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let mateixa = false, llavor = 1, dau = 1;   /* v501 (ella, 27-12-2026): «↻ Torna a començar» = LA MATEIXA PARTIDA («quan torno a començar, ho vull superar»); «Torna a jugar» = una de nova */
+  const rnd = () => { dau = (dau * 48271) % 2147483647; return dau / 2147483647; };   // daus que es poden repetir: mateixa llavor = mateixa partida
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   $('fq').innerHTML = ESP.QUERALT;
   let LV = 0; try { LV = +(localStorage.getItem('quebiroc-volen-nivell') || 0); } catch {}
   const lvs = () => document.querySelectorAll('.lv').forEach(b => b.classList.toggle('on', +b.dataset.l === LV));
@@ -110,7 +112,7 @@ body.fi #fi{display:flex}
   const nova = () => { const [wf, svg] = W[L[ix]]; $('dib').innerHTML = svg; const m = wf.match(/^(el |la |els |les |l’|l')?(.*)$/i); art = (m[1] || '').trim(); w = m[2];
     cel = [...w].map(ch => /[a-zà-üç·]/i.test(ch) ? {ch: ch.toLowerCase(), v: ''} : {ch, sep: true});
     const ls = cel.filter(c => !c.sep).map(c => c.ch); const ab = 'abcdefgilmnoprstu';
-    for (let k = 0; k < EXTRA[LV]; k++) ls.push(ab[Math.floor(Math.random() * ab.length)]);
+    for (let k = 0; k < EXTRA[LV]; k++) ls.push(ab[Math.floor(rnd() * ab.length)]);
     $('cel').innerHTML = '<span class="ma" id="ma" hidden>👆</span>'; fl = mix(ls).map(ch => { const el = document.createElement('button'); el.type = 'button'; el.className = 'fl'; el.textContent = ch; $('cel').appendChild(el); const f = {ch, el}; el.onclick = () => toca(f); return f; });
     posa(); rat(); busy = false; };
   // 17-12-2026 (ella): si la lletra és la que toca, baixa en verd; si no, «nyec» i no s'hi posa
@@ -128,7 +130,7 @@ body.fi #fi{display:flex}
     if (T[LV]) { const left = T[LV] - (now - t0) / 1000; QINICI.barra(left, T[LV]); if (left <= 0) return fin(); }
     raf = requestAnimationFrame(vol); };
   const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
-    L = mix(W.map((_, i) => i)).slice(0, NW); ix = 0; guia = true; $('ajuda').hidden = false; say('Mira el dibuix. Toca les lletres i escriu la paraula.'); res = []; over = false; dots(); nova(); cancelAnimationFrame(raf); t0 = performance.now(); last = 0; raf = requestAnimationFrame(vol); };
+    if (!mateixa) llavor = 1 + Math.floor(Math.random() * 2147483000); dau = llavor; mateixa = false; L = mix(W.map((_, i) => i)).slice(0, NW); ix = 0; guia = true; $('ajuda').hidden = false; say('Mira el dibuix. Toca les lletres i escriu la paraula.'); res = []; over = false; dots(); nova(); cancelAnimationFrame(raf); t0 = performance.now(); last = 0; raf = requestAnimationFrame(vol); };
   $('vcof').innerHTML = (window.QCOFRE && QCOFRE.SVG) || '';
   $('vcof').onclick = () => { if (busy || over || !window.QCOFRE) return; QCOFRE.obre('colors-llista.html?t=' + encodeURIComponent(W[L[ix]][2]) + '&capa=1'); };   /* v481 (ella): cofre del tema, com a Cops de vent; el joc s'atura */
   addEventListener('resize', () => { if (!over) posa(); });
@@ -139,7 +141,7 @@ body.fi #fi{display:flex}
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
-  { const va = QINICI.posa({joc: 'volen', unica: true, nivell: () => LV, comenca: start, llarga: lv => `Mira el dibuix. <br>Toca les lletres que volen, <br>en ordre, <br>i forma la paraula. <br>El cofre t’ajuda.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => T[lv] ? `Tens ${T[lv]} segons <br>per formar <br>les paraules.` : 'Toca les lletres en ordre <br>i forma la paraula.'}); $('again').onclick = va; $('vre').onclick = () => { over = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+  { const va = QINICI.posa({joc: 'volen', unica: true, nivell: () => LV, comenca: start, llarga: lv => `Mira el dibuix. <br>Toca les lletres que volen, <br>en ordre, <br>i forma la paraula. <br>El cofre t’ajuda.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => T[lv] ? `Tens ${T[lv]} segons <br>per formar <br>les paraules.` : 'Toca les lletres en ordre <br>i forma la paraula.'}); $('again').onclick = va; $('vre').onclick = () => { mateixa = true; over = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
 </body>

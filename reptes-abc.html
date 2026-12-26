@@ -25,6 +25,7 @@ header h1{margin:0;font-size:26px;letter-spacing:2px;flex:1}
 #tria p{margin:0;font-weight:700;font-size:20px;text-align:center;max-width:320px}
 .lvs{display:flex;flex-direction:column;gap:10px;width:min(100%,340px)}
 .lv{min-height:62px;border-radius:18px;border:3px solid #f0c48a;background:#fff;font-weight:800;font-size:22px;color:#5c3510;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.lv{display:flex;align-items:center;justify-content:space-between;padding:0 20px}.lv .tr{display:flex;gap:7px}.lv .tr svg{width:25px;height:33px;display:block}.lv .tr .cos{fill:#f3ead9;stroke:#b9a582;stroke-width:2}/* aconseguides = MARRONS (ella, 27-12-2026; abans verdes) */.lv .tr .si .cos{fill:#b8692a;stroke:#6b3f1a}
 .lv.on{background:#ffe3bf;border-color:#c2410c}
 .go{min-height:60px;width:min(100%,340px);border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a8520c}
 /* joc */
@@ -55,6 +56,7 @@ header h1{flex:none}header .tbar{flex:1!important;margin:0 22px 0 8px!important}
 .sl.cur{border-color:#ef8a25}
 .slots.be .sl{border-color:#2fbf71;background:#dcf6e5}.slots.mal .sl{border-color:#d62828;background:#ffe1e1}.slots.sol .sl{border-color:#2f9e44;background:#fff;color:#1f6b35}
 .desp[hidden]{display:none}
+.slots.be .sl.acc{border-color:#ef8a25;background:#ffe3bf;color:#a8520c;transform:scale(1.18)}
 .sl.fix{background:#ffe3bf;border-color:#ef8a25;color:#a8520c}   /* v483: la lletra de la gla, ja escrita */
 .card .dib{float:right;width:88px;height:88px;margin:4px -44px 0 10px}.card .dib[hidden]{display:none}.card .dib svg{width:100%;height:100%;display:block}.card.ambd{min-height:152px}@media(max-height:600px){.card .dib{width:62px;height:62px;margin-right:-46px;margin-top:2px}.card.ambd{min-height:126px}.def{gap:6px;padding-top:0;padding-bottom:0}}   /* v495: el dibuix (Fàcil), a la dreta, sota l'altaveu */
 .slots.trem{animation:trem .45s}.slots.trem .sl:not(.fix),.slots.corr .sl:not(.fix){border-color:#d62828;background:#ffe1e1}@keyframes trem{0%,100%{transform:none}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
@@ -141,10 +143,11 @@ body.fi #fi{display:flex}
     ['V', 'vaca', 'Animal de granja que ens dona llet.'], ['V', 'vaixell', 'És molt gran i porta gent o mercaderies pel mar.'], ['V', 'vent', 'Aire que es mou i fa moure les fulles.'], ['V', 'volcà', 'Muntanya que pot treure lava.'],
     ['W', 'kiwi', 'Fruita marró per fora i verda per dins.', 'c'], ['W', 'wifi', 'Internet sense cable, a casa o al bar.'],
     ['X', 'xocolata', 'Es fa amb cacau. És dolça i marró.'], ['X', 'xandall', 'Roba còmoda per fer esport.'], ['X', 'xemeneia', 'Per aquí surt el fum de la casa.'], ['X', 'xiulet', 'L’àrbitre el fa sonar durant el partit.'],
+    ['Y', 'aranya', 'Animal petit de vuit potes. Fa una xarxa per caçar.', 'c'], ['Y', 'pinya', 'Fruita groga per dins, amb fulles a dalt.', 'c'], ['Y', 'banyera', 'L’omples d’aigua per rentar-te tot el cos.', 'c'], ['Y', 'tonyina', 'Peix gros. Sovint el mengem de llauna.', 'c'],   /* v501 (ella, 27-12-2026): la Y hi ha de ser, «Conté la Y» */
     ['Z', 'zebra', 'Animal de la sabana amb ratlles blanques i negres.'], ['Z', 'zero', 'El número que va abans de l’u.']
   ];
   const LT = [...new Set(D.map(d => d[0]))];
-  const TROS = ['ABCDEFGHIJ', 'KLMNOPQRST', 'PQRSTUVWXZ'], tros = () => { let t = 0; try { t = +localStorage.getItem('quebiroc-abc-tros-' + LV) || 0; } catch {} return t % 3; };
+  const TROS = ['ABCDEFGHIJ', 'KLMNOPQRST', 'QRSTUVWXYZ']   /* v501: amb la Y (abans, 'PQRSTUVWXZ') */, tros = () => { let t = 0; try { t = +localStorage.getItem('quebiroc-abc-tros-' + LV) || 0; } catch {} return t % 3; };
   const T = [0, 180, 120];   // segons per nivell
   const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const say = t => { try { sayCa(t, null, .95); } catch {} };
@@ -155,11 +158,19 @@ body.fi #fi{display:flex}
   $('kb').innerHTML = ROWS.map((r, i) => `<div class="kr">${r.map(k => `<button type="button" class="k${k === '⌫' ? ' del' : ''}${i === 3 ? ' acc' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'Esborra' : k}">${k}</button>`).join('')}</div>`).join('');
   // nivell
   let LV = 0; try { LV = +(localStorage.getItem('quebiroc-abc-nivell') || 0); } catch {}
+  /* v501 (ella, 27-12-2026, «M'agrada»): a cada nivell, TRES GLANS petites = els tres trossos; marrons les partides acabades (`quebiroc-abc-fets-<nivell>`, bits) */
+  const fets = l => { try { return +localStorage.getItem('quebiroc-abc-fets-' + l) || 0; } catch { return 0; } };
+  const pintaGlans = () => document.querySelectorAll('.lv').forEach(b => { let g = b.querySelector('.tr'); if (!g) { g = document.createElement('span'); g.className = 'tr'; b.appendChild(g); } const f = fets(+b.dataset.l);
+    g.setAttribute('role', 'img'); g.setAttribute('aria-label', [0, 1, 2].filter(i => f >> i & 1).length + ' de 3 partides fetes');
+    g.innerHTML = [0, 1, 2].map(i => `<svg viewBox="0 0 30 40" class="${f >> i & 1 ? 'si' : ''}"><path d="M15 0V6" stroke="#6b3f1a" stroke-width="2.5"/><path class="cos" d="M6 15 Q6 38 15 39 Q24 38 24 15 Z"/><path d="M5 12 Q15 2 25 12 Z" fill="#8a5a2b"/><rect x="4" y="9" width="22" height="6" rx="3" fill="#7a4a22"/></svg>`).join(''); });
   const lvs = () => document.querySelectorAll('.lv').forEach(b => b.classList.toggle('on', +b.dataset.l === LV));
   document.querySelectorAll('.lv').forEach(b => b.onclick = () => { LV = +b.dataset.l; try { localStorage.setItem('quebiroc-abc-nivell', LV); } catch {} lvs(); }); lvs();
+  pintaGlans();
   const GLA = l => `<svg viewBox="0 0 30 40"><path d="M15 0V6" stroke="#6b3f1a" stroke-width="2"/><path d="M5 12 Q15 2 25 12 Z" fill="#8a5a2b"/><rect x="4" y="9" width="22" height="6" rx="3" fill="#7a4a22"/><path class="cos" d="M6 15 Q6 38 15 39 Q24 38 24 15 Z" fill="#e9c38a" stroke="#8a5a2b" stroke-width="1.5"/></svg><b>${l}</b>`;
   let R = [], cur = 0, typed = '', lock = false, t0 = 0, raf = 0, ok = 0;
+  let mateixa = false;
   const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
+    if (mateixa && R.length) R = R.map(r => ({l: r.l, w: r.w, d: r.d, c: r.c, st: ''})); else {   /* v501 (ella, 27-12-2026): «↻ Torna a començar» = LA MATEIXA PARTIDA EXACTA (mateixes lletres i paraules) */
     // 10 lletres a l'atzar en ordre alfabètic, cadascuna amb una paraula a l'atzar
     /* v497 (ella, 26-12-2026): NO REPETIR: surten abans les paraules que fa més temps que no surten (`quebiroc-abc-vistes`, les últimes 40). «kiwi» (K i W), mai dues vegades. Abans: 10 lletres i una paraula de cada, tot a l'atzar */
     let V = []; try { V = JSON.parse(localStorage.getItem('quebiroc-abc-vistes')) || []; } catch {} if (!Array.isArray(V)) V = [];
@@ -168,6 +179,7 @@ body.fi #fi{display:flex}
     for (const l of TROS[tros()]) { const o = mix(D.filter(d => d[0] === l && !jaHi.has(d[1]))).sort((a, b) => fa(b[1]) - fa(a[1]))[0]; T10[l] = o; jaHi.add(o[1]); }
     try { localStorage.setItem('quebiroc-abc-vistes', JSON.stringify([...V, ...jaHi].slice(-40))); } catch {}
     R = LT.filter(l => T10[l]).map(l => { const o = T10[l]; return {l, w: o[1], d: o[2], c: !!o[3], st: ''}; });
+    } mateixa = false;
     $('glans').innerHTML = R.map((r, i) => `<div class="gl" data-i="${i}">${GLA(r.l)}</div>`).join('');
     ok = 0; cur = -1; next(); t0 = performance.now(); cancelAnimationFrame(raf); if (T[LV]) tick(); };
   const tick = () => { const left = T[LV] - (performance.now() - t0) / 1000; QINICI.barra(left, T[LV]);
@@ -181,10 +193,11 @@ body.fi #fi{display:flex}
   const fixa = r => [...r.w].findIndex(ch => nrm(ch) === nrm(r.l)), lliures = r => { const f = fixa(r); return [...r.w].map((_, i) => i).filter(i => i !== f); };
   const sencera = () => { const r = R[cur], f = fixa(r), o = [...r.w].map((ch, i) => i === f ? ch : ''); lliures(r).forEach((p, k) => { o[p] = typed[k] || ''; }); return o; };
   const slots = (cls) => { const r = R[cur], s = $('slots'), f = fixa(r), ara = lliures(r)[typed.length]; s.className = 'slots' + (cls ? ' ' + cls : '');
-    const shown = cls === 'sol' ? [...r.w] : sencera(); s.innerHTML = [...r.w].map((_, i) => `<span class="sl${!cls && i === ara ? ' cur' : ''}${!cls && i === f ? ' fix' : ''}">${shown[i] || ''}</span>`).join(''); };
+    const te = sencera(), shown = cls === 'sol' || cls === 'be' ? [...r.w] : te;   /* v501 (ella): sense accent compta com a BONA, però la paraula surt BEN ESCRITA, amb la lletra de l'accent marcada (mai una forma incorrecta) */
+    s.innerHTML = [...r.w].map((_, i) => `<span class="sl${!cls && i === ara ? ' cur' : ''}${!cls && i === f ? ' fix' : ''}${cls === 'be' && te[i] !== shown[i] ? ' acc' : ''}">${shown[i] || ''}</span>`).join(''); };
   const mark = (st) => { R[cur].st = st; const g = document.querySelector(`.gl[data-i="${cur}"]`); g.classList.remove('cur'); g.classList.add(st); };
   const check = () => { const r = R[cur]; lock = true;
-    if (nrm(sencera().join('')) === nrm(r.w)) { ok++; mark('be'); slots('be'); try { ESP.ding(); } catch {} say(r.w); setTimeout(next, 1100); }
+    if (nrm(sencera().join('')) === nrm(r.w)) { ok++; mark('be'); slots('be'); try { ESP.ding(); } catch {} say(r.w); setTimeout(next, sencera().join('') === r.w ? 1100 : 2400); }
     else if (LV === 0 && !r.vist) { r.vist = 1; slots('trem'); setTimeout(() => { slots('corr'); $('kb').classList.add('corr'); lock = false; }, 500); }   /* v495 (ella): SEGONA OPORTUNITAT a Fàcil: tremola, les lletres es queden i es pot corregir amb ⌫ (que batega); si torna a fallar, gla vermella i solució */
     else { mark('mal'); slots('mal'); setTimeout(() => { slots('sol'); say(r.w); }, 700); setTimeout(next, 2600); } };
   const key = k => { if (lock || cur < 0) return; const r = R[cur];
@@ -196,7 +209,7 @@ body.fi #fi{display:flex}
   addEventListener('keydown', e => { if (!document.body.classList.contains('playing')) return; if (e.key === 'Backspace') key('⌫'); else if (e.key.length === 1) key(e.key.toLowerCase()); });
   $('spk').onclick = () => { const r = R[cur]; if (r) say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
   $('desp').onclick = () => { if (lock) return; const pend = R.filter(r => !r.st).length; if (pend > 1) next(); };
-  const end = () => { cancelAnimationFrame(raf); if (document.body.classList.contains('fi')) return; document.body.classList.add('fi'); try { localStorage.setItem('quebiroc-abc-tros-' + LV, (tros() + 1) % 3); } catch {}   /* el tros següent, la propera partida */
+  const end = () => { cancelAnimationFrame(raf); if (document.body.classList.contains('fi')) return; document.body.classList.add('fi'); try { localStorage.setItem('quebiroc-abc-fets-' + LV, fets(LV) | 1 << tros()); localStorage.setItem('quebiroc-abc-tros-' + LV, (tros() + 1) % 3); } catch {}   /* el tros següent, la propera partida */
     const n = Math.round(ok / R.length * 10); $('nota').textContent = n; const top = n >= 9;
     $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
@@ -206,7 +219,7 @@ body.fi #fi{display:flex}
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
-  { const va = QINICI.posa({joc: 'abc', unica: true, nivell: () => LV, comenca: start, llarga: lv => /* v490 (ella, 26-12-2026): només la frase del mig; abans, també «Cada gla porta una lletra.» i «La lletra de la gla ja hi és escrita.» */ `Llegeix o escolta la pista <br>i completa la paraula.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => T[lv] ? `Tens ${T[lv]} segons <br>per completar <br>les paraules.` : 'Llegeix o escolta la pista <br>i completa la paraula.'}); $('again').onclick = va; $('vre').onclick = () => { lock = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; }
+  { const va = QINICI.posa({joc: 'abc', unica: true, nivell: () => LV, comenca: start, llarga: lv => /* v490 (ella, 26-12-2026): només la frase del mig; abans, també «Cada gla porta una lletra.» i «La lletra de la gla ja hi és escrita.» */ `Llegeix o escolta la pista <br>i completa la paraula.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => T[lv] ? `Tens ${T[lv]} segons <br>per completar <br>les paraules.` : 'Llegeix o escolta la pista <br>i completa la paraula.'}); $('again').onclick = va; $('vre').onclick = () => { mateixa = true; lock = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; }
   $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
