@@ -801,3 +801,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - ABC: cap paraula de l'última partida torna a sortir a la següent; primer, les que fa més temps que no surten.
 - ABC: la xemeneia, dibuixada damunt d'una teulada amb fum (dibuix provisional). A Vocabulari (El menjador) es queda la llar de foc.
 - Pendent: segon grup de paraules, de la N a la V.
+
+## 27-12-2026 — v498
+- ABC (ella, «Cc»): 7 paraules noves (núvol, olla, pluja, rentadora, semàfor, telèfon, volcà), amb dibuix. Ja són 90. La U es queda amb 3 (a Vocabulari no n'hi ha més).
