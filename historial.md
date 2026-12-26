@@ -808,3 +808,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## 27-12-2026 — v499
 - Seguim jugant, els 5 jocs (ella, «A Cc»): sempre la mateixa pantalla verda amb una sola frase, escrita i dita; un segon després que la veu acabi, el compte enrere. Ja no surt la pantalla de la Queralt ni «Som-hi!». Quan hi ha segons: «Tens X segons per…». Paraula amagada: «Tens X intents…» (intents, no oportunitats).
 - Proposat: fer-ho igual als quizzos.
+
+## 27-12-2026 — v500
+- ABC (ella, «Totes dues cc»): les glans són un fragment ordenat de l'abecedari, un tros per partida: A-J, K-T, P-Z.
+- Quizzos: sempre la pantalla verda amb la frase i el compte enrere, com Seguim jugant; ja no surt la Queralt ni «Som-hi!».
+- ABC (ella, «Treu-les. Cc»): les glans verdes, sense ✓.

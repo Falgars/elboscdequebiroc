@@ -38,7 +38,7 @@ body.playing #tria{display:none}body.playing #joc{display:flex}
 .gl b{position:absolute;left:-4px;right:-4px;top:40%;text-align:center;font-weight:900;font-size:clamp(16px,5vw,22px);color:#4a2a00}
 .gl.cur{animation:balla 1.2s ease-in-out infinite}
 @keyframes balla{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.08)}}
-/* 26-12-2026 (ella): paraula encertada = gla VERDA (abans daurada, #f2c14e); no encertada = vermella */.gl.be .cos{fill:#2f9e44;stroke:#1f6b2e}.gl.be b{color:#fff}.gl.be::after{content:'✓';position:absolute;left:50%;bottom:-13px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;color:#1f6b2e;border:2px solid #2f9e44;box-sizing:border-box;font:900 12px/14px system-ui,sans-serif;text-align:center}.gl.mal .cos{fill:#e5383b}.gl.mal b{color:#fff}.gl.cur .cos{fill:#ffd9a0}
+/* 26-12-2026 (ella): paraula encertada = gla VERDA (abans daurada, #f2c14e); no encertada = vermella */.gl.be .cos{fill:#2f9e44;stroke:#1f6b2e}.gl.be b{color:#fff}/* v500 (ella, 27-12-2026: «no m'agrada el tic»): tret. .gl.be::after{content:'✓';position:absolute;left:50%;bottom:-13px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;color:#1f6b2e;border:2px solid #2f9e44;box-sizing:border-box;font:900 12px/14px system-ui,sans-serif;text-align:center} */.gl.mal .cos{fill:#e5383b}.gl.mal b{color:#fff}.gl.cur .cos{fill:#ffd9a0}
 .tbar{height:8px;margin:0 16px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;flex:none;position:relative}
 .tbar i{position:absolute;inset:0;background:#2f9e44;transform-origin:0 50%}
 .tbar.low i{background:#d62828}
@@ -144,6 +144,7 @@ body.fi #fi{display:flex}
     ['Z', 'zebra', 'Animal de la sabana amb ratlles blanques i negres.'], ['Z', 'zero', 'El número que va abans de l’u.']
   ];
   const LT = [...new Set(D.map(d => d[0]))];
+  const TROS = ['ABCDEFGHIJ', 'KLMNOPQRST', 'PQRSTUVWXZ'], tros = () => { let t = 0; try { t = +localStorage.getItem('quebiroc-abc-tros-' + LV) || 0; } catch {} return t % 3; };
   const T = [0, 180, 120];   // segons per nivell
   const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const say = t => { try { sayCa(t, null, .95); } catch {} };
@@ -160,10 +161,11 @@ body.fi #fi{display:flex}
   let R = [], cur = 0, typed = '', lock = false, t0 = 0, raf = 0, ok = 0;
   const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
     // 10 lletres a l'atzar en ordre alfabètic, cadascuna amb una paraula a l'atzar
-    /* v497 (ella, 26-12-2026): NO REPETIR: cap paraula de l'última partida, i abans les que fa més temps que no surten (`quebiroc-abc-vistes`, les últimes 40). «kiwi» (K i W), mai dues vegades. Abans: 10 lletres i una paraula de cada, tot a l'atzar */
+    /* v497 (ella, 26-12-2026): NO REPETIR: surten abans les paraules que fa més temps que no surten (`quebiroc-abc-vistes`, les últimes 40). «kiwi» (K i W), mai dues vegades. Abans: 10 lletres i una paraula de cada, tot a l'atzar */
     let V = []; try { V = JSON.parse(localStorage.getItem('quebiroc-abc-vistes')) || []; } catch {} if (!Array.isArray(V)) V = [];
     const fa = w => { const i = V.lastIndexOf(w); return i < 0 ? 1e6 : V.length - i; }, jaHi = new Set(), T10 = {};
-    for (const l of mix(LT)) { if (jaHi.size === 10) break; const o = mix(D.filter(d => d[0] === l && !jaHi.has(d[1]) && fa(d[1]) > 10)).sort((a, b) => fa(b[1]) - fa(a[1]))[0]; if (o) { T10[l] = o; jaHi.add(o[1]); } }
+    /* v500 (ella, 27-12-2026): UN FRAGMENT ORDENAT DE L'ABECEDARI, no 10 lletres a l'atzar. Tres trossos, un per partida acabada (`quebiroc-abc-tros-<nivell>`: cada nivell porta el seu torn); «Torna a començar» repeteix el mateix tros amb altres paraules */
+    for (const l of TROS[tros()]) { const o = mix(D.filter(d => d[0] === l && !jaHi.has(d[1]))).sort((a, b) => fa(b[1]) - fa(a[1]))[0]; T10[l] = o; jaHi.add(o[1]); }
     try { localStorage.setItem('quebiroc-abc-vistes', JSON.stringify([...V, ...jaHi].slice(-40))); } catch {}
     R = LT.filter(l => T10[l]).map(l => { const o = T10[l]; return {l, w: o[1], d: o[2], c: !!o[3], st: ''}; });
     $('glans').innerHTML = R.map((r, i) => `<div class="gl" data-i="${i}">${GLA(r.l)}</div>`).join('');
@@ -194,7 +196,7 @@ body.fi #fi{display:flex}
   addEventListener('keydown', e => { if (!document.body.classList.contains('playing')) return; if (e.key === 'Backspace') key('⌫'); else if (e.key.length === 1) key(e.key.toLowerCase()); });
   $('spk').onclick = () => { const r = R[cur]; if (r) say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
   $('desp').onclick = () => { if (lock) return; const pend = R.filter(r => !r.st).length; if (pend > 1) next(); };
-  const end = () => { cancelAnimationFrame(raf); if (document.body.classList.contains('fi')) return; document.body.classList.add('fi');
+  const end = () => { cancelAnimationFrame(raf); if (document.body.classList.contains('fi')) return; document.body.classList.add('fi'); try { localStorage.setItem('quebiroc-abc-tros-' + LV, (tros() + 1) % 3); } catch {}   /* el tros següent, la propera partida */
     const n = Math.round(ok / R.length * 10); $('nota').textContent = n; const top = n >= 9;
     $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
