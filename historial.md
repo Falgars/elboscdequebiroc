@@ -749,3 +749,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 26-12-2026 — v483
 - ABC (ella, «Cc»): la lletra de cada gla ja surt escrita al seu quadrat (taronja) i s'ha tret el botó «Després ➜» (amagat). Si algú torna a escriure la lletra que ja hi és, no compta com a error.
+
+## 26-12-2026 — v484
+- Compte enrere de Seguim jugant i quizzos (ella: «no es dona temps de llegir la instrucció»; «Cc»): primer la frase, escrita i dita; els números comencen quan la veu acaba. Una sola frase per joc, sense les vides (abans, dues o tres).
+- Botó «Després ➜» tret de tot arreu (ella): amagat també a Lletres que volen.
+- Parlat, sense decidir: llocs interiors al Vocabulari (oficina, restaurant, hospital, supermercat, cinema).

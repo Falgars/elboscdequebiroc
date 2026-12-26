@@ -48,7 +48,7 @@ body.calm .tbar{visibility:hidden}
 .r{width:var(--cw,56px);height:calc(var(--cw,56px) * 1.18);font-size:calc(var(--cw,56px) * .62)!important;border:3px dashed #7fb3d9;border-radius:14px;background:rgba(255,255,255,.75);font:800 36px/1 Quicksand,sans-serif;color:#1f2a36;padding:0;display:grid;place-items:center}.r.ple{border-style:solid;border-color:#2f86c9;background:#fff}.r.seg{border-color:#ef8a25;box-shadow:0 0 0 3px rgba(239,138,37,.3)}   /* 17-12-2026 (ella: «no s'entén bé»): caselles en lloc de ratlles */
 .rat .r.ple{border-color:#2fbf71;border-style:solid;color:#1f8a4c;background:#e3f7ea}.rat.be .r{border-color:#2fbf71;color:#1f8a4c;background:#c9f0d6}.rat.mal{animation:shk .45s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .rat.sol .r{color:#d62828;border-color:#d62828;border-style:solid}
-.bt{flex:none;display:flex;justify-content:center}
+.bt[hidden]{display:none!important}.bt{flex:none;display:flex;justify-content:center}
 .bt button{min-height:50px;padding:0 24px;border-radius:999px;border:0;background:#fff;color:#7a3a10;font-weight:800;font-size:19px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 #fi{position:fixed;inset:0;background:rgba(253,240,230,.97);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:60;text-align:center}
 body.fi #fi{display:flex}
@@ -80,7 +80,7 @@ body.fi #fi{display:flex}
   <p class="ajuda" id="ajuda">Toca les lletres per escriure la paraula</p>
   <div id="cel"><span class="ma" id="ma" hidden>👆</span></div>
   <div class="rat" id="rat"></div>
-  <div class="bt"><button type="button" id="salta">Després ➜</button></div>
+  <div class="bt" hidden><button type="button" id="salta">Després ➜</button></div>   <!-- v484 (ella): tret de tot arreu (amagat) -->
   <div class="qbar vbar"><button type="button" class="gjre" id="vre">↻ Torna a començar</button><button type="button" class="qcof" id="vcof" aria-label="El cofre del tema"></button></div>   <!-- v481 (ella, «Totes. Cc»): regla v478 -->
 </section>
 <div id="fi"><div class="q" id="fq"></div><div class="bg" id="nota"></div><p id="frase"></p><div class="coin" id="coin" hidden></div>
@@ -139,7 +139,7 @@ body.fi #fi{display:flex}
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
-  { const va = QINICI.posa({joc: 'volen', nivell: () => LV, comenca: start, llarga: lv => `Mira el dibuix. <br>Toca les lletres que volen, <br>en ordre, <br>i forma la paraula. <br>El cofre t’ajuda.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => `Forma la paraula.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`}); $('again').onclick = va; $('vre').onclick = () => { over = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+  { const va = QINICI.posa({joc: 'volen', nivell: () => LV, comenca: start, llarga: lv => `Mira el dibuix. <br>Toca les lletres que volen, <br>en ordre, <br>i forma la paraula. <br>El cofre t’ajuda.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => T[lv] ? `Tens ${T[lv]} segons <br>per formar <br>les paraules.` : 'Forma les paraules.'}); $('again').onclick = va; $('vre').onclick = () => { over = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
 </body>
