@@ -774,3 +774,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 26-12-2026 — v490
 - ABC (ella, «Cc»): a la pantalla d'instrucció queda només la frase del mig, «Llegeix o escolta la pista i completa la paraula.» (abans, tres). A Mitjà i Difícil hi continua havent els segons.
+
+## 26-12-2026 — v491
+- ABC (ella, «Sí Cc»): definicions de la A a la E revisades. Canvien «cavall» (abans també podia ser «camell») i «escola» (abans només parlava de nens).
