@@ -40,7 +40,7 @@ main{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 14px 30px;max-
 ,
     {href: 'reptes-vent.html', nom: 'Cops de vent', c: '#e07b39', d: '#8a3d12', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('vent:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
 ,
-    {href: 'reptes-sis.html', nom: 'Sis lletres', c: '#7b5cc4', d: '#3d2a7a', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('sis:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
+    {href: 'reptes-sis.html', nom: 'Paraula amagada' /* v488: abans «Sis lletres» */, c: '#7b5cc4', d: '#3d2a7a', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('sis:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
 ,
     {href: 'reptes-temes.html', nom: 'Parelles de temes', c: '#d64545', d: '#7a1e1e', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('temes:')); } catch { return false; } }}   /* 17-12-2026 (ella): substitueix «La lletra» (reptes-lletra.html, amagat: la correcció no era acurada) */,
     {href: 'reptes-volen.html', nom: 'Lletres que volen', c: '#2f86c9', d: '#1b4d78', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('volen:')); } catch { return false; } }}   /* 17-12-2026 (ella) */

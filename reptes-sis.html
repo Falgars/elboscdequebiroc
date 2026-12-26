@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <script src="porta.js"></script><script src="nivells.js"></script><script src="pausa.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sis lletres · Quebiroc</title>
+<title>Paraula amagada · Quebiroc</title>
 <meta name="theme-color" content="#f1ecfb"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* SIS LLETRES (17-12-2026, ella): 3r joc de «Seguim jugant». Endevinar una paraula de 6 lletres (de Vocabulari) en uns quants intents.
+/* v488 (26-12-2026, ella): ara es diu PARAULA AMAGADA (nom provisional) i té 4, 5 o 6 lletres; verd = al seu lloc, verd amb ratlles = en un altre lloc.
+   SIS LLETRES (17-12-2026, ella): 3r joc de «Seguim jugant». Endevinar una paraula de 6 lletres (de Vocabulari) en uns quants intents.
    Estil PROPI del bosc (res copiat): caselles RODONES com pedres; lletra al seu lloc = GLA DAURADA; lletra que hi és però en un altre
    lloc = vora TARONJA de fulla; lletra que no hi és = pedra grisa. 3 paraules per partida. Fàcil 8 intents + tema; Mitjà 6 + tema; Difícil 6. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
@@ -18,7 +19,7 @@ button{font:inherit;cursor:pointer}
 header{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 4px;flex:none}
 .back{width:48px;height:48px;border-radius:50%;background:#ef8a25;display:grid;place-items:center;flex:none}
 header h1{margin:0;font-size:24px;flex:1}
-.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.15)}.dots i.be{background:#e9b949}.dots i.mal{background:#e5383b}.dots i.now{background:#2a1a0e}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.15)}.dots i.be{background:#2f9e44}.dots i.mal{background:#e5383b}.dots i.now{background:#2a1a0e}
 #tria{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
 #tria p{margin:0;font-weight:700;font-size:20px;text-align:center;max-width:330px}
 .ley{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:17px}
@@ -32,11 +33,11 @@ body.playing #tria{display:none}body.playing #joc{display:flex}
 .pista{flex:none;text-align:center;font-weight:800;font-size:19px;color:#3d2a7a;margin:2px 0 4px;min-height:30px}
 .pista span{background:#fff;border-radius:999px;padding:3px 14px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .graella{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 14px;min-height:0}
-.fila{display:grid;grid-template-columns:repeat(6,var(--s,44px));gap:6px;justify-content:center}
+.fila{display:grid;grid-template-columns:repeat(var(--m,6),var(--s,44px));gap:6px;justify-content:center}
 .c{width:var(--s,44px);height:var(--s,44px);justify-self:center;border-radius:50%;font-size:calc(var(--s,44px) * .52)!important;background:#fff;border:3px solid #ddd3f2;display:grid;place-items:center;font:800 clamp(18px,6vw,26px)/1 Quicksand,sans-serif;color:#2a1a0e;text-transform:lowercase}
 .c.ple{border-color:#8f7cc9}
-.c.gla{background:radial-gradient(circle at 35% 30%,#ffe6a0,#e9b949 60%,#b8860b);border-color:#8a5a00;color:#3b2400}
-.c.hi{background:#fff2e2;border:4px dashed #ef8a25;color:#a8520c}
+.c.gla{background:#2f9e44;border-color:#1d6b2d;color:#fff}   /* v488 (ella): al seu lloc = VERDA (abans, gla daurada) */
+.c.hi{background:#eefaf0;border:4px dashed #2f9e44!important;color:#1f6b35}   /* v488 (ella): hi és, en un altre lloc = vora VERDA amb ratlles (abans, taronja) */
 .c.no{background:#cfc9d8;border-color:#b5adc3;color:#6f6680}
 .c.gir{animation:gir .45s ease both}@keyframes gir{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
 .fila.mou{animation:shk .4s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
@@ -44,11 +45,15 @@ body.playing #tria{display:none}body.playing #joc{display:flex}
 .kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#e9dfd0}   /* v481 (ella): BEIX com a Dictat (abans lila #e3dcf3) */
 .pista #pista{background:none;box-shadow:none;padding:0}   /* v481: treia una rodoneta blanca buida a Difícil */
 @media (max-height:700px){.graella{gap:3px!important}.vbar{margin:3px 0!important}.c{border-width:2px;font-size:calc(var(--s,44px) * .66)!important}}
+.pista span.ll{font-size:16px;white-space:nowrap}
+/* v488: 1r, QUANTES LLETRES (4, 5 o 6); 2n, la dificultat */
+.nls{display:flex;flex-direction:column;gap:14px;width:min(100%,340px)}.nl{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px 16px;border-radius:20px;border:3px solid #cfc2ee;background:#fff;color:#3d2a7a;font-weight:800;font-size:23px;box-shadow:0 4px 0 rgba(0,0,0,.1)}.nl:active{transform:translateY(2px)}.nl i{display:flex;gap:6px}.nl u{width:30px;height:30px;border-radius:50%;border:3px solid #2f9e44;background:#eefaf0}
+#tria .pas2{display:none}#tria.dos .pas2{display:flex}#tria.dos .nls{display:none}#tria .quant{font-weight:800;font-size:24px;color:#3d2a7a}#tria.dos .quant{display:block}
 .pista .roja{color:#d62828;font-size:24px}
 .kr{display:flex;justify-content:center;gap:4px}
 .k{flex:1 1 0;max-width:46px;height:clamp(44px,7vh,56px);border:0;border-radius:9px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);font:700 clamp(20px,6vw,26px)/1 Quicksand,sans-serif;color:#2a1a0e;padding:0}
 .k.del{flex:1.4 1 0;max-width:66px;background:#f4e3d0}.k.ok{flex:1.8 1 0;max-width:86px;background:#5b3fb5;color:#fff;font-size:18px}
-.k.gla{background:#e9b949}.k.hi{background:#ffd7ad}.k.no{background:#cfc9d8;color:#8a8199;box-shadow:none}
+.k.gla{background:#2f9e44;color:#fff}.k.hi{background:#eefaf0;color:#1f6b35;outline:3px dashed #2f9e44;outline-offset:-3px}.k.no{background:#cfc9d8;color:#8a8199;box-shadow:none}
 .nx{display:none;margin:6px auto;min-height:54px;padding:0 26px;border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 0 #a8520c}
 body.entre .kb{display:none}body.entre .nx{display:block}
 #fi{position:fixed;inset:0;background:rgba(241,236,251,.97);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:60;text-align:center}
@@ -67,13 +72,14 @@ body.fi #fi{display:flex}
 <body>
 <header>
   <a class="back" href="reptes-jocs.html" aria-label="Torna a Seguim jugant"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <h1>Sis lletres</h1><div class="dots" id="dots"></div>
+  <h1 id="ttl">Paraula amagada</h1><div class="dots" id="dots"></div>
 </header>
 
 <section id="tria">
-  <p>Endevina la paraula de 6 lletres.</p>
-  <div class="ley"><div><span class="c gla">a</span>Al seu lloc</div><div><span class="c hi">a</span>Hi és, però en un altre lloc</div><div><span class="c no">a</span>No hi és</div></div>
-  <div class="lvs"><button type="button" class="lv" data-l="0">🌱 Fàcil</button><button type="button" class="lv" data-l="1">🌿 Mitjà</button><button type="button" class="lv" data-l="2">🌳 Difícil</button></div>
+  <div class="nls"><button type="button" class="nl" data-n="4"><i aria-hidden="true"><u></u><u></u><u></u><u></u></i>4 lletres</button><button type="button" class="nl" data-n="5"><i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i>5 lletres</button><button type="button" class="nl" data-n="6"><i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u></i>6 lletres</button></div>
+  <div class="quant pas2" id="quant"></div>
+  <div class="ley pas2"><div><span class="c gla">a</span>Al seu lloc</div><div><span class="c hi">a</span>Hi és, però en un altre lloc</div><div><span class="c no">a</span>No hi és</div></div>
+  <div class="lvs pas2"><button type="button" class="lv" data-l="0">🌱 Fàcil</button><button type="button" class="lv" data-l="1">🌿 Mitjà</button><button type="button" class="lv" data-l="2">🌳 Difícil</button></div>
   <button type="button" class="go" id="go">Som-hi!</button>
 </section>
 
@@ -90,6 +96,7 @@ body.fi #fi{display:flex}
   <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
 
 <script src="colors-data.js"></script>
+<script src="reptes-paraula-data.js"></script>
 <script src="espurnes.js"></script><script src="reptes-inici.js"></script>
 <script>
 (() => {
@@ -111,9 +118,11 @@ body.fi #fi{display:flex}
     'Plantes': ['branca', 'tulipa']
   };
   const TEM = {"abella": "i20", "aranya": "i20", "balena": "m20", "cavall": "m20", "conill": "m20", "gavina": "o20", "girafa": "m20", "guineu": "m20", "iguana": "ra16", "ovella": "m20", "pardal": "o20", "ratolí": "m20", "mussol": "o20", "pollet": "o20", "àguila": "o20", "cargol": "i20", "gripau": "ra16", "cirera": "fru20", "enciam": "ver20", "galeta": "men20", "patata": "ver20", "pastís": "men20", "plàtan": "fru20", "pebrot": "ver20", "paella": "cui20", "truita": "px20", "musclo": "car16", "bambes": "r20", "barret": "k20", "camisa": "r20", "jersei": "r20", "pijama": "r20", "vestit": "r20", "armari": "hab20", "cadira": "mjd20", "calaix": "hab20", "catifa": "mjd20", "mirall": "hab20", "nevera": "cui20", "aixeta": "cui20", "lavabo": "llo16", "tetera": "cui20", "botiga": "ci20", "carrer": "ci20", "cinema": "ci20", "escola": "ci20", "mercat": "ci20", "teatre": "afi20", "dijous": "dies", "febrer": "mesos", "juliol": "mesos", "hivern": "est", "tardor": "est", "quatre": "n10", "quinze": "n20", "trenta": "n100", "tretze": "n20", "disset": "n20", "divuit": "n20", "cabell": "cos20", "orella": "cos20", "ballar": "vmo20", "córrer": "vmo20", "dormir": "vdi20", "menjar": "vdi20", "parlar": "vdi20", "saltar": "vmo20", "llegir": "vdi20", "rentar": "vdi20", "entrar": "vmo20", "sortir": "vmo20", "tancar": "vdi20", "trucar": "vdi20", "cuinar": "vdi20", "llapis": "mat20", "llibre": "mat20", "estoig": "mat20", "pilota": "mes20", "moneda": "bot20", "quadre": "mjd20", "xiulet": "mes20", "trofeu": "mes20", "desert": "nat20", "platja": "nat20", "planta": "mjd20", "branca": "pla20", "tulipa": "flo20"};   /* v481: tema del cofre de cada paraula */
-  const ALL = Object.entries(P).flatMap(([c, ws]) => ws.map(w => ({c, w})));
+  /* const ALL = Object.entries(P).flatMap(([c, ws]) => ws.map(w => ({c, w})));   fins a v487: la llista P d'aquí dalt, només de 6 lletres */
+  let NL = 6;   /* quantes lletres (4, 5 o 6) */
+  const ALL = (window.PAR || []).map(([w, t]) => ({w, t, c: (window.PAR_NOM || {})[t] || ''}));   /* v488 (ella): totes les paraules, de VOCABULARI */
   const INT = [8, 6, 6], PISTA = [1, 1, 0];
-  const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const nrm = s => s.toLowerCase().replace(/ç/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'ç');   /* v488: la «ç» és una lletra a part (hi ha «braç», «plaça»…); els accents no compten */
   const say = t => { try { sayCa(t, null, .95); } catch {} };
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   $('fq').innerHTML = ESP.QUERALT;
@@ -122,34 +131,38 @@ body.fi #fi{display:flex}
   let LV = 0; try { LV = +(localStorage.getItem('quebiroc-sis-nivell') || 0); } catch {}
   const lvs = () => document.querySelectorAll('.lv').forEach(b => b.classList.toggle('on', +b.dataset.l === LV));
   document.querySelectorAll('.lv').forEach(b => b.onclick = () => { LV = +b.dataset.l; try { localStorage.setItem('quebiroc-sis-nivell', LV); } catch {} lvs(); }); lvs();
+  /* v488 (ella): PRIMER, quantes lletres; DESPRÉS, la dificultat. La fletxa torna de la dificultat a les lletres */
+  const pas = n => { NL = n || NL; $('tria').classList.toggle('dos', !!n); $('quant').textContent = n ? n + ' lletres' : ''; };
+  document.querySelectorAll('.nl').forEach(b => b.onclick = () => pas(+b.dataset.n));
+  document.querySelector('.back').addEventListener('click', e => { if (!document.body.classList.contains('playing') && $('tria').classList.contains('dos')) { e.preventDefault(); pas(0); } });
   let W = [], pos = 0, res = [], word = null, row = 0, typed = '', lock = false;
   const dots = () => $('dots').innerHTML = W.map((_, i) => `<i class="${res[i] || (i === pos ? 'now' : '')}"></i>`).join('');
-  const grid = () => { const n = INT[LV]; $('graella').style.setProperty('--n', n); $('graella').innerHTML = Array.from({length: n}, () => `<div class="fila">${'<span class="c"></span>'.repeat(6)}</div>`).join('');
+  const grid = () => { const n = INT[LV]; $('graella').style.setProperty('--n', n); $('graella').style.setProperty('--m', NL); $('graella').innerHTML = Array.from({length: n}, () => `<div class="fila">${'<span class="c"></span>'.repeat(NL)}</div>`).join('');
     // rodones que hi caben senceres (alçada i amplada)
-    const G = $('graella'), sz = Math.floor(Math.min((G.clientHeight - (n - 1) * (innerHeight <= 700 ? 3 : 5)) / n, (G.clientWidth - 28 - 30) / 6, 64)); G.style.setProperty('--s', Math.max(28, sz) + 'px'); };
-  const paint = () => { const cells = $('graella').children[row].children; for (let i = 0; i < 6; i++) { cells[i].textContent = typed[i] || ''; cells[i].classList.toggle('ple', !!typed[i]); } };
-  const start = () => { document.body.classList.remove('fi', 'entre'); document.body.classList.add('playing'); W = mix(ALL).slice(0, 3); pos = 0; res = []; show(); };
+    const G = $('graella'), sz = Math.floor(Math.min((G.clientHeight - (n - 1) * (innerHeight <= 700 ? 3 : 5)) / n, (G.clientWidth - 28 - 6 * (NL - 1)) / NL, 60)); G.style.setProperty('--s', Math.max(28, sz) + 'px'); };
+  const paint = () => { const cells = $('graella').children[row].children; for (let i = 0; i < NL; i++) { cells[i].textContent = typed[i] || ''; cells[i].classList.toggle('ple', !!typed[i]); } };
+  const start = () => { document.body.classList.remove('fi', 'entre'); document.body.classList.add('playing'); W = mix(ALL.filter(x => x.w.length === NL)).slice(0, 3); pos = 0; res = []; show(); };
   const show = () => { word = W[pos]; row = 0; typed = ''; lock = false; document.body.classList.remove('entre'); $('sol').textContent = '';
-    $('pista').innerHTML = PISTA[LV] ? `<span>${word.c}</span>` : ''; grid(); document.querySelectorAll('.k').forEach(k => k.classList.remove('gla', 'hi', 'no')); dots(); };
+    $('pista').innerHTML = PISTA[LV] ? `<span class="${word.c.length > 24 ? 'll' : ''}">${word.c}</span>` : ''; grid(); document.querySelectorAll('.k').forEach(k => k.classList.remove('gla', 'hi', 'no')); dots(); };
   const keyMark = (k, cls) => { const b = document.querySelector(`.k[data-k="${k}"]`); if (!b) return; const r = {gla: 3, hi: 2, no: 1}, cur = b.classList.contains('gla') ? 3 : b.classList.contains('hi') ? 2 : b.classList.contains('no') ? 1 : 0; if (r[cls] > cur) { b.classList.remove('gla', 'hi', 'no'); b.classList.add(cls); } };
-  const check = () => { const t = nrm(word.w), g = typed, st = Array(6).fill('no'), rest = {};
-    for (let i = 0; i < 6; i++) { if (g[i] === t[i]) st[i] = 'gla'; else rest[t[i]] = (rest[t[i]] || 0) + 1; }
-    for (let i = 0; i < 6; i++) if (st[i] !== 'gla' && rest[g[i]]) { st[i] = 'hi'; rest[g[i]]--; }
+  const check = () => { const t = nrm(word.w), g = typed, st = Array(NL).fill('no'), rest = {};
+    for (let i = 0; i < NL; i++) { if (g[i] === t[i]) st[i] = 'gla'; else rest[t[i]] = (rest[t[i]] || 0) + 1; }
+    for (let i = 0; i < NL; i++) if (st[i] !== 'gla' && rest[g[i]]) { st[i] = 'hi'; rest[g[i]]--; }
     const cells = $('graella').children[row].children; lock = true;
     st.forEach((s, i) => setTimeout(() => { cells[i].classList.add('gir'); setTimeout(() => { cells[i].classList.add(s); if (s === 'gla') cells[i].textContent = word.w[i]; keyMark(g[i], s); }, 220); }, i * 160));
     setTimeout(() => { const win = st.every(s => s === 'gla'); row++; typed = ''; lock = false;
-      if (win) fin(true); else if (row >= INT[LV]) fin(false); }, 6 * 160 + 300); };
+      if (win) fin(true); else if (row >= INT[LV]) fin(false); }, NL * 160 + 300); };
   const fin = ok => { lock = true; res[pos] = ok ? 'be' : 'mal'; dots();
     if (ok) { try { ESP.ding(); } catch {} } else $('pista').innerHTML = `<span class="roja">${word.w}</span>`;   /* v481: la paraula surt al lloc de la pista (abans, #sol) */ say(word.w);
     setTimeout(() => { if (pos === W.length - 1) end(); else { pos++; show(); } }, ok ? 1800 : 3800); };   /* v481 (ella): PASSA SOLA a la paraula següent, com Cops de vent (abans, botó «Següent ➜») */
   const key = k => { if (lock || !word || row >= INT[LV]) return;
     if (k === '⌫') { typed = typed.slice(0, -1); paint(); return; }
-    if (k === '✓') { if (typed.length < 6) { const f = $('graella').children[row]; f.classList.remove('mou'); void f.offsetWidth; f.classList.add('mou'); return; } check(); return; }
-    if (typed.length >= 6) return; typed += k; paint(); };
+    if (k === '✓') { if (typed.length < NL) { const f = $('graella').children[row]; f.classList.remove('mou'); void f.offsetWidth; f.classList.add('mou'); return; } check(); return; }
+    if (typed.length >= NL) return; typed += k; paint(); };
   $('kb').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) key(b.dataset.k); });
   addEventListener('keydown', e => { if (!document.body.classList.contains('playing')) return; if (e.key === 'Backspace') key('⌫'); else if (e.key === 'Enter') key('✓'); else if (e.key.length === 1) key(nrm(e.key)); });
   $('vcof').innerHTML = (window.QCOFRE && QCOFRE.SVG) || '';
-  $('vcof').onclick = () => { if (!word || lock || !window.QCOFRE) return; QCOFRE.obre('colors-llista.html?t=' + encodeURIComponent(TEM[word.w]) + '&capa=1'); };   /* v481 (ella): cofre del tema, com a Cops de vent; el joc s'atura */
+  $('vcof').onclick = () => { if (!word || lock || !window.QCOFRE) return; QCOFRE.obre('colors-llista.html?t=' + encodeURIComponent(word.t) + '&capa=1'); };   /* v481 (ella): cofre del tema, com a Cops de vent; el joc s'atura */
   $('nx').onclick = () => { pos++; show(); };
   const end = () => { document.body.classList.add('fi'); const ok = res.filter(r => r === 'be').length, n = Math.round(ok / W.length * 10), top = n >= 9;
     $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
@@ -158,7 +171,7 @@ body.fi #fi{display:flex}
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
-  { const va = QINICI.posa({joc: 'sis', nivell: () => LV, comenca: start, llarga: lv => `Endevina la paraula <br>de 6 lletres. <br>Escriu-ne una i toca «Prova». <br>Gla daurada: al seu lloc. <br>Vora taronja: hi és, <br>però en un altre lloc. <br>Gris: no hi és. <br>Tens ${INT[lv]} intents. <br>El cofre t’ajuda.`, curta: lv => `Tens ${INT[lv]} intents <br>per endevinar <br>la paraula.`}); $('again').onclick = va; $('vre').onclick = () => { lock = true; try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+  { const va = QINICI.posa({joc: 'paraula' /* v488: abans 'sis'; canvia perquè tothom vegi la instrucció nova (els colors) */, nivell: () => LV, comenca: start, llarga: lv => `Endevina la paraula <br>de ${NL} lletres. <br>Escriu-ne una i toca «Prova». <br>Verda: al seu lloc. <br>Verda amb ratlles: hi és, <br>però en un altre lloc. <br>Gris: no hi és. <br>Tens ${INT[lv]} intents. <br>El cofre t’ajuda.`, curta: lv => `Tens ${INT[lv]} intents <br>per endevinar <br>cada paraula.`}); $('again').onclick = va; $('vre').onclick = () => { lock = true; try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
 </body>
