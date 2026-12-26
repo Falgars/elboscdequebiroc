@@ -50,7 +50,7 @@ header h1{flex:none}header .tbar{flex:1!important;margin:0 22px 0 8px!important}
 .card .lt span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ef8a25;color:#fff;font-size:26px}
 .card p{margin:0;font-size:clamp(18px,5.2vw,21px);font-weight:700;line-height:1.3}
 .card .spk{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fde6c8;font-size:20px}
-.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}
+.slots{display:flex;flex-wrap:nowrap;width:100%;/* v497: sempre en una renglera; les paraules d'11 lletres estrenyen els quadrats */justify-content:center;gap:4px;max-width:100%}
 .sl{width:clamp(24px,8vw,36px);height:clamp(36px,10.5vw,48px);border-radius:9px;background:#fff;border:3px solid #e2cba8;display:grid;place-items:center;font:800 clamp(19px,6vw,26px)/1 Quicksand,sans-serif}
 .sl.cur{border-color:#ef8a25}
 .slots.be .sl{border-color:#2fbf71;background:#dcf6e5}.slots.mal .sl{border-color:#d62828;background:#ffe1e1}.slots.sol .sl{border-color:#2f9e44;background:#fff;color:#1f6b35}
@@ -117,19 +117,19 @@ body.fi #fi{display:flex}
   // DEFINICIONS (17-12-2026, originals de Claude, provisionals; ella les revisarà). Paraules de Vocabulari, sense article.
   // [lletra, paraula, definició, 'c' si és «Conté la…»]
   const D = [
-    ['A', 'abella', 'Insecte que fa mel.'], ['A', 'aigua', 'La bevem quan tenim set. És transparent.'], ['A', 'avió', 'Vola pel cel i porta gent d’un país a un altre.'],
-    ['B', 'balena', 'L’animal més gros del mar. És un mamífer.'], ['B', 'bicicleta', 'Té dues rodes i pedals.'], ['B', 'bufanda', 'La portem al coll quan fa fred.'],
-    ['C', 'cavall', 'Animal de granja que corre molt. S’hi munta amb una sella.'], ['C', 'cadira', 'Hi seus per menjar a taula.'], ['C', 'ceba', 'Hortalissa que et fa plorar quan la talles.'],
-    ['D', 'dent', 'És a la boca i serveix per mossegar.'], ['D', 'dilluns', 'El primer dia de la setmana.'], ['D', 'dofí', 'Mamífer del mar, molt llest, que salta.'],
-    ['E', 'elefant', 'Animal molt gros i gris, amb trompa.'], ['E', 'escola', 'Hi ha mestres, alumnes i classes.'], ['E', 'estiu', 'L’estació de l’any que fa més calor.'],
-    ['F', 'formatge', 'Es fa amb llet. N’hi ha de molts tipus.'], ['F', 'finestra', 'Per aquí entra la llum a casa.'], ['F', 'formiga', 'Insecte molt petit que viu en grups molt grans.'],
-    ['G', 'gat', 'Animal de casa que fa «mèu».'], ['G', 'girafa', 'Animal amb el coll molt llarg.'], ['G', 'gener', 'El primer mes de l’any.'],
-    ['H', 'hospital', 'Hi vas quan estàs molt malalt.'], ['H', 'hivern', 'L’estació més freda de l’any.'], ['H', 'helicòpter', 'Vola amb unes pales que giren a dalt.'],
+    ['A', 'abella', 'Insecte que fa mel.'], ['A', 'aigua', 'La bevem quan tenim set. És transparent.'], ['A', 'avió', 'Vola pel cel i porta gent d’un país a un altre.'], ['A', 'ambulància', 'Vehicle que porta els malalts a l’hospital.'],
+    ['B', 'balena', 'L’animal més gros del mar. És un mamífer.'], ['B', 'bicicleta', 'Té dues rodes i pedals.'], ['B', 'bufanda', 'La portem al coll quan fa fred.'], ['B', 'biblioteca', 'Hi ha molts llibres, i te’ls deixen per llegir a casa.'],
+    ['C', 'cavall', 'Animal de granja que corre molt. S’hi munta amb una sella.'], ['C', 'cadira', 'Hi seus per menjar a taula.'], ['C', 'ceba', 'Hortalissa que et fa plorar quan la talles.'], ['C', 'cullera', 'La fas servir per menjar sopa.'],
+    ['D', 'dent', 'És a la boca i serveix per mossegar.'], ['D', 'dilluns', 'El primer dia de la setmana.'], ['D', 'dofí', 'Mamífer del mar, molt llest, que salta.'], ['D', 'despertador', 'Sona al matí perquè et llevis.'],
+    ['E', 'elefant', 'Animal molt gros i gris, amb trompa.'], ['E', 'escola', 'Hi ha mestres, alumnes i classes.'], ['E', 'estiu', 'L’estació de l’any que fa més calor.'], ['E', 'escala', 'Hi puges i baixes graó a graó.'],
+    ['F', 'formatge', 'Es fa amb llet. N’hi ha de molts tipus.'], ['F', 'finestra', 'Per aquí entra la llum a casa.'], ['F', 'formiga', 'Insecte molt petit que viu en grups molt grans.'], ['F', 'forquilla', 'La fas servir per punxar el menjar.'],
+    ['G', 'gat', 'Animal de casa que fa «mèu».'], ['G', 'girafa', 'Animal amb el coll molt llarg.'], ['G', 'gener', 'El primer mes de l’any.'], ['G', 'guants', 'Te’ls poses a les mans quan fa fred.'],
+    ['H', 'hospital', 'Hi vas quan estàs molt malalt.'], ['H', 'hivern', 'L’estació més freda de l’any.'], ['H', 'helicòpter', 'Vola amb unes pales que giren a dalt.'], ['H', 'hamburguesa', 'Carn picada i rodona, sovint dins d’un panet.'],
     ['I', 'illa', 'Terra amb aigua per tots els costats.'], ['I', 'iguana', 'Rèptil verd amb una cresta a l’esquena.'], ['I', 'injecció', 'Te la posen amb una agulla, al braç o al cul.'],
     ['J', 'jaqueta', 'Roba d’abric que s’obre per davant, amb botons o cremallera.'], ['J', 'juliol', 'El setè mes de l’any.'], ['J', 'jersei', 'Roba d’abric, sovint de llana. Te’l poses pel cap.'], ['J', 'joieria', 'Botiga on venen anells i collarets.'],
     ['K', 'kiwi', 'Fruita marró per fora i verda per dins.'], ['K', 'karate', 'Esport de lluita que ve del Japó.'],
-    ['L', 'llet', 'Beguda blanca que ens dona la vaca.'], ['L', 'llibre', 'Té fulls amb paraules per llegir.'], ['L', 'lleó', 'Animal de la sabana. El mascle té molt de pèl al voltant del cap.'],
-    ['M', 'mel', 'La fan les abelles. És dolça.'], ['M', 'muntanya', 'És molt alta. A dalt de tot hi pot haver neu.'], ['M', 'mà', 'Part del cos amb cinc dits.'],
+    ['L', 'llet', 'Beguda blanca que ens dona la vaca.'], ['L', 'llibre', 'Té fulls amb paraules per llegir.'], ['L', 'lleó', 'Animal de la sabana. El mascle té molt de pèl al voltant del cap.'], ['L', 'llit', 'Hi dorms a la nit.'],
+    ['M', 'mel', 'La fan les abelles. És dolça.'], ['M', 'muntanya', 'És molt alta. A dalt de tot hi pot haver neu.'], ['M', 'mà', 'Part del cos amb cinc dits.'], ['M', 'mirall', 'T’hi veus quan t’hi poses al davant.'],
     ['N', 'nas', 'Part de la cara que serveix per olorar.'], ['N', 'neu', 'Cau del cel quan fa molt fred. És blanca.'], ['N', 'nevera', 'Hi guardem el menjar perquè estigui fred.'],
     ['O', 'ovella', 'Animal de granja que ens dona la llana.'], ['O', 'orella', 'Part del cos que serveix per escoltar.'], ['O', 'ou', 'El pon la gallina. A dins hi ha la clara i el rovell.'],
     ['P', 'pa', 'Es fa amb farina i es cou al forn.'], ['P', 'peix', 'Animal que respira dins de l’aigua i té aletes.'], ['P', 'paraigua', 'L’obres quan plou.'],
@@ -160,9 +160,12 @@ body.fi #fi{display:flex}
   let R = [], cur = 0, typed = '', lock = false, t0 = 0, raf = 0, ok = 0;
   const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
     // 10 lletres a l'atzar en ordre alfabètic, cadascuna amb una paraula a l'atzar
-    let L = mix(LT);   /* v496: K i W ja poden sortir alhora (karate, wifi); «kiwi» mai dues vegades: ho mira la tria de paraules. Abans: if (L.slice(0, 10).includes('K') && L.slice(0, 10).includes('W')) L = L.filter(x => x !== 'W'); */
-    L = L.slice(0, 10).sort((a, b) => LT.indexOf(a) - LT.indexOf(b));
-    const jaHi = new Set(); R = L.map(l => { const o = mix(D.filter(d => d[0] === l && !jaHi.has(d[1])))[0]; jaHi.add(o[1]); return {l, w: o[1], d: o[2], c: !!o[3], st: ''}; });
+    /* v497 (ella, 26-12-2026): NO REPETIR: cap paraula de l'última partida, i abans les que fa més temps que no surten (`quebiroc-abc-vistes`, les últimes 40). «kiwi» (K i W), mai dues vegades. Abans: 10 lletres i una paraula de cada, tot a l'atzar */
+    let V = []; try { V = JSON.parse(localStorage.getItem('quebiroc-abc-vistes')) || []; } catch {} if (!Array.isArray(V)) V = [];
+    const fa = w => { const i = V.lastIndexOf(w); return i < 0 ? 1e6 : V.length - i; }, jaHi = new Set(), T10 = {};
+    for (const l of mix(LT)) { if (jaHi.size === 10) break; const o = mix(D.filter(d => d[0] === l && !jaHi.has(d[1]) && fa(d[1]) > 10)).sort((a, b) => fa(b[1]) - fa(a[1]))[0]; if (o) { T10[l] = o; jaHi.add(o[1]); } }
+    try { localStorage.setItem('quebiroc-abc-vistes', JSON.stringify([...V, ...jaHi].slice(-40))); } catch {}
+    R = LT.filter(l => T10[l]).map(l => { const o = T10[l]; return {l, w: o[1], d: o[2], c: !!o[3], st: ''}; });
     $('glans').innerHTML = R.map((r, i) => `<div class="gl" data-i="${i}">${GLA(r.l)}</div>`).join('');
     ok = 0; cur = -1; next(); t0 = performance.now(); cancelAnimationFrame(raf); if (T[LV]) tick(); };
   const tick = () => { const left = T[LV] - (performance.now() - t0) / 1000; QINICI.barra(left, T[LV]);

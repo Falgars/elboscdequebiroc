@@ -795,3 +795,9 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 26-12-2026 — v496
 - ABC (ella, «B Cc»): 9 paraules noves a les lletres curtes: injecció, jersei, joieria, karate, quinze, wifi, xemeneia, xiulet i zero, amb dibuix. «Karate» i «wifi» encara no són a Vocabulari (posar-les-hi més endavant). Pendent: una paraula més a cada una de les altres lletres.
+
+## 26-12-2026 — v497
+- ABC (ella, «Cc»): 10 paraules noves (ambulància, biblioteca, cullera, despertador, escala, forquilla, guants, hamburguesa, llit, mirall), amb dibuix. Ja són 83.
+- ABC: cap paraula de l'última partida torna a sortir a la següent; primer, les que fa més temps que no surten.
+- ABC: la xemeneia, dibuixada damunt d'una teulada amb fum (dibuix provisional). A Vocabulari (El menjador) es queda la llar de foc.
+- Pendent: segon grup de paraules, de la N a la V.
