@@ -728,3 +728,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25-12-2026 — v479
 - Cops de vent (ella, «Cc»): les paraules llargues ja no surten de la pantalla (la mida dels quadrats compta l'article). Comprovades les 512 paraules a 360 i 390 px.
+
+## 25/26-12-2026 — notes (sense versió nova)
+- Ella: sostre del Vocabulari (5 nivells × 5 carpetes, temes de més a dins; ~900 paraules temàtiques), guió nou proposat, canvi de nivells aprovat (Temps al N4, Plantes i Paisatges al N5, Buscar feina dins de Professions, «Parlar del temps» al N4) encara per fer, i 4 opcions de Seguim jugant per triar. Tot apuntat a CLAUDE.md («ON ÉREM»). A partir d'ara, una conversa nova cada dia des del projecte Quebiroc.
