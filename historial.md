@@ -771,3 +771,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 26-12-2026 — v489
 - El joc es diu «Paraula amagada», nom definitiu (ella, «Cc»). A la pantalla no canvia res: ja hi sortia.
+
+## 26-12-2026 — v490
+- ABC (ella, «Cc»): a la pantalla d'instrucció queda només la frase del mig, «Llegeix o escolta la pista i completa la paraula.» (abans, tres). A Mitjà i Difícil hi continua havent els segons.
