@@ -543,7 +543,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     // botó comú «Torna a començar»: no a tots ni falta (en tenen un de propi), ni al duel (dos jugadors), ni a pluja (el dit hi passa per moure la cistella)
     const TC = G.lv !== undefined, gap = TC ? 1000 : 650;
     let k = TC ? (G.lv ? 3 : 4) : 3;   /* 24-12-2026 (ella): UNIFICAT a tota l'app: Fàcil 4, Mitjà i Difícil 3 (abans G.cd || (TC ? 5 - G.lv : 3): 5/4/3, i la Sopa de lletres 5) */   /* cd: compte enrere propi (Sopa Mitjà i Difícil: 5) */ const cn = $('countn'); $('count').hidden = false; $('grst').hidden = true;
-    $('counthow').textContent = G.how || ''; if (G.how) say(G.how);   // què s'ha de fer, escrit i dit per la veu
+    let frase = G.how || ''; $('counthow').textContent = frase;   // què s'ha de fer, escrit i dit per la veu
     { const cr = $('countrec'), rb = !G.duel && G.lv === 1 ? store.get(recKey(G, G.lv)) : null; cr.hidden = rb === null;
       if (rb !== null) cr.textContent = `🏆 El teu rècord: ${G.lower ? dec(rb) : rb}${G.Q ? ' de ' + G.Q : ''}`;
       /* 15-12-2026 (ella): a TOTS els jocs amb temps (Mitjà i Ràpid), al 3-2-1: «Tens N segons per…» (abans només al Ràpid i sense l'objectiu) */
@@ -552,14 +552,16 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
         let ph = `Tens ${secs} segons ${GOAL[G.id] || ''}`.trim();
         if (G.id === 'memory' || G.id === 'parelles') { const mh = (GAMES.find(g => g.id === 'memory') || {}).how || '', m = /:\s*(.+?)\.?$/.exec(mh); if (m) ph += ', ' + m[1].replace(' i el seu ', ' amb el seu '); }   // «…, el color amb el seu nom»
         /* 15-12-2026 (ella, opció a): al Mitjà i al Ràpid NOMÉS aquesta frase, gran, al lloc de la instrucció, i la veu la diu */
-        $('counthow').textContent = ph + '.'; say(ph); cr.hidden = true; } }   // Fàcil i Mitjà: el rècord; Difícil: avís del temps
+        $('counthow').textContent = frase = ph + '.'; cr.hidden = true; } }   // Fàcil i Mitjà: el rècord; Difícil: avís del temps
+    const meu = st;
     const step = () => {
-      if (G === null) return;
-      cn.className = ''; void cn.offsetWidth;
+      if (G === null || st !== meu) return;
+      cn.style.visibility = ''; cn.className = ''; void cn.offsetWidth;
       if (k > 0) { cn.textContent = k; sTick(); k--; T(step, gap); }
       else { /* 25-12-2026 (ella, v468): sense la paraula «Som-hi!» al final, el joc comença de seguida. Abans: cn.textContent = 'Som-hi!'; cn.className = 'go'; i 700 ms */ $('countrec').hidden = true; sGo(); setTimeout(() => { $('count').hidden = true; $('grst').hidden = !!(G.duel || G.id === 'tots' || G.id === 'falta' || G.id === 'pluja'); go(); }, 0); }
     };
-    step();
+    /* v486 (ella): la frase, escrita i dita, es queda quieta; els números surten a sota quan la veu acaba (abans, alhora) */
+    if (frase) { cn.textContent = k; cn.className = ''; cn.style.visibility = 'hidden'; QLLEGIR(frase, step, 1); } else step();
   }
   function go() {
     st.lock = false; st.t0 = last = performance.now(); st.left = G.time; $('gh').classList.remove('trep', 'last');

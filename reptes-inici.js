@@ -12,7 +12,7 @@
     + '.qini p{margin:0;max-width:340px;color:#3a2410;font:800 clamp(19px,5.5vw,23px)/1.4 Quicksand,system-ui,sans-serif}'
     + '.qini button{min-height:62px;width:min(100%,320px);border:0;border-radius:999px;background:#ef8a25;color:#fff;font:800 25px/1 Quicksand,system-ui,sans-serif;box-shadow:0 5px 0 #a8520c}.qini button:active{transform:translateY(3px);box-shadow:0 2px 0 #a8520c}'
     + '.qcd{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:20px;background:#2f5d3a;text-align:center}'
-    + '.qcd .tens.sola{font-size:clamp(26px,7.6vw,32px)}.qcd .tens{margin:0;max-width:330px;color:#fff;font:800 clamp(21px,6.2vw,25px)/1.35 Quicksand,system-ui,sans-serif}'
+    + '.qcd .tens{margin:0;max-width:330px;color:#fff;font:800 clamp(24px,7.2vw,29px)/1.35 Quicksand,system-ui,sans-serif}'
     + '.qcd b{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:#ff9f1c;color:#fff;border:8px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.2);font:900 96px/1 Quicksand,system-ui,sans-serif;animation:qcdp .9s ease-out both}'
     + '@keyframes qcdp{from{transform:scale(.4);opacity:0}30%{transform:scale(1.08);opacity:1}to{transform:scale(1)}}';
   st.textContent += '.vbar{flex:none;margin:8px 0}.vbar .gjre{padding:11px 22px;border:0;border-radius:999px;background:#fff;color:#3a2a1a;font:700 19px/1.1 Quicksand,system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.14)}.vbar .gjre:active{transform:translateY(2px)}.vbar .qcof{width:50px;height:44px;border-radius:13px}.vbar .qcof svg{width:34px;height:31px}';   /* v481: la barra de «Torna a començar» + cofre, igual a tots els jocs de Seguim jugant */
@@ -24,15 +24,12 @@
   const say = t => { try { sayCa(pla(t), null, .92); } catch {} };
   const so = (fs, type, len, vol) => { try { const X = so.a || (so.a = new (window.AudioContext || window.webkitAudioContext)()); if (X.state === 'suspended') X.resume(); fs.forEach((f, i) => { const os = X.createOscillator(), gn = X.createGain(), t = X.currentTime + i * .1; os.type = type; os.frequency.value = f; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(vol, t + .015); gn.gain.exponentialRampToValueAtTime(.001, t + len); os.connect(gn).connect(X.destination); os.start(t); os.stop(t + len + .05); }); } catch {} };
   const compte = (lv, frase, fi) => { const o = document.createElement('div'); o.className = 'qcd'; document.body.appendChild(o); let n = lv ? 3 : 4;
-    /* v484 (ella, 26-12-2026: «no es dona temps de llegir la instrucció»): PRIMER la frase, sencera (escrita i dita); els NÚMEROS comencen quan la veu l'ha acabada
-       (i mai abans del temps de llegir-la). Sense veu, només el temps de llegir. Abans: la veu i els números, alhora. */
-    const primer = () => { const t = pla(frase); o.innerHTML = `<p class="tens sola">${frase}</p>`; const min = 1200 + t.length * 45, max = min + 5000, t0 = performance.now(); let fet = false;
-      const seg = () => { if (fet || !o.isConnected) return; fet = true; setTimeout(() => { if (o.isConnected) pas(); }, Math.max(350, min - (performance.now() - t0))); };
-      const v = typeof CA !== 'undefined' && CA.voice; if (!v) return seg();
-      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .92; u.onend = seg; u.onerror = seg; compte.u = u; speechSynthesis.speak(u); setTimeout(seg, max); } catch { seg(); } };
-    const pas = () => { if (n) { o.innerHTML = `${frase ? `<p class="tens">${frase}</p>` : ''}<b>${n}</b>`; so([1200], 'square', .05, .05); n--; setTimeout(pas, 1000); }
+    /* v486 (ella, 26-12-2026: «B a tots els jocs»): UNA SOLA PANTALLA. La frase surt (escrita i dita) i ES QUEDA QUIETA; quan la veu acaba, a sota hi surten els números
+       (el lloc del número ja està reservat, perquè res no salti). v484: primer la frase sola i gran, i després la mateixa frase, petita, damunt dels números (semblava repetida). */
+    o.innerHTML = `${frase ? `<p class="tens">${frase}</p>` : ''}<b style="visibility:hidden">${n}</b>`;
+    const pas = () => { if (!o.isConnected) return; if (n) { const b = document.createElement('b'); b.textContent = n; o.querySelector('b').replaceWith(b); so([1200], 'square', .05, .05); n--; setTimeout(pas, 1000); }
       else { so([523, 659, 784, 1047], 'triangle', .3, .16); o.remove(); fi(); } };   /* abans: «Som-hi!» escrit 700 ms; ara el joc comença de seguida */
-    if (frase) primer(); else pas(); };
+    if (frase) QLLEGIR(pla(frase), pas, .92); else pas(); };
   window.QINICI = {
     compte, barra,
     posa(c) { const K = 'quebiroc-instr-' + c.joc;

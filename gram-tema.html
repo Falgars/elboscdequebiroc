@@ -321,9 +321,11 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
     $('som').onclick = () => { set('nivell', sel); const sec = M.temps[g][sel]; let n = sel ? 3 : 4;
       const o = document.createElement('div'); o.className = 'cdn'; document.body.appendChild(o);
       const so = (fs, type, len, vol) => { try { const X = so.a || (so.a = new (window.AudioContext || window.webkitAudioContext)()); if (X.state === 'suspended') X.resume(); fs.forEach((f, i) => { const os = X.createOscillator(), gn = X.createGain(), t = X.currentTime + i * .1; os.type = type; os.frequency.value = f; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(vol, t + .015); gn.gain.exponentialRampToValueAtTime(.001, t + len); os.connect(gn).connect(X.destination); os.start(t); os.stop(t + len + .05); }); } catch {} };
-      const pas = () => { if (n) { o.innerHTML = `${sec ? `<p class="tens">Tens <b>${sec}</b> segons per ${M.tens[g - 1]}.</p>` : ''}<b class="nn">${n}</b>`; so([1200], 'square', .05, .05); n--; setTimeout(pas, 1000); }
+      const fr = sec ? `Tens <b>${sec}</b> segons per ${M.tens[g - 1]}.` : '';
+      o.innerHTML = `${fr ? `<p class="tens">${fr}</p>` : ''}<b class="nn" style="visibility:hidden">${n}</b>`;
+      const pas = () => { if (!o.isConnected) return; if (n) { const b = document.createElement('b'); b.className = 'nn'; b.textContent = n; o.querySelector('.nn').replaceWith(b); so([1200], 'square', .05, .05); n--; setTimeout(pas, 1000); }
         else { /* v468 (ella): sense «Som-hi!» al final; abans o.innerHTML = '<b class="nn som">Som-hi!</b>' i 700 ms */ so([523, 659, 784, 1047], 'triangle', .3, .16); o.remove(); go(); if (sec) rellotge(sec); barra(g, nom, go); } };
-      pas(); }; };
+      if (fr) QLLEGIR(fr.replace(/<[^>]+>/g, ''), pas); else pas(); }; };   /* v486 (ella): la frase, escrita i dita, i els números quan la veu acaba */
   // la barra del temps, a dalt, amb els segons enganxats a la punta; els últims 5 s, trepidants. S'acaba el temps → final amb el que s'ha fet
   const rellotge = sec => { const b = document.createElement('div'); b.className = 'crono'; b.innerHTML = '<i></i><b></b>'; document.body.appendChild(b); const t0 = Date.now();
     CR = {fi: null, el: b}; const pinta = () => { const q = Math.max(0, sec - (Date.now() - t0) / 1000); b.querySelector('i').style.width = (q / sec * 100) + '%'; b.querySelector('b').style.left = `calc(${q / sec * 100}% - 18px)`; b.querySelector('b').textContent = Math.ceil(q); b.classList.toggle('urg', q <= 5);

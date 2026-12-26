@@ -757,3 +757,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 26-12-2026 — v485
 - Cops de vent (ella, «Cc»): a Mitjà el dibuix surt sempre; a Fàcil i Mitjà, dibuix a l'esquerra i fulla a la dreta, repartits igual. La branca va de banda a banda i els temes de nom llarg caben en una sola línia (abans, en mòbils petits, el rellotge tapava les vides).
+
+## 26-12-2026 — v486
+- Compte enrere (ella: «Apareix dues vegades»; «B a tots els jocs i provem. Cc»): una sola pantalla a Vocabulari, Gramàtica, Seguim jugant i quizzos. La frase surt, la veu la diu i es queda quieta; després, a sota, els números. (v484 ensenyava la frase sola i després la repetia damunt dels números; a Vocabulari i Gramàtica, frase i números anaven alhora.) A Gramàtica ara la veu també diu la frase. A PROVA.

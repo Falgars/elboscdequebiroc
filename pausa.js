@@ -66,3 +66,11 @@
       document.body.appendChild(c); c.querySelector('.qx').onclick = () => { c.remove(); document.documentElement.classList.remove('qcapa-on'); QPAUSA.segueix(!!enTancar); if (enTancar) enTancar(); }; return c; } };
   window.QCOFRE = QCOFRE;
 })();
+
+/* v486 (ella, 26-12-2026: «B a tots els jocs»): LLEGIR LA FRASE ABANS DEL COMPTE ENRERE. La veu la diu i, quan l'acaba (i mai abans del temps de llegir-la), crida `done`.
+   Sense veu, només el temps de llegir. Ho fan servir colors-joc.js, gram-tema.html i reptes-inici.js: la frase queda quieta i, a sota, hi surten els números. */
+window.QLLEGIR = (text, done, rate = .95) => { const t = String(text).replace(/\u2011/g, '-'), min = 1200 + t.length * 45, t0 = performance.now(); let fet = false;
+  const seg = () => { if (fet) return; fet = true; setTimeout(done, Math.max(350, min - (performance.now() - t0))); };
+  const v = typeof CA !== 'undefined' && CA.voice; if (!v) return seg();
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = rate; u.onend = seg; u.onerror = seg; window.QLLEGIR.u = u; speechSynthesis.speak(u); setTimeout(seg, min + 6000); } catch { seg(); } };
+
