@@ -16,7 +16,10 @@
     + '.qcd b{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:#ff9f1c;color:#fff;border:8px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.2);font:900 96px/1 Quicksand,system-ui,sans-serif;animation:qcdp .9s ease-out both}'
     + '@keyframes qcdp{from{transform:scale(.4);opacity:0}30%{transform:scale(1.08);opacity:1}to{transform:scale(1)}}';
   st.textContent += '.vbar{flex:none;margin:8px 0}.vbar .gjre{padding:11px 22px;border:0;border-radius:999px;background:#fff;color:#3a2a1a;font:700 19px/1.1 Quicksand,system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.14)}.vbar .gjre:active{transform:translateY(2px)}.vbar .qcof{width:50px;height:44px;border-radius:13px}.vbar .qcof svg{width:34px;height:31px}';   /* v481: la barra de «Torna a començar» + cofre, igual a tots els jocs de Seguim jugant */
+  /* v482 (ella, 26-12-2026: «quan hi ha temps determinat, el compte enrera s'hauria de veure sempre»): barra de temps amb els SEGONS a la punta, com a Cops de vent */
+  st.textContent += '.tbar{height:12px!important;overflow:visible!important;margin:12px 20px 14px!important;background:#cfdfe9!important}.tbar i{background:#ef8a25!important;border-radius:9px;right:auto!important;width:100%}.tbar b{position:absolute;top:-10px;left:100%;min-width:34px;height:32px;padding:0 7px;border-radius:16px;background:#fff;color:#7a3e08;font:800 19px/32px Quicksand,system-ui,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.25);transform:translateX(-50%)}.tbar.low i{background:#e5383b!important}.tbar.low b{color:#b3191c;animation:qtb .5s ease-in-out infinite alternate}@keyframes qtb{to{transform:translateX(-50%) scale(1.2)}}body.calm .tbar{display:none!important}';
   document.head.appendChild(st);
+  const barra = (left, total) => { const t = document.getElementById('tbar'); if (!t) return; let b = t.querySelector('b'); if (!b) { b = document.createElement('b'); t.appendChild(b); } const f = Math.max(0, Math.min(1, left / total)) * 100; t.querySelector('i').style.width = f + '%'; b.style.left = f + '%'; b.textContent = Math.max(0, Math.ceil(left)); t.classList.toggle('low', left <= 5); };
   const pla = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const say = t => { try { sayCa(pla(t), null, .92); } catch {} };
   const so = (fs, type, len, vol) => { try { const X = so.a || (so.a = new (window.AudioContext || window.webkitAudioContext)()); if (X.state === 'suspended') X.resume(); fs.forEach((f, i) => { const os = X.createOscillator(), gn = X.createGain(), t = X.currentTime + i * .1; os.type = type; os.frequency.value = f; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(vol, t + .015); gn.gain.exponentialRampToValueAtTime(.001, t + len); os.connect(gn).connect(X.destination); os.start(t); os.stop(t + len + .05); }); } catch {} };
@@ -26,7 +29,7 @@
       else { so([523, 659, 784, 1047], 'triangle', .3, .16); o.remove(); fi(); } };   /* abans: «Som-hi!» escrit 700 ms; ara el joc comença de seguida */
     pas(); };
   window.QINICI = {
-    compte,
+    compte, barra,
     posa(c) { const K = 'quebiroc-instr-' + c.joc;
       const va = () => { const lv = c.nivell(); let vist = false; try { vist = !!localStorage.getItem(K); } catch {}
         if (vist) return compte(lv, c.curta(lv), c.comenca);

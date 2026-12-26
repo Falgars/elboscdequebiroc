@@ -741,3 +741,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 26-12-2026 — v481
 - Seguim jugant (ella, «Totes. Cc»): «↻ Torna a començar» a tots els jocs; cofre del tema a Sis lletres i Lletres que volen (el joc s'atura); teclat beix a ABC i Sis lletres; Sis lletres passa sola a la paraula següent (sense «Següent ➜») i, si no l'encertes, la paraula surt en vermell a dalt. A Sis lletres, «planta» ara té la pista «A casa» (és al cofre de Menjador).
+
+## 26-12-2026 — v482
+- Parelles de temes (ella, «Cc»): 5 parelles (abans 10), Mitjà 30 s (abans 90), Difícil 20 s (abans 60), amb els segons a la vista. Nota: 2 per parella.
+- Regla d'ella: quan hi ha temps determinat, el compte enrere es veu sempre. Afegits els segons a ABC, Lletres que volen i quizzos a Mitjà (només tenien la barra).
+- Sis lletres Difícil: el cofre es queda (ella: a).

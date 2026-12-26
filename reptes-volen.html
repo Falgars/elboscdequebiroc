@@ -125,7 +125,7 @@ body.fi #fi{display:flex}
   const vol = now => { if (over) return; const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; const cw = $('cel').clientWidth, ch = $('cel').clientHeight, span = cw + 70, s = now / 1000;
     fl.forEach(f => { f.x = (f.x + V[LV] * dt) % span; f.el.style.transform = `translate(${f.x - 62}px,${12 + f.ly * (ch - 80) + Math.sin(s * 1.3 + f.ph) * 9}px)`; });
     if (guia) { const t = fl.find(f => f.ch === (cel.find(c => !c.sep && !c.v) || {}).ch && !f.el.hidden), m = $('ma'); if (t) { const tx = t.x - 62, ty = 12 + t.ly * (ch - 80) + Math.sin(s * 1.3 + t.ph) * 9; m.hidden = !(tx > 0 && tx < cw - 50); m.style.transform = `translate(${tx + 26}px,${ty + 34 + Math.sin(s * 5) * 5}px)`; } }
-    if (T[LV]) { const left = T[LV] - (now - t0) / 1000; $('tfill').style.transform = `scaleX(${Math.max(0, left / T[LV])})`; $('tbar').classList.toggle('low', left <= 10); if (left <= 0) return fin(); }
+    if (T[LV]) { const left = T[LV] - (now - t0) / 1000; QINICI.barra(left, T[LV]); if (left <= 0) return fin(); }
     raf = requestAnimationFrame(vol); };
   const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
     L = mix(W.map((_, i) => i)).slice(0, NW); ix = 0; guia = true; $('ajuda').hidden = false; say('Mira el dibuix. Toca les lletres i escriu la paraula.'); res = []; over = false; dots(); nova(); cancelAnimationFrame(raf); t0 = performance.now(); last = 0; raf = requestAnimationFrame(vol); };

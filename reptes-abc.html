@@ -43,6 +43,7 @@ body.playing #tria{display:none}body.playing #joc{display:flex}
 .tbar i{position:absolute;inset:0;background:#2f9e44;transform-origin:0 50%}
 .tbar.low i{background:#d62828}
 body.calm .tbar{visibility:hidden}
+header h1{flex:none}header .tbar{flex:1!important;margin:0 22px 0 8px!important}body:not(.playing) .tbar{display:none!important}
 .def{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:6px 14px;min-height:0}
 .card{position:relative;width:min(100%,460px);background:#fff;border-radius:20px;padding:12px 56px 12px 16px;box-shadow:0 4px 0 rgba(0,0,0,.1)}
 .card .lt{display:flex;align-items:center;gap:10px;margin-bottom:4px;font-weight:800;color:#c2410c;font-size:18px}
@@ -76,6 +77,7 @@ body.fi #fi{display:flex}
 <header>
   <a class="back" href="reptes-jocs.html" aria-label="Torna a Seguim jugant"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <h1>ABC</h1>
+  <div class="tbar" id="tbar"><i id="tfill"></i></div>   <!-- v482: el rellotge, al costat del títol (abans, sota la branca: en mòbils petits no hi cabia) -->
 </header>
 
 <section id="tria">
@@ -89,7 +91,6 @@ body.fi #fi{display:flex}
 
 <section id="joc">
   <div class="branca"><svg class="br" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 14 Q90 2 180 12 T370 10" stroke="#6b3f1a" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#4ea55a"><ellipse cx="40" cy="8" rx="16" ry="7" transform="rotate(-20 40 8)"/><ellipse cx="150" cy="4" rx="16" ry="7" transform="rotate(15 150 4)"/><ellipse cx="260" cy="6" rx="16" ry="7" transform="rotate(-15 260 6)"/><ellipse cx="330" cy="4" rx="14" ry="6" transform="rotate(20 330 4)"/></g></svg><div class="glans" id="glans"></div></div>
-  <div class="tbar" id="tbar"><i id="tfill"></i></div>
   <div class="def">
     <div class="card"><div class="lt"><span id="lletra">A</span><em id="pista" style="font-style:normal">Comença per A</em></div><p id="dtxt"></p><button class="spk" id="spk" type="button" aria-label="Escolta-ho">🔊</button></div>
     <div class="slots" id="slots"></div>
@@ -158,7 +159,7 @@ body.fi #fi{display:flex}
     R = L.map(l => { const o = mix(D.filter(d => d[0] === l))[0]; return {l, w: o[1], d: o[2], c: !!o[3], st: ''}; });
     $('glans').innerHTML = R.map((r, i) => `<div class="gl" data-i="${i}">${GLA(r.l)}</div>`).join('');
     ok = 0; cur = -1; next(); t0 = performance.now(); cancelAnimationFrame(raf); if (T[LV]) tick(); };
-  const tick = () => { const left = T[LV] - (performance.now() - t0) / 1000; $('tfill').style.transform = `scaleX(${Math.max(0, left / T[LV])})`; $('tbar').classList.toggle('low', left <= 10);
+  const tick = () => { const left = T[LV] - (performance.now() - t0) / 1000; QINICI.barra(left, T[LV]);
     if (left <= 0) return end(); if (!document.body.classList.contains('fi')) raf = requestAnimationFrame(tick); };
   const next = () => { const n = R.length; for (let k = 1; k <= n; k++) { const i = (cur + k) % n; if (!R[i].st) { show(i); return; } } end(); };
   const show = i => { cur = i; typed = ''; lock = false; const r = R[i];
