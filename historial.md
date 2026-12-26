@@ -780,3 +780,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 26-12-2026 — v492
 - ABC (ella, «Cc»): definicions de la F a la J revisades. Canvia «jaqueta» (abans també podia ser «jersei»).
+
+## 26-12-2026 — v493
+- ABC (ella, «Cc»): definicions de la K a la P revisades. Canvien «lleó», «ou» i «peix» (abans també podia ser «pop»).
