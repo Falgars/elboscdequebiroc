@@ -731,3 +731,10 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 25/26-12-2026 — notes (sense versió nova)
 - Ella: sostre del Vocabulari (5 nivells × 5 carpetes, temes de més a dins; ~900 paraules temàtiques), guió nou proposat, canvi de nivells aprovat (Temps al N4, Plantes i Paisatges al N5, Buscar feina dins de Professions, «Parlar del temps» al N4) encara per fer, i 4 opcions de Seguim jugant per triar. Tot apuntat a CLAUDE.md («ON ÉREM»). A partir d'ara, una conversa nova cada dia des del projecte Quebiroc.
+
+## 26-12-2026 — v480
+- Canvi de nivells de Vocabulari (ella, «Cc»): Temps atmosfèric i «Parlar del temps» al N4; carpeta «La feina» (Professions + Buscar feina); al N5, Paisatges (abans Natura) i Plantes.
+- Plantes (ella va triar els 4 temes i les mides): Coneixem les plantes 10/20, Flors 10/20, Plantes aromàtiques 8/16 (amb gingebre, canyella i vainilla), Arbres 10/20. Jo havia proposat 3 temes de 8/16. 76 paraules; dibuixos provisionals meus. L'herba i el cactus (abans a Natura) són a Coneixem les plantes.
+- Paisatges: 6 paraules noves (el camí, la vall, el prat, el penya-segat, la duna, la glacera) en lloc de les 6 de plantes.
+- Cops de vent, Lletres que volen, Sis lletres i Parelles de temes, amb les paraules noves.
+- Arreglat: a «Parelles ràpides», en pantalles baixes (360x640) els dibuixos sortien de la casella i es tapaven (passava a tots els temes amb dibuix).

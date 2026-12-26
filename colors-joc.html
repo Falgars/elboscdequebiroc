@@ -374,6 +374,8 @@ body.lv0 .riddle.compact:has(> small:only-child){display:none}
 .pairs.p4 .opt{min-height:clamp(84px,15svh,120px)}
 .pairs.p4 .pw{font-size:clamp(26px,8vw,36px)!important}
 .pairs.p4 .pb .blob,.pairs.p4 .pb svg.pic{width:clamp(78px,15svh,112px)!important;height:clamp(78px,15svh,112px)!important;max-height:none!important}
+/* 26-12-2026 (v480): amb 6 parelles, en pantalles baixes el dibuix sortia de la casella i tapava els altres */
+.pairs:not(.p4) .opt.pb{overflow:hidden;grid-template-rows:minmax(0,1fr)}.pairs:not(.p4) .opt.pb>svg.pic{height:100%!important;width:auto!important;max-width:100%!important;max-height:100%!important;aspect-ratio:1;min-height:0}
 .grid6.g3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .opt.wb{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(24px,7vw,30px)}
 .opt.wb .blob,.opt.wb svg.pic{width:52px!important;height:52px!important;flex:none}
