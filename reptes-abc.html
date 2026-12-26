@@ -54,6 +54,9 @@ header h1{flex:none}header .tbar{flex:1!important;margin:0 22px 0 8px!important}
 .sl{width:clamp(24px,8vw,36px);height:clamp(36px,10.5vw,48px);border-radius:9px;background:#fff;border:3px solid #e2cba8;display:grid;place-items:center;font:800 clamp(19px,6vw,26px)/1 Quicksand,sans-serif}
 .sl.cur{border-color:#ef8a25}
 .slots.be .sl{border-color:#2fbf71;background:#dcf6e5}.slots.mal .sl{border-color:#d62828;background:#ffe1e1}.slots.sol .sl{border-color:#2f9e44;background:#fff;color:#1f6b35}
+.desp[hidden]{display:none}
+.sl.fix{background:#ffe3bf;border-color:#ef8a25;color:#a8520c}   /* v483: la lletra de la gla, ja escrita */
+.sl.pop{animation:slp .35s}@keyframes slp{50%{transform:scale(1.2)}}
 .desp{min-height:46px;padding:0 20px;border-radius:999px;border:3px solid #ef8a25;background:#fff;color:#a8520c;font-weight:800;font-size:18px}
 .kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#e9dfd0}   /* v481: el mateix beix que Cops de vent i Dictat (abans #f1e2cc) */
 .kr{display:flex;justify-content:center;gap:4px}
@@ -94,7 +97,7 @@ body.fi #fi{display:flex}
   <div class="def">
     <div class="card"><div class="lt"><span id="lletra">A</span><em id="pista" style="font-style:normal">Comença per A</em></div><p id="dtxt"></p><button class="spk" id="spk" type="button" aria-label="Escolta-ho">🔊</button></div>
     <div class="slots" id="slots"></div>
-    <button type="button" class="desp" id="desp">Després ➜</button>
+    <button type="button" class="desp" id="desp" hidden>Després ➜</button>   <!-- v483 (ella): tret (amagat) -->
   </div>
   <div class="qbar vbar"><button type="button" class="gjre" id="vre">↻ Torna a començar</button></div>   <!-- v481 (ella, «Totes. Cc»): regla v478 -->
   <div class="kb" id="kb" aria-label="Teclat"></div>
@@ -165,15 +168,20 @@ body.fi #fi{display:flex}
   const show = i => { cur = i; typed = ''; lock = false; const r = R[i];
     document.querySelectorAll('.gl').forEach(g => g.classList.toggle('cur', +g.dataset.i === i));
     $('lletra').textContent = r.l; $('pista').textContent = (r.c ? 'Conté la ' : 'Comença per ') + r.l; $('dtxt').textContent = r.d; slots(); say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
-  const slots = (cls) => { const r = R[cur], s = $('slots'); s.className = 'slots' + (cls ? ' ' + cls : '');
-    const shown = cls === 'sol' ? r.w : typed; s.innerHTML = [...r.w].map((_, i) => `<span class="sl${!cls && i === typed.length ? ' cur' : ''}">${shown[i] || ''}</span>`).join(''); };
+  /* v483 (ella, 26-12-2026): LA LLETRA DE LA GLA JA SURT ESCRITA al seu quadrat (la primera, o on sigui si «Conté la…»); l'alumne escriu la resta */
+  const fixa = r => [...r.w].findIndex(ch => nrm(ch) === nrm(r.l)), lliures = r => { const f = fixa(r); return [...r.w].map((_, i) => i).filter(i => i !== f); };
+  const sencera = () => { const r = R[cur], f = fixa(r), o = [...r.w].map((ch, i) => i === f ? ch : ''); lliures(r).forEach((p, k) => { o[p] = typed[k] || ''; }); return o; };
+  const slots = (cls) => { const r = R[cur], s = $('slots'), f = fixa(r), ara = lliures(r)[typed.length]; s.className = 'slots' + (cls ? ' ' + cls : '');
+    const shown = cls === 'sol' ? [...r.w] : sencera(); s.innerHTML = [...r.w].map((_, i) => `<span class="sl${!cls && i === ara ? ' cur' : ''}${!cls && i === f ? ' fix' : ''}">${shown[i] || ''}</span>`).join(''); };
   const mark = (st) => { R[cur].st = st; const g = document.querySelector(`.gl[data-i="${cur}"]`); g.classList.remove('cur'); g.classList.add(st); };
   const check = () => { const r = R[cur]; lock = true;
-    if (nrm(typed) === nrm(r.w)) { ok++; mark('be'); slots('be'); try { ESP.ding(); } catch {} say(r.w); setTimeout(next, 1100); }
+    if (nrm(sencera().join('')) === nrm(r.w)) { ok++; mark('be'); slots('be'); try { ESP.ding(); } catch {} say(r.w); setTimeout(next, 1100); }
     else { mark('mal'); slots('mal'); setTimeout(() => { slots('sol'); say(r.w); }, 700); setTimeout(next, 2600); } };
   const key = k => { if (lock || cur < 0) return; const r = R[cur];
     if (k === '⌫') { typed = typed.slice(0, -1); slots(); return; }
-    if (typed.length >= r.w.length) return; typed += k; slots(); if (typed.length === r.w.length) check(); };
+    const L = lliures(r), p = L[typed.length], f = fixa(r); if (typed.length >= L.length) return;
+    if (p > f && nrm(k) === nrm(r.l) && nrm(r.w[p]) !== nrm(k) && [...r.w].slice(f, p).every(x => nrm(x) === nrm(k)))   { const e = $('slots').children[f]; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); return; }   /* si torna a escriure la lletra que ja hi és, no es compta: la casella fa un petit salt */
+    typed += k; slots(); if (typed.length === L.length) check(); };
   $('kb').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) key(b.dataset.k); });
   addEventListener('keydown', e => { if (!document.body.classList.contains('playing')) return; if (e.key === 'Backspace') key('⌫'); else if (e.key.length === 1) key(e.key.toLowerCase()); });
   $('spk').onclick = () => { const r = R[cur]; if (r) say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
@@ -188,7 +196,7 @@ body.fi #fi{display:flex}
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
-  { const va = QINICI.posa({joc: 'abc', nivell: () => LV, comenca: start, llarga: lv => `Cada gla porta una lletra. <br>Llegeix o escolta la pista <br>i escriu la paraula. <br>Comença per aquesta lletra <br>o la porta a dins.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => `Escriu la paraula de la pista.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`}); $('again').onclick = va; $('vre').onclick = () => { lock = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; }
+  { const va = QINICI.posa({joc: 'abc', nivell: () => LV, comenca: start, llarga: lv => `Cada gla porta una lletra. <br>Llegeix o escolta la pista <br>i completa la paraula. <br>La lletra de la gla <br>ja hi és escrita.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => `Completa la paraula de la pista.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`}); $('again').onclick = va; $('vre').onclick = () => { lock = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; }
   $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
