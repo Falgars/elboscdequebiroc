@@ -15,6 +15,7 @@
     + '.qcd .tens{margin:0;max-width:330px;color:#fff;font:800 clamp(21px,6.2vw,25px)/1.35 Quicksand,system-ui,sans-serif}'
     + '.qcd b{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:#ff9f1c;color:#fff;border:8px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.2);font:900 96px/1 Quicksand,system-ui,sans-serif;animation:qcdp .9s ease-out both}'
     + '@keyframes qcdp{from{transform:scale(.4);opacity:0}30%{transform:scale(1.08);opacity:1}to{transform:scale(1)}}';
+  st.textContent += '.vbar{flex:none;margin:8px 0}.vbar .gjre{padding:11px 22px;border:0;border-radius:999px;background:#fff;color:#3a2a1a;font:700 19px/1.1 Quicksand,system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.14)}.vbar .gjre:active{transform:translateY(2px)}.vbar .qcof{width:50px;height:44px;border-radius:13px}.vbar .qcof svg{width:34px;height:31px}';   /* v481: la barra de «Torna a començar» + cofre, igual a tots els jocs de Seguim jugant */
   document.head.appendChild(st);
   const pla = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const say = t => { try { sayCa(pla(t), null, .92); } catch {} };

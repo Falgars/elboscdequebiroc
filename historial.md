@@ -738,3 +738,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Paisatges: 6 paraules noves (el camí, la vall, el prat, el penya-segat, la duna, la glacera) en lloc de les 6 de plantes.
 - Cops de vent, Lletres que volen, Sis lletres i Parelles de temes, amb les paraules noves.
 - Arreglat: a «Parelles ràpides», en pantalles baixes (360x640) els dibuixos sortien de la casella i es tapaven (passava a tots els temes amb dibuix).
+
+## 26-12-2026 — v481
+- Seguim jugant (ella, «Totes. Cc»): «↻ Torna a començar» a tots els jocs; cofre del tema a Sis lletres i Lletres que volen (el joc s'atura); teclat beix a ABC i Sis lletres; Sis lletres passa sola a la paraula següent (sense «Següent ➜») i, si no l'encertes, la paraula surt en vermell a dalt. A Sis lletres, «planta» ara té la pista «A casa» (és al cofre de Menjador).

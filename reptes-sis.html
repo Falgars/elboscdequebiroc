@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<script src="porta.js"></script><script src="nivells.js"></script>
+<script src="porta.js"></script><script src="nivells.js"></script><script src="pausa.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sis lletres · Quebiroc</title>
 <meta name="theme-color" content="#f1ecfb"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
@@ -41,7 +41,10 @@ body.playing #tria{display:none}body.playing #joc{display:flex}
 .c.gir{animation:gir .45s ease both}@keyframes gir{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
 .fila.mou{animation:shk .4s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .sol{flex:none;text-align:center;font-weight:800;font-size:22px;color:#d62828;min-height:0}
-.kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#e3dcf3}
+.kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#e9dfd0}   /* v481 (ella): BEIX com a Dictat (abans lila #e3dcf3) */
+.pista #pista{background:none;box-shadow:none;padding:0}   /* v481: treia una rodoneta blanca buida a Difícil */
+@media (max-height:700px){.graella{gap:3px!important}.vbar{margin:3px 0!important}.c{border-width:2px;font-size:calc(var(--s,44px) * .66)!important}}
+.pista .roja{color:#d62828;font-size:24px}
 .kr{display:flex;justify-content:center;gap:4px}
 .k{flex:1 1 0;max-width:46px;height:clamp(44px,7vh,56px);border:0;border-radius:9px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);font:700 clamp(20px,6vw,26px)/1 Quicksand,sans-serif;color:#2a1a0e;padding:0}
 .k.del{flex:1.4 1 0;max-width:66px;background:#f4e3d0}.k.ok{flex:1.8 1 0;max-width:86px;background:#5b3fb5;color:#fff;font-size:18px}
@@ -79,6 +82,7 @@ body.fi #fi{display:flex}
   <div class="graella" id="graella"></div>
   <div class="sol" id="sol"></div>
   <button type="button" class="nx" id="nx">Següent ➜</button>
+  <div class="qbar vbar"><button type="button" class="gjre" id="vre">↻ Torna a començar</button><button type="button" class="qcof" id="vcof" aria-label="El cofre del tema"></button></div>   <!-- v481 (ella, «Totes. Cc»): regla v478 -->
   <div class="kb" id="kb" aria-label="Teclat"></div>
 </section>
 
@@ -95,7 +99,7 @@ body.fi #fi{display:flex}
     'Animals': ['abella', 'aranya', 'balena', 'cavall', 'conill', 'gavina', 'girafa', 'guineu', 'iguana', 'ovella', 'pardal', 'ratolí', 'mussol', 'pollet', 'àguila', 'cargol', 'gripau'],
     'Menjar': ['cirera', 'enciam', 'galeta', 'patata', 'pastís', 'plàtan', 'pebrot', 'paella', 'truita', 'musclo'],
     'Roba': ['bambes', 'barret', 'camisa', 'jersei', 'pijama', 'vestit'],
-    'A casa': ['armari', 'cadira', 'calaix', 'catifa', 'mirall', 'nevera', 'aixeta', 'lavabo', 'tetera'],
+    'A casa': ['armari', 'cadira', 'calaix', 'catifa', 'mirall', 'nevera', 'aixeta', 'lavabo', 'tetera', 'planta'],
     'La ciutat': ['botiga', 'carrer', 'cinema', 'escola', 'mercat', 'teatre'],
     'Dies i mesos': ['dijous', 'febrer', 'juliol'],
     'Estacions': ['hivern', 'tardor'],
@@ -104,8 +108,9 @@ body.fi #fi{display:flex}
     'Verbs': ['ballar', 'córrer', 'dormir', 'menjar', 'parlar', 'saltar', 'llegir', 'rentar', 'entrar', 'sortir', 'tancar', 'trucar', 'cuinar'],
     'Objectes': ['llapis', 'llibre', 'estoig', 'pilota', 'moneda', 'quadre', 'xiulet', 'trofeu'],
     'Paisatges': ['desert', 'platja'],
-    'Plantes': ['planta', 'branca', 'tulipa']
+    'Plantes': ['branca', 'tulipa']
   };
+  const TEM = {"abella": "i20", "aranya": "i20", "balena": "m20", "cavall": "m20", "conill": "m20", "gavina": "o20", "girafa": "m20", "guineu": "m20", "iguana": "ra16", "ovella": "m20", "pardal": "o20", "ratolí": "m20", "mussol": "o20", "pollet": "o20", "àguila": "o20", "cargol": "i20", "gripau": "ra16", "cirera": "fru20", "enciam": "ver20", "galeta": "men20", "patata": "ver20", "pastís": "men20", "plàtan": "fru20", "pebrot": "ver20", "paella": "cui20", "truita": "px20", "musclo": "car16", "bambes": "r20", "barret": "k20", "camisa": "r20", "jersei": "r20", "pijama": "r20", "vestit": "r20", "armari": "hab20", "cadira": "mjd20", "calaix": "hab20", "catifa": "mjd20", "mirall": "hab20", "nevera": "cui20", "aixeta": "cui20", "lavabo": "llo16", "tetera": "cui20", "botiga": "ci20", "carrer": "ci20", "cinema": "ci20", "escola": "ci20", "mercat": "ci20", "teatre": "afi20", "dijous": "dies", "febrer": "mesos", "juliol": "mesos", "hivern": "est", "tardor": "est", "quatre": "n10", "quinze": "n20", "trenta": "n100", "tretze": "n20", "disset": "n20", "divuit": "n20", "cabell": "cos20", "orella": "cos20", "ballar": "vmo20", "córrer": "vmo20", "dormir": "vdi20", "menjar": "vdi20", "parlar": "vdi20", "saltar": "vmo20", "llegir": "vdi20", "rentar": "vdi20", "entrar": "vmo20", "sortir": "vmo20", "tancar": "vdi20", "trucar": "vdi20", "cuinar": "vdi20", "llapis": "mat20", "llibre": "mat20", "estoig": "mat20", "pilota": "mes20", "moneda": "bot20", "quadre": "mjd20", "xiulet": "mes20", "trofeu": "mes20", "desert": "nat20", "platja": "nat20", "planta": "mjd20", "branca": "pla20", "tulipa": "flo20"};   /* v481: tema del cofre de cada paraula */
   const ALL = Object.entries(P).flatMap(([c, ws]) => ws.map(w => ({c, w})));
   const INT = [8, 6, 6], PISTA = [1, 1, 0];
   const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -121,7 +126,7 @@ body.fi #fi{display:flex}
   const dots = () => $('dots').innerHTML = W.map((_, i) => `<i class="${res[i] || (i === pos ? 'now' : '')}"></i>`).join('');
   const grid = () => { const n = INT[LV]; $('graella').style.setProperty('--n', n); $('graella').innerHTML = Array.from({length: n}, () => `<div class="fila">${'<span class="c"></span>'.repeat(6)}</div>`).join('');
     // rodones que hi caben senceres (alçada i amplada)
-    const G = $('graella'), sz = Math.floor(Math.min((G.clientHeight - (n - 1) * 5) / n, (G.clientWidth - 28 - 30) / 6, 64)); G.style.setProperty('--s', Math.max(28, sz) + 'px'); };
+    const G = $('graella'), sz = Math.floor(Math.min((G.clientHeight - (n - 1) * (innerHeight <= 700 ? 3 : 5)) / n, (G.clientWidth - 28 - 30) / 6, 64)); G.style.setProperty('--s', Math.max(28, sz) + 'px'); };
   const paint = () => { const cells = $('graella').children[row].children; for (let i = 0; i < 6; i++) { cells[i].textContent = typed[i] || ''; cells[i].classList.toggle('ple', !!typed[i]); } };
   const start = () => { document.body.classList.remove('fi', 'entre'); document.body.classList.add('playing'); W = mix(ALL).slice(0, 3); pos = 0; res = []; show(); };
   const show = () => { word = W[pos]; row = 0; typed = ''; lock = false; document.body.classList.remove('entre'); $('sol').textContent = '';
@@ -135,14 +140,16 @@ body.fi #fi{display:flex}
     setTimeout(() => { const win = st.every(s => s === 'gla'); row++; typed = ''; lock = false;
       if (win) fin(true); else if (row >= INT[LV]) fin(false); }, 6 * 160 + 300); };
   const fin = ok => { lock = true; res[pos] = ok ? 'be' : 'mal'; dots();
-    if (ok) { try { ESP.ding(); } catch {} } else $('sol').textContent = word.w; say(word.w);
-    setTimeout(() => { if (pos === W.length - 1) end(); else document.body.classList.add('entre'); }, ok ? 900 : 1500); };
+    if (ok) { try { ESP.ding(); } catch {} } else $('pista').innerHTML = `<span class="roja">${word.w}</span>`;   /* v481: la paraula surt al lloc de la pista (abans, #sol) */ say(word.w);
+    setTimeout(() => { if (pos === W.length - 1) end(); else { pos++; show(); } }, ok ? 1800 : 3800); };   /* v481 (ella): PASSA SOLA a la paraula següent, com Cops de vent (abans, botó «Següent ➜») */
   const key = k => { if (lock || !word || row >= INT[LV]) return;
     if (k === '⌫') { typed = typed.slice(0, -1); paint(); return; }
     if (k === '✓') { if (typed.length < 6) { const f = $('graella').children[row]; f.classList.remove('mou'); void f.offsetWidth; f.classList.add('mou'); return; } check(); return; }
     if (typed.length >= 6) return; typed += k; paint(); };
   $('kb').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) key(b.dataset.k); });
   addEventListener('keydown', e => { if (!document.body.classList.contains('playing')) return; if (e.key === 'Backspace') key('⌫'); else if (e.key === 'Enter') key('✓'); else if (e.key.length === 1) key(nrm(e.key)); });
+  $('vcof').innerHTML = (window.QCOFRE && QCOFRE.SVG) || '';
+  $('vcof').onclick = () => { if (!word || lock || !window.QCOFRE) return; QCOFRE.obre('colors-llista.html?t=' + encodeURIComponent(TEM[word.w]) + '&capa=1'); };   /* v481 (ella): cofre del tema, com a Cops de vent; el joc s'atura */
   $('nx').onclick = () => { pos++; show(); };
   const end = () => { document.body.classList.add('fi'); const ok = res.filter(r => r === 'be').length, n = Math.round(ok / W.length * 10), top = n >= 9;
     $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
@@ -151,7 +158,7 @@ body.fi #fi{display:flex}
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
-  { const va = QINICI.posa({joc: 'sis', nivell: () => LV, comenca: start, llarga: lv => `Endevina la paraula <br>de 6 lletres. <br>Escriu-ne una i toca «Prova». <br>Gla daurada: al seu lloc. <br>Vora taronja: hi és, <br>però en un altre lloc. <br>Gris: no hi és. <br>Tens ${INT[lv]} intents.`, curta: lv => `Endevina la paraula. <br>Tens ${INT[lv]} intents.`}); $('again').onclick = va; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+  { const va = QINICI.posa({joc: 'sis', nivell: () => LV, comenca: start, llarga: lv => `Endevina la paraula <br>de 6 lletres. <br>Escriu-ne una i toca «Prova». <br>Gla daurada: al seu lloc. <br>Vora taronja: hi és, <br>però en un altre lloc. <br>Gris: no hi és. <br>Tens ${INT[lv]} intents. <br>El cofre t’ajuda.`, curta: lv => `Endevina la paraula. <br>Tens ${INT[lv]} intents.`}); $('again').onclick = va; $('vre').onclick = () => { lock = true; try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
 </body>

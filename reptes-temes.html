@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<script src="porta.js"></script><script src="nivells.js"></script>
+<script src="porta.js"></script><script src="nivells.js"></script><script src="pausa.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parelles de temes · Quebiroc</title>
 <meta name="theme-color" content="#fdf0e6"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
@@ -71,6 +71,7 @@ body.fi #fi{display:flex}
   <div class="info"><div class="dots" id="dots"></div></div>
   <div class="tbar" id="tbar"><i id="tfill"></i></div>
   <div class="board"><div class="col" id="ct"></div><div class="col" id="cp"></div></div>
+  <div class="qbar vbar"><button type="button" class="gjre" id="vre">↻ Torna a començar</button></div>   <!-- v481 (ella, «Totes. Cc»): regla v478 -->
 </section>
 <div id="fi"><div class="q" id="fq"></div><div class="bg" id="nota"></div><p id="frase"></p><div class="coin" id="coin" hidden></div>
   <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
@@ -106,7 +107,7 @@ body.fi #fi{display:flex}
     else { [a, b].forEach(x => { x.classList.remove('mal'); void x.offsetWidth; x.classList.add('mal'); }); frz = true; setTimeout(() => frz = false, 500); } };   // equivocar-se: tremola i mig segon quiet, sense penalitzar
   const tick = () => { const left = T[LV] - (performance.now() - t0) / 1000; $('tfill').style.transform = `scaleX(${Math.max(0, left / T[LV])})`; $('tbar').classList.toggle('low', left <= 5); if (left <= 0) return fin(); if (!over) raf = requestAnimationFrame(tick); };
   const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
-    pant = 0; fets = 0; sel = null; over = false; dots(); ronda(); cancelAnimationFrame(raf); t0 = performance.now(); if (T[LV]) tick(); };
+    pant = 0; fets = 0; sel = null; frz = false; over = false; dots(); ronda(); cancelAnimationFrame(raf); t0 = performance.now(); if (T[LV]) tick(); };
   const fin = () => { if (over) return; over = true; cancelAnimationFrame(raf); document.body.classList.add('fi'); const n = fets, top = n >= 9;   // nota = parelles fetes (sobre 10)
     $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
@@ -114,7 +115,7 @@ body.fi #fi{display:flex}
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
-  { const va = QINICI.posa({joc: 'temes', nivell: () => LV, comenca: start, llarga: lv => `Toca una paraula <br>i després la carpeta del seu tema.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => `Uneix cada paraula <br>amb el seu tema.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`}); $('again').onclick = va; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+  { const va = QINICI.posa({joc: 'temes', nivell: () => LV, comenca: start, llarga: lv => `Toca una paraula <br>i després la carpeta del seu tema.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => `Uneix cada paraula <br>amb el seu tema.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`}); $('again').onclick = va; $('vre').onclick = () => { over = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
 </body>

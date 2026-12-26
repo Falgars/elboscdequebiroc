@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<script src="porta.js"></script><script src="nivells.js"></script>
+<script src="porta.js"></script><script src="nivells.js"></script><script src="pausa.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ABC · Quebiroc</title>
 <meta name="theme-color" content="#fff3e0"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
@@ -54,7 +54,7 @@ body.calm .tbar{visibility:hidden}
 .sl.cur{border-color:#ef8a25}
 .slots.be .sl{border-color:#2fbf71;background:#dcf6e5}.slots.mal .sl{border-color:#d62828;background:#ffe1e1}.slots.sol .sl{border-color:#2f9e44;background:#fff;color:#1f6b35}
 .desp{min-height:46px;padding:0 20px;border-radius:999px;border:3px solid #ef8a25;background:#fff;color:#a8520c;font-weight:800;font-size:18px}
-.kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#f1e2cc}
+.kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#e9dfd0}   /* v481: el mateix beix que Cops de vent i Dictat (abans #f1e2cc) */
 .kr{display:flex;justify-content:center;gap:4px}
 .k{flex:1 1 0;max-width:46px;height:clamp(42px,6.8vh,54px);border:0;border-radius:9px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);font:700 clamp(19px,5.8vw,25px)/1 Quicksand,sans-serif;color:#2a1a0e;padding:0}
 .k.acc{background:#fff6dc}.k.del{flex:1.6 1 0;max-width:76px;background:#f4e3d0}
@@ -95,6 +95,7 @@ body.fi #fi{display:flex}
     <div class="slots" id="slots"></div>
     <button type="button" class="desp" id="desp">Després ➜</button>
   </div>
+  <div class="qbar vbar"><button type="button" class="gjre" id="vre">↻ Torna a començar</button></div>   <!-- v481 (ella, «Totes. Cc»): regla v478 -->
   <div class="kb" id="kb" aria-label="Teclat"></div>
 </section>
 
@@ -186,7 +187,7 @@ body.fi #fi{display:flex}
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
-  { const va = QINICI.posa({joc: 'abc', nivell: () => LV, comenca: start, llarga: lv => `Cada gla porta una lletra. <br>Llegeix o escolta la pista <br>i escriu la paraula. <br>Comença per aquesta lletra <br>o la porta a dins.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => `Escriu la paraula de la pista.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`}); $('again').onclick = va; }
+  { const va = QINICI.posa({joc: 'abc', nivell: () => LV, comenca: start, llarga: lv => `Cada gla porta una lletra. <br>Llegeix o escolta la pista <br>i escriu la paraula. <br>Comença per aquesta lletra <br>o la porta a dins.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => `Escriu la paraula de la pista.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`}); $('again').onclick = va; $('vre').onclick = () => { lock = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; }
   $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
 })();
 </script>
