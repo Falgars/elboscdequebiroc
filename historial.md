@@ -804,3 +804,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v498
 - ABC (ella, «Cc»): 7 paraules noves (núvol, olla, pluja, rentadora, semàfor, telèfon, volcà), amb dibuix. Ja són 90. La U es queda amb 3 (a Vocabulari no n'hi ha més).
+
+## 27-12-2026 — v499
+- Seguim jugant, els 5 jocs (ella, «A Cc»): sempre la mateixa pantalla verda amb una sola frase, escrita i dita; un segon després que la veu acabi, el compte enrere. Ja no surt la pantalla de la Queralt ni «Som-hi!». Quan hi ha segons: «Tens X segons per…». Paraula amagada: «Tens X intents…» (intents, no oportunitats).
+- Proposat: fer-ho igual als quizzos.

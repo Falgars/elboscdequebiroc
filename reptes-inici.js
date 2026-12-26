@@ -23,17 +23,18 @@
   const pla = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const say = t => { try { sayCa(pla(t), null, .92); } catch {} };
   const so = (fs, type, len, vol) => { try { const X = so.a || (so.a = new (window.AudioContext || window.webkitAudioContext)()); if (X.state === 'suspended') X.resume(); fs.forEach((f, i) => { const os = X.createOscillator(), gn = X.createGain(), t = X.currentTime + i * .1; os.type = type; os.frequency.value = f; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(vol, t + .015); gn.gain.exponentialRampToValueAtTime(.001, t + len); os.connect(gn).connect(X.destination); os.start(t); os.stop(t + len + .05); }); } catch {} };
-  const compte = (lv, frase, fi) => { const o = document.createElement('div'); o.className = 'qcd'; document.body.appendChild(o); let n = lv ? 3 : 4;
+  const compte = (lv, frase, fi, pausa) => { const o = document.createElement('div'); o.className = 'qcd'; document.body.appendChild(o); let n = lv ? 3 : 4;
     /* v486 (ella, 26-12-2026: «B a tots els jocs»): UNA SOLA PANTALLA. La frase surt (escrita i dita) i ES QUEDA QUIETA; quan la veu acaba, a sota hi surten els números
        (el lloc del número ja està reservat, perquè res no salti). v484: primer la frase sola i gran, i després la mateixa frase, petita, damunt dels números (semblava repetida). */
     o.innerHTML = `${frase ? `<p class="tens">${frase}</p>` : ''}<b style="visibility:hidden">${n}</b>`;
     const pas = () => { if (!o.isConnected) return; if (n) { const b = document.createElement('b'); b.textContent = n; o.querySelector('b').replaceWith(b); so([1200], 'square', .05, .05); n--; setTimeout(pas, 1000); }
       else { so([523, 659, 784, 1047], 'triangle', .3, .16); o.remove(); fi(); } };   /* abans: «Som-hi!» escrit 700 ms; ara el joc comença de seguida */
-    if (frase) QLLEGIR(pla(frase), pas, .92); else pas(); };
+    if (frase) QLLEGIR(pla(frase), () => setTimeout(pas, pausa || 0), .92); else pas(); };
   window.QINICI = {
     compte, barra,
     posa(c) { const K = 'quebiroc-instr-' + c.joc;
       const va = () => { const lv = c.nivell(); let vist = false; try { vist = !!localStorage.getItem(K); } catch {}
+        if (c.unica) return compte(lv, c.curta(lv), c.comenca, 650);   /* v499 (ella, 27-12-2026, «A Cc»; els 5 jocs de Seguim jugant): SEMPRE la mateixa pantalla verda (1a vegada i les altres): UNA frase escrita i dita, un segon de pausa (350 ms de QLLEGIR + 650) i els números. Sense la pantalla de la Queralt ni «Som-hi!» (`llarga` queda sense ús en aquests jocs) */
         if (vist) return compte(lv, c.curta(lv), c.comenca);
         const o = document.createElement('div'); o.className = 'qini';
         o.innerHTML = `<div class="qq" aria-hidden="true">${(typeof ESP !== 'undefined' && ESP.QUERALT) || ''}</div><p>${c.llarga(lv)}</p><button type="button">Som-hi!</button>`;
