@@ -10,7 +10,7 @@
 <style>
 /* ABC (17-12-2026, ella): 1r joc de «Seguim jugant» (Reptes). Una definició per lletra; l'alumne escriu la paraula amb el NOSTRE TECLAT.
    Estil propi del bosc (res copiat de cap programa): les lletres són GLANS penjades d'una BRANCA del roure. 10 lletres a l'atzar per volta;
-   paraules de tots els temes de Vocabulari barrejats; definicions originals. Fàcil sense rellotge; Mitjà 180 s; Difícil 120 s. */
+   paraules de tots els temes de Vocabulari barrejats; definicions originals. Fàcil sense rellotge; Mitjà 150 s; Difícil 100 s. */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;height:100%}
 body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#fff3e0;height:100svh;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
@@ -148,7 +148,7 @@ body.fi #fi{display:flex}
   ];
   const LT = [...new Set(D.map(d => d[0]))];
   const TROS = ['ABCDEFGHIJ', 'KLMNOPQRST', 'QRSTUVWXYZ']   /* v501: amb la Y (abans, 'PQRSTUVWXZ') */, tros = () => { let t = 0; try { t = +localStorage.getItem('quebiroc-abc-tros-' + LV) || 0; } catch {} return t % 3; };
-  const T = [0, 180, 120];   // segons per nivell
+  const T = [0, 150, 100];   // segons per nivell
   const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const say = t => { try { sayCa(t, null, .95); } catch {} };
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

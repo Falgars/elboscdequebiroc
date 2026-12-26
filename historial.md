@@ -822,3 +822,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v502
 - Quizzos (ella, «Que surtin en el mateix ordre. Cc»): «↻ Torna a començar» repeteix les preguntes i les respostes en el mateix ordre. «Torna a jugar», al final, les barreja de nou.
+
+## 27-12-2026 — v503
+- ABC (ella, «Cc»): menys temps per partida: Mitjà 150 s (abans 180) i Difícil 100 s (abans 120). Fàcil, sense rellotge.
