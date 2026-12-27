@@ -192,7 +192,8 @@ body.fi #fi{display:flex}
   addEventListener('keydown', e => { if (document.body.classList.contains('playing') && e.key.length === 1) key(e.key.toLowerCase()); });
   $('nx').onclick = () => { pos++; show(); };
   const end = () => { document.body.classList.add('fi'); const ok = res.filter(r => r === 'be').length, n = ok * 2, top = n >= 9;
-    $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
+    $('nota').textContent = n || ''; $('nota').hidden = !n;   /* v516 (ella): amb 0, cap número: només «Ànims!» */
+    $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
     QGLANS.final('vent', LV, top);   /* v511 (ella): una gla per nivell (3) i, amb la gla feta, «+1». Abans, una sola gla per a tot el joc */
     if (top) try { ESP.festa(); /* v504 (ella): pluja d'or i música; abans, ESP.estel() */ } catch {} setTimeout(() => say($('frase').textContent), 400); };

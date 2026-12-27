@@ -221,7 +221,8 @@ body.fi #fi{display:flex}
   $('spk').onclick = () => { const r = R[cur]; if (r) say(r.d); };
   $('desp').onclick = () => { if (lock) return; const pend = R.filter(r => !r.st).length; if (pend > 1) next(); };
   const end = () => { cancelAnimationFrame(raf); if (document.body.classList.contains('fi')) return; document.body.classList.add('fi'); const TR = tros(); try { localStorage.setItem('quebiroc-abc-tros-' + LV, (TR + 1) % 3); } catch {}   /* el tros següent, la propera partida */
-    const n = Math.round(ok / R.length * 10); $('nota').textContent = n; const top = n >= 9;
+    const n = Math.round(ok / R.length * 10); $('nota').textContent = n || ''; $('nota').hidden = !n;   /* v516 (ella): amb 0, cap número: només «Ànims!» */
+    const top = n >= 9;
     $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
     // 50 punts (una gla de Reptes) la primera vegada que s'acaba cada nivell

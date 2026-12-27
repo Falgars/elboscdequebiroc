@@ -112,7 +112,8 @@ body.fi #fi{display:flex}
   const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
     if (!mateixa) llavor = 1 + Math.floor(Math.random() * 2147483000); dau = llavor; if (mateixa) usats = abans.slice(); else abans = usats.slice(); mateixa = false; pant = 0; fets = 0; sel = null; frz = false; over = false; dots(); ronda(); cancelAnimationFrame(raf); t0 = performance.now(); if (T[LV]) tick(); };
   const fin = () => { if (over) return; over = true; cancelAnimationFrame(raf); document.body.classList.add('fi'); const n = Math.round(fets / (N * PANT) * 10), top = n >= 9;   // nota sobre 10 (v482: 2 per parella)
-    $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
+    $('nota').textContent = n || ''; $('nota').hidden = !n;   /* v516 (ella): amb 0, cap número: només «Ànims!» */
+    $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
     let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'temes:temes:' + LV, nou = !F.some(x => x.startsWith(id.replace(/[^:]*$/, ''))); /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ $('coin').hidden = !nou;
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(top ? 4700 : 2800); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
