@@ -36,12 +36,13 @@ body.playing #tria{display:none}body.playing #joc{display:flex}
 body.calm .tbar{visibility:hidden}
 .dib{flex:none;height:clamp(96px,17vh,140px);display:flex;justify-content:center}
 .dib svg{height:clamp(96px,17vh,140px)!important;width:auto!important;display:block}
-#cel{flex:1;position:relative;min-height:150px;overflow:hidden}
+#cel{flex:1;position:relative;min-height:150px;overflow:hidden}#cel{-webkit-mask-image:linear-gradient(transparent,#000 26px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(transparent,#000 26px,#000 calc(100% - 16px),transparent)}   /* v522: les bombolles apareixen i s'esvaeixen a poc a poc */
 /* v507 (ella, 27-12-2026: «molt més grans»): boles de 60 → 92 px i lletra de 32 → 62 px (`--fs`, `posa`) */
 .fl{position:absolute;left:0;top:0;width:var(--fs,92px);height:var(--fs,92px);border-radius:50%;border:4px solid #7fb3d9;background:#fff;font:800 calc(var(--fs,92px) * .67)/1 Quicksand,sans-serif;color:#1f2a36;display:grid;place-items:center;padding:0;box-shadow:0 4px 8px rgba(30,60,90,.18);will-change:transform}
-.ajuda{flex:none;text-align:center;font-weight:800;font-size:18px;color:#1b4d78;margin:2px 0 0;animation:bat 1.6s ease-in-out infinite}@keyframes bat{50%{transform:scale(1.06)}}
+.ajuda[hidden]{display:none}.ajuda{flex:none;text-align:center;font-weight:800;font-size:18px;color:#1b4d78;margin:2px 0 0;animation:bat 1.6s ease-in-out infinite}@keyframes bat{50%{transform:scale(1.06)}}
 .ma{position:absolute;left:0;top:0;font-size:40px;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .ma[hidden]{display:none}
+.fl{background:radial-gradient(circle at 32% 26%,#fff 0 16%,#eaf6ff 46%,#c4e2f7 100%)}   /* v522: bombolla */
 .fl:active{background:#fff3c4}.fl[hidden]{display:none}
 .rat{flex:none;display:flex;justify-content:center;gap:10px;margin:6px 0 10px}
 .rat{flex-wrap:nowrap;align-items:center;gap:5px}.rat .art{font-weight:800;font-size:22px;color:#1b4d78;margin-right:4px}.rat .sp{width:10px;font-style:normal;font-weight:800;font-size:24px;text-align:center}
@@ -78,9 +79,9 @@ body.fi #fi{display:flex}
   <div class="info" id="dots"></div>
   <div class="tbar" id="tbar"><i id="tfill"></i></div>
   <div class="dib" id="dib"></div>
-  <p class="ajuda" id="ajuda">Toca les lletres per escriure la paraula</p>
+  <div class="rat" id="rat"></div>   <!-- v522 (ella, 27-12-2026): el dibuix, just damunt de les caselles; abans, les caselles eren a baix -->
+  <p class="ajuda" id="ajuda" hidden>Toca les lletres per escriure la paraula</p>
   <div id="cel"><span class="ma" id="ma" hidden>👆</span></div>
-  <div class="rat" id="rat"></div>
   <div class="bt" hidden><button type="button" id="salta">Després ➜</button></div>   <!-- v484 (ella): tret de tot arreu (amagat) -->
   <div class="qbar vbar"><button type="button" class="gjre" id="vre">↻ Torna a començar</button><button type="button" class="qcof" id="vcof" aria-label="El cofre del tema"></button></div>   <!-- v481 (ella, «Totes. Cc»): regla v478 -->
 </section>
@@ -100,6 +101,7 @@ body.fi #fi{display:flex}
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   $('fq').innerHTML = ESP.QUERALT;
   let LV = 0; try { LV = +(localStorage.getItem('quebiroc-volen-nivell') || 0); } catch {}
+  QGLANS.pinta('volen');
   const lvs = () => document.querySelectorAll('.lv').forEach(b => b.classList.toggle('on', +b.dataset.l === LV));
   document.querySelectorAll('.lv').forEach(b => b.onclick = () => { LV = +b.dataset.l; try { localStorage.setItem('quebiroc-volen-nivell', LV); } catch {} lvs(); }); lvs();
   let guia = true, L = [], ix = 0, res = [], w = '', fl = [], slot = [], busy = false, over = true, t0 = 0, raf = 0, last = 0;
@@ -107,11 +109,11 @@ body.fi #fi{display:flex}
   const rat = () => { const n = cel.filter(c => !c.sep).length, av = Math.min(innerWidth - 28 - (art ? 34 : 0), 420), cw = Math.max(24, Math.min(56, Math.floor((av - (cel.length - 1) * 5) / cel.length)));
     $('rat').className = 'rat'; $('rat').style.setProperty('--cw', cw + 'px'); const nx = cel.findIndex(c => !c.sep && !c.v);
     $('rat').innerHTML = (art ? `<span class="art">${art}</span>` : '') + cel.map((c, i) => c.sep ? `<i class="sp">${c.ch === ' ' ? '' : c.ch}</i>` : `<span class="r${c.v ? ' ple' : i === nx ? ' seg' : ''}">${c.v}</span>`).join(''); };
-  /* v507: S = mida de la bola; a cada carril, les lletres queden repartides igual (sense tapar-se), encara que no surtin justes */
-  let S = 92, span = 1, car = 2; const mida = ch => { const m = Math.round(Math.max(58, Math.min(92, (ch - 26) / car))); if (m !== S || !$('cel').style.getPropertyValue('--fs')) { S = m; $('cel').style.setProperty('--fs', S + 'px'); } };
-  const posa = () => { const c = $('cel'), cw = c.clientWidth, ch = c.clientHeight, n = fl.length, lanes = car = ch >= 340 ? 3 : 2; mida(ch);
-    const per = Math.ceil(n / lanes); span = Math.max(cw + S + 10, per * (S + 8));
-    fl.forEach((f, i) => { f.x = (Math.floor(i / lanes) + (i % lanes) / lanes) * span / per; f.ly = lanes > 1 ? (i % lanes) / (lanes - 1) : .5; f.ph = Math.random() * 6; }); };   // carril (0…1): l'alçada es mira a cada moment
+  /* v522 (ella, 27-12-2026: «m'agrada més que funcioni com a bombolles, en vertical, de baix cap a dalt»): les lletres PUGEN per columnes (abans, de costat i per carrils), repartides igual dins de cada columna: mai es tapen. S = mida de la bola */
+  let S = 92, span = 1, col = 3, per = 1;
+  const posa = () => { const c = $('cel'), cw = c.clientWidth, ch = c.clientHeight, n = fl.length; col = Math.min(n, Math.max(2, Math.min(4, Math.floor(cw / 100)))); S = Math.round(Math.max(58, Math.min(92, cw / col - 18))); c.style.setProperty('--fs', S + 'px');
+    per = Math.ceil(n / col); span = Math.max(ch + S + 10, per * (S + 10));
+    fl.forEach((f, i) => { f.p = ((Math.floor(i / col) + (i % col) / col) * span / per + S) % span; f.cx = (i % col + .5) * cw / col - S / 2; f.ph = Math.random() * 6; }); };   // p = camí fet des de baix
   let art = '', cel = [];   // cel: {ch, sep} — les caselles de la paraula (sense l'article)
   const nova = () => { const [wf, svg] = W[L[ix]]; $('dib').innerHTML = svg; const m = wf.match(/^(el |la |els |les |l’|l')?(.*)$/i); art = (m[1] || '').trim(); w = m[2];
     cel = [...w].map(ch => /[a-zà-üç·]/i.test(ch) ? {ch: ch.toLowerCase(), v: ''} : {ch, sep: true});
@@ -128,13 +130,15 @@ body.fi #fi{display:flex}
     if (cel.every(c => c.sep || c.v)) { busy = true; $('rat').classList.add('be'); res[ix] = 1; dots(); try { ESP.ding(); } catch {} say(art ? art + ' ' + w : w); setTimeout(seg, 1400); } };
   const seg = () => { ix++; if (ix >= L.length) return fin(); nova(); };
   $('salta').onclick = () => { if (busy || over) return; busy = true; res[ix] = 0; dots(); fl.forEach(f => f.el.hidden = true); cel.forEach(c => { if (!c.sep) c.v = c.ch; }); rat(); $('rat').classList.add('sol'); say(art ? art + ' ' + w : w); setTimeout(seg, 1800); };   // «Després»: es veu la paraula en vermell i passa a la següent
-  const vol = now => { if (over) return; const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; const cw = $('cel').clientWidth, ch = $('cel').clientHeight, s = now / 1000; mida(ch); const al = f => 10 + f.ly * (ch - S - 20) + Math.sin(s * 1.3 + f.ph) * 7;
-    fl.forEach(f => { f.x = (f.x + V[LV] * dt) % span; f.el.style.transform = `translate(${f.x - S - 4}px,${al(f)}px)`; });
-    if (guia) { const t = fl.find(f => f.ch === (cel.find(c => !c.sep && !c.v) || {}).ch && !f.el.hidden), m = $('ma'); if (t) { const tx = t.x - S - 4, ty = al(t); m.hidden = !(tx > 0 && tx < cw - S * .8); m.style.transform = `translate(${tx + S * .45}px,${ty + S * .6 + Math.sin(s * 5) * 5}px)`; } }
+  const vol = now => { if (over) return; const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; const ch = $('cel').clientHeight, s = now / 1000, X = f => f.cx + Math.sin(s * 1.3 + f.ph) * 7, Y = f => ch - f.p;
+    fl.forEach(f => { f.p = (f.p + V[LV] * dt) % span; f.el.style.transform = `translate(${X(f)}px,${Y(f)}px)`; });
+    if (guia) { const t = fl.find(f => f.ch === (cel.find(c => !c.sep && !c.v) || {}).ch && !f.el.hidden), m = $('ma'); if (t) { const tx = X(t), ty = Y(t); m.hidden = !(ty > 0 && ty < ch - S * .8); m.style.transform = `translate(${tx + S * .45}px,${ty + S * .6 + Math.sin(s * 5) * 5}px)`; } }
     if (T[LV]) { const left = T[LV] - (now - t0) / 1000; QINICI.barra(left, T[LV]); if (left <= 0) return fin(); }
     raf = requestAnimationFrame(vol); };
+  /* v522 (ella): NO REPETIR paraules d'una partida a l'altra (`quebiroc-volen-vistes`, les últimes 300); amb «↻ Torna a començar», `vist` no canvia i surt la mateixa partida */
+  let vist = []; const fa = w => { const i = vist.lastIndexOf(w); return i < 0 ? 1e6 : vist.length - i; };
   const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
-    if (!mateixa) llavor = 1 + Math.floor(Math.random() * 2147483000); dau = llavor; mateixa = false; L = mix(W.map((_, i) => i)).slice(0, NW); ix = 0; guia = true; $('ajuda').hidden = false; say('Mira el dibuix. Toca les lletres i escriu la paraula.'); res = []; over = false; dots(); nova(); cancelAnimationFrame(raf); t0 = performance.now(); last = 0; raf = requestAnimationFrame(vol); };
+    if (!mateixa) llavor = 1 + Math.floor(Math.random() * 2147483000); dau = llavor; const nou = !mateixa; mateixa = false; if (nou) { try { vist = JSON.parse(localStorage.getItem('quebiroc-volen-vistes')) || []; } catch { vist = []; } if (!Array.isArray(vist)) vist = []; } L = mix(W.map((_, i) => i)).sort((a, b) => fa(W[b][0]) - fa(W[a][0])).slice(0, NW); if (nou) try { localStorage.setItem('quebiroc-volen-vistes', JSON.stringify([...vist, ...L.map(i => W[i][0])].slice(-300))); } catch {} ix = 0; guia = true; /* v522: sense la frase «Toca les lletres…» (ja es diu a la pantalla verda i, en amagar-se, tot saltava): queda la mà. $('ajuda').hidden = false; */ say('Mira el dibuix. Toca les lletres i escriu la paraula.'); res = []; over = false; dots(); nova(); cancelAnimationFrame(raf); t0 = performance.now(); last = 0; raf = requestAnimationFrame(vol); };
   $('vcof').innerHTML = (window.QCOFRE && QCOFRE.SVG) || '';
   $('vcof').onclick = () => { if (busy || over || !window.QCOFRE) return; QCOFRE.obre('colors-llista.html?t=' + encodeURIComponent(W[L[ix]][2]) + '&capa=1'); };   /* v481 (ella): cofre del tema, com a Cops de vent; el joc s'atura */
   addEventListener('resize', () => { if (!over) posa(); });
@@ -142,8 +146,7 @@ body.fi #fi{display:flex}
     $('nota').textContent = n || ''; $('nota').hidden = !n;   /* v516 (ella): amb 0, cap número: només «Ànims!» */
     $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
-    let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'volen:volen:' + LV, nou = !F.some(x => x.startsWith(id.replace(/[^:]*$/, ''))); /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ $('coin').hidden = !nou;
-    if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(top ? 4700 : 2800); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
+    QGLANS.final('volen', LV, top);   /* v522 (ella): una gla per nivell (3) i, amb la gla feta, «+1». Abans, una sola gla per a tot el joc */
     if (top) try { ESP.festa(); /* v504 (ella): pluja d'or i música; abans, ESP.estel() */ } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
   { const va = QINICI.posa({joc: 'volen', unica: true, nivell: () => LV, comenca: start, llarga: lv => `Mira el dibuix. <br>Toca les lletres que volen, <br>en ordre, <br>i forma la paraula. <br>El cofre t’ajuda.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => T[lv] ? `Tens ${T[lv]} segons <br>per formar <br>les paraules.` : 'Toca les lletres en ordre <br>i forma la paraula.'}); $('again').onclick = va; $('vre').onclick = () => { mateixa = true; over = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
