@@ -1,0 +1,4 @@
+/* LLETRA QUICKSAND DINS DE L'APP (27-12-2026, v523): abans venia de Google Fonts, que rebia l'adreça d'internet de qui entrava.
+   El fitxer és l'ORIGINAL, sense tocar-lo (llicència SIL Open Font License, a OFL.txt: ha d'anar sempre al costat del fitxer).
+   500-700: els mateixos gruixos que es demanaven a Google. Pàgina nova → <link href="lletres/lletres.css" rel="stylesheet">. */
+@font-face{font-family:Quicksand;src:url(Quicksand.ttf) format("truetype");font-weight:500 700;font-style:normal;font-display:swap}
