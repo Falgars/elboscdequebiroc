@@ -308,15 +308,19 @@ window.QPUNTS = (() => {
   // 23-12-2026 (ella): CADA NIVELL ELS SEUS PUNTS. sec() = nivell on ets (NIV, nivells.js); sec(k) = nivell k; sec(0) = tots. Reptes, sempre tots.
   // 27-12-2026 (v524, «tot obert»): COM A REPTES, els punts d'un tema són del LLOC ON ERES quan el vas fer, sigui de la zona que sigui: així el premi s'encén sempre a casa. `quebiroc-temes-nivell` = {tema: lloc}. Abans: del nivell del tema (NIV.deTema)
   const temesNiv = NV => { let M = null; try { M = JSON.parse(localStorage.getItem('quebiroc-temes-nivell')); } catch {} const primer = !M, ara = NV.n(); M = M || {}; let canvi = primer;
-    Object.keys(TEMES).forEach(id => premis(id).forEach(g => { const k = id + '/' + g; if (!M[k]) { M[k] = M[id] || (primer ? Math.min(NV.deTema(id) || ara, ara) : ara); canvi = true; } }));   /* v527: per joc (M[id] = d'abans, per tema) */
+    Object.keys(TEMES).forEach(id => premis(id).forEach(g => { const k = id + '/' + g; if (!M[k]) { M[k] = M[id] || (primer ? Math.min(NV.deTema(id) || ara, ara) : ara); canvi = true; } }));
+    llista('quebiroc-com-fets').forEach(d => { const k = 'com/' + d; if (!M[k]) { M[k] = ara; canvi = true; } });   /* v527: per joc (M[id] = d'abans, per tema) */
     if (canvi) try { localStorage.setItem('quebiroc-temes-nivell', JSON.stringify(M)); } catch {} return M; };
+  // v528: COMUNICACIÓ: cada diàleg completat = una FLOR (`quebiroc-com-fets` = ['<tema>:<diàleg>']); el lloc, a `quebiroc-temes-nivell` amb la clau «com/<tema>:<diàleg>»
+  const comFets = () => llista('quebiroc-com-fets');
   const sec = lv => { marca(); const P = {Vocabulari: 0, 'Comunicació': 0, 'Gramàtica': 0, Reptes: 0}; const NV = typeof NIV !== 'undefined' ? NIV : null; if (lv === undefined) lv = NV ? NV.n() : 0; const TN = NV ? temesNiv(NV) : {};
     Object.keys(TEMES).forEach(id => { const T = TEMES[id], s = T.sec || 'Vocabulari'; premis(id).forEach(g => { if (lv && NV) { const k = TN[id + '/' + g]; if (k && k !== lv) return; } P[s] = (P[s] || 0) + 100; }); });
+    comFets().forEach(d => { const k = TN['com/' + d]; if (lv && NV && k && k !== lv) return; P['Comunicació'] += 100; });
     // 24-12-2026 (ella): REPTES COM ELS ALTRES 3: cada nivell, les seves monedes (sec(0) = totes). Abans: P.Reptes += 50 * reptes() (sempre totes)
     let M = {}; try { M = NV && NV.reptesNiv ? NV.reptesNiv() : {}; } catch {} P.Reptes += 100 * reptesL().filter(id => !lv || !NV || (M[id] || 1) === lv).length; return P; }; /* 25-12-2026 (ella, Ok Cc, v464): a REPTES CADA ACTIVITAT = UNA GLA SENCERA (100 punts; abans 50 = mitja gla) */
   const reptesL = () => { try { return JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch { return []; } };   // 15-12-2026 (ella): 50 per ronda (abans 25)   // 9-12-2026 (ella): a Reptes, cada ronda acabada (qualsevol, a qualsevol nivell) = una flor sencera
   const reptes = () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch { return 0; } };
   const fet = id => nA(id) >= 4 || cobert(id);
   let fetM = false; const ok = () => { if (!fetM) { fetM = true; marca(); } };
-  return {sec, fet: id => (ok(), fet(id)), cobert: id => (ok(), cobert(id)), n: nA, parella, desaParella, premis};
+  return {sec, fet: id => (ok(), fet(id)), cobert: id => (ok(), cobert(id)), n: nA, parella, desaParella, premis, comFets};
 })();

@@ -2,6 +2,7 @@
 // Tots els textos són ORIGINALS, escrits per a Quebiroc. Català senzill (A1-A2). Amb amics, família i veïns: de TU. Amb botigues, serveis i oficines: de VOSTÈ.
 // Cada tema: t = títol, k = color, d = diàlegs. Cada diàleg: id, t (títol), e (dibuix), k (color), p = persones {lletra: [nom, costat 'l'/'r', color]}, l = línies [lletra, text].
 // PER REVISAR PER ELLA.
+// COMPLETA EL DIÀLEG (v528): les paraules entre [claudàtors] són els forats del joc (5 per diàleg). En cada forat, NOMÉS una de les paraules que queden hi ha de poder anar bé.
 window.COMD = {
 
 sal: {t: 'Salutacions', k: '#f08c2e', d: [
@@ -98,17 +99,17 @@ tren: {t: 'Comprar un bitllet de tren', k: '#3d7bf0', d: [
 // 27-12-2026 (ella, «B Cc», v526): per a qui TREBALLA en un restaurant. Els dos primers són la mateixa història (la sala i la cuina). Client i encarregada: VOSTÈ; companys: TU.
 resttreb: {t: 'Restaurant: hi treballo', k: '#b07a00', d: [
   {id: 'comanda', t: 'Prenc la comanda', e: '📝', k: '#c2410c', p: {A: ['Fatou', 'l', '#d9488f'], B: ['Client', 'r', '#2f9e5e']}, l: [
-    ['A', 'Bon dia. Ja sap què vol menjar?'],
-    ['B', 'Sí. De primer, l\'amanida, si us plau.'],
+    ['A', 'Bon dia. Ja sap què vol [menjar]?'],
+    ['B', 'Sí. De primer, l\'[amanida], si us plau.'],
     ['A', 'Molt bé. I de segon?'],
-    ['B', 'El peix. Porta fruits secs? Hi tinc al·lèrgia.'],
-    ['A', 'Un moment, si us plau. Ho pregunto a la cuina.'],
+    ['B', 'El peix. Porta fruits secs? Hi tinc [al·lèrgia].'],
+    ['A', 'Un moment, si us plau. Ho pregunto a la [cuina].'],
     ['B', 'D\'acord, gràcies.'],
     ['A', 'Miri, el peix no en porta. I l\'amanida, la farem sense nous.'],
     ['B', 'Perfecte, moltes gràcies.'],
     ['A', 'I per beure?'],
     ['B', 'Una aigua, si us plau.'],
-    ['A', 'Molt bé. Ara mateix li porto la beguda.']]},
+    ['A', 'Molt bé. Ara mateix li porto la [beguda].']]},
   {id: 'cuina', t: 'Parlo amb la cuina', e: '🍳', k: '#0f9aa6', p: {A: ['Fatou', 'l', '#d9488f'], B: ['Andrei', 'r', '#e08a1e']}, l: [
     ['A', 'Andrei, una comanda! Taula quatre: una amanida i un peix.'],
     ['B', 'D\'acord. Alguna cosa més?'],
