@@ -841,3 +841,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v508
 - VOCABULARI, com a Seguim jugant (ella: «els canvis adequats i coherents a vocabulari. Cc»): «↻ Torna a començar» repeteix la mateixa partida exacta; un segon de pausa abans dels números; «+1» en tornar a jugar (pantalla final, arbre del tema i «El meu progrés»); a Dictat i Escriu-ho, la lletra sense accent compta com a bona i surt amb l'accent en taronja. També val per a L'abecedari (fa servir els mateixos jocs).
+
+## 27-12-2026 — v509
+- Dictat i Escriu-ho (ella: «Si posa un accent al revés, també compta bé i apareix rectificació. Cc»): qualsevol error d'accent (al revés, oblidat o de més) compta com a bo i la lletra surt ben escrita, en taronja. Abans (v508), l'accent al revés no valia.

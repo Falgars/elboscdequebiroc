@@ -97,9 +97,9 @@ body.end main>*:not(.fin){display:none}body.end .fin{display:flex}body.end .kb{d
   const key = k => { if (lock) return; const i = nextIdx();
     if (k === '⌫') { let last = -1; typed.forEach((c, j) => { if (c) last = j; }); if (last >= 0) { typed[last] = ''; slots(); } return; }
     if (i < 0) return;
-    /* v508 (ella, 27-12-2026): SENSE ACCENT COMPTA COM A BONA (com a ABC): surt la lletra ben escrita, amb l'accent, en taronja. Un accent equivocat (é per è) no val. La ç no és un accent. */
-    const w0 = word[i].toLowerCase(), nua = w0 === 'ç' ? w0 : w0.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    if (k === w0 || k === nua) { sensAc[i] = k !== w0; typed[i] = word[i]; slots(); if (nextIdx() < 0) done(); }
+    /* v508 (ella, 27-12-2026): SENSE ACCENT COMPTA COM A BONA (com a ABC): surt la lletra ben escrita, amb l'accent, en taronja. v509 (ella): L'ACCENT AL REVÉS (é per è) TAMBÉ VAL i surt rectificat igual. La ç no és un accent. */
+    const treu = c => c === 'ç' ? c : c.normalize('NFD').replace(/[\u0300-\u036f]/g, ''), w0 = word[i].toLowerCase();
+    if (treu(k) === treu(w0)) { sensAc[i] = k !== w0; typed[i] = word[i]; slots(); if (nextIdx() < 0) done(); }
     else { // lletra dolenta: es veu en vermell un moment i es treu sola (es pot tornar a provar)
       const el = $('slots').querySelectorAll('.sl')[i]; el.textContent = k; el.classList.add('bad'); lock = true;
       setTimeout(() => { el.classList.remove('bad'); el.textContent = ''; lock = false; }, 700); } };
