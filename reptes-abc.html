@@ -102,7 +102,7 @@ body.fi #fi{display:flex}
 <section id="joc">
   <div class="branca"><svg class="br" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 14 Q90 2 180 12 T370 10" stroke="#6b3f1a" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#4ea55a"><ellipse cx="40" cy="8" rx="16" ry="7" transform="rotate(-20 40 8)"/><ellipse cx="150" cy="4" rx="16" ry="7" transform="rotate(15 150 4)"/><ellipse cx="260" cy="6" rx="16" ry="7" transform="rotate(-15 260 6)"/><ellipse cx="330" cy="4" rx="14" ry="6" transform="rotate(20 330 4)"/></g></svg><div class="glans" id="glans"></div></div>
   <div class="def">
-    <div class="card"><div class="lt"><span id="lletra">A</span><em id="pista" style="font-style:normal">Comença per A</em></div><div class="dib" id="dib" hidden></div><p id="dtxt"></p><button class="spk" id="spk" type="button" aria-label="Escolta-ho">🔊</button></div>
+    <div class="card"><div class="lt"><span id="lletra">A</span><em id="pista" style="font-style:normal">Primera lletra: A</em></div><div class="dib" id="dib" hidden></div><p id="dtxt"></p><button class="spk" id="spk" type="button" aria-label="Escolta-ho">🔊</button></div>
     <div class="slots" id="slots"></div>
     <button type="button" class="desp" id="desp" hidden>Després ➜</button>   <!-- v483 (ella): tret (amagat) -->
   </div>
@@ -119,7 +119,8 @@ body.fi #fi{display:flex}
 (() => {
   const $ = id => document.getElementById(id);
   // DEFINICIONS (17-12-2026, originals de Claude, provisionals; ella les revisarà). Paraules de Vocabulari, sense article.
-  // [lletra, paraula, definició, 'c' si és «Conté la…»]
+  // [lletra, paraula, definició, 'c' si la lletra no és la primera]
+  // v514 (27-12-2026): surt «Primera lletra: A» / «Té una Y»; les fórmules d'abans feien pensar en un concurs de la tele. NO posar-hi mai una rodona de lletres, ni «passa»
   const D = [
     ['A', 'abella', 'Insecte que fa mel.'], ['A', 'aigua', 'La bevem quan tenim set. És transparent.'], ['A', 'avió', 'Vola pel cel i porta gent d’un país a un altre.'], ['A', 'ambulància', 'Vehicle que porta els malalts a l’hospital.'],
     ['B', 'balena', 'L’animal més gros del mar. És un mamífer.'], ['B', 'bicicleta', 'Té dues rodes i pedals.'], ['B', 'bufanda', 'La portem al coll quan fa fred.'], ['B', 'biblioteca', 'Hi ha molts llibres, i te’ls deixen per llegir a casa.'],
@@ -197,8 +198,8 @@ body.fi #fi{display:flex}
   const next = () => { const n = R.length; for (let k = 1; k <= n; k++) { const i = (cur + k) % n; if (!R[i].st) { show(i); return; } } end(); };
   const show = i => { cur = i; typed = ''; lock = false; const r = R[i];
     document.querySelectorAll('.gl').forEach(g => g.classList.toggle('cur', +g.dataset.i === i));
-    $('lletra').textContent = r.l; $('pista').textContent = (r.c ? 'Conté la ' : 'Comença per ') + r.l; $('dtxt').textContent = r.d; r.vist = 0; $('kb').classList.remove('corr');
-    { const o = LV === 0 && (window.ABC_DIB || {})[r.w]; $('dib').hidden = !o; $('dib').innerHTML = o || ''; $('dib').parentElement.classList.toggle('ambd', !!o); }   /* v495 (ella): a Fàcil, també el dibuix */ slots(); say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
+    $('lletra').textContent = r.l; $('pista').textContent = (r.c ? 'Té una ' : 'Primera lletra: ') + r.l; $('dtxt').textContent = r.d; r.vist = 0; $('kb').classList.remove('corr');
+    { const o = LV === 0 && (window.ABC_DIB || {})[r.w]; $('dib').hidden = !o; $('dib').innerHTML = o || ''; $('dib').parentElement.classList.toggle('ambd', !!o); }   /* v495 (ella): a Fàcil, també el dibuix */ slots(); say((r.c ? 'Té una ' : 'Primera lletra: ') + r.l + '. ' + r.d); };
   /* v483 (ella, 26-12-2026): LA LLETRA DE LA GLA JA SURT ESCRITA al seu quadrat (la primera, o on sigui si «Conté la…»); l'alumne escriu la resta */
   const fixa = r => [...r.w].findIndex(ch => nrm(ch) === nrm(r.l)), lliures = r => { const f = fixa(r); return [...r.w].map((_, i) => i).filter(i => i !== f); };
   const sencera = () => { const r = R[cur], f = fixa(r), o = [...r.w].map((ch, i) => i === f ? ch : ''); lliures(r).forEach((p, k) => { o[p] = typed[k] || ''; }); return o; };
@@ -217,7 +218,7 @@ body.fi #fi{display:flex}
     typed += k; slots(); if (typed.length === L.length) check(); };
   $('kb').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) key(b.dataset.k); });
   addEventListener('keydown', e => { if (!document.body.classList.contains('playing')) return; if (e.key === 'Backspace') key('⌫'); else if (e.key.length === 1) key(e.key.toLowerCase()); });
-  $('spk').onclick = () => { const r = R[cur]; if (r) say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
+  $('spk').onclick = () => { const r = R[cur]; if (r) say((r.c ? 'Té una ' : 'Primera lletra: ') + r.l + '. ' + r.d); };
   $('desp').onclick = () => { if (lock) return; const pend = R.filter(r => !r.st).length; if (pend > 1) next(); };
   const end = () => { cancelAnimationFrame(raf); if (document.body.classList.contains('fi')) return; document.body.classList.add('fi'); const TR = tros(); try { localStorage.setItem('quebiroc-abc-tros-' + LV, (TR + 1) % 3); } catch {}   /* el tros següent, la propera partida */
     const n = Math.round(ok / R.length * 10); $('nota').textContent = n; const top = n >= 9;

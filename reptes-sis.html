@@ -11,7 +11,7 @@
 /* v488 (26-12-2026, ella): ara es diu PARAULA AMAGADA (nom definitiu, triat per ella) i té 4, 5 o 6 lletres; verd = al seu lloc, verd amb ratlles = en un altre lloc.
    SIS LLETRES (17-12-2026, ella): 3r joc de «Seguim jugant». Endevinar una paraula de 6 lletres (de Vocabulari) en uns quants intents.
    Estil PROPI del bosc (res copiat): caselles RODONES com pedres; lletra al seu lloc = GLA DAURADA; lletra que hi és però en un altre
-   lloc = vora TARONJA de fulla; lletra que no hi és = pedra grisa. 3 paraules per partida. Fàcil 8 intents + tema; Mitjà 6 + tema; Difícil 6. */
+   lloc = vora TARONJA de fulla; lletra que no hi és = pedra grisa. 3 paraules per partida. Fàcil 8 intents + tema; Mitjà 7 + tema; Difícil 7 (v514; abans 6). */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;height:100%}
 body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#f1ecfb;height:100svh;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
@@ -121,7 +121,7 @@ body.fi #fi{display:flex}
   /* const ALL = Object.entries(P).flatMap(([c, ws]) => ws.map(w => ({c, w})));   fins a v487: la llista P d'aquí dalt, només de 6 lletres */
   let NL = 6;   /* quantes lletres (4, 5 o 6) */
   const ALL = (window.PAR || []).map(([w, t]) => ({w, t, c: (window.PAR_NOM || {})[t] || ''}));   /* v488 (ella): totes les paraules, de VOCABULARI */
-  const INT = [8, 6, 6], PISTA = [1, 1, 0];
+  const INT = [8, 7, 7]   /* v514 (27-12-2026): 7, abans 6, per no assemblar-nos a un joc conegut */, PISTA = [1, 1, 0];
   const nrm = s => s.toLowerCase().replace(/ç/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'ç');   /* v488: la «ç» és una lletra a part (hi ha «braç», «plaça»…); els accents no compten */
   const say = t => { try { sayCa(t, null, .95); } catch {} };
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

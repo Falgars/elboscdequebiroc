@@ -335,7 +335,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       },
       tap(b) { if (st.wait) return; if (+b.dataset.v === st.n) { good(b, st.n); this.reveal(); this.after(1100); } else { bad(b); this.reveal(); this.after(1700); } },
       value() { return st.score; } },
-    { id:'simon', cat:'Memòria', how:'Mira l\u2019ordre dels colors i repeteix-lo.', name:'Simon', desc:'Els colors s’encenen en ordre: repeteix la sèrie! Cada ronda, un color més.', c:'#118ab2', time:0, count:true, unit:'rondes', T:5, tag:'fins on arribaràs?', ico:4,
+    { id:'simon', cat:'Memòria', how:'Mira l\u2019ordre dels colors i repeteix-lo.', name:'Repeteix l\u2019ordre' /* v514 (27-12-2026): el nom d'abans és una marca registrada; l'id 'simon' es queda */, desc:'Els colors s’encenen en ordre: repeteix la sèrie! Cada ronda, un color més.', c:'#118ab2', time:0, count:true, unit:'rondes', T:5, tag:'fins on arribaràs?', ico:4,
       levels: [{T:10, k:2, gap:1100, ten:true}, {T:5, k:4, gap:800}, {T:3, k:6, gap:550}],   // 9-12-2026 (ella): 2/4/6 colors
       start() { $('slabel').textContent = 'rondes'; st.six = pickApart(this.k); st.seq = []; if (this.ten) st.maxv = 5;   /* 15-12-2026 (ella): al Fàcil, arribar a 5 ja és un 10 */
         arena.innerHTML = `<p class="next" id="sm">Mira i escolta…</p><div class="grid6 simon${st.six.length > 4 ? ' s3' : ''}">${st.six.map(v => `<button class="opt sbtn" type="button" data-v="${v}" aria-label="${W[v]}">${blob(v)}<small>${W[v]}</small></button>`).join('')}</div>`; this.more(); },

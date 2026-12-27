@@ -856,3 +856,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v513
 - Final d'una partida repetida (ella: «Per ara bé. Potser més un al costat de la gla. Cc»): torna la gla, amb «+1» al costat, tots dos grans (ABC i Cops de vent).
+
+- PROBLEMES LEGALS (27-12-2026, ella: «Canvia tot el que ens pugui portar problemes legals. Cc»; PUBLICAT v514): joc 8 «Simon» → «Repeteix l'ordre» (l'id `simon` es queda, no es perd cap progrés); «Memory» → «Cartes amagades» a les pàgines antigues; ABC: «Comença per A» / «Conté la Y» → «Primera lletra: A» / «Té una Y» (El Rosco és obra protegida: Tribunal Suprem, sentència 758/2026); Paraula amagada: 7 intents a Mitjà i Difícil (abans 6); tretes les 10 veus gravades de numeros.html i memory.html (origen desconegut; ara, la veu del mòbil; les antigues, a la història del git); pàgina nova avis.html amb enllaç a la portada. f0–f7.png són captures nostres. No fet: lletres de Google dins de l'app (la xarxa d'aquí no deixa baixar-les).

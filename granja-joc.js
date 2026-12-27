@@ -98,7 +98,7 @@
         if (b.gone || st.end) return; b.gone = true; b.el.classList.add('pop'); setTimeout(() => b.el.remove(), 260);
         if (b.n === st.n) { good(null, b.n); this.newTarget(); } else { flash('Ai!', '#ff5d5d'); this.hurt(); }
       } },
-    { id:'memory', name:'Memory dels animals', desc:'Troba les parelles: l\u2019animal i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'Cronòmetre · 6 parelles', ico:7,
+    { id:'memory', name:'Cartes amagades: els animals', desc:'Troba les parelles: l\u2019animal i el seu nom.', c:'#ff6fa3', time:0, lower:true, tag:'Cronòmetre · 6 parelles', ico:7,
       start() { st.pen = 0; st.found = 0; st.first = null; $('slabel').textContent = 'segons';
         const six = []; for (const v of shuffle([...Array(N).keys()])) { if (six.length < 6 && !six.some(x => twin(x, v))) six.push(v); }
         const cards = shuffle(six.flatMap(v => [{v, k:'b'}, {v, k:'w'}]));
