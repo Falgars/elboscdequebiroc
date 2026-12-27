@@ -838,3 +838,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v507
 - Lletres que volen (ella, «molt més grans. Cc»): boles de 60 → 92 px i lletres de 32 → 62 px, repartides per carrils sense tapar-se.
+
+## 27-12-2026 — v508
+- VOCABULARI, com a Seguim jugant (ella: «els canvis adequats i coherents a vocabulari. Cc»): «↻ Torna a començar» repeteix la mateixa partida exacta; un segon de pausa abans dels números; «+1» en tornar a jugar (pantalla final, arbre del tema i «El meu progrés»); a Dictat i Escriu-ho, la lletra sense accent compta com a bona i surt amb l'accent en taronja. També val per a L'abecedari (fa servir els mateixos jocs).

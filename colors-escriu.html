@@ -33,6 +33,7 @@ body.m-escriu .spk{display:none}
 .sl.bad{border-color:#d62828;background:#ffe1e1;color:#b01818;animation:shk .35s}
 @keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .slots.done .sl:not(.fix){border-color:#2fbf71;background:#dcf6e5;color:#14401a}
+.sl.acc,.slots.done .sl.acc:not(.fix){border-color:#ef8a25;background:#ffe3bf;color:#a8520c}   /* v508: l'accent que faltava */
 .help{display:flex;gap:10px}.help[hidden]{display:none}
 .help button{min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.14);font-weight:700;font-size:18px;color:#2a1a0e}
 .kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#e9dfd0;width:100%}
@@ -81,13 +82,13 @@ body.end main>*:not(.fin){display:none}body.end .fin{display:flex}body.end .kb{d
   const ROWS = [['q','w','e','r','t','y','u','i','o','p'], ['a','s','d','f','g','h','j','k','l','ç'], ['z','x','c','v','b','n','m','·','⌫'], ['à','è','é','í','ï','ò','ó','ú','ü']];
   $('kb').innerHTML = ROWS.map((r, i) => `<div class="kr">${r.map(k => `<button type="button" class="k${k === '⌫' ? ' del' : ''}${i === 3 ? ' acc' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'Esborra' : k}">${k}</button>`).join('')}</div>`).join('');
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  let order = [], pos = 0, word = '', typed = [], lock = false, okN = 0;
+  let order = [], pos = 0, word = '', typed = [], sensAc = [], lock = false, okN = 0;
   const say = () => sayCa(COLORS[order[pos]].w.replace(/‑/g, '-'), null, 0.9);
   const slots = () => { const s = $('slots'); s.classList.remove('done'); let cur = typed.length;
     // casella per a cada lletra; espais, guionets i apòstrofs ja hi són
-    s.innerHTML = [...word].map((ch, i) => LET.test(ch) ? `<span class="sl${i === nextIdx() ? ' cur' : ''}">${typed[i] || ''}</span>` : `<span class="sl fix">${ch === ' ' ? '&nbsp;' : ch}</span>`).join(''); };
+    s.innerHTML = [...word].map((ch, i) => LET.test(ch) ? `<span class="sl${i === nextIdx() ? ' cur' : ''}${sensAc[i] && typed[i] ? ' acc' : ''}">${typed[i] || ''}</span>` : `<span class="sl fix">${ch === ' ' ? '&nbsp;' : ch}</span>`).join(''); };
   const nextIdx = () => { for (let i = 0; i < word.length; i++) if (LET.test(word[i]) && !typed[i]) return i; return -1; };
-  const show = () => { const v = order[pos]; word = WR(COLORS[v].w); typed = []; lock = false;
+  const show = () => { const v = order[pos]; word = WR(COLORS[v].w); typed = []; sensAc = []; lock = false;
     $('pic').innerHTML = blob(v); $('dots').innerHTML = order.map((_, i) => `<i class="${i < pos ? 'ok' : i === pos ? 'now' : ''}"></i>`).join('');
     slots(); if (MODE === 'dictat') setTimeout(say, 250); };
   const done = () => { lock = true; $('slots').classList.add('done'); try { ESP.ding(); } catch {}   /* 16-12-2026 (ella): cada paraula bé = sorollet + tic */
@@ -96,7 +97,9 @@ body.end main>*:not(.fin){display:none}body.end .fin{display:flex}body.end .kb{d
   const key = k => { if (lock) return; const i = nextIdx();
     if (k === '⌫') { let last = -1; typed.forEach((c, j) => { if (c) last = j; }); if (last >= 0) { typed[last] = ''; slots(); } return; }
     if (i < 0) return;
-    if (k === word[i].toLowerCase()) { typed[i] = word[i]; slots(); if (nextIdx() < 0) done(); }
+    /* v508 (ella, 27-12-2026): SENSE ACCENT COMPTA COM A BONA (com a ABC): surt la lletra ben escrita, amb l'accent, en taronja. Un accent equivocat (é per è) no val. La ç no és un accent. */
+    const w0 = word[i].toLowerCase(), nua = w0 === 'ç' ? w0 : w0.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (k === w0 || k === nua) { sensAc[i] = k !== w0; typed[i] = word[i]; slots(); if (nextIdx() < 0) done(); }
     else { // lletra dolenta: es veu en vermell un moment i es treu sola (es pot tornar a provar)
       const el = $('slots').querySelectorAll('.sl')[i]; el.textContent = k; el.classList.add('bad'); lock = true;
       setTimeout(() => { el.classList.remove('bad'); el.textContent = ''; lock = false; }, 700); } };

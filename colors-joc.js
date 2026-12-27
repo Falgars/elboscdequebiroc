@@ -1,7 +1,12 @@
 
 {
   const N = COLORS.length;
-  const rnd = n => Math.floor(Math.random() * n);
+  /* v508 (ella, 27-12-2026): «↻ Torna a començar» = LA MATEIXA PARTIDA EXACTA, com a Reptes; «Torna a jugar» = una de nova. DAUS QUE ES PODEN REPETIR (mulberry32): mateixa llavor = mateixa partida.
+     `sembra(k)` posa els daus en un punt fix (Bombolles: les paraules i les bombolles van per separat, perquè la rapidesa de l'alumne no canviï les següents) */
+  let llavor = 1 + Math.floor(Math.random() * 2147483000), dau = llavor, mateixa = false, FOTO = null;
+  const atzar = () => { dau = (dau + 0x6D2B79F5) | 0; let t = Math.imul(dau ^ dau >>> 15, 1 | dau); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const sembra = k => { dau = (llavor + Math.imul(k, 2654435761)) | 0; };
+  const rnd = n => Math.floor(atzar() * n);
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const W = COLORS.map(k => k.w);
   const WS = W.map(w => w.replace(/^(el|la|els|les) |^l[’']/, ''));   // sense l'article (roba, complements): per als jocs de lletres
@@ -37,8 +42,8 @@
   // colours not yet mastered, and those that were missed, come up more often
   let prevN = -1;
   const nextN = () => {
-    const ok = arr('ok'), ko = arr('ko'), w = ok.map((o, i) => i === prevN ? 0 : (o < 3 ? 3 : 1) + Math.min(ko[i], 4));
-    let r = Math.random() * w.reduce((a, b) => a + b, 0), n = 0; while (r >= w[n]) { r -= w[n]; n++; }
+    const [ok, ko] = FOTO || [arr('ok'), arr('ko')], w = ok.map((o, i) => i === prevN ? 0 : (o < 3 ? 3 : 1) + Math.min(ko[i], 4));
+    let r = atzar() * w.reduce((a, b) => a + b, 0), n = 0; while (r >= w[n]) { r -= w[n]; n++; }
     prevN = n; return n;
   };
   const wcls = w => w.length > 7 ? ' long' : '';
@@ -222,12 +227,12 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
         st.n = st.left16.pop(); $('nx').textContent = W[st.n]; say(W[st.n]); if (this.lv === 2) { $('slabel').textContent = TEMA.unit;   // la veu diu el color quan surt escrit
           // Difícil: botó per tornar a començar, a baix de tot
           arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<div class="qbar"><button class="restart" id="rst" type="button">↻ Torna a començar</button>' + (window.QCOFRE ? QCOFRE.boto().outerHTML : '') + '</div>' /* v465: + cofre */);
-          $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; }
+          $('rst').onclick = () => { st.end = true; mateixa = true; start(G.idx, false, G.lv); }; }
         else { // Fàcil i Mitjà: el rècord d'aquest nivell, a baix de tot
           const rb = store.get(recKey(G, G.lv)); arena.querySelector('.grid16').classList.add('wbtn');
           // Fàcil i Mitjà: el rècord surt al 3-2-1, no durant el joc; tot ben gran i botó per tornar a començar
           { arena.querySelector('.grid16').classList.add(G.lv === 0 ? 'easy' : 'mid'); $('nx').classList.add('easy');
-            arena.insertAdjacentHTML('beforeend', '<div class="qbar"><button class="restart" id="rst" type="button">↻ Torna a començar</button>' + (window.QCOFRE ? QCOFRE.boto().outerHTML : '') + '</div>' /* v465: + cofre */); $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); }; } } },
+            arena.insertAdjacentHTML('beforeend', '<div class="qbar"><button class="restart" id="rst" type="button">↻ Torna a començar</button>' + (window.QCOFRE ? QCOFRE.boto().outerHTML : '') + '</div>' /* v465: + cofre */); $('rst').onclick = () => { st.end = true; mateixa = true; start(G.idx, false, G.lv); }; } } },
       tap(b) { if (+b.dataset.v === st.n) { burst(b); markOk(st.n); b.classList.add('done'); sGood(); st.tried = true; if (this.first) { st.score++; if (!st.left16.length) st.score = 10; setScore(st.score); st.wrong = false; } /* 15-12-2026 (ella): els errors no penalitzen */ else if (!this.lower) { st.score++; setScore(st.score); } if (!st.left16.length) return finish(); st.n = st.left16.pop(); $('nx').textContent = W[st.n]; say(W[st.n]); if (this.lower) $('tbar').style.transform = `scaleX(${st.left16.length / st.total})`; }
         else { markKo(st.n); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); T(() => b.classList.remove('bad'), 400); sBad(); vib(80); st.tried = true; st.wrong = true; if (this.pen) frz(); /* abans: restava o sumava segons */ } },
       frame() { if (!this.lower) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },   // segons que queden, de 30 cap a 0
@@ -236,7 +241,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       levels: [{vides:5, spd:.55, ten:true, time:0, count:true, calm:true}, {vides:3, spd:.8}, {vides:3, spd:1.1}],   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */
       start() { st.lives = this.vides; st.bubs = []; st.spawn = 0; arena.className = 'arena bub';
         arena.innerHTML = `<div class="target">${TEMA.cols ? 'Toca el' : 'Toca:'} <b id="tg"></b><span class="lives" id="lv"></span></div>`; this.newTarget(); this.lives(); },
-      newTarget() { if (this.ten) { st.maxv = 10; if ((st.tn || 0) >= 10) return finish(); st.tn = (st.tn || 0) + 1; /* 15-12-2026 (ella): al Tranquil, el color que es diu ja és a la pantalla (o hi surt de seguida) */ /* 15-12-2026 (ella, 2a): entremig: un color qualsevol; si no n'hi ha cap a la pantalla, en surt un de baix després d'una espera curta (1-2,5 s) */ st.n = nextN(); st.tw = 1 + Math.random() * 1.5; } else { if (this.gt) { st.maxv = 10; if (st.score >= 10) return finish(); }   /* 16-12-2026 (ella): Mitjà i Ràpid, objectiu = 10 bombolles; s'acaba en tocar-ne 10 */ /* 15-12-2026 (ella, opció a): Mitjà i Ràpid, el color que es diu sempre és d'una bombolla que ja es veu; si no n'hi ha cap, en surt una de seguida */ const vis = (st.bubs || []).filter(b => !b.gone && b.y < arena.clientHeight - 40 && b.y > 40).map(b => b.n); st.n = vis.length ? vis[rnd(vis.length)] : nextN(); if (!vis.length) st.force = true; } $('tg').textContent = W[st.n]; say(W[st.n]); },
+      newTarget() { sembra(1000 + (st.nt = (st.nt || 0) + 1)); if (this.ten) { st.maxv = 10; if ((st.tn || 0) >= 10) return finish(); st.tn = (st.tn || 0) + 1; /* 15-12-2026 (ella): al Tranquil, el color que es diu ja és a la pantalla (o hi surt de seguida) */ /* 15-12-2026 (ella, 2a): entremig: un color qualsevol; si no n'hi ha cap a la pantalla, en surt un de baix després d'una espera curta (1-2,5 s) */ st.n = nextN(); st.tw = 1 + atzar() * 1.5; } else { if (this.gt) { st.maxv = 10; if (st.score >= 10) return finish(); }   /* 16-12-2026 (ella): Mitjà i Ràpid, objectiu = 10 bombolles; s'acaba en tocar-ne 10 */ /* 15-12-2026 (ella, opció a): Mitjà i Ràpid, el color que es diu sempre és d'una bombolla que ja es veu; si no n'hi ha cap, en surt una de seguida */ const vis = (st.bubs || []).filter(b => !b.gone && b.y < arena.clientHeight - 40 && b.y > 40).map(b => b.n); st.n = vis.length ? vis[rnd(vis.length)] : nextN(); if (!vis.length) st.force = true; } $('tg').textContent = W[st.n]; say(W[st.n]); },
       lives() { if (this.ten || this.gt) {   /* 15-12-2026 (ella): Mitjà i Ràpid sense vides (ja hi ha rellotge) */ $('lv').textContent = ''; return; }   /* 15-12-2026 (ella): sense «1/10» damunt del joc */ $('lv').textContent = '♥'.repeat(st.lives) + '♡'.repeat(Math.max(0, this.vides - st.lives)); },
       hurt() { if (this.ten || this.gt) { sBad(); vib(120); this.newTarget(); this.lives(); return; } st.lives--; this.lives(); sBad(); vib(120); if (st.lives <= 0) finish(); },
       frame(dt) {
@@ -245,9 +250,9 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
         if (this.ten && st.tw !== undefined) { st.tw -= dt; if (st.tw <= 0) { st.tw = undefined; if (!st.bubs.some(b => !b.gone && b.n === st.n && b.y > -size)) st.force = true; } }   // Tranquil: espera curta i, si cal, en surt una
         if (st.spawn <= 0 || st.force) { const forced = st.force; st.force = false;
           st.spawn = Math.max(.45, .95 - st.score * .03) / this.spd;
-          let n = st.n; if (!forced && Math.random() >= .42) { do n = rnd(N); while (n === st.n || clash(n, st.n)); }
+          sembra(500000 + (st.ns = (st.ns || 0) + 1)); let n = st.n; if (!forced && atzar() >= .42) { do n = rnd(N); while (n === st.n || clash(n, st.n)); }
           const el = document.createElement('button'); el.type = 'button'; el.className = 'bubble'; el.style.setProperty('--s', size + 'px'); el.innerHTML = blob(n) + '<i></i>'; el.setAttribute('aria-label', 'Bombolla'); el.dataset.w = W[n];
-          const b = {el, n, x: rnd(Math.max(1, Wd - size)), y: H + 10, v: speed * (.85 + Math.random() * .4), w: Math.random() * 6};
+          const b = {el, n, x: rnd(Math.max(1, Wd - size)), y: H + 10, v: speed * (.85 + atzar() * .4), w: atzar() * 6};
           el.addEventListener('pointerdown', e => { e.preventDefault(); this.hit(b); });
           arena.appendChild(el); st.bubs.push(b);
         }
@@ -312,7 +317,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
         st.wait = true; st.lock = true; $('tbar').style.transform = 'scaleX(1)'; $('gh').classList.remove('low');
         const six = this.k3 ? pickApart(3) : sixApart(); st.six = six; st.n = six[rnd(six.length)];   // 15-12-2026 (ella): Fàcil, només 3
         arena.innerHTML = `<div class="riddle compact"><small>Ronda ${st.q + 1} de ${this.Q}</small>${this.lv === 2 && st.q === this.Q - 1 ? (rb => ` <small class="rec">🏆 ${rb === null ? 'Encara no tens rècord' : `Últim rècord: ${rb} de ${this.Q}`}</small>`)(store.get(recKey(G, G.lv))) : ''}<p>Mira bé aquests ${TEMA.unit}!</p></div><div class="grid6 big ask${this.k3 ? ' g3' : ''}">${six.map(v => `<span class="cell" data-v="${v}">${blob(v)}</span>`).join('')}</div><div class="opts fopts${oc(this.opts, true)}" id="fopts">${'<button class="opt" type="button" tabindex="-1" aria-hidden="true" style="visibility:hidden">·</button>'.repeat(this.opts)}</div><button class="restart small" id="rst" type="button">↻ Torna a començar</button>`;   // espai reservat: res es mou quan surten les respostes
-        $('rst').onclick = () => { st.end = true; start(G.idx, false, G.lv); };
+        $('rst').onclick = () => { st.end = true; mateixa = true; start(G.idx, false, G.lv); };
         const me = st; T(() => { if (st.end || st !== me) return;
           const c = arena.querySelector(`.cell[data-v="${st.n}"]`); c.classList.add('gone'); c.innerHTML = '<b>?</b>'; arena.querySelector('.riddle p').textContent = TEMA.cols ? 'Quin color ha desaparegut?' : (TEMA.quin || 'Quin ' + TEMA.sing) + ' ha desaparegut?';
           const opts = shuffle(apart([st.n, ...shuffle(six.filter(v => v !== st.n)).slice(0, 1), ...shuffle([...Array(N).keys()].filter(v => !six.includes(v)))], this.opts));
@@ -526,7 +531,8 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
   }
   function start(i, daily = false, lv) {
     clearConfetti();
-    if (window.TEMA_REGEN && lv !== undefined) { TEMA_REGEN(); COLORS.forEach((k, j) => { W[j] = k.w; WS[j] = k.w.replace(/^(el|la|els|les) |^l[’']/, ''); }); }   // professions: cada partida, masculí o femení a l'atzar
+    if (!mateixa) { llavor = 1 + Math.floor(Math.random() * 2147483000); FOTO = [arr('ok'), arr('ko')]; } mateixa = false; dau = llavor; prevN = -1;   /* v508 */
+    if (window.TEMA_REGEN && lv !== undefined) { { const mr = Math.random; Math.random = atzar; try { TEMA_REGEN(); } finally { Math.random = mr; } } COLORS.forEach((k, j) => { W[j] = k.w; WS[j] = k.w.replace(/^(el|la|els|les) |^l[’']/, ''); }); }   // professions: cada partida, masculí o femení a l'atzar
     if (GAMES[i].levels && lv === undefined) return pickLevel(i, daily);
     G = lv === undefined ? GAMES[i] : Object.assign(Object.create(GAMES[i]), GAMES[i].levels[lv], {lv}); G.idx = i; window.QGID = GAMES[i].id; window.QLV = lv; { /* 15-12-2026 (ella): TOT CONTRARELLOTGE als nivells Mitjà i Ràpid (menys el Duel): temps per a tota la partida, segons i últims 5 s trepidants */
       const CT = {bombolles: [20, 15] /* 16-12-2026 (ella, 3a): Mitjà 20 s, Ràpid 15 s (abans 25/20). 10 bombolles; provat amb un robot a Colors-10: reacció 1,3 s → 14 s, 1,8 s → 20 s, 2,3 s → 25-35 s */, memory: [30, 60], parelles: [15, 12] /* Mitjà 15 s, Difícil 12 s (ella, 15-12-2026) */, falta: [45, 35], simon: [60, 50], intrus: [40, 30] /* 10 rondes (ella, 15-12-2026: Mitjà 40 s, Difícil 30 s) */, serie: [40, 30]};
@@ -561,7 +567,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       else { /* 25-12-2026 (ella, v468): sense la paraula «Som-hi!» al final, el joc comença de seguida. Abans: cn.textContent = 'Som-hi!'; cn.className = 'go'; i 700 ms */ $('countrec').hidden = true; sGo(); setTimeout(() => { $('count').hidden = true; $('grst').hidden = !!(G.duel || G.id === 'tots' || G.id === 'falta' || G.id === 'pluja'); go(); }, 0); }
     };
     /* v486 (ella): la frase, escrita i dita, es queda quieta; els números surten a sota quan la veu acaba (abans, alhora) */
-    if (frase) { cn.textContent = k; cn.className = ''; cn.style.visibility = 'hidden'; QLLEGIR(frase, step, 1); } else step();
+    if (frase) { cn.textContent = k; cn.className = ''; cn.style.visibility = 'hidden'; QLLEGIR(frase, () => setTimeout(step, 650) /* v508 (ella): un segon de pausa abans dels números, com a Seguim jugant */, 1); } else step();
   }
   function go() {
     st.lock = false; st.t0 = last = performance.now(); st.left = G.time; $('gh').classList.remove('trep', 'last');
@@ -588,6 +594,10 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     if (st.end) return; st.end = true; cancelAnimationFrame(raf); $('gh').classList.remove('low', 'trep', 'last');
     // 23-12-2026 (ella, a): dues monedes de TEMES DIFERENTS també fan un premi al cel de casa; si aquest joc completa un premi nou (fins al 10è de l'apartat) i el tema no fa la seva pròpia cerimònia, viatge sol a casa
     const SECJ = TEMA.sec || 'Vocabulari', prem = () => { try { return Math.floor((QPUNTS.sec()[SECJ] || 0) / 100); } catch { return 0; } }, p0 = prem();
+    /* v508 (ella, 27-12-2026): si aquest joc ja no dona moneda (ja fet, o el tema ja té el seu premi), tornar-hi = «+1»: a la pantalla final, a l'arbre del tema i a «El meu progrés» (no omple casa ni fa viatge). `quebiroc-mes` = {'<tema>|<nivell>': vegades} */
+    const mesU = (() => { try { return ls.get('fets', []).includes(G.id) || QPUNTS.n(TEMA.id) >= 4 || QPUNTS.cobert(TEMA.id); } catch { return false; } })();
+    const mesFes = ok => { if (ok) try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}, k = TEMA.id + '|' + ((window.NIV && (NIV.deTema(TEMA.id) || NIV.n())) || 1); M[k] = (M[k] || 0) + 1; localStorage.setItem('quebiroc-mes', JSON.stringify(M)); } catch {}
+      { const e = $('rmes'); if (e) { e.hidden = !ok; try { e.innerHTML = (SECJ === 'Gramàtica' ? '<svg viewBox="-20 -20 40 40" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>' : ESTRELLA.on) + '<b>+1</b>'; } catch { e.innerHTML = '<b>+1</b>'; } } } };   /* si aquesta partida ja dona moneda (misOk), no hi ha +1 */
     { const f = ls.get('fets', []); if (!f.includes(G.id)) { f.push(G.id); ls.set('fets', f); } }   // estrella de «fet»: es queda encesa
     { const p1 = prem(); let celT = false; try { celT = typeof MISSIO !== 'undefined' && MISSIO.celPending(); } catch {}
       if (p1 > p0 && p1 <= 10 && !celT) setTimeout(() => { if (document.hidden) return; document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'paisatge.html?cel=1'; }, 420); }, 3200); }
@@ -598,7 +608,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       { const rg = document.querySelector('.rguide'); rg.classList.add('big'); $('rs').before(rg); }
       $('rgtxt').textContent = st.winner ? 'Guanya la persona A!' : 'Guanya la persona B!';
       $('rs').textContent = `${st.pts[1]} – ${st.pts[0]}`; $('rs').classList.remove('huge'); $('rs').hidden = false; $('ru').textContent = 'A – B'; $('ru').hidden = false;
-      giveGla(1); const mo = typeof MISSIO !== 'undefined' && MISSIO.mark('joc', {quiet: true}); glaPrize(mo);
+      giveGla(1); const mo = typeof MISSIO !== 'undefined' && MISSIO.mark('joc', {quiet: true}); glaPrize(mo); mesFes(mesU && !mo);
       setTimeout(() => confetti(true), 600); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
     if (!$('tsec').hidden && st.left <= 0) $('tsec').textContent = '0';
@@ -617,6 +627,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     }
     ls.set('stars', ls.get('stars', 0) + s); if (earned) giveGla(earned);
     const misOk = typeof MISSIO !== 'undefined' && MISSIO.mark('joc', {quiet: true});   // 2-12-2026: el joc acabat ja compta com a «fet» (abans, amb 0 punts el joc s'apuntava però la gla no avisava ni sortia el botó de l'estel)
+    mesFes(mesU && !misOk);
     // MODEL DE PANTALLA FINAL (igual a tots els jocs): sense títol, ni estrelles, ni glans; l'esquirol a dalt al mig diu la frase; a sota, el número ben gran
     $('rt').hidden = true; $('rstars').hidden = true; $('rsticker').hidden = true;
     { const rg = document.querySelector('.rguide'); rg.classList.add('big'); $('rs').before(rg); }
@@ -653,7 +664,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
   const toMenu = () => { clearConfetti(); $('grst').hidden = true; $('lvl').hidden = true; if (st) st.end = true; cancelAnimationFrame(raf); G = null; $('count').hidden = true; $('res').hidden = true; $('game').hidden = true; $('menu').hidden = false; hud(); scrollTo(0, 0); };
   arena.addEventListener('click', e => { if (st && st.frz) return; const m = e.target.closest('.mcard'); if (m && st && !st.end && G && G.flip) { G.flip(m); return; } const b = e.target.closest('.opt, .sl'); if (!b || !st || st.lock || st.end || !G || !G.tap) return; G.tap(b); });
   $('again').addEventListener('click', () => start(G.idx, false, G.lv));
-  $('grst').addEventListener('click', () => { if (!st || !G) return; st.end = true; cancelAnimationFrame(raf); start(G.idx, false, G.lv); });   // «Torna a començar» durant el joc
+  $('grst').addEventListener('click', () => { if (!st || !G) return; st.end = true; mateixa = true; cancelAnimationFrame(raf); start(G.idx, false, G.lv); });   // «Torna a començar» durant el joc
   $('tomenu').addEventListener('click', toMenu);
   $('quit').addEventListener('click', toMenu);
   // des del sender (?s=1, prova a Colors, 8-12-2026): la fletxa i el botó final tornen al sender

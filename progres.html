@@ -51,6 +51,8 @@ const C=(window.NIV?NIV.n():1), PRK=k=>{ let q={}; try{ q=QPUNTS.sec(k);}catch{}
 const PRL=[1,2,3,4,5].map(PRK), PC=PRL[C-1], NC=PC.map(n=>Math.min(10,n)), XC=PC.map(n=>Math.max(0,n-10));
 /* v505 (ella, 27-12-2026): els «+1» de tornar a jugar a ABC amb les tres glans fetes: sumen al «+N» de la fila de glans i al TOTAL (no omplen la fila ni el roure de casa) */
 try{ const M=JSON.parse(localStorage.getItem('quebiroc-reptes-mes'))||{}; for(const k in M){ const l=(+k.split('|')[1]||1)-1; if(l===C-1) XC[3]+=M[k]; if(l<=C-1) PRL[l]=PRL[l].map((n,i)=>i===3?n+M[k]:n); } }catch{}
+/* v508 (ella): el mateix amb Vocabulari (estels) i L'abecedari (pedres): `quebiroc-mes` = {'<tema>|<nivell>': vegades} */
+try{ const M=JSON.parse(localStorage.getItem('quebiroc-mes'))||{}; for(const k in M){ const [id,nv]=k.split('|'), l=(+nv||1)-1, f=(TEMES[id]&&TEMES[id].sec)==='Gramàtica'?2:0; if(l===C-1) XC[f]+=M[k]; if(l<=C-1) PRL[l]=PRL[l].map((n,i)=>i===f?n+M[k]:n); } }catch{}
 /* */   /* 4a fila = glans (de moment, totes les glans; quan es facin els nivells, les d'aquest nivell) */
 const TOTN=PRL.slice(0,C).flat().reduce((a,b)=>a+b,0);   /* premis i glans de tots els nivells (abans: + G, totes les glans a part) */
 /* 24-12-2026 (ella): els nivells fets, una mica més grans (abans dibuix de 36 px i padding 4) i amb les glans; de moment la gla d'un nivell fet diu 10 (per passar en calen 10: quan es facin els nivells de Reptes, les de debò) */

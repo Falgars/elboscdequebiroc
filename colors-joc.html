@@ -125,6 +125,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .box .big.huge{margin:18px 0 6px;font-size:108px;letter-spacing:-2px}   /* Tots els colors Fàcil i Mitjà: el temps ben gran, sense «segons» */
 .box .unit{margin:0;font-weight:700;color:#7a6656}
 .box .best{margin:12px 0 0;font-weight:700}
+.rmes{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 0;position:relative;z-index:1}.rmes[hidden]{display:none}.rmes svg{width:46px;height:46px}.rmes b{font:800 36px/1 Quicksand,sans-serif;color:#8a4a12}
 .acts{display:grid;gap:10px;margin-top:20px}
 .lname{margin:2px 0 14px;font-weight:700;opacity:.75}
 .lvls{display:grid;gap:10px;text-align:left;margin-top:18px}
@@ -475,6 +476,7 @@ body.lv0 #sm{font-size:28px}
     <div class="newsticker" id="rsticker" hidden></div>
     <div class="rguide"><span id="guide2"></span><span id="rgtxt"></span></div>
     <p class="best" id="rb"></p>
+    <div class="rmes" id="rmes" hidden></div>   <!-- v508 -->
     <div class="acts"><div class="duo"><a class="cofrebtn" id="rcofre" href="colors-llista.html"><svg viewBox="0 0 100 90" aria-hidden="true"><rect x="6" y="34" width="88" height="50" rx="8" fill="#a8652c" stroke="#5c3510" stroke-width="4"/><path d="M6 40 Q6 8 50 8 Q94 8 94 40 Z" fill="#c07a3a" stroke="#5c3510" stroke-width="4"/><rect x="6" y="36" width="88" height="8" fill="#e7b43a"/><rect x="42" y="38" width="16" height="22" rx="3" fill="#e7b43a" stroke="#5c3510" stroke-width="3"/><circle cx="50" cy="47" r="3" fill="#5c3510"/></svg><span>Repassa</span></a><button type="button" id="again">Torna a jugar</button></div><button type="button" class="ghost" id="tomenu">Altres jocs</button></div>
   </div>
 </div>
