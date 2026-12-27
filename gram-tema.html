@@ -341,7 +341,7 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
   function j1() { ritme(1, 'Compta les síl·labes', () => a2(true)); }
   function j2() { ritme(2, 'Talla la paraula', () => talla((b, n) => final(2, b, n), 8, 'Talla la paraula')); }
   // FINAL DELS JOCS: nota sobre 10, frase, moneda de 50 (la 1a vegada) i, si fa un premi nou, viatge a casa
-  function final(g, bons, n) { treu(); if (!location.hash.startsWith('#j')) return; const nota = Math.round(bons * 10 / n), F = get('fets', []), nou = !F.includes(g) && bons > 0;   /* si s'acaba el temps sense cap encert, no hi ha moneda */
+  function final(g, bons, n) { treu(); if (!location.hash.startsWith('#j')) return; const nota = Math.round(bons * 10 / n), F = get('fets', []), nou = !F.includes(g);   /* v520 (ella, 27-12-2026): quedar-se sense temps és acabar el joc: moneda igualment. Abans: && bons > 0 */
     const prem = () => { try { return Math.floor((QPUNTS.sec()['Gramàtica'] || 0) / 100); } catch { return 0; } }, p0 = prem();
     if (nou) { F.push(g); set('fets', F); }
     const p1 = prem(), msg = nota >= 9 ? 'Excel·lent! Felicitats!' : nota >= 7 ? 'Molt bé! Segueix així!' : nota >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
