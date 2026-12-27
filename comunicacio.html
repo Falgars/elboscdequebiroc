@@ -76,7 +76,7 @@ a.bub:active{transform:translateY(2px)}
 </script>
 <script>window.TEMA_NOLINKS = 1;</script><script src="tema.js"></script><script src="comunicacio-dialegs.js"></script>
 <script src="simbols.js"></script>
-<script>/* v528: FLOR + NÚMERO («0/3») als temes que ja tenen el joc «Completa el diàleg» */ document.querySelectorAll('#nivs a.bub').forEach(b => { const t = new URL(b.href).searchParams.get('t'), D = t && COMD[t] ? COMD[t].d.filter(d => d.l.some(x => /\[/.test(x[1]))) : []; if (!D.length) return; const F = QPUNTS.comFets(), k = D.filter(d => F.includes(t + ':' + d.id)).length; SIMB.put(b, 'flor', k === D.length); const s = b.querySelector('.sn'); if (s) s.textContent += ` · ${k}/${D.length}`; });</script>
+<script>/* v528: FLOR + NÚMERO («0/3») als temes que ja tenen el joc «Completa el diàleg» */ document.querySelectorAll('#nivs a.bub').forEach(b => { const t = new URL(b.href || b.dataset.href || '', location.href).searchParams.get('t'), D = t && COMD[t] ? COMD[t].d.filter(d => d.l.some(x => /\[/.test(x[1]))) : []; if (!D.length) return; const F = QPUNTS.comFets(), k = D.filter(d => F.includes(t + ':' + d.id)).length; SIMB.put(b, 'flor', k === D.length); const s = b.querySelector('.sn'); if (s) s.textContent += ` · ${k}/${D.length}`; });</script>
 <script>/* 9-12-2026 (ella): FLOR grisa a cada carpeta de Comunicació; s’il·luminarà quan Comunicació doni punts */ document.querySelectorAll('.bub').forEach(b => SIMB.put(b, 'flor', false));</script>
 <script src="tabbar.js"></script>
 </body>

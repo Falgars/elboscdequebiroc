@@ -101,7 +101,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
 
 ## Nivells (pas 1, 23-12-2026, v426)
 - ★ TOT OBERT I NOMS DE LLOC (ella, 27-12-2026, v524, PROVA; una persona que ho prova: «posa't en la ment d'algú que només necessiti el tema restaurant»; «Després ja anirem pensant com organitzem»). MANA SOBRE TOT EL QUE DIU A SOTA de cadenats i de «Nivell N»:
-  · CAP TEMA TANCAT (`TOT_OBERT = true` a nivells.js; false = tornen els cadenats).
+  · ★ LLOCS 2, 3 i 4 GRISOS ALTRA VEGADA (ella, 27-12-2026, «Cc», v529; `GRISOS` a nivells.js): amb 🔒 fins que hi arribes; 1 i 5, oberts (sense Accentuació, que és al 5, a la clariana només hi hauria 2 pedres). Abans (v524-v528): cap tema tancat (`TOT_OBERT`). Compte: El restaurant és al 2, i ara queda tancat per a qui comença.
   · La paraula «NIVELL» JA NO ES DIU per als mons (fa pensar que l'1 és més fàcil que el 5, i no és veritat): 1 La clariana del bosc · 2 El roure de la Queralt · 3 La cova del Roc · 4 El cim del Biel · 5 La cabana d'en Pau (`LLOCS`, `NIV.nom/nomBr/nomCurt`): títol de casa (5 tocs = triar el lloc), llistes dels apartats, progrés i cerimònia («Cap al roure de la Queralt ➜»). Fàcil/Mitjà/Difícil dels jocs, igual.
   · ELS PREMIS SÓN DEL LLOC ON ETS quan fas el tema, sigui de la llista que sigui, com a Reptes (`quebiroc-temes-nivell`, `temesNiv` a tema.js). Per canviar de lloc, encara 10+10+10+10.
   · PENDENT DE PENSAR: treure els números 1-5 (dibuixet de cada lloc?), com organitzar els temes.
