@@ -55,6 +55,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .nb .gpd{position:absolute;top:-14px;right:-8px;width:50px;height:36px;z-index:3;pointer-events:none}.nb .gpd svg{width:100%;height:100%;display:block}
 .nb .gpd:not(.on){opacity:.55;filter:grayscale(1)}.nb .gpd.on{filter:drop-shadow(0 0 6px rgba(79,134,198,.9))}
 .nb:not(.off):active{transform:translateY(2px)}
+.nb:has(.pdn) .pg{padding-right:100px!important}.pdn{position:absolute;top:50%;transform:translateY(-50%);right:10px;z-index:3;pointer-events:none;display:inline-flex;align-items:center;gap:5px;background:#fff;border:2px solid #9fb9d3;border-radius:999px;padding:3px 11px 3px 7px}.pdn svg{width:32px;height:23px;display:block}.pdn b{font:800 18px/1 Quicksand,sans-serif;color:#1f4f80}
 .nb .gt{position:relative;margin-top:8px}.nb .gt .pd{top:-18px;right:-12px;width:40px;height:29px}
 
 .later{margin:26px 0 0;text-align:center;color:#3b4c44}.later ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -130,21 +131,23 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 <script>
 // pedra de cada meitat: blava quan s'han fet les 4 activitats (com l'estel de les rajoles de Vocabulari)
 addEventListener('DOMContentLoaded', () => { const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>';
-  document.querySelectorAll('.gt, .gpd').forEach(a => { const d = a.classList.contains('gpd') ? a : a.querySelector('.pd'); const P0 = P.replace('#4f93d6', '#c9cdd1').replace('#0f2f52', 'rgba(0,0,0,.4)').replace('opacity=".7"', 'opacity=".5"'); d.innerHTML = P0; /* 15-12-2026 (ella): TEMA = el seu premi, la PEDRA (gris → blava); abans SIMB.tick */ if (window.QPUNTS && QPUNTS.fet(a.dataset.t)) { d.classList.add('on'); d.innerHTML = P; } }); });
+  document.querySelectorAll('.gt, .gpd').forEach(a => { if (a.closest('#nivs')) return;   /* v527: les llibretes ja porten la pedra i el número */ const d = a.classList.contains('gpd') ? a : a.querySelector('.pd'); const P0 = P.replace('#4f93d6', '#c9cdd1').replace('#0f2f52', 'rgba(0,0,0,.4)').replace('opacity=".7"', 'opacity=".5"'); d.innerHTML = P0; /* 15-12-2026 (ella): TEMA = el seu premi, la PEDRA (gris → blava); abans SIMB.tick */ if (window.QPUNTS && QPUNTS.fet(a.dataset.t)) { d.classList.add('on'); d.innerHTML = P; } }); });
 </script>
 <script>/* 23-12-2026 (ella): GRAMÀTICA PER NIVELLS; els que encara no s'han obert, grisos amb 🔒 */
 (() => { const NV = window.NIV, box = document.getElementById('nivs'); if (!NV) { document.querySelector('.nbs').hidden = false; return; }
   // 23-12-2026 (ella): la carpeta ACCENTUACIÓ (gramatica.html#acc) amb els seus 4 temes
   if (location.hash === '#acc') { const esc = x => x.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', P0 = P.replace('#4f93d6', '#c9cdd1').replace('#0f2f52', 'rgba(0,0,0,.4)');
-    box.innerHTML = '<a class="accb" href="gramatica.html" aria-label="Enrere"><span>◀</span> Accentuació</a><div class="nbs">' + NV.ACC.map(g => `<section class="nb${g.h ? '' : ' off'}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}"><div class="cov"><span class="ic" aria-hidden="true" style="${g.i.length > 3 ? 'font-size:20px' : ''}">${esc(g.i)}</span></div><div class="pg"><h2>${esc(g.n)}</h2>${g.h ? '' : '<span class="soon2">🌱 Aviat</span>'}</div>${g.h ? `<a class="nblink" href="${g.h}" aria-label="${esc(g.n)}"></a><span class="pd" style="position:absolute;right:10px;top:-10px;width:40px;height:30px">${window.QPUNTS && QPUNTS.fet(g.t) ? P : P0}</span>` : ''}</section>`).join('') + '</div>';
+    const PDN = ts => { const k = ts.reduce((a, t) => a + (window.QPUNTS ? QPUNTS.premis(t).length : 0), 0), m = 2 * ts.length; return `<span class="pdn" role="img" aria-label="${k} de ${m} pedres">${k === m ? P : P0}<b>${k}/${m}</b></span>`; };   /* v527 (ella): pedra + número */
+    box.innerHTML = '<a class="accb" href="gramatica.html" aria-label="Enrere"><span>◀</span> Accentuació</a><div class="nbs">' + NV.ACC.map(g => `<section class="nb${g.h ? '' : ' off'}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}"><div class="cov"><span class="ic" aria-hidden="true" style="${g.i.length > 3 ? 'font-size:20px' : ''}">${esc(g.i)}</span></div><div class="pg"><h2>${esc(g.n)}</h2>${g.h ? '' : '<span class="soon2">🌱 Aviat</span>'}</div>${g.h ? `<a class="nblink" href="${g.h}" aria-label="${esc(g.n)}"></a>${PDN([g.t])}` : ''}</section>`).join('') + '</div>';
     addEventListener('hashchange', () => location.reload()); return; }
   addEventListener('hashchange', () => { if (location.hash === '#acc') location.reload(); });
   const esc = x => x.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', P0 = P.replace('#4f93d6', '#c9cdd1').replace('opacity=".7"', 'opacity=".5"');
+  const PDN = ts => { const k = ts.reduce((a, t) => a + (window.QPUNTS ? QPUNTS.premis(t).length : 0), 0), m = 2 * ts.length; return `<span class="pdn" role="img" aria-label="${k} de ${m} pedres">${k === m ? P : P0}<b>${k}/${m}</b></span>`; };   /* v527 (ella): pedra + número */
   box.innerHTML = NV.GRA.map((L, lv) => !NV.mostra(lv + 1) ? '' : NV.cap(lv + 1) + '<div class="nbs">' + L.map(g => `<section class="nb${g.h ? '' : ' off'}" data-lv="${lv + 1}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}">
       <div class="cov"><span class="ic" aria-hidden="true" style="${g.i.length > 3 ? 'font-size:22px' : ''}">${esc(g.i)}</span></div>
-      <div class="pg"><h2>${esc(g.n)}</h2>${g.h ? '' : '<span class="soon2">🌱 Aviat</span>'}</div>${g.h ? `<a class="nblink" href="${g.h}" aria-label="${esc(g.n)}"></a><span class="pd gpd" data-t="${g.t}" aria-hidden="true">${window.QPUNTS && QPUNTS.fet(g.t) ? P : P0}</span>` : ''}</section>`).join('') + '</div>').join('');
+      <div class="pg"><h2>${esc(g.n)}</h2>${g.h ? '' : '<span class="soon2">🌱 Aviat</span>'}</div>${g.h ? `<a class="nblink" href="${g.h}" aria-label="${esc(g.n)}"></a>${PDN(g.ts || [g.t])}` : ''}</section>`).join('') + '</div>').join('');
   box.querySelectorAll('[data-lv]').forEach(b => { if (!NV.obert(+b.dataset.lv)) NV.tanca(b); }); NV.vesAlNivell(box); })();
 </script>
 <script src="tabbar.js"></script>

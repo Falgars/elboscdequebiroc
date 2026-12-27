@@ -85,7 +85,7 @@ main{max-width:560px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-
 .fin .nota{font:900 96px/1 Quicksand,sans-serif;color:var(--t)}
 .fin .nota.or{background:linear-gradient(180deg,#ffe27a,#e0a019 55%,#b87800);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #6b4300}
 .fin .msg{font:800 26px/1.2 Quicksand,sans-serif;color:var(--t);margin:8px 0 12px}
-.fin .coin{width:84px;height:84px;margin:0 auto}.fin .coin svg{width:100%;height:100%}
+.fin .coin{width:84px;height:84px;margin:0 auto}.fin .coin svg{width:100%;height:100%}.fin .coin.mesu{width:auto;height:62px;display:flex;align-items:center;justify-content:center;gap:8px}.fin .coin.mesu svg{width:62px;height:62px}.fin .coin.mesu b{font:800 44px/1 Quicksand,sans-serif;color:#8a4a12}.tree .tj .ok.est,.tree .tj.done .ok.est{background:none!important;border:0!important;box-shadow:none!important;width:46px;height:46px}.tree .tj .ok.est svg{width:44px;height:32px;display:block}.tree .lab .mes{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}.tree .lab .mes svg{width:24px;height:24px;display:block}
 .fin .row{display:flex;gap:10px;margin-top:16px}.fin .row .go{flex:1;margin:0;padding:0 10px}
 /* 23-12-2026: la resta d'Accentuació (agudes, diacrítics, dièresi) */
 .syl span.ton{background:#ffe0bf;border-color:#ef8a25;color:#a34e00;box-shadow:0 0 0 3px rgba(239,138,37,.28)}
@@ -175,7 +175,8 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
   const set = (k, v) => { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch {} };
   const COINS = on => (window.SIMB && SIMB.moneda) ? SIMB.moneda(on) : (on ? ESP.COIN : '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#e4e7e3" stroke="#9aa39a" stroke-width="6"/></svg>');
   const PEDRA = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>';
-  $('pill').innerHTML = `<i>${COINS(false)}</i>+<i>${COINS(false)}</i>=<i>${PEDRA}</i>`;
+  const PEDRA0 = PEDRA.replace('#4f93d6', '#c9d3dc').replace('#0f2f52', 'rgba(0,0,0,.3)'), PED = on => on ? PEDRA : PEDRA0;
+  const pillola = () => { const k = QPUNTS.premis(T.id).length; $('pill').innerHTML = [0, 1].map(i => `<i>${PED(i < k)}</i>`).join(''); $('pill').setAttribute('aria-label', 'Dos jocs, dues pedres'); }; pillola();   /* v527: cada joc = una pedra. Abans: 50 + 50 = pedra */
   // les 6 passes d'Aprèn (el brot del tema les compta)
   // 23-12-2026 (ella): EL COFRE = LA TEORIA, a tota l'app el mateix (el marc teòric); sempre la 1a activitat d'Aprèn, amb el dibuix del cofre
   const COFRE = '<svg viewBox="0 0 64 56" aria-hidden="true"><path d="M6 24h52v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#a0612b" stroke="#5c3615" stroke-width="2.5"/><path d="M6 24c0-12 8-20 26-20s26 8 26 20z" fill="#b8742f" stroke="#5c3615" stroke-width="2.5"/><path d="M8 46v4a4 4 0 0 0 4 4h6M56 46v4a4 4 0 0 1-4 4h-6" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 24h52" stroke="#f2c14e" stroke-width="5"/><rect x="26" y="20" width="12" height="16" rx="3" fill="#f2c14e" stroke="#8a5a12" stroke-width="2"/><circle cx="32" cy="27" r="2.4" fill="#5c3615"/><path d="M32 28v5" stroke="#5c3615" stroke-width="2"/></svg>';
@@ -223,11 +224,11 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
       L.forEach(([a, b, c, k]) => { o += fulla(a, b, c, k); }); });
     sv.setAttribute('viewBox', `0 0 ${W} ${H}`); sv.innerHTML = o; };
     draw(); setTimeout(draw, 60); document.fonts && document.fonts.ready.then(draw); tr._draw = draw; };
-  const pinta = () => { const B = brot(), F = get('fets', []), nfet = ACT.filter(a => B.includes(a[0])).length;
+  const pinta = () => { pillola(); const B = brot(), F = get('fets', []), nfet = ACT.filter(a => B.includes(a[0])).length;
     const ta = $('v-arbre'), tp = $('v-apren');
     ta.innerHTML = `<div class="tree"><svg class="tsvg" aria-hidden="true"></svg>
       <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tmore ap tprb tapren${nfet === 6 ? ' done' : ''}" data-go="apren" href="#apren"><span class="apt">${M.apt}</span><span class="apn" aria-label="${nfet} de 6 fets">${'<i class=on></i>'.repeat(nfet)}${'<i></i>'.repeat(6 - nfet)}</span></a></div></div>
-      <div class="br b2"><div class="lab jg">JUGAR</div><div class="games">${M.jocs.map((nm, k) => [k + 1, '🎲', nm]).map(([g, ic, nm]) => `<a class="tj${F.includes(g) ? ' done' : ''}" data-go="j${g}" href="#j${g}"><span class="dau" aria-hidden="true">${ic}</span><span class="nm">${nm}</span><span class="ok" aria-hidden="true"><span class="pt">50</span></span></a>`).join('')}</div></div></div>`;
+      <div class="br b2"><div class="lab jg">JUGAR${(() => { let k = 0; try { const Q = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}; for (const x in Q) if (x.split('|')[0] === T.id) k += Q[x]; } catch {} return k ? ` <b class="mes">${ESP.COIN}${k}</b>` : ''; })()}</div><div class="games">${M.jocs.map((nm, k) => [k + 1, '🎲', nm]).map(([g, ic, nm]) => `<a class="tj${F.includes(g) ? ' done' : ''}" data-go="j${g}" href="#j${g}"><span class="dau" aria-hidden="true">${ic}</span><span class="nm">${nm}</span><span class="ok est" aria-hidden="true">${PED(F.includes(g))}</span></a>`).join('')}</div></div></div>`;
     tp.innerHTML = `<div class="tree"><svg class="tsvg" aria-hidden="true"></svg><div class="br b1 prv"><div class="lab ap">APRÈN</div></div><div class="br b2 prv"><div class="games">${ACT.map((a, i) => `<a class="tpc" data-go="${i ? 'a' + i : 'regla'}" href="#${i ? 'a' + i : 'regla'}">${a[1]}<span>${a[2]}</span>${TIC(B.includes(a[0]))}</a>`).join('')}</div></div></div>`;
     const nx = !B.includes('cofre') ? ta.querySelector('.tapren') : ta.querySelector('.tj:not(.done)'); if (nx) nx.classList.add('next'); };
   // NAVEGACIÓ per #: (res) arbre · #apren · #regla · #a1…#a5 · #j1 #j2
@@ -343,13 +344,13 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
   // FINAL DELS JOCS: nota sobre 10, frase, moneda de 50 (la 1a vegada) i, si fa un premi nou, viatge a casa
   function final(g, bons, n) { treu(); if (!location.hash.startsWith('#j')) return; const nota = Math.round(bons * 10 / n), F = get('fets', []), nou = !F.includes(g);   /* v520 (ella, 27-12-2026): quedar-se sense temps és acabar el joc: moneda igualment. Abans: && bons > 0 */
     const prem = () => { try { return Math.floor((QPUNTS.sec()['Gramàtica'] || 0) / 100); } catch { return 0; } }, p0 = prem();
-    if (nou) { F.push(g); set('fets', F); }
+    if (nou) { F.push(g); set('fets', F); } else try { const Q = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}, k = T.id + '|' + ((window.NIV && NIV.n()) || 1); Q[k] = (Q[k] || 0) + 1; localStorage.setItem('quebiroc-mes', JSON.stringify(Q)); } catch {}   /* v527: repetir = moneda */
     const p1 = prem(), msg = nota >= 9 ? 'Excel·lent! Felicitats!' : nota >= 7 ? 'Molt bé! Segueix així!' : nota >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
-    A.innerHTML = `<div class="fin"><div class="nota${nota >= 9 ? ' or' : ''}">${nota}</div><div class="msg">${msg}</div><div class="coin" id="cn">${COINS(F.includes(g))}</div>
+    A.innerHTML = `<div class="fin"><div class="nota${nota >= 9 ? ' or' : ''}">${nota}</div><div class="msg">${msg}</div><div class="coin${nou ? '' : ' mesu'}" id="cn">${nou ? PEDRA : ESP.COIN + '<b>+1</b>'}</div>
       <div class="row"><button class="go" type="button" data-go="resum"><span class="cfi">${COFRE}</span> Repassa</button><button class="go or" type="button" id="re">↻ Torna a jugar</button></div><button class="go" type="button" data-go="" style="background:#fff;color:#2b7a42;box-shadow:0 4px 0 #cfd8d1">Altres jocs</button></div>`;
     $('re').onclick = () => vista(); if (nota >= 9) try { ESP.festa(); } catch {}   /* v504 (ella): pluja d'or i música */
-    try { say(msg); if (nou) { ESP.ding(); ESP.burst(ESP.centre($('cn')), {n: 40}); } } catch {}
-    if (p1 > p0 && p1 <= 10) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}); setTimeout(() => location.href = 'paisatge.html?cel=1', 420); }, nota >= 9 ? 4700 : 3200); }
+    try { say(msg); if (nou) ESP.estel(); else ESP.ding(); { ESP.burst(ESP.centre($('cn')), {n: 40}); } } catch {}
+    if (p1 > p0 && p1 <= 10) setTimeout(() => { if (!$('cn')) return; document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}); setTimeout(() => location.href = 'paisatge.html?cel=1', 420); }, nota >= 9 ? 4700 : 3200); }
   // ===================== ELS ALTRES TEMES D'ACCENTUACIÓ (23-12-2026, ella: «fes tot l'apartat d'accentuació en aquest estil») =====================
   // Mateix arbre, mateixa teoria (cofre), mateixes 5 activitats i 2 jocs PROPIS de cada tema. NORMA: mai es mostra una forma incorrecta (les opcions falses són paraules o lletres correctes).
   const ding = () => { try { ESP.ding(); } catch {} };

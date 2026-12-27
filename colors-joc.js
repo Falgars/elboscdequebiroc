@@ -145,18 +145,23 @@
   // gold: pluja de confeti daurat que dura uns 11 s i es queda amuntegat a terra (Tots els colors Difícil amb els 20)
   let confRaf = 0;
   // Gla nova en un joc (2-12-2026, ella): sense frase; la gla apareix de petit a gran al mig, amb espurnes, i es posa al requadre final
+const premiSvg = () => (TEMA.sec || 'Vocabulari') === 'Gramàtica' ? '<svg viewBox="-20 -20 40 40" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>' : ESTRELLA.on;
+let VIATGE = '';   // v527: on va sola la pantalla final quan hi ha premi nou ('' = es queda)
 const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = false; const big = !!mo;
   if (TEMA.nou && !big) { re.hidden = true; return; }   // Colors sense glans (ella, 8-12-2026): sense punts nous, res
   // gla de l'estel (3a o 4a; ella, 2-12-2026): també VIATJA, com les d'Aprendre: apareix gran, vola a la fletxa i es va a Colors, on s'encén a la carpeta Jugar
-  if (big && TEMA.nou && typeof ESP !== 'undefined') setTimeout(() => ESP.ding(), 650);   // 9-12-2026 (ella, opció a): als jocs, la moneda es queda al requadre final (sense viatge); les espurnes surten en tornar al camí
+  if (big && TEMA.nou && typeof ESP !== 'undefined') setTimeout(() => ESP.estel(), 650);   /* v527: el joc dona el premi sencer (estel o pedra) */   // 9-12-2026 (ella, opció a): als jocs, la moneda es queda al requadre final (sense viatge); les espurnes surten en tornar al camí
   // (Neteja 15-12-2026: tret el viatge antic de la gla de l'estel cap a Colors)
-  re.innerHTML = `<span class="pgla${big ? '' : ' small'}" style="visibility:hidden">${TEMA.nou ? ESP.COIN : STAR_ON}</span>`;
+  re.innerHTML = `<span class="pgla${big ? '' : ' small'}" style="visibility:hidden">${TEMA.nou ? premiSvg() : STAR_ON}</span>`;
   // 9-12-2026 (ella, Cc): amb monedes, la moneda surt DIRECTAMENT petita dins del requadre, sota la frase (sense la moneda gran al mig que la tapava)
   if (TEMA.nou) { const me0 = st; setTimeout(() => { if (st !== me0 || $('res').hidden) return; const tgt = re.querySelector('.pgla'); if (!tgt) return; tgt.style.visibility = 'visible';
     tgt.animate([{transform: 'scale(.1)', opacity: 0}, {transform: 'scale(1.3)', opacity: 1, offset: .6}, {transform: 'scale(1)'}], {duration: 600, easing: 'ease-out'}); if (typeof ESP !== 'undefined') setTimeout(() => ESP.burst(ESP.centre(tgt), {n: 26, r: 70}), 250); }, 500);
     // 9-12-2026 (ella): jocs del CAMÍ (?s=1) com el cofre i l'esquirol: moneda (~1,5 s), fosa i tornada sola al camí, on les espurnes van a la xapa i al comptador
-    if (big && new URLSearchParams(location.search).get('s') === '1') { ['again', 'tomenu', 'rcofre', 'reshome'].forEach(k => { const b = $(k); if (b) b.style.visibility = 'hidden'; }); $('grst').hidden = true; }   // botons amagats: va sol al camí (ella)
-    if (big && new URLSearchParams(location.search).get('s') === '1') setTimeout(() => { if (st !== me0 || $('res').hidden) return; document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { try { sessionStorage.setItem('quebiroc-fadein', '1'); } catch {} location.href = TEMA.u('colors-apren.html'); }, 400); }, 2100);
+    if (big && VIATGE) { ['again', 'tomenu', 'rcofre', 'reshome'].forEach(k => { const b = $(k); if (b) b.style.visibility = 'hidden'; }); $('grst').hidden = true; }   // botons amagats: va sol al camí (ella)
+    // v527: UN VIATGE PER PREMI: fins al 10è de l'apartat, a casa (s'hi encén); després, a l'arbre del tema (si se'n venia). Amb pluja d'or, s'espera que acabi (4,7 s). Abans: tornada a l'arbre als 2,1 s (?s=1) i a casa amb la 2a moneda
+    if (big && VIATGE) { const on = VIATGE, va = () => { if (st !== me0 || $('res').hidden || document.hidden) return; try { localStorage.setItem(TEMA.K + 'casa-vist', '1'); if (/^paisatge/.test(on)) localStorage.setItem(TEMA.K + 'punts-vist', JSON.stringify(QPUNTS.premis(TEMA.id))); MISSIO.celSeen(); } catch {}
+      document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { try { sessionStorage.setItem('quebiroc-fadein', '1'); } catch {} location.href = on; }, 400); };
+      setTimeout(() => { if ($('rgtxt').querySelector('.oro')) setTimeout(va, 1700); else va(); }, 2500); }
     return; }
   };   // (Neteja 15-12-2026: tret el vol antic de la gla al requadre; és a la branca abans-de-la-neteja)
 const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const b = document.getElementById(k); if (b) b.style.visibility = ''; }); document.getElementById('celbtn')?.remove(); document.querySelectorAll('.gfly').forEach(e => e.remove()); stopFanfare(); cancelAnimationFrame(confRaf); const c = $('confetti'); c.getContext('2d').clearRect(0, 0, c.width, c.height); c.classList.remove('inbox'); document.body.appendChild(c); };
@@ -595,12 +600,12 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     // 23-12-2026 (ella, a): dues monedes de TEMES DIFERENTS també fan un premi al cel de casa; si aquest joc completa un premi nou (fins al 10è de l'apartat) i el tema no fa la seva pròpia cerimònia, viatge sol a casa
     const SECJ = TEMA.sec || 'Vocabulari', prem = () => { try { return Math.floor((QPUNTS.sec()[SECJ] || 0) / 100); } catch { return 0; } }, p0 = prem();
     /* v508 (ella, 27-12-2026): si aquest joc ja no dona moneda (ja fet, o el tema ja té el seu premi), tornar-hi = «+1»: a la pantalla final, a l'arbre del tema i a «El meu progrés» (no omple casa ni fa viatge). `quebiroc-mes` = {'<tema>|<nivell>': vegades} */
-    const mesU = (() => { try { return ls.get('fets', []).includes(G.id) || QPUNTS.n(TEMA.id) >= 4 || QPUNTS.cobert(TEMA.id); } catch { return false; } })();
+    // v527 (ella, «Cc»): PREMI = la 1a vegada que s'acaba un dels 2 jocs del tema; tot el que és de més (repetir, «Més jocs», Duel) = MONEDA «+1»
+    const nouP = QPUNTS.parella(TEMA.id).includes(G.id) && !ls.get('fets', []).includes(G.id), mesU = !nouP; if (nouP) QPUNTS.desaParella(TEMA.id);
     const mesFes = ok => { if (ok) try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}, k = TEMA.id + '|' + ((window.NIV && NIV.n()) || 1) /* v524: el lloc on ets (abans, el nivell del tema) */; M[k] = (M[k] || 0) + 1; localStorage.setItem('quebiroc-mes', JSON.stringify(M)); } catch {}
-      { const e = $('rmes'); if (e) { e.hidden = !ok; try { e.innerHTML = (SECJ === 'Gramàtica' ? '<svg viewBox="-20 -20 40 40" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>' : ESTRELLA.on) + '<b>+1</b>'; } catch { e.innerHTML = '<b>+1</b>'; } } } };   /* si aquesta partida ja dona moneda (misOk), no hi ha +1 */
+      { const e = $('rmes'); if (e) { e.hidden = !ok; try { e.innerHTML = ESP.COIN + '<b>+1</b>'; if (ok) setTimeout(() => ESP.ding(), 700); } catch { e.innerHTML = '<b>+1</b>'; } } } };   /* si aquesta partida ja dona moneda (misOk), no hi ha +1 */
     { const f = ls.get('fets', []); if (!f.includes(G.id)) { f.push(G.id); ls.set('fets', f); } }   // estrella de «fet»: es queda encesa
-    { const p1 = prem(); let celT = false; try { celT = typeof MISSIO !== 'undefined' && MISSIO.celPending(); } catch {}
-      if (p1 > p0 && p1 <= 10 && !celT) setTimeout(() => { if (document.hidden) return; document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = 'paisatge.html?cel=1'; }, 420); }, 3200); }
+    { const p1 = prem(), arb = new URLSearchParams(location.search).get('s') === '1'; VIATGE = !nouP ? '' : p1 > p0 && p1 <= 10 ? 'paisatge.html?cel=1' : arb ? TEMA.u('colors-apren.html') : ''; }   /* v527; el viatge el fa glaPrize */
     if (G.duel) {
       sEnd(); vib([60, 40, 60]);
       // Duel: mateix model que la resta (esquirol a dalt que diu qui guanya, resultat gran, pluja daurada i so)
@@ -608,7 +613,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       { const rg = document.querySelector('.rguide'); rg.classList.add('big'); $('rs').before(rg); }
       $('rgtxt').textContent = st.winner ? 'Guanya la persona A!' : 'Guanya la persona B!';
       $('rs').textContent = `${st.pts[1]} – ${st.pts[0]}`; $('rs').classList.remove('huge'); $('rs').hidden = false; $('ru').textContent = 'A – B'; $('ru').hidden = false;
-      giveGla(1); const mo = typeof MISSIO !== 'undefined' && MISSIO.mark('joc', {quiet: true}); glaPrize(mo); mesFes(mesU && !mo);
+      giveGla(1); if (typeof MISSIO !== 'undefined') MISSIO.mark('joc', {quiet: true}); glaPrize(nouP); mesFes(mesU);
       setTimeout(() => confetti(true), 600); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
     if (!$('tsec').hidden && st.left <= 0) $('tsec').textContent = '0';
@@ -627,7 +632,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     }
     ls.set('stars', ls.get('stars', 0) + s); if (earned) giveGla(earned);
     const misOk = typeof MISSIO !== 'undefined' && MISSIO.mark('joc', {quiet: true});   // 2-12-2026: el joc acabat ja compta com a «fet» (abans, amb 0 punts el joc s'apuntava però la gla no avisava ni sortia el botó de l'estel)
-    mesFes(mesU && !misOk);
+    mesFes(mesU);
     // MODEL DE PANTALLA FINAL (igual a tots els jocs): sense títol, ni estrelles, ni glans; l'esquirol a dalt al mig diu la frase; a sota, el número ben gran
     $('rt').hidden = true; $('rstars').hidden = true; $('rsticker').hidden = true;
     { const rg = document.querySelector('.rguide'); rg.classList.add('big'); $('rs').before(rg); }
@@ -654,7 +659,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
         if (M2 && M2 !== 10) { $('rs').textContent = Math.round(v / M2 * 10); $('ru').hidden = true; if (best !== null) $('rb').textContent = `Rècord anterior: ${Math.round(best / M2 * 10)}`; } } }   /* 15-12-2026 (ella): Mitjà i Ràpid, tot bé (10 de 10, 5 de 5…) = «Excel·lent! Felicitats!» daurat, número daurat, pluja i so */   /* 15-12-2026 (ella): al Tranquil, TOT sobre 10 (un avi: «on és el 10???») */
     $('rgtxt').textContent = txt;
     if (txt === 'Excel·lent! Felicitats!') $('rgtxt').innerHTML = '<span class="oro">Excel·lent!<br>Felicitats!</span>';   /* 15-12-2026 (ella): sempre en dues ratlles */ $('rs').classList.toggle('oro', txt === 'Excel·lent! Felicitats!');   /* 15-12-2026 (ella): lletres daurades */
-    glaPrize(misOk);   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
+    glaPrize(nouP);   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
     if (party) setTimeout(() => confetti(true), 600);   // pluja daurada dins del requadre + so de celebració
     setTimeout(() => { $('res').hidden = false; }, 350);
   }

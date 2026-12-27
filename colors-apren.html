@@ -128,16 +128,7 @@ if (TEMA.nou) (() => {
   // Ordre dels temes = ordre de Vocabulari (grup); les versions 10/20 (un) comparteixen parella. Roda pels 11 jocs (el Duel no: és per a dos);
   // si un tema no té un joc, passa al següent. (Abans: sempre ['quin','lletres'].)
   const JN = {quin: 'Mira i tria', lletres: 'Lletres boges', memory: 'Cartes amagades', tots: 'Tots', bombolles: 'Bombolles', parelles: 'Parelles ràpides', falta: 'Què ha desaparegut?', simon: 'Repeteix l’ordre', intrus: 'L’intrús', serie: 'La sèrie', sopa: 'Sopa de lletres'};
-  const PARELLA = (() => {
-    const SEQ = Object.keys(JN), gk = t => String(t.grup ?? 99).split('-').map(Number), cmp = (a, b) => { const x = gk(a), y = gk(b); for (let i = 0; i < 3; i++) { const d = (x[i] ?? -1) - (y[i] ?? -1); if (d) return d; } return 0; };
-    const ts = Object.values(TEMES).filter(t => (!t.sec || t.sec === 'Vocabulari') && !t.parella).sort(cmp), unit = t => t.un ? 'g' + t.grup : t.id, seen = new Set(), P = {};
-    let k = 0;
-    ts.forEach(t => { const u = unit(t); if (seen.has(u)) return; seen.add(u); const ok = id => !t.jocs || t.jocs.includes(id), got = [];
-      for (let n = 0; got.length < 2 && n < SEQ.length * 2; n++, k++) { const id = SEQ[k % SEQ.length]; if (ok(id) && !got.includes(id)) got.push(id); }
-      P[u] = got; });
-    if (TEMA.parella) return TEMA.parella;   // Gramàtica (abecedari): parella pròpia
-    const u = TEMA.un ? 'g' + TEMA.grup : TEMA.id; return P[u] && P[u].length === 2 ? P[u] : ['quin', 'lletres'];
-  })();
+  const PARELLA = QPUNTS.parella(TEMA.id);   /* v527: la roda és a tema.js (QPUNTS.parella), perquè els premis i l'arbre facin servir els mateixos jocs */
   const J = PARELLA.map((id, i) => [id, JN[id], '', i + 1, i ? ' r' : '']);
   const html = J.map(([id, nm, c, n, r]) => `<a class="stop jstop${r}${fets.includes(id) ? ' done' : ''}" data-j="${id}" href="${url(id)}" style="--ft:#7a3a12"><span class="disc nodisc" data-dot>${n === 1 ? PIT : TRI}<span class="ok" aria-hidden="true"><span class="s-off">${off}</span><span class="s-on">${on}</span></span></span><span class="txt"><strong>${nm}</strong></span></a>`).join('');
   st[3].insertAdjacentHTML('afterend', html);
@@ -199,6 +190,7 @@ header .pcount{grid-column:1/-1;justify-self:center;display:flex;align-items:cen
 .plus{position:fixed;z-index:9000;pointer-events:none;font:800 54px/1 Quicksand,sans-serif;color:#ffd84a;-webkit-text-stroke:2px #8a5200;text-shadow:0 3px 0 #8a5200,0 0 18px rgba(255,210,80,.9)}
 </style>
 <script>
+const PEDRA_OFF = '<svg viewBox="-20 -14 40 28" aria-hidden="true"><ellipse rx="17" ry="11" fill="#c9d3dc" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', PEDRA_ON = '<svg viewBox="-20 -14 40 28" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>';
 // L'ARBRE (15-12-2026, ella; teoria de la F, «uns amics no trobaven els jocs»): substitueix el camí en zig-zag (amagat, no esborrat: .trail hidden).
 // Tronc a l'esquerra i dues branques com a prestatges: APRENDRE (el cofre + «Més activitats +»: Mira i escolta, Ara tu!, Com es diu?) i
 // JUGAR (els 2 jocs del tema, 50 punts cadascun, + «Més jocs +»). Aprendre NO dona punts. Títol = tema + mida («Colors-10»).
@@ -227,12 +219,13 @@ if (TEMA.nou) (() => {
   const APN = typeof COLORS !== 'undefined' ? COLORS.length : 0, APT = TEMA.id === 'nalt' ? 'Aprèn els nombres grans' : APN > 1 ? `Aprèn les ${APN} ${TEMA.sec === 'Gramàtica' ? 'lletres' : 'paraules'}` : 'Aprèn';   /* 22-12-2026 (ella, b): «Aprèn les 20 paraules» */   // 22-12-2026: quantes de les 6 ja estan fetes
   const PRC = [[[...document.querySelectorAll('.stop:not(.jstop)')][1].getAttribute('href'), IC.ear, 'Mira i escolta'], [PQ + 'mode=repeteix', IC.mic, 'Ara tu!'], [PQ + 'mode=pensa', IC.ask, 'Com es diu?'], [TEMA.u('colors-escriu.html'), IC.dic, 'Dictat'], [(u => u + (u.includes('?') ? '&' : '?') + 'm=escriu')(TEMA.u('colors-escriu.html')), IC.pen, 'Escriu-ho']];
   ['mira', 'repeteix', 'pensa', 'dictat', 'escriu'].forEach((a, k) => PRC[k][3] = a);   /* 16-12-2026 (ella): + Escriu-ho (teclat nostre) */
+  const PREM = TEMA.sec === 'Gramàtica' ? {off: PEDRA_OFF, on: PEDRA_ON} : ESTRELLA;   /* v527: al costat de cada joc, el seu premi (abans, la moneda de 50) */
   const tr = document.createElement('div'); tr.className = 'tree';
   tr.innerHTML = `<svg class="tsvg" aria-hidden="true"></svg>
     <!-- 22-12-2026 (ella; la G no entenia «El cofre» al costat de «Practicar»): UN SOL BOTÓ «Aprèn». Abans:
     <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tcof" …>El cofre</a><a class="tmore ap tprb" …>Practicar</a></div></div> -->
     <div class="br b1"><div class="lab ap">APRENDRE</div><div class="row"><a class="tmore ap tprb tapren${APFET === 6 ? ' done' : ''}" href="${PRH}"><span class="apt">${APT}</span><span class="apn" aria-label="${APFET} de 6 fets">${'<i class=on></i>'.repeat(APFET)}${'<i></i>'.repeat(6 - APFET)}</span></a></div></div>
-    <div class="br b2"><div class="lab jg">JUGAR${(() => { let n = 0; try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}; for (const k in M) if (k.split('|')[0] === TEMA.id) n += M[k]; } catch {} return n ? ` <b class="mes">+${n}</b>` : ''; })() /* v508 (ella): vegades que hi has tornat a jugar */}</div><div class="games">${js.map(a => `<a class="tj${a.classList.contains('done') ? ' done' : ''}" data-j="${a.dataset.j}" href="${a.getAttribute('href')}"><span class="dau" aria-hidden="true">🎲</span><span class="nm">${a.querySelector('strong').textContent}</span><span class="ok" aria-hidden="true"><span class="pt">50</span></span></a>`).join('')}<a class="tmore jg" href="${jocs}"><span class="dau" aria-hidden="true">🎲</span> Més jocs</a></div></div>`;
+    <div class="br b2"><div class="lab jg">JUGAR${(() => { let n = 0; try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}; for (const k in M) if (k.split('|')[0] === TEMA.id) n += M[k]; } catch {} return n ? ` <b class="mes">${ESP.COIN}${n}</b>` : ''; /* v527: les monedes d'aquest tema */ })() /* v508 (ella): vegades que hi has tornat a jugar */}</div><div class="games">${js.map(a => `<a class="tj${a.classList.contains('done') ? ' done' : ''}" data-j="${a.dataset.j}" href="${a.getAttribute('href')}"><span class="dau" aria-hidden="true">🎲</span><span class="nm">${a.querySelector('strong').textContent}</span><span class="ok est" aria-hidden="true"><span class="off">${PREM.off}</span><span class="on">${PREM.on}</span></span></a>`).join('')}<a class="tmore jg" href="${jocs}"><span class="dau" aria-hidden="true">🎲</span> Més jocs</a></div></div>`;
   if (PRON) { const NP = typeof COLORS !== 'undefined' ? COLORS.length : 0, NOM = TEMA.sec === 'Gramàtica' ? 'lletres' : 'paraules';   /* 22-12-2026 (ella): «Les 20 paraules» (el nombre del tema) */
     const COF = [st[0].getAttribute('href'), '<span class="tpcof">' + CH + '</span>', TEMA.id === 'nalt' ? 'La regla i els exemples' : NP > 1 ? `Les ${NP} ${NOM}` : 'Les paraules', 'cofre'];   /* Nombres grans: el cofre és la regla del D-U-C + exemples */   /* 22-12-2026 (ella): el cofre és el PRIMER PAS d'«Aprèn», amb el nom «Les paraules» */
     tr.innerHTML = `<svg class="tsvg" aria-hidden="true"></svg><div class="br b1 prv"><div class="lab ap">APRÈN</div></div><div class="br b2 prv"><div class="games">${[COF, ...PRC].map(c => `<a class="tpc" href="${c[0]}">${c[1]}<span>${c[2]}</span>${TIC(FETA(c[3]))}</a>`).join('')}</div></div>`;
@@ -299,7 +292,8 @@ if (TEMA.nou) (() => {
 header .pcount.eq{gap:6px;padding:5px 14px}.pcount.eq i{font:900 26px/1 Quicksand,sans-serif;font-style:normal;color:#fff}
 .pcount.eq .hc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e4e6e4;border:3px solid #b9bdb9;color:#6c726c;font:900 16px/1 Quicksand,sans-serif;transition:all .4s}
 .pcount.eq .hc.on{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84a 45%,#e0a50a);border-color:#b87a06;color:#5c3500}
-.pcount.eq .ps{width:46px;height:46px}
+.pcount.eq .ps{width:46px;height:46px}.pcount .ps.p2 .on{opacity:0;transition:opacity .5s}.pcount .ps.p2.ple .on{opacity:1}.pcount .ps.p2.ple .off{opacity:0}
+.tree .tj .ok.est,.tree .tj.done .ok.est{background:none!important;border:0!important;border-radius:0;box-shadow:none!important;width:46px;height:46px}.tree .ok.est span{position:absolute;inset:0}.tree .ok.est svg{width:100%;height:100%;display:block}.tree .ok.est .on{opacity:0}.tree .tj.done:not(.pend) .ok.est .on{opacity:1}.tree .tj.done:not(.pend) .ok.est .off{opacity:0}.tree .lab .mes{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}.tree .lab .mes svg{width:24px;height:24px;display:block}
 .tree.ts-a .br{margin-left:28px}.tree.ts-a .b1{margin-top:26px}   /* 15-12-2026 (ella): amb la copa; sense l'herba del terra (la versió «tot més amunt i sense copa» no li va agradar) */
 @media (max-height:740px){.tree{padding-bottom:4px!important}.tree .b2{margin-bottom:12px}.tree.ts-a .b1{margin-top:6px}}.tree.ts-b .br{margin-left:26px}.tree.ts-c .br{margin-left:16px}
 /* 15-12-2026 (ella): «que jugar es vegi millor»: títols com a etiquetes de color (APRENDRE verda, JUGAR taronja) i els jocs amb fons taronja clar */
@@ -324,18 +318,20 @@ header .pcount.eq{gap:6px;padding:5px 14px}.pcount.eq i{font:900 26px/1 Quicksan
   const nous = vs.filter(a => a.classList.contains('done') && !vist.includes(key(a)));
   if (!TREE) vs.forEach(a => { const o = a.querySelector('.ok'); if (o) { o.className = 'ok p25'; o.innerHTML = '<span class="pt">25</span>'; } });
   nous.forEach(a => a.classList.add('pend'));   // es posen daurades quan arriba l'animació
-  const INS = [100, 65.9, 51.2, 41.9, 0], E = TEMA.sec === 'Gramàtica' ? {off: '<svg viewBox="-20 -14 40 28" aria-hidden="true"><ellipse rx="17" ry="11" fill="#c9d3dc" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', on: '<svg viewBox="-20 -14 40 28" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f86c6" stroke="rgba(0,0,0,.4)" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>'} : ESTRELLA;   // Gramàtica = pedra (9-12-2026)
+  const INS = [100, 65.9, 51.2, 41.9, 0], E = TEMA.sec === 'Gramàtica' ? {off: PEDRA_OFF, on: PEDRA_ON} : ESTRELLA;   // Gramàtica = pedra (9-12-2026)
   const hd = document.querySelector('header'); hd.insertAdjacentHTML('beforeend', `<div class="pcount" aria-live="polite"><span class="ps"><span class="off">${E.off}</span><span class="on">${E.on}</span></span><b>0</b><small>/100</small></div>`);
   { const mn = document.querySelector('main'), fit = () => { mn.style.minHeight = `calc(100svh - ${hd.offsetHeight}px - 98px - env(safe-area-inset-bottom))`; dispatchEvent(new Event('resize')); }; fit(); addEventListener('load', fit); }   // la franja és més alta (comptador): «Més jocs» no queda sota la barra
   // 15-12-2026 (ella): a l'arbre, a dalt «(50) + (50) = estel»: monedes grises que es tornen daurades i l'estel que s'omple
-  if (TREE) { const pc0 = hd.querySelector('.pcount'); pc0.classList.add('eq'); pc0.innerHTML = `<span class="hc">50</span><i>+</i><span class="hc">50</span><i>=</i><span class="ps"><span class="off">${E.off}</span><span class="on">${E.on}</span></span><b hidden>0</b>`; }
+  if (TREE) { const pc0 = hd.querySelector('.pcount'); pc0.classList.add('eq'); pc0.innerHTML = `<span class="ps p2"><span class="off">${E.off}</span><span class="on">${E.on}</span></span>`.repeat(2); pc0.setAttribute('aria-label', 'Dos jocs, dos premis');   /* v527: 2 jocs = 2 premis. Abans: 50 + 50 = estel */ }
   const pc = hd.querySelector('.pcount'), num = TREE ? pc.querySelector('.ps') : pc.querySelector('b'), on = pc.querySelector('.on');
   let n = vs.filter(a => a.classList.contains('done') && !a.classList.contains('pend')).length;
-  const show = k => { if (TREE) pc.querySelectorAll('.hc').forEach((c, i) => c.classList.toggle('on', i < k)); else num.textContent = k * PV; on.style.clipPath = `inset(${INS[Math.min(k * 4 / MX, 4)]}% 0 0 0)`; };
+  const show = k => { if (TREE) { pc.querySelectorAll('.ps').forEach((c, i) => c.classList.toggle('ple', i < k)); return; } else num.textContent = k * PV; on.style.clipPath = `inset(${INS[Math.min(k * 4 / MX, 4)]}% 0 0 0)`; };
   show(n);
   const cel = () => { try { if (MISSIO.celPending()) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { MISSIO.celSeen(); location.href = TEMA.u('paisatge.html?cel=colors'); }, 470); }, 900); } catch (e) {} };   /* directe al cel, sense la pantalla de les glans */
   // 9-12-2026 (ella, opció a): VIATGE CURT. Del dibuix del pas surten espurnes ALHORA cap a la seva xapa «25» (es torna daurada) i cap al comptador (suma +25).
-  const one = (a, done) => { const src = ESP.centre(a.querySelector('.disc') || a.querySelector('.ok') || a)   /* 15-12-2026 (ella): a l'arbre, les espurnes surten de la moneda, no del dau */, o = a.querySelector('.ok'), oc = ESP.centre(o), t = num.getBoundingClientRect(), d = {x: t.left + t.width / 2, y: t.top + t.height / 2};
+  const one = (a, done) => { if (TREE) { const o = a.querySelector('.ok'), oc = ESP.centre(o), h = pc.querySelectorAll('.ps')[Math.min(n, 1)]; ESP.estel(); a.classList.remove('pend'); ESP.burst(oc, {n: 34, r: 70}); ESP.fly(oc, ESP.centre(h), {n: 22, ms: 800});   /* v527: el premi del joc s'encén i també a dalt */
+      o.animate([{transform: 'scale(.4)'}, {transform: 'scale(1.5)'}, {transform: 'scale(1)'}], {duration: 600, easing: 'ease-out'}); setTimeout(() => { n++; show(n); ESP.burst(ESP.centre(h), {n: 24, r: 50}); done(); }, 800); return; }
+    const src = ESP.centre(a.querySelector('.disc') || a.querySelector('.ok') || a)   /* 15-12-2026 (ella): a l'arbre, les espurnes surten de la moneda, no del dau */, o = a.querySelector('.ok'), oc = ESP.centre(o), t = num.getBoundingClientRect(), d = {x: t.left + t.width / 2, y: t.top + t.height / 2};
     ESP.ding(); ESP.burst(src, {n: 30, r: 80});
     ESP.fly(src, oc, {n: 16, ms: 650}); ESP.fly(src, d, {n: 24, ms: 900});
     setTimeout(() => { a.classList.remove('pend'); o.animate([{transform: 'scale(1)'}, {transform: 'scale(1.35)'}, {transform: 'scale(1)'}], {duration: 450, easing: 'ease-out'}); ESP.burst(oc, {n: 22, r: 55}); }, 650);
@@ -348,11 +344,12 @@ header .pcount.eq{gap:6px;padding:5px 14px}.pcount.eq i{font:900 26px/1 Quicksan
   const KC = TEMA.K + 'casa-vist', casaVist = () => { try { return !!localStorage.getItem(KC); } catch { return true; } };
   const casa = () => { try { localStorage.setItem(KC, '1'); } catch {} setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { try { MISSIO.celSeen(); } catch {} location.href = 'paisatge.html'; }, 470); }, 1400); };
   const go = () => { const a = nous.shift(); if (!a) { localStorage.setItem(KP, JSON.stringify(vs.filter(x => x.classList.contains('done')).map(key)));
+      if (TREE) return;   /* v527: el viatge a casa ja el fa cada joc */
       if (TREE && n >= MX && !casaVist()) return casa();
       if (TREE && HAD && n >= MX) return setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { try { MISSIO.celSeen(); } catch {} location.href = 'paisatge.html'; }, 470); }, 1400);   // 15-12-2026: amb els 2 jocs (100), cap a casa, on s'encén el premi
       return cel(); }
     a.scrollIntoView({block: 'nearest'}); one(a, () => setTimeout(go, 300)); };
-  if (nous.length) setTimeout(go, 250); else { localStorage.setItem(KP, JSON.stringify(fets)); if (TREE && n >= MX && !casaVist()) casa(); else cel(); }
+  if (nous.length) setTimeout(go, 250); else { localStorage.setItem(KP, JSON.stringify(fets)); if (!TREE) { if (TREE && n >= MX && !casaVist()) casa(); else cel(); } }
 })();
 </script>
 </body>
