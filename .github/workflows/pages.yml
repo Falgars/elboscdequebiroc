@@ -26,7 +26,8 @@ jobs:
       - name: Prepara el lloc
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+          # v519 (27-12-2026): les notes internes i les proves NO es publiquen a elbosc.cat (continuen a GitHub)
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '*.md' --exclude '/eines' --exclude '/pendent' --exclude '/preview.html' ./ _site/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5
