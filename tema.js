@@ -284,8 +284,12 @@ window.QPUNTS = (() => {
   const marca = () => { Object.values(grups()).forEach(a => { if (a.length < 2) return; const gran = a[a.length - 1];
     if (nA(gran) >= 4) a.slice(0, -1).forEach(p => { if (nA(p) < 4 && !cobert(p)) try { localStorage.setItem('quebiroc-' + p + '-cobert', '1'); } catch {} }); }); };
   // 23-12-2026 (ella): CADA NIVELL ELS SEUS PUNTS. sec() = nivell on ets (NIV, nivells.js); sec(k) = nivell k; sec(0) = tots. Reptes, sempre tots.
-  const sec = lv => { marca(); const P = {Vocabulari: 0, 'Comunicació': 0, 'Gramàtica': 0, Reptes: 0}; const NV = typeof NIV !== 'undefined' ? NIV : null; if (lv === undefined) lv = NV ? NV.n() : 0;
-    Object.keys(TEMES).forEach(id => { const T = TEMES[id], s = T.sec || 'Vocabulari'; if (cobert(id)) return; if (lv && NV) { const k = NV.deTema(id); if (k && k !== lv) return; } P[s] = (P[s] || 0) + 25 * nA(id); });
+  // 27-12-2026 (v524, «tot obert»): COM A REPTES, els punts d'un tema són del LLOC ON ERES quan el vas fer, sigui de la zona que sigui: així el premi s'encén sempre a casa. `quebiroc-temes-nivell` = {tema: lloc}. Abans: del nivell del tema (NIV.deTema)
+  const temesNiv = NV => { let M = null; try { M = JSON.parse(localStorage.getItem('quebiroc-temes-nivell')); } catch {} const primer = !M, ara = NV.n(); M = M || {}; let canvi = primer;
+    Object.keys(TEMES).forEach(id => { if (!M[id] && nA(id) > 0) { M[id] = primer ? Math.min(NV.deTema(id) || ara, ara) : ara; canvi = true; } });
+    if (canvi) try { localStorage.setItem('quebiroc-temes-nivell', JSON.stringify(M)); } catch {} return M; };
+  const sec = lv => { marca(); const P = {Vocabulari: 0, 'Comunicació': 0, 'Gramàtica': 0, Reptes: 0}; const NV = typeof NIV !== 'undefined' ? NIV : null; if (lv === undefined) lv = NV ? NV.n() : 0; const TN = NV ? temesNiv(NV) : {};
+    Object.keys(TEMES).forEach(id => { const T = TEMES[id], s = T.sec || 'Vocabulari'; if (cobert(id)) return; if (lv && NV) { const k = TN[id]; if (k && k !== lv) return; } P[s] = (P[s] || 0) + 25 * nA(id); });
     // 24-12-2026 (ella): REPTES COM ELS ALTRES 3: cada nivell, les seves monedes (sec(0) = totes). Abans: P.Reptes += 50 * reptes() (sempre totes)
     let M = {}; try { M = NV && NV.reptesNiv ? NV.reptesNiv() : {}; } catch {} P.Reptes += 100 * reptesL().filter(id => !lv || !NV || (M[id] || 1) === lv).length; return P; }; /* 25-12-2026 (ella, Ok Cc, v464): a REPTES CADA ACTIVITAT = UNA GLA SENCERA (100 punts; abans 50 = mitja gla) */
   const reptesL = () => { try { return JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch { return []; } };   // 15-12-2026 (ella): 50 per ronda (abans 25)   // 9-12-2026 (ella): a Reptes, cada ronda acabada (qualsevol, a qualsevol nivell) = una flor sencera

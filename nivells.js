@@ -11,7 +11,7 @@ window.NIV = (() => {
   // «quebiroc-reptes-nivell» = {id de la ronda/joc/repte: nivell}; les que encara no en tenen, s'apunten al nivell d'ara (a cada pàgina i abans de canviar de nivell).
   const reptesNiv = () => { let F = [], M = {}; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} try { M = JSON.parse(localStorage.getItem('quebiroc-reptes-nivell')) || {}; } catch {}
     let canvi = false; F.forEach(id => { if (!M[id]) { M[id] = n(); canvi = true; } }); if (canvi) try { localStorage.setItem('quebiroc-reptes-nivell', JSON.stringify(M)); } catch {} return M; };
-  const posa = v => { reptesNiv(); try { localStorage.setItem(K, String(v)); localStorage.removeItem('quebiroc-cel-punts'); } catch {} };
+  const posa = v => { reptesNiv(); try { QPUNTS.sec(0); } catch {} /* v524: apunta els temes fets al lloc d'ara abans de canviar */ try { localStorage.setItem(K, String(v)); localStorage.removeItem('quebiroc-cel-punts'); } catch {} };
   try { reptesNiv(); } catch {}
   // VOCABULARI: números = posició a la llista VOC de vocabulari.html (= «grup» dels temes a tema.js), en l'ordre d'ella.
   // 22 El restaurant, 23 Tràmits, 24 L'habitatge, 25 Buscar feina: temes nous, encara «Aviat».
@@ -38,7 +38,11 @@ window.NIV = (() => {
     if (T.sec && T.sec !== 'Vocabulari') return 0;
     const g = parseInt(String(T.grup).split('-')[0], 10); for (let i = 0; i < 5; i++) if (VOC[i].includes(g)) return i + 1; return 0; };
   const deVoc = i => { for (let k = 0; k < 5; k++) if (VOC[k].includes(i)) return k + 1; return 0; };
-  const obert = lv => lv <= n();
+  // 27-12-2026 (ella, v524, PROVA: «Tot obert»; una persona que ho prova només vol, p. ex., el tema del restaurant): cap tema tancat. Per tornar als cadenats: TOT_OBERT = false
+  const TOT_OBERT = true, obert = lv => TOT_OBERT || lv <= n();
+  // 27-12-2026 (ella, v524): NOMS DE LLOC en lloc de «Nivell N» («nivell» fa pensar que l'1 és més fàcil que el 5, i no és veritat). a = nom partit en dues ratlles; c = curt; cap = «Cap al…». El 1r, triat per ella (A)
+  const LLOCS = [{a: ['La clariana', 'del bosc'], c: 'La clariana', cap: 'Cap a la clariana del bosc'}, {a: ['El roure', 'de la Queralt'], c: 'El roure', cap: 'Cap al roure de la Queralt'}, {a: ['La cova', 'del Roc'], c: 'La cova', cap: 'Cap a la cova del Roc'}, {a: ['El cim', 'del Biel'], c: 'El cim', cap: 'Cap al cim del Biel'}, {a: ['La cabana', 'd’en Pau'], c: 'La cabana', cap: 'Cap a la cabana d’en Pau'}];
+  const nom = lv => LLOCS[lv - 1].a.join(' '), nomBr = lv => LLOCS[lv - 1].a.join(' <br>'), nomCurt = lv => LLOCS[lv - 1].c;
   // CAPÇALERA DE NIVELL a les llistes dels apartats (mateix aspecte a tot arreu)
   const css = `.nivh{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font:800 22px/1.1 Quicksand,system-ui,sans-serif;color:#5a3a12}
 .nivh:first-child{margin-top:0}.nivh b{display:grid;place-items:center;min-width:42px;height:42px;padding:0 8px;border-radius:21px;background:linear-gradient(160deg,#ffcf5a,#e8900c);color:#fff;font-size:22px;box-shadow:0 3px 0 #b86a00;text-shadow:0 1px 0 rgba(0,0,0,.25)}
@@ -76,7 +80,7 @@ window.NIV = (() => {
     + '#nivs .bubs{grid-template-columns:1fr;gap:9px}#nivs .bub{grid-template-columns:48px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;justify-items:start;text-align:left;min-height:var(--ih,54px);padding:4px 12px;border-radius:18px}#nivs .bub::after{bottom:-10px;width:16px;height:16px}#nivs .bub .em{grid-row:1/3;width:42px;height:42px;font-size:26px}#nivs .bub h2{grid-column:2;font-size:19px;line-height:1.1}#nivs .bub .sn{grid-column:2;font-size:15px;padding:1px 8px;line-height:1.2}'
     + '#nivs .nbs{gap:7px}#nivs .nb{min-height:var(--ih,60px);grid-template-columns:64px minmax(0,1fr)}#nivs .nb .pg{padding:6px 12px 6px 22px;gap:4px;background-size:auto}#nivs .nb .pg::before{left:78px}#nivs .nb h2{font-size:20px}#nivs .nb .soon2{font-size:15px;padding:2px 10px}#nivs .nb .ic{font-size:24px}#nivs .nb .gpd{width:40px!important;height:30px!important;top:-10px}body[data-tab="com"] main,body[data-tab="gram"] main{padding-top:14px}#nivs .nivh{margin:16px 0 8px}#nivs .nivh:first-child{margin-top:0}'; document.head.appendChild(st); }
   let cssPosat = false; const posaCss = () => { if (cssPosat) return; cssPosat = true; const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); };
-  const cap = lv => { posaCss(); return `<h2 class="nivh${obert(lv) ? '' : ' tancat'}" data-niv="${lv}"><b>${lv}</b>Nivell ${lv}${obert(lv) ? '' : ' <span class="cad" aria-label="tancat">🔒</span>'}</h2>`; };
+  const cap = lv => { posaCss(); return `<h2 class="nivh${obert(lv) ? '' : ' tancat'}" data-niv="${lv}"><b>${lv}</b>${nom(lv)}${obert(lv) ? '' : ' <span class="cad" aria-label="tancat">🔒</span>'}</h2>`; };
   // un element d'un nivell tancat: gris, cadenat i, si es toca, tremola
   const tanca = el => { posaCss(); el.classList.add('niv-tancat'); el.setAttribute('aria-disabled', 'true'); if (el.tagName === 'A') { el.dataset.href = el.getAttribute('href') || ''; el.removeAttribute('href'); }
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
@@ -86,7 +90,7 @@ window.NIV = (() => {
   const canvi = () => { posaCss(); const d = document.createElement('div'); d.className = 'niv-dlg';
     d.innerHTML = `<div><label for="nivpw">Contrasenya</label><input id="nivpw" type="password" autocomplete="off" autocapitalize="none"><div class="bts"><button type="button" class="no" data-x>✕</button><span></span><span></span><span></span><button type="button" data-ok>✓</button></div></div>`;
     document.body.appendChild(d); const inp = d.querySelector('input');
-    const tria = () => { d.firstElementChild.innerHTML = `<span>Tria el nivell:</span><div class="bts">${[1, 2, 3, 4, 5].map(k => `<button type="button" data-n="${k}"${k === n() ? ' class="ara"' : ''}>${k}</button>`).join('')}</div><div class="bts"><button type="button" class="no" data-x style="grid-column:1/-1">✕</button></div>`; };
+    const tria = () => { d.firstElementChild.innerHTML = `<span>Tria el lloc:</span><div class="bts">${[1, 2, 3, 4, 5].map(k => `<button type="button" data-n="${k}"${k === n() ? ' class="ara"' : ''}>${k}</button>`).join('')}</div><div class="bts"><button type="button" class="no" data-x style="grid-column:1/-1">✕</button></div>`; };
     const prova = () => { if (inp.value.trim().toLowerCase() === CLAU) tria(); else { inp.value = ''; inp.classList.remove('niv-tr'); void inp.offsetWidth; inp.classList.add('niv-tr'); } };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') prova(); });
     tria();   // 23-12-2026 (ella): SENSE CONTRASENYA («escriure-la se'm fa pesat; 5 tocs a Nivell 1 és suficient»): els 5 tocs obren directament els botons 1-5
@@ -103,8 +107,8 @@ window.NIV = (() => {
     '<svg viewBox="-20 -20 40 40"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
     '<svg viewBox="-10 -16 20 31"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>'];   /* + la gla (Reptes) */
   const cerimonia = (prova) => { posaCss(); const k = n(), E = typeof ESP !== 'undefined' ? ESP : null, d = document.createElement('div'); d.className = 'niv-cer';
-    d.innerHTML = `<div class="nc-in"><div class="nc-f">Felicitats!</div><div class="nc-med"><b>${k}</b><i>✓</i></div><div class="nc-t">Nivell ${k}</div><div class="nc-ic">${IC.map(x => `<span><i>${x}</i>10</span>`).join('')}</div>
-      <button type="button" class="nc-go">${k < 5 ? `Puja al Nivell ${k + 1} ➜` : '✓'}</button></div>`;
+    d.innerHTML = `<div class="nc-in"><div class="nc-f">Felicitats!</div><div class="nc-med"><b>${k}</b><i>✓</i></div><div class="nc-t">${nomBr(k)}</div><div class="nc-ic">${IC.map(x => `<span><i>${x}</i>10</span>`).join('')}</div>
+      <button type="button" class="nc-go">${k < 5 ? `${LLOCS[k].cap} ➜` : '✓'}</button></div>`;
     document.body.appendChild(d); try { E && E.estel && E.estel(); } catch {}
     const med = d.querySelector('.nc-med'); [300, 900, 1500, 2300].forEach(t => setTimeout(() => { try { E && E.burst(E.centre(med), {n: 40, r: 140}); } catch {} }, t));
     d.querySelector('.nc-go').onclick = () => { if (prova || k >= 5) return d.remove(); posa(k + 1); d.querySelector('.nc-in').animate([{opacity: 1, transform: 'scale(1)'}, {opacity: 0, transform: 'scale(1.15)'}], {duration: 500, fill: 'forwards'}); setTimeout(() => location.href = 'paisatge.html', 520); }; };
@@ -122,5 +126,5 @@ window.NIV = (() => {
     const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + (document.body.scrollTop || scrollY) - hh() - 12));
     const sobra = innerHeight - hh() - 12 - (box.getBoundingClientRect().bottom - h.getBoundingClientRect().top); if (sobra > 0) box.style.paddingBottom = (parseFloat(getComputedStyle(box).paddingBottom) || 0) + sobra + 'px';   // l'últim nivell també ha de poder pujar fins a dalt
     try { history.scrollRestoration = 'manual'; } catch {} go(); };   /* 23-12-2026 (ella: «la barra de sota fa un salt estrany»): un sol salt, de seguida (abans 3 salts: ara, al cap d'un instant i als 150 ms) i el navegador ja no hi torna a posar la pàgina on era */
-  return {reptesNiv, ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
+  return {nom, nomBr, nomCurt, reptesNiv, ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
 })();
