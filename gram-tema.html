@@ -347,8 +347,9 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
     const p1 = prem(), msg = nota >= 9 ? 'Excel·lent! Felicitats!' : nota >= 7 ? 'Molt bé! Segueix així!' : nota >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
     A.innerHTML = `<div class="fin"><div class="nota${nota >= 9 ? ' or' : ''}">${nota}</div><div class="msg">${msg}</div><div class="coin" id="cn">${COINS(F.includes(g))}</div>
       <div class="row"><button class="go" type="button" data-go="resum"><span class="cfi">${COFRE}</span> Repassa</button><button class="go or" type="button" id="re">↻ Torna a jugar</button></div><button class="go" type="button" data-go="" style="background:#fff;color:#2b7a42;box-shadow:0 4px 0 #cfd8d1">Altres jocs</button></div>`;
-    $('re').onclick = () => vista(); try { say(msg); if (nou) { ESP.ding(); ESP.burst(ESP.centre($('cn')), {n: 40}); } } catch {}
-    if (p1 > p0 && p1 <= 10) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}); setTimeout(() => location.href = 'paisatge.html?cel=1', 420); }, 3200); }
+    $('re').onclick = () => vista(); if (nota >= 9) try { ESP.festa(); } catch {}   /* v504 (ella): pluja d'or i música */
+    try { say(msg); if (nou) { ESP.ding(); ESP.burst(ESP.centre($('cn')), {n: 40}); } } catch {}
+    if (p1 > p0 && p1 <= 10) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}); setTimeout(() => location.href = 'paisatge.html?cel=1', 420); }, nota >= 9 ? 4700 : 3200); }
   // ===================== ELS ALTRES TEMES D'ACCENTUACIÓ (23-12-2026, ella: «fes tot l'apartat d'accentuació en aquest estil») =====================
   // Mateix arbre, mateixa teoria (cofre), mateixes 5 activitats i 2 jocs PROPIS de cada tema. NORMA: mai es mostra una forma incorrecta (les opcions falses són paraules o lletres correctes).
   const ding = () => { try { ESP.ding(); } catch {} };

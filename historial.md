@@ -825,3 +825,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v503
 - ABC (ella, «Cc»): menys temps per partida: Mitjà 150 s (abans 180) i Difícil 100 s (abans 120). Fàcil, sense rellotge.
+
+## 27-12-2026 — v504
+- PLUJA D'OR I MÚSICA A TOTS ELS JOCS (ella): amb un 9 o un 10, també als 5 jocs de Seguim jugant i als de Gramàtica (`ESP.festa()`). Si hi ha viatge a casa, s'espera que la pluja acabi; a Seguim jugant, sense botons mentrestant.
+- ABC = 9 GLANS (ella: «l'usuari hauria de poder aconseguir 9 glans»): cada partida (3 trossos × 3 nivells) dona una gla i un viatge. Abans, una sola gla per a tot el joc. La gla d'abans passa a ser una de les 9. Els altres 4 jocs, una gla.

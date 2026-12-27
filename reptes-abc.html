@@ -147,7 +147,7 @@ body.fi #fi{display:flex}
     ['Z', 'zebra', 'Animal de la sabana amb ratlles blanques i negres.'], ['Z', 'zero', 'El número que va abans de l’u.']
   ];
   const LT = [...new Set(D.map(d => d[0]))];
-  const TROS = ['ABCDEFGHIJ', 'KLMNOPQRST', 'QRSTUVWXYZ']   /* v501: amb la Y (abans, 'PQRSTUVWXZ') */, tros = () => { let t = 0; try { t = +localStorage.getItem('quebiroc-abc-tros-' + LV) || 0; } catch {} return t % 3; };
+  const TROS = ['ABCDEFGHIJ', 'KLMNOPQRST', 'QRSTUVWXYZ']   /* v501: amb la Y (abans, 'PQRSTUVWXZ') */, tros = () => { let t = 0; try { t = +localStorage.getItem('quebiroc-abc-tros-' + LV) || 0; } catch {} t %= 3; const f = fets(LV); if (f < 7) while (f >> t & 1) t = (t + 1) % 3; return t; };   /* v504: primer, els trossos que encara no tenen gla */
   const T = [0, 150, 100];   // segons per nivell
   const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const say = t => { try { sayCa(t, null, .95); } catch {} };
@@ -159,7 +159,11 @@ body.fi #fi{display:flex}
   // nivell
   let LV = 0; try { LV = +(localStorage.getItem('quebiroc-abc-nivell') || 0); } catch {}
   /* v501 (ella, 27-12-2026, «M'agrada»): a cada nivell, TRES GLANS petites = els tres trossos; marrons les partides acabades (`quebiroc-abc-fets-<nivell>`, bits) */
-  const fets = l => { try { return +localStorage.getItem('quebiroc-abc-fets-' + l) || 0; } catch { return 0; } };
+  /* v504 (ella, 27-12-2026, «l'usuari hauria de poder aconseguir 9 glans»): CADA PARTIDA (3 trossos × 3 nivells) = UNA GLA de debò: id `abc:abc:<nivell>:<tros>` a quebiroc-reptes-fets; les glans marrons són les guanyades. Abans, una sola gla per a tot el joc (`abc:abc:<nivell>`) i els bits a `quebiroc-abc-fets-<nivell>` */
+  const RF = 'quebiroc-reptes-fets', llegeix = () => { try { return JSON.parse(localStorage.getItem(RF)) || []; } catch { return []; } };
+  { const F = llegeix(); let c = false; for (const l of [0, 1, 2]) { const i = F.indexOf('abc:abc:' + l); if (i < 0) continue; const f = +localStorage.getItem('quebiroc-abc-fets-' + l) || 1, t = f & 1 ? 0 : f & 2 ? 1 : 2, id = `abc:abc:${l}:${t}`; c = true;
+      try { const M = JSON.parse(localStorage.getItem('quebiroc-reptes-nivell')) || {}; M[id] = M[F[i]] || 1; delete M[F[i]]; localStorage.setItem('quebiroc-reptes-nivell', JSON.stringify(M)); } catch {} F[i] = id; } if (c) localStorage.setItem(RF, JSON.stringify(F)); }   /* la gla d'abans passa a ser una de les 9 */
+  const fets = l => { const F = llegeix(); return [0, 1, 2].reduce((a, t) => a | (F.includes(`abc:abc:${l}:${t}`) ? 1 << t : 0), 0); };
   const pintaGlans = () => document.querySelectorAll('.lv').forEach(b => { let g = b.querySelector('.tr'); if (!g) { g = document.createElement('span'); g.className = 'tr'; b.appendChild(g); } const f = fets(+b.dataset.l);
     g.setAttribute('role', 'img'); g.setAttribute('aria-label', [0, 1, 2].filter(i => f >> i & 1).length + ' de 3 partides fetes');
     g.innerHTML = [0, 1, 2].map(i => `<svg viewBox="0 0 30 40" class="${f >> i & 1 ? 'si' : ''}"><path d="M15 0V6" stroke="#6b3f1a" stroke-width="2.5"/><path class="cos" d="M6 15 Q6 38 15 39 Q24 38 24 15 Z"/><path d="M5 12 Q15 2 25 12 Z" fill="#8a5a2b"/><rect x="4" y="9" width="22" height="6" rx="3" fill="#7a4a22"/></svg>`).join(''); });
@@ -209,15 +213,15 @@ body.fi #fi{display:flex}
   addEventListener('keydown', e => { if (!document.body.classList.contains('playing')) return; if (e.key === 'Backspace') key('⌫'); else if (e.key.length === 1) key(e.key.toLowerCase()); });
   $('spk').onclick = () => { const r = R[cur]; if (r) say((r.c ? 'Conté la ' : 'Comença per ') + r.l + '. ' + r.d); };
   $('desp').onclick = () => { if (lock) return; const pend = R.filter(r => !r.st).length; if (pend > 1) next(); };
-  const end = () => { cancelAnimationFrame(raf); if (document.body.classList.contains('fi')) return; document.body.classList.add('fi'); try { localStorage.setItem('quebiroc-abc-fets-' + LV, fets(LV) | 1 << tros()); localStorage.setItem('quebiroc-abc-tros-' + LV, (tros() + 1) % 3); } catch {}   /* el tros següent, la propera partida */
+  const end = () => { cancelAnimationFrame(raf); if (document.body.classList.contains('fi')) return; document.body.classList.add('fi'); const TR = tros(); try { localStorage.setItem('quebiroc-abc-tros-' + LV, (TR + 1) % 3); } catch {}   /* el tros següent, la propera partida */
     const n = Math.round(ok / R.length * 10); $('nota').textContent = n; const top = n >= 9;
     $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
     // 50 punts (una gla de Reptes) la primera vegada que s'acaba cada nivell
-    let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'abc:abc:' + LV;
-    const nou = !F.some(x => x.startsWith(id.replace(/[^:]*$/, ''))); /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ $('coin').hidden = !nou;
-    if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
-    if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };
+    let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = `abc:abc:${LV}:${TR}`;
+    const nou = !F.includes(id);   /* v504 (ella): 9 glans */ /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ $('coin').hidden = !nou;
+    if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(top ? 4700 : 2800); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
+    if (top) try { ESP.festa(); /* v504 (ella): pluja d'or i música; abans, ESP.estel() */ } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
   { const va = QINICI.posa({joc: 'abc', unica: true, nivell: () => LV, comenca: start, llarga: lv => /* v490 (ella, 26-12-2026): només la frase del mig; abans, també «Cada gla porta una lletra.» i «La lletra de la gla ja hi és escrita.» */ `Llegeix o escolta la pista <br>i completa la paraula.${T[lv] ? ` <br>Tens ${T[lv]} segons.` : ''}`, curta: lv => T[lv] ? `Tens ${T[lv]} segons <br>per completar <br>les paraules.` : 'Llegeix o escolta la pista <br>i completa la paraula.'}); $('again').onclick = va; $('vre').onclick = () => { mateixa = true; lock = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; }
   $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
