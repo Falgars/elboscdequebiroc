@@ -847,3 +847,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v510
 - TECLATS I BOTONS (ella, jugant a ABC: «se m'ha quedat enganxada, possibilitat de còpia, 3 punts verticals… Arreglar-ho en tots els teclats actuals i en els futurs. Cc a tot»): a tota l'app es treu el menú de copiar del dit llarg (porta.js). El text dels diàlegs de Comunicació encara es pot copiar.
+
+## 27-12-2026 — v511
+- COPS DE VENT (ella, «Cc a tot»): 1) la «ç» ja funciona (abans treia una vida a «braç», «plaça»…); 2) no es repeteixen les paraules de les últimes 20 partides; 3) una gla per nivell (3), «0/3» a la fulla i «+1» en repetir; 4) dibuix més gran; 5) fora les paraules de més de 10 lletres (19, comptant els espais).

@@ -39,7 +39,7 @@ main{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 14px 30px;max-
   const J = [
     {href: 'reptes-abc.html', nom: 'ABC', de: 9 /* v506 (ella, 27-12-2026): ABC té 9 glans → «0/9» i la gla */, te: () => { try { return Math.min(9, (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).filter(x => x.startsWith('abc:')).length); } catch { return 0; } }, sub: 'Lletres i pistes', c: '#5aa646', d: '#2e6b25', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('abc:')); } catch { return false; } }}
 ,
-    {href: 'reptes-vent.html', nom: 'Cops de vent', c: '#e07b39', d: '#8a3d12', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('vent:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
+    {href: 'reptes-vent.html', nom: 'Cops de vent', de: 3 /* v511 (ella): una gla per nivell */, te: () => { try { return Math.min(3, (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).filter(x => x.startsWith('vent:')).length); } catch { return 0; } }, c: '#e07b39', d: '#8a3d12', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('vent:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
 ,
     {href: 'reptes-sis.html', nom: 'Paraula amagada' /* v488: abans «Sis lletres» */, c: '#7b5cc4', d: '#3d2a7a', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('sis:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
 ,
