@@ -131,6 +131,7 @@ body.fi #fi{display:flex}
   let LV = 0; try { LV = +(localStorage.getItem('quebiroc-sis-nivell') || 0); } catch {}
   const lvs = () => document.querySelectorAll('.lv').forEach(b => b.classList.toggle('on', +b.dataset.l === LV));
   document.querySelectorAll('.lv').forEach(b => b.onclick = () => { LV = +b.dataset.l; try { localStorage.setItem('quebiroc-sis-nivell', LV); } catch {} lvs(); }); lvs();
+  QGLANS.pinta('sis');
   /* v488 (ella): PRIMER, quantes lletres; DESPRÉS, la dificultat. La fletxa torna de la dificultat a les lletres */
   const pas = n => { NL = n || NL; $('tria').classList.toggle('dos', !!n); $('quant').textContent = n ? n + ' lletres' : ''; };
   document.querySelectorAll('.nl').forEach(b => b.onclick = () => pas(+b.dataset.n));
@@ -142,7 +143,12 @@ body.fi #fi{display:flex}
     const G = $('graella'), sz = Math.floor(Math.min((G.clientHeight - (n - 1) * (innerHeight <= 700 ? 3 : 5)) / n, (G.clientWidth - 28 - 6 * (NL - 1)) / NL, 60)); G.style.setProperty('--s', Math.max(28, sz) + 'px'); };
   const paint = () => { const cells = $('graella').children[row].children; for (let i = 0; i < NL; i++) { cells[i].textContent = typed[i] || ''; cells[i].classList.toggle('ple', !!typed[i]); } };
   let mateixa = false;   /* v501 (ella, 27-12-2026): «↻ Torna a començar» = LA MATEIXA PARTIDA («quan torno a començar, ho vull superar»); «Torna a jugar» = una de nova */
-  const start = () => { document.body.classList.remove('fi', 'entre'); document.body.classList.add('playing'); if (!mateixa) W = mix(ALL.filter(x => x.w.length === NL)).slice(0, 3); mateixa = false; pos = 0; res = []; show(); };
+  /* v517 (ella, 27-12-2026): NO REPETIR: primer les paraules que fa més temps que no surten (`quebiroc-paraula-vistes-<lletres>`, les últimes 80); mai la mateixa dues vegades en una partida */
+  const tria = () => { const k = 'quebiroc-paraula-vistes-' + NL; let V = []; try { V = JSON.parse(localStorage.getItem(k)) || []; } catch {} if (!Array.isArray(V)) V = [];
+    const fa = w => { const i = V.lastIndexOf(w); return i < 0 ? 1e6 : V.length - i; }, ja = new Set();
+    const R = mix(ALL.filter(x => x.w.length === NL)).sort((a, b) => fa(b.w) - fa(a.w)).filter(x => !ja.has(x.w) && ja.add(x.w)).slice(0, 3);
+    try { localStorage.setItem(k, JSON.stringify([...V, ...R.map(r => r.w)].slice(-80))); } catch {} return mix(R); };
+  const start = () => { document.body.classList.remove('fi', 'entre'); document.body.classList.add('playing'); if (!mateixa) W = tria(); mateixa = false; pos = 0; res = []; show(); };
   const show = () => { word = W[pos]; row = 0; typed = ''; lock = false; document.body.classList.remove('entre'); $('sol').textContent = '';
     $('pista').innerHTML = PISTA[LV] ? `<span class="${word.c.length > 24 ? 'll' : ''}">${word.c}</span>` : ''; grid(); document.querySelectorAll('.k').forEach(k => k.classList.remove('gla', 'hi', 'no')); dots(); };
   const keyMark = (k, cls) => { const b = document.querySelector(`.k[data-k="${k}"]`); if (!b) return; const r = {gla: 3, hi: 2, no: 1}, cur = b.classList.contains('gla') ? 3 : b.classList.contains('hi') ? 2 : b.classList.contains('no') ? 1 : 0; if (r[cls] > cur) { b.classList.remove('gla', 'hi', 'no'); b.classList.add(cls); } };
@@ -169,8 +175,7 @@ body.fi #fi{display:flex}
     $('nota').textContent = n || ''; $('nota').hidden = !n;   /* v516 (ella): amb 0, cap número: només «Ànims!» */
     $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
     $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
-    let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'sis:sis:' + LV, nou = !F.some(x => x.startsWith(id.replace(/[^:]*$/, ''))); /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ $('coin').hidden = !nou;
-    if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(top ? 4700 : 2800); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
+    QGLANS.final('sis', LV, top);   /* v517 (ella): una gla per nivell (3), sigui amb 4, 5 o 6 lletres, i, amb la gla feta, «+1». Abans, una sola gla per a tot el joc */
     if (top) try { ESP.festa(); /* v504 (ella): pluja d'or i música; abans, ESP.estel() */ } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
   { const va = QINICI.posa({joc: 'paraula' /* v488: abans 'sis'; canvia perquè tothom vegi la instrucció nova (els colors) */, unica: true, nivell: () => LV, comenca: start, llarga: lv => `Endevina la paraula <br>de ${NL} lletres. <br>Escriu-ne una i toca «Prova». <br>Verda: al seu lloc. <br>Verda amb ratlles: hi és, <br>però en un altre lloc. <br>Gris: no hi és. <br>Tens ${INT[lv]} intents. <br>El cofre t’ajuda.`, curta: lv => `Tens ${INT[lv]} intents <br>per endevinar <br>cada paraula.`}); $('again').onclick = va; $('vre').onclick = () => { mateixa = true; lock = true; try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
