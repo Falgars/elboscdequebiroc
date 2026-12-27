@@ -145,7 +145,11 @@ const ESP = (() => {
   const festa = () => { fanfare(); pluja(document.getElementById('fi') || document.body);
     if (festaL) return; festaL = true; const st = document.createElement('style'); st.textContent = '#fi>*:not(.orpl),.fin{position:relative;z-index:1}'; document.head.appendChild(st);   /* l'or cau per darrere del text */
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('button')) stopFan(); }, true); };
-  return {GLA, GLAG, festa, festaFi: stopFan, glaVa, glaDesti, fly, burst, centre, calm, prize, done, COIN, CHECK, NOGLA, ding, estel, apren, brotSvg, brotFet};
+  /* v512 (ella, 27-12-2026: «celebrar cada joc, sensació de recompensa sempre… només es fa un salt»): partida amb «+1» → si no es toca res, UN SALT a la pantalla de Reptes, on puja el «+N» del costat de les 10 glans. Els botons es queden: tocar-ne un (p. ex. «Torna a jugar») anul·la el salt. */
+  let mesT = 0;
+  const mesVa = (ms = 3000, desti = 'reptes.html?mes=1') => { clearTimeout(mesT); mesT = setTimeout(() => { mesT = 0; document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = desti; }, 420); }, ms); };
+  document.addEventListener('click', e => { if (mesT && e.target.closest && e.target.closest('button,a')) { clearTimeout(mesT); mesT = 0; } }, true);
+  return {GLA, GLAG, mesVa, festa, festaFi: stopFan, glaVa, glaDesti, fly, burst, centre, calm, prize, done, COIN, CHECK, NOGLA, ding, estel, apren, brotSvg, brotFet};
 })();
 
 // PERSONATGES DEL BOSC (9-12-2026, ella): el BIEL (pit-roig) a Vocabulari, el ROC (tritó) a Gramàtica, la QUERALT (esquirol) a Reptes.

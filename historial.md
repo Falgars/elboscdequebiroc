@@ -850,3 +850,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v511
 - COPS DE VENT (ella, «Cc a tot»): 1) la «ç» ja funciona (abans treia una vida a «braç», «plaça»…); 2) no es repeteixen les paraules de les últimes 20 partides; 3) una gla per nivell (3), «0/3» a la fulla i «+1» en repetir; 4) dibuix més gran; 5) fora les paraules de més de 10 lletres (19, comptant els espais).
+
+## 27-12-2026 — v512
+- EL SALT DEL «+1» (ella: «Queda molt parat, al final… Per celebrar cada joc, per donar sensació de recompensa sempre. Cc. Anirem provant»): ABC i Cops de vent. Final amb «+1» gran sense la gla i un sol salt a Reptes, on puja el «+N» nou del costat de les 10 glans. Els botons es queden i anul·len el salt (idea meva, perquè qui vol repetir no surti del joc).
