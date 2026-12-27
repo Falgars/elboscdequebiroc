@@ -832,3 +832,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v505
 - ABC (ella, «Quan el nivell ja té tres glans, al costat +1. I a la pantalla de progrés +1. Cc»): tornar a jugar un nivell que ja té les tres glans suma +1 (pantalla final, botó del nivell i «El meu progrés»). No omple el roure ni fa viatge.
+
+## 27-12-2026 — v506
+- Seguim jugant (ella: «ABC la fulla hauria de dir 0/9 glans. Cc»): la fulla d'ABC porta el número de glans guanyades («0/9»… «9/9») al costat de la gla. Els «+1» no hi compten.
