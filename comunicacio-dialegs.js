@@ -95,6 +95,42 @@ tren: {t: 'Comprar un bitllet de tren', k: '#3d7bf0', d: [
     ['A', 'Ah, d\'acord. Moltes gràcies!'],
     ['B', 'De res. Bon viatge!']]}]},
 
+// 27-12-2026 (ella, «B Cc», v526): per a qui TREBALLA en un restaurant. Els dos primers són la mateixa història (la sala i la cuina). Client i encarregada: VOSTÈ; companys: TU.
+resttreb: {t: 'Restaurant: hi treballo', k: '#b07a00', d: [
+  {id: 'comanda', t: 'Prenc la comanda', e: '📝', k: '#c2410c', p: {A: ['Fatou', 'l', '#d9488f'], B: ['Client', 'r', '#2f9e5e']}, l: [
+    ['A', 'Bon dia. Ja sap què vol menjar?'],
+    ['B', 'Sí. De primer, l\'amanida, si us plau.'],
+    ['A', 'Molt bé. I de segon?'],
+    ['B', 'El peix. Porta fruits secs? Hi tinc al·lèrgia.'],
+    ['A', 'Un moment, si us plau. Ho pregunto a la cuina.'],
+    ['B', 'D\'acord, gràcies.'],
+    ['A', 'Miri, el peix no en porta. I l\'amanida, la farem sense nous.'],
+    ['B', 'Perfecte, moltes gràcies.'],
+    ['A', 'I per beure?'],
+    ['B', 'Una aigua, si us plau.'],
+    ['A', 'Molt bé. Ara mateix li porto la beguda.']]},
+  {id: 'cuina', t: 'Parlo amb la cuina', e: '🍳', k: '#0f9aa6', p: {A: ['Fatou', 'l', '#d9488f'], B: ['Andrei', 'r', '#e08a1e']}, l: [
+    ['A', 'Andrei, una comanda! Taula quatre: una amanida i un peix.'],
+    ['B', 'D\'acord. Alguna cosa més?'],
+    ['A', 'Sí, compte: el client té al·lèrgia als fruits secs. En porten?'],
+    ['B', 'El peix, no. L\'amanida porta nous. La faré sense nous i amb els estris ben nets.'],
+    ['A', 'Molt bé, ara l\'hi dic. Quant trigaràs?'],
+    ['B', 'L\'amanida, cinc minuts. El peix, un quart d\'hora.'],
+    ['A', 'Doncs mentrestant porto la beguda.'],
+    ['B', 'Fatou, l\'amanida ja és a punt!'],
+    ['A', 'Gràcies! Agafo la safata i la porto a la taula.']]},
+  {id: 'horari', t: 'Pregunto l\'horari', e: '📅', k: '#7a5cf0', p: {A: ['Fatou', 'l', '#d9488f'], B: ['Senyora Vila', 'r', '#3d7bf0']}, l: [
+    ['A', 'Bon dia, senyora Vila. Li puc fer una pregunta?'],
+    ['B', 'I tant! Digui\'m.'],
+    ['A', 'Quin horari tinc la setmana que ve?'],
+    ['B', 'Treballa de dimecres a diumenge, de les dotze del migdia a les cinc de la tarda.'],
+    ['A', 'I quins dies faig festa?'],
+    ['B', 'Dilluns i dimarts.'],
+    ['A', 'Divendres puc plegar a les quatre? Tinc una reunió a l\'escola de la meva filla.'],
+    ['B', 'Cap problema. Ho apunto a l\'horari.'],
+    ['A', 'Moltes gràcies. I l\'uniforme, on és?'],
+    ['B', 'És a l\'armari, amb el davantal.']]}]},
+
 roba: {t: 'A la botiga de roba', k: '#ef8a25', d: [
   {id: 'provador', t: 'Al provador', e: '👖', k: '#ef8a25', p: {A: ['Fatima', 'l', '#d9488f'], B: ['Dependenta', 'r', '#e08a1e']}, l: [
     ['B', 'Hola, bon dia. La puc ajudar?'],
