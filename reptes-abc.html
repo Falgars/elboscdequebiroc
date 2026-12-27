@@ -26,7 +26,7 @@ header h1{margin:0;font-size:26px;letter-spacing:2px;flex:1}
 .lvs{display:flex;flex-direction:column;gap:10px;width:min(100%,340px)}
 .lv{min-height:62px;border-radius:18px;border:3px solid #f0c48a;background:#fff;font-weight:800;font-size:22px;color:#5c3510;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .lv{display:flex;align-items:center;justify-content:space-between;padding:0 20px}.lv .tr{display:flex;gap:7px}.lv .tr svg{width:25px;height:33px;display:block}.lv .tr .cos{fill:#f3ead9;stroke:#b9a582;stroke-width:2}/* aconseguides = MARRONS (ella, 27-12-2026; abans verdes) */.lv .tr .si .cos{fill:#b8692a;stroke:#6b3f1a}
-/* v505 */.lv .tr{align-items:center}.lv .mes{font-size:22px;color:#8a4a12;margin-left:3px}#fi .coin.mesu{width:auto;display:flex;align-items:center;gap:6px}#fi .coin.mesu[hidden]{display:none}#fi .coin.mesu svg{width:58px;height:74px}#fi .coin.mesu b{animation:mesb .6s cubic-bezier(.3,1.6,.5,1);font:800 72px/1 Quicksand,sans-serif;color:#8a4a12}
+/* v505 */.lv .tr{align-items:center}.lv .mes{font-size:22px;color:#8a4a12;margin-left:3px}#fi .coin.mesu{width:auto;display:flex;align-items:center;gap:6px}#fi .coin.mesu[hidden]{display:none}#fi .coin.mesu svg{width:74px;height:92px;animation:mesb .6s cubic-bezier(.3,1.6,.5,1)}#fi .coin.mesu b{animation:mesb .6s cubic-bezier(.3,1.6,.5,1);font:800 72px/1 Quicksand,sans-serif;color:#8a4a12}
 .lv.on{background:#ffe3bf;border-color:#c2410c}
 .go{min-height:60px;width:min(100%,340px);border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a8520c}
 /* joc */
@@ -226,7 +226,7 @@ body.fi #fi{display:flex}
     // 50 punts (una gla de Reptes) la primera vegada que s'acaba cada nivell
     let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = `abc:abc:${LV}:${TR}`;
     const nou = !F.includes(id);   /* v504 (ella): 9 glans */ /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ $('coin').hidden = false; $('coin').classList.toggle('mesu', !nou);
-    if (!nou && fets(LV) === 7) { mesUn(); $('coin').innerHTML = '<b>+1</b>'; /* v512 (ella): sense la gla */ try { ESP.ding(); } catch {} try { ESP.mesVa(top ? 4700 : 3000); } catch {} } else if (!nou) $('coin').hidden = true;
+    if (!nou && fets(LV) === 7) { mesUn(); $('coin').innerHTML = (ESP.GLA || ESP.COIN) + '<b>+1</b>'; /* v513 (ella): la gla i «+1» al costat, grans */ try { ESP.ding(); } catch {} try { ESP.mesVa(top ? 4700 : 3000); } catch {} } else if (!nou) $('coin').hidden = true;
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = (ESP.GLA || ESP.COIN); try { ESP.ding(); } catch {} if (true /* v464: cada activitat = 1 gla. Abans: F.length % 2 === 0 */) try { ESP.glaVa(top ? 4700 : 2800); } catch {} }   /* 23-12-2026 (ella): 2 monedes = 1 gla → cap a Reptes a veure-la arribar al número */
     if (top) try { ESP.festa(); /* v504 (ella): pluja d'or i música; abans, ESP.estel() */ } catch {} pintaGlans(); setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */

@@ -853,3 +853,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v512
 - EL SALT DEL «+1» (ella: «Queda molt parat, al final… Per celebrar cada joc, per donar sensació de recompensa sempre. Cc. Anirem provant»): ABC i Cops de vent. Final amb «+1» gran sense la gla i un sol salt a Reptes, on puja el «+N» nou del costat de les 10 glans. Els botons es queden i anul·len el salt (idea meva, perquè qui vol repetir no surti del joc).
+
+## 27-12-2026 — v513
+- Final d'una partida repetida (ella: «Per ara bé. Potser més un al costat de la gla. Cc»): torna la gla, amb «+1» al costat, tots dos grans (ABC i Cops de vent).
