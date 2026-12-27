@@ -844,3 +844,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 ## 27-12-2026 — v509
 - Dictat i Escriu-ho (ella: «Si posa un accent al revés, també compta bé i apareix rectificació. Cc»): qualsevol error d'accent (al revés, oblidat o de més) compta com a bo i la lletra surt ben escrita, en taronja. Abans (v508), l'accent al revés no valia.
+
+## 27-12-2026 — v510
+- TECLATS I BOTONS (ella, jugant a ABC: «se m'ha quedat enganxada, possibilitat de còpia, 3 punts verticals… Arreglar-ho en tots els teclats actuals i en els futurs. Cc a tot»): a tota l'app es treu el menú de copiar del dit llarg (porta.js). El text dels diàlegs de Comunicació encara es pot copiar.
