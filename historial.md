@@ -913,3 +913,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 
 - 29-12-2026 (v550, ella: «Cc»): frases del final noves (el 8, «Molt bé! Felicitats!») als dos mons i a tots els nivells; al racó tornen l'or, la pluja, la música, les espurnes i els sons (idea seva: qui treballa amb avis vol els jocs sense el misteri del bosc, però la felicitació alegre). «Com vols aprendre?»: «Entra al bosc» / «Tria el tema» (imperatiu).
   (v550, ella: «està centrat?») Diapositives de la guia centrades: el botó ✕ les empenyia 11 px avall.
+
+- 29-12-2026 (v551, ella: «durant mig segon es veu la clariana», «Cc»): en triar la B, la diapositiva es queda posada fins que s'obre el racó; al racó, la clariana s'amaga des del primer instant (paisatge.html, `html.pres`).

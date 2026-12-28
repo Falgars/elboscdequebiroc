@@ -152,7 +152,8 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
           G._reset = () => { sl.scrollLeft = 0; cur = -1; if (dots.length) onS(); else say(sl.querySelector('p').textContent); };
           G.querySelector('.gx').addEventListener('click', () => { G.hidden = true; try { speechSynthesis.cancel(); } catch {} });
           // v542 (ella): última diapositiva, «Com vols aprendre?». A = tanca la guia (el camí); B = obre totes les zones i va a Vocabulari
-          G.addEventListener('click', e => { const b = e.target.closest('[data-tria]'); if (!b) return; const B = b.dataset.tria === 'B'; try { NIV.tria(b.dataset.tria); } catch {}
+          G.addEventListener('click', e => { const b = e.target.closest('[data-tria]'); if (!b) return; const B = b.dataset.tria === 'B'; const VA = B || (window.NIV && NIV.pres); try { NIV.tria(b.dataset.tria); } catch {}
+            if (VA) { try { localStorage.setItem('quebiroc-guia-auto', '1'); speechSynthesis.cancel(); } catch {} location.href = 'paisatge.html'; return; }   /* v551 (ella: «es veu la clariana»): si es canvia de món, la diapositiva NO es tanca; es queda fins que s'obre l'altra casa */
             if (G._tanca) G._tanca(); else { G.hidden = true; try { speechSynthesis.cancel(); } catch {} } if (B || (window.NIV && NIV.pres)) location.href = 'paisatge.html'; /* v545: la pantalla principal del prestatge (abans, vocabulari.html) */ });
           document.body.appendChild(G);
         } catch { return; }

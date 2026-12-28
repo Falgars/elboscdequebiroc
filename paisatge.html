@@ -4,6 +4,7 @@
 <script>/* 23-12-2026 (ella): la 1a vegada, casa NO s'ha de veure abans de la guia: la pantalla queda del color de la guia fins que la guia es tanca */
 try { if (!localStorage.getItem('quebiroc-guia-auto')) document.documentElement.classList.add('primer'); } catch {}
 setTimeout(() => { if (!document.querySelector('.qg:not([hidden])')) document.documentElement.classList.remove('primer'); }, 5000);   /* per si la guia no es pot obrir (sense xarxa…): casa torna a veure's */</script>
+<style>/* v551: al racó, la clariana no s'ha de veure ni un instant */html.pres,html.pres body{background:#f7efdf!important}html.pres body>.app{visibility:hidden!important}</style>
 <style>html.primer,html.primer body{background:#0e2a21!important}html.primer body>*:not(.qg){visibility:hidden!important}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El teu bosc · Quebiroc</title>
