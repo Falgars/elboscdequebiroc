@@ -317,11 +317,21 @@ window.QPUNTS = (() => {
   // dosClar(TN) = els jocs («tema/joc») que compten per a la clariana (primer els fets allà; són de la clariana encara que s'hagin fet en un altre lloc)
   const carp = T => parseInt(String(T.grup).split('-')[0], 10);
   const dosClar = (NV, TN) => { const C = {}, S = new Set(); Object.keys(TEMES).forEach(id => { const T = TEMES[id]; if ((T.sec || 'Vocabulari') !== 'Vocabulari' || NV.deTema(id) !== 1) return; const g = carp(T); premis(id).forEach(x => (C[g] = C[g] || []).push(id + '/' + x)); });
-    Object.values(C).forEach(a => a.sort((x, y) => (TN[x] !== 1) - (TN[y] !== 1)).slice(0, 2).forEach(x => S.add(x))); return S; };
+    const O = Object.keys(TN), q = x => { const i = O.indexOf(x); return i < 0 ? 1e6 : i; };   /* per ordre: els 2 que es van fer primer */
+    Object.values(C).forEach(a => a.sort((x, y) => (TN[x] !== 1) - (TN[y] !== 1) || q(x) - q(y)).slice(0, 2).forEach(x => S.add(x))); return S; };
+  // v534 (28-12-2026, ella: «rodones grises a les subcarpetes i als jocs; dues es convertiran en estels i totes les altres en monedes daurades»; Aprendre NO, ella: a). TOTA LA CLARIANA (ella: «Cc a tota la clariana»): les 5 carpetes de Vocabulari i L'abecedari.
+  // rodones(id) = aquest tema va amb rodones; tipus(id, joc) = '' (per fer) | 'estel' | 'moneda'
+  const rodones = id => { const NV = typeof NIV !== 'undefined' ? NIV : null; return !!(TEMES[id] && NV && NV.deTema(id) === 1); }, esVoc = id => (TEMES[id].sec || 'Vocabulari') === 'Vocabulari';
+  const tipus = (id, g) => !llista('quebiroc-' + id + '-fets').includes(g) ? '' : (esVoc(id) ? dosClar(NIV, temesNiv(NIV)).has(id + '/' + g) : premis(id).includes(g)) ? 'estel' : 'moneda';
+  // monedes(): cada joc de la parella que és «de més» a la seva carpeta (3r, 4t…) suma UNA moneda al comptador, una sola vegada (`quebiroc-mon-fets`); també els que ja s'havien fet abans de la v534
+  const monedes = () => { const NV = typeof NIV !== 'undefined' ? NIV : null; if (!NV) return; const TN = temesNiv(NV), S = dosClar(NV, TN), F = llista('quebiroc-mon-fets'), nous = [];
+    Object.keys(TEMES).forEach(id => { if (!esVoc(id) || !rodones(id)) return; premis(id).forEach(g => { const k = id + '/' + g; if (!S.has(k) && !F.includes(k)) nous.push([k, id + '|' + (TN[k] || NV.n())]); }); }); if (!nous.length) return;
+    try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}; nous.forEach(([, m]) => { M[m] = (M[m] || 0) + 1; }); localStorage.setItem('quebiroc-mes', JSON.stringify(M)); localStorage.setItem('quebiroc-mon-fets', JSON.stringify(F.concat(nous.map(x => x[0])))); } catch {} };
+  const RODO = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="11" y="11" width="78" height="78" rx="25" fill="#e4e7e3" stroke="#fff" stroke-width="7"/><rect x="7" y="7" width="86" height="86" rx="29" fill="none" stroke="#8f9a8c" stroke-width="3"/></svg>';   /* ella: un QUADRAT de puntes rodones; una rodona ja semblava una moneda */
   const mesVoc = lv => { const NV = typeof NIV !== 'undefined' ? NIV : null; if (!NV || lv !== 1) return 0; const TN = temesNiv(NV), S = dosClar(NV, TN); let n = 0;
-    Object.keys(TEMES).forEach(id => { if ((TEMES[id].sec || 'Vocabulari') !== 'Vocabulari') return; premis(id).forEach(g => { const k = id + '/' + g; if ((TN[k] || 1) === 1 && !S.has(k)) n++; }); }); return n; };
-  const sec = lv => { marca(); const P = {Vocabulari: 0, 'Comunicació': 0, 'Gramàtica': 0, Reptes: 0}; const NV = typeof NIV !== 'undefined' ? NIV : null; if (lv === undefined) lv = NV ? NV.n() : 0; const TN = NV ? temesNiv(NV) : {}, DC = lv && NV ? dosClar(NV, TN) : null;
-    Object.keys(TEMES).forEach(id => { const T = TEMES[id], s = T.sec || 'Vocabulari'; premis(id).forEach(g => { if (lv && NV) { const j = id + '/' + g, k = TN[j]; if (DC.has(j)) { if (lv !== 1) return; } else if (k && k !== lv || (lv === 1 && s === 'Vocabulari')) return; } P[s] = (P[s] || 0) + 100; }); });
+    Object.keys(TEMES).forEach(id => { if ((TEMES[id].sec || 'Vocabulari') !== 'Vocabulari' || rodones(id) /* aquí els de més són monedes */) return; premis(id).forEach(g => { const k = id + '/' + g; if ((TN[k] || 1) === 1 && !S.has(k)) n++; }); }); return n; };
+  const sec = lv => { marca(); monedes(); const P = {Vocabulari: 0, 'Comunicació': 0, 'Gramàtica': 0, Reptes: 0}; const NV = typeof NIV !== 'undefined' ? NIV : null; if (lv === undefined) lv = NV ? NV.n() : 0; const TN = NV ? temesNiv(NV) : {}, DC = lv && NV ? dosClar(NV, TN) : null;
+    Object.keys(TEMES).forEach(id => { const T = TEMES[id], s = T.sec || 'Vocabulari'; premis(id).forEach(g => { if (lv && NV) { const j = id + '/' + g, k = TN[j]; if (DC.has(j)) { if (lv !== 1) return; } else if (s === 'Vocabulari' && rodones(id)) return; /* és una moneda */ else if (k && k !== lv || (lv === 1 && s === 'Vocabulari')) return; } P[s] = (P[s] || 0) + 100; }); });
     comFets().forEach(d => { const k = TN['com/' + d]; if (lv && NV && k && k !== lv) return; P['Comunicació'] += 100; });
     // 24-12-2026 (ella): REPTES COM ELS ALTRES 3: cada nivell, les seves monedes (sec(0) = totes). Abans: P.Reptes += 50 * reptes() (sempre totes)
     let M = {}; try { M = NV && NV.reptesNiv ? NV.reptesNiv() : {}; } catch {} P.Reptes += 100 * reptesL().filter(id => !lv || !NV || (M[id] || 1) === lv).length; return P; }; /* 25-12-2026 (ella, Ok Cc, v464): a REPTES CADA ACTIVITAT = UNA GLA SENCERA (100 punts; abans 50 = mitja gla) */
@@ -329,5 +339,5 @@ window.QPUNTS = (() => {
   const reptes = () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch { return 0; } };
   const fet = id => nA(id) >= 4 || cobert(id);
   let fetM = false; const ok = () => { if (!fetM) { fetM = true; marca(); } };
-  return {sec, mesVoc, fet: id => (ok(), fet(id)), cobert: id => (ok(), cobert(id)), n: nA, parella, desaParella, premis, comFets};
+  return {sec, mesVoc, rodones, tipus, monedes, RODO, fet: id => (ok(), fet(id)), cobert: id => (ok(), cobert(id)), n: nA, parella, desaParella, premis, comFets};
 })();

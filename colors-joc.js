@@ -145,7 +145,8 @@
   // gold: pluja de confeti daurat que dura uns 11 s i es queda amuntegat a terra (Tots els colors Difícil amb els 20)
   let confRaf = 0;
   // Gla nova en un joc (2-12-2026, ella): sense frase; la gla apareix de petit a gran al mig, amb espurnes, i es posa al requadre final
-const premiSvg = () => (TEMA.sec || 'Vocabulari') === 'Gramàtica' ? '<svg viewBox="-20 -20 40 40" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>' : ESTRELLA.on;
+const premiSvg = premi => (TEMA.sec || 'Vocabulari') === 'Gramàtica' ? '<svg viewBox="-20 -20 40 40" aria-hidden="true"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>' : MONP && !premi ? ESP.COIN : ESTRELLA.on;
+let MONP = false;   // v534: aquest joc nou dona una MONEDA (la carpeta ja té els 2 estels), amb la mateixa festa que un estel
 let VIATGE = '';   // v527: on va sola la pantalla final quan hi ha premi nou ('' = es queda)
 const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = false; const big = !!mo;
   if (TEMA.nou && !big) { re.hidden = true; return; }   // Colors sense glans (ella, 8-12-2026): sense punts nous, res
@@ -512,7 +513,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     let d0 = 0;
     $('cards').innerHTML = GAMES.map((g, i) => [g, i]).sort((x, y) => (x[0].id === 'duel' ? 99 : NUM[x[0].id]) - (y[0].id === 'duel' ? 99 : NUM[y[0].id])).map(([g, i]) => {   // sense temes: barrejats, per número; el Duel, al final const b = store.get(recKey(g, lvNow(g))), gl = g.levels ? Object.assign(Object.create(g), g.levels[lvNow(g)]) : g, s = b === null ? 0 : starsFor(gl, b);
       const fet = ls.get('fets', []).includes(g.id);
-      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s"><span class="ball">${blob(g.ico, 'blob', true)}${SHOWNUM ? `<b class="num">${NUM[g.id]}</b>` : ''}</span>${TEMA.nou ? (fet ? `<b class="fet on chk">${ESP.CHECK}</b>` : `<b class="fet chk"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#9aa39a" stroke-width="7"/></svg></b>`)   /* 15-12-2026 (ella): cercle buit si no està fet, com a les carpetes */ : `<b class="fet${fet ? ' on' : ''}">${fet ? STAR_ON : STAR_OFF}</b>`}<span><strong>${g.name}</strong></span></button>`; }).join('');
+      return `<button class="card" type="button" data-i="${i}" aria-label="${g.name}${fet ? ' (fet)' : ''}" style="--gc:${g.c};--gt:${g.t || '#fff'};--d:${(d0++) * .05}s"><span class="ball">${blob(g.ico, 'blob', true)}${SHOWNUM ? `<b class="num">${NUM[g.id]}</b>` : ''}</span>${TEMA.nou ? QPUNTS.rodones(TEMA.id) ? `<b class="fet chk${fet ? ' on' : ''}">${!fet ? QPUNTS.RODO : QPUNTS.tipus(TEMA.id, g.id) === 'estel' ? premiSvg(true) : ESP.COIN}</b>` /* v534 */ : (fet ? `<b class="fet on chk">${ESP.CHECK}</b>` : `<b class="fet chk"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#9aa39a" stroke-width="7"/></svg></b>`)   /* 15-12-2026 (ella): cercle buit si no està fet, com a les carpetes */ : `<b class="fet${fet ? ' on' : ''}">${fet ? STAR_ON : STAR_OFF}</b>`}<span><strong>${g.name}</strong></span></button>`; }).join('');
   }
   function album() {
     const have = owned(), stars = glans();
@@ -605,7 +606,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     const mesFes = ok => { let nm = 1; /* v533 (ella): el número puja: +1, +2… = les monedes del tema, com a «JUGAR» de l'arbre */ if (ok) try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}, k = TEMA.id + '|' + ((window.NIV && NIV.n()) || 1) /* v524: el lloc on ets (abans, el nivell del tema) */; M[k] = (M[k] || 0) + 1; localStorage.setItem('quebiroc-mes', JSON.stringify(M)); nm = Object.keys(M).reduce((a, x) => a + (x.split('|')[0] === TEMA.id ? M[x] : 0), 0); } catch {}
       { const e = $('rmes'); if (e) { e.hidden = !ok; try { e.innerHTML = ESP.COIN + `<b>+${nm}</b>`; if (ok) setTimeout(() => ESP.ding(), 700); } catch { e.innerHTML = '<b>+1</b>'; } } } };   /* si aquesta partida ja dona moneda (misOk), no hi ha +1 */
     { const f = ls.get('fets', []); if (!f.includes(G.id)) { f.push(G.id); ls.set('fets', f); } }   // estrella de «fet»: es queda encesa
-    { const p1 = prem(), arb = new URLSearchParams(location.search).get('s') === '1'; VIATGE = !nouP ? '' : p1 > p0 && p1 <= 10 ? 'paisatge.html?cel=1' : arb ? TEMA.u('colors-apren.html') : ''; }   /* v527; el viatge el fa glaPrize */
+    { const p1 = prem(), arb = new URLSearchParams(location.search).get('s') === '1'; VIATGE = !nouP ? '' : p1 > p0 && p1 <= 10 ? 'paisatge.html?cel=1' : arb ? TEMA.u('colors-apren.html') : ''; MONP = nouP && QPUNTS.rodones(TEMA.id) && QPUNTS.tipus(TEMA.id, G.id) === 'moneda'; /* la suma QPUNTS.monedes(), dins de sec() */ }   /* v527; el viatge el fa glaPrize */
     if (G.duel) {
       sEnd(); vib([60, 40, 60]);
       // Duel: mateix model que la resta (esquirol a dalt que diu qui guanya, resultat gran, pluja daurada i so)
@@ -653,7 +654,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       const MX = G.lv === 0 && !G.lower ? (st.maxv || G.Q || 0) : 0;
       if (MX) { const n10 = v / MX * 10;
         txt = n10 >= 9 ? 'Excel·lent! Felicitats!' : n10 >= 7 ? 'Molt bé! Segueix així!' : n10 >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
-        party = n10 >= 9; $('rs').hidden = false; $('rs').textContent = Math.round(n10); $('ru').hidden = true; $('rb').hidden = true; }
+        party = n10 >= 9; $('rs').hidden = zero /* v534: amb 0, cap número (norma d'ella); abans, al Tranquil sortia */; $('rs').textContent = Math.round(n10); $('ru').hidden = true; $('rb').hidden = true; }
       else if (!G.lower && !zero && (st.maxv || G.Q) && v >= (st.maxv || G.Q)) { txt = 'Excel·lent! Felicitats!'; party = true; $('rb').hidden = true; }
       { const M2 = G.lv >= 1 && !G.lower ? (st.maxv || G.Q || 0) : 0;   /* 15-12-2026 (ella): Mitjà i Ràpid, també SOBRE 10 (5 de 5 = 10) */
         if (M2 && M2 !== 10) { $('rs').textContent = Math.round(v / M2 * 10); $('ru').hidden = true; if (best !== null) $('rb').textContent = `Rècord anterior: ${Math.round(best / M2 * 10)}`; } } }   /* 15-12-2026 (ella): Mitjà i Ràpid, tot bé (10 de 10, 5 de 5…) = «Excel·lent! Felicitats!» daurat, número daurat, pluja i so */   /* 15-12-2026 (ella): al Tranquil, TOT sobre 10 (un avi: «on és el 10???») */
