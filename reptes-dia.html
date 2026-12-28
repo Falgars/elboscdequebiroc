@@ -188,7 +188,7 @@ h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
         L.forEach(c => c.v = c.ch.toLowerCase()); act = -1; caps(); $('cx').classList.add('be'); say(r.a); try { ESP.ding(); } catch {}
         if (!exacte) $('acc').innerHTML = 'S’escriu: ' + art + ans.map(ch => nrm(ch) !== ch.toLowerCase() ? `<b>${ch}</b>` : ch).join('');   // sense accent = bé, però es veu l'accent
         if (!fets.includes(n)) { fets.push(n); save(); }
-        { const U = 'dia:' + idx(n) + ':' + LV, RA = QREP.acaba(U), c = $('lib').querySelector('.coin'); if (c) { c.hidden = false; c.innerHTML = RA.gla ? ESP.GLA : ESP.COIN + `<b>+${RA.n}</b>`; } if (RA.gla) try { ESP.glaVa(4200); } catch {} else try { ESP.ding(); } catch {}   /* v536: cada repte i dificultat = un quadrat: gla o moneda */
+        { const U = 'dia:' + idx(n) + ':' + LV, RA = QREP.acaba(U), c = $('lib').querySelector('.coin'); if (c) { c.hidden = false; c.innerHTML = RA.gla ? ESP.GLA : ESP.COIN /* v541: sense «+N» */; } if (RA.gla) try { ESP.glaVa(4200); } catch {} else try { ESP.ding(); } catch {}   /* v536: cada repte i dificultat = un quadrat: gla o moneda */
           const mk = $('lib').querySelector(`.lvn [data-l="${LV}"] i`); if (mk) mk.innerHTML = QREP.marca(U); }
         $('npis').textContent = `Ho has endevinat amb ${np} ${np === 1 ? 'pista' : 'pistes'}${nl ? ` i ${nl} ${nl === 1 ? 'lletra' : 'lletres'} d’ajuda` : ''}!`;   // 17-12-2026 (ella, c): frase positiva, no resta res
         setTimeout(() => { document.body.classList.add('resolt'); $('aprest').onclick = prest; }, 600); }

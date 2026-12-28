@@ -62,7 +62,7 @@ window.QGLANS = (() => {
     g.innerHTML = QREP.marca(`${j}:${j}:${l}`); });   /* v536: quadrat → gla i monedes (abans GLA(s) + monedes) */
   const final = (j, l, top) => { const c = document.getElementById('coin'), R = QREP.acaba(`${j}:${j}:${l}`), nou = R.gla; c.hidden = false; c.classList.toggle('mesu', !nou);
     if (nou) { c.innerHTML = ESP.GLA || ESP.COIN; try { ESP.ding(); } catch {} try { ESP.glaVa(top ? 4700 : 2800); } catch {} }
-    else { c.innerHTML = ESP.COIN + `<b>+${R.n}</b>`; /* v527: repetir = MONEDA; v533 (ella): el número puja: +1, +2, +3… (les monedes d'aquest joc i nivell) */ /* v513 (ella): la gla i «+1» al costat, grans */ try { ESP.ding(); } catch {} try { ESP.mesVa(top ? 4700 : 3000); } catch {} }
+    else { c.innerHTML = ESP.COIN; /* v541 (ella): la moneda sola */ /* v527: repetir = MONEDA; v533 (ella): el número puja: +1, +2, +3… (les monedes d'aquest joc i nivell) */ /* v513 (ella): la gla i «+1» al costat, grans */ try { ESP.ding(); } catch {} try { ESP.mesVa(top ? 4700 : 3000); } catch {} }
     pinta(j); };
   return {pinta, final, te, mes};
 })();

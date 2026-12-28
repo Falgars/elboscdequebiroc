@@ -890,3 +890,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - GUIA, DIAPOSITIVA 2 EN TARGETES (28-12-2026, ella tria la C de 4 opcions: A grans, B al bosc, C targetes, D moneda gran; PUBLICAT v539): cada premi en una targeta de color i la moneda a sota.
 
 - GUIA, ÚLTIMA DIAPOSITIVA (28-12-2026, ella: «Faltaria una última diapositiva… No li vull dir moneda per deslligar-ho a res econòmic… la imatge d'un dau igual a moneda»; tria la A; «Cc»; PUBLICAT v540): dau = moneda, «Com més jugues, més aprens.» Descartat «Juga més i guanyaràs més» (sona a apostes). Nom possible per a la moneda, si mai en cal: «fulla d'or» (idea de Claude, no decidit).
+
+- LA MONEDA, A LA CARPETA DEL JOC (28-12-2026, ella: «No cal el més 1… La moneda. Ja està»; «la moneda hauria d'haver anat a parar a la carpeta»; «No sé què fer amb els nivells… Què faries tu?»; «Cc»; PUBLICAT v541): nivells sempre nets; premi + moneda amb número a la carpeta de cada joc (Vocabulari i Gramàtica); pantalla final amb la moneda sola a tota l'app.
