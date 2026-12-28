@@ -908,3 +908,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 29-12-2026 (v547, ella: «Cc»): botó rodó per canviar de món (butaca a les 5 cases, arbre al racó), al mateix lloc, amb una pregunta abans de canviar; 0/40 dins del botó del progrés («No m'agrada que tapi la lluna»); diapositiva «Com vols aprendre?»: la B, amb la butaca, el prestatge i el llum del racó (idea d'ella: «per fer joc amb després»).
 
 - 29-12-2026 (v548, ella: «A Cc»): a «Com vols aprendre?», l'A diu «Entrar al bosc» (abans «Seguir el camí»); la B, «Triar el tema», igual. La portada continua dient «Entra al bosc».
+
+- 29-12-2026 (v549, ella: «Cc»): diapositiva 3, «Aquests són els apartats:» a dalt (abans, a baix, «Cada apartat, el seu premi.», massa semblant a «Cada joc, un premi.»). Provat amb personatges; ella: sense.
