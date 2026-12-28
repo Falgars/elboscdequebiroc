@@ -53,7 +53,8 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .fly{fill:#fff2a0;filter:drop-shadow(0 0 6px #ffe066) drop-shadow(0 0 14px rgba(255,214,90,.8));animation:glow 4s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
-.cuca{pointer-events:all;cursor:default}
+.cuca{pointer-events:all;cursor:default;touch-action:manipulation}
+.cuca.llum .disc{filter:drop-shadow(0 0 14px #fff3a0) drop-shadow(0 0 40px #ffd84a)}
 .hero .copy{pointer-events:none}.hero .copy a,.hero .copy button{pointer-events:auto}   /* 21-12-2026: els tocs passen a través del títol fins a la cuca */
 .cuca.llum .fly{animation:none;opacity:1;filter:drop-shadow(0 0 10px #fff3a0) drop-shadow(0 0 28px #ffd84a)}
 .obres{position:relative;display:inline-block;margin:6px auto 18px;padding:8px 18px;background:linear-gradient(#a8743f,#8a5a2b);border:2px solid #5c3a17;border-radius:8px;color:#fff3d6;font-weight:800;font-size:19px;letter-spacing:.02em;transform:rotate(-2.5deg);box-shadow:0 4px 0 rgba(0,0,0,.25)}
@@ -220,7 +221,7 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
     </defs>
     <rect width="1440" height="800" fill="url(#sky)"/>
     <circle cx="840" cy="200" r="170" fill="url(#moon)"/>
-    <circle cx="840" cy="200" r="46" fill="#fff3cf"/>
+    <g id="lluna" class="cuca"><circle cx="840" cy="200" r="80" fill="transparent"/><circle class="disc" cx="840" cy="200" r="46" fill="#fff3cf"/></g><!-- 28-12-2026 (ella): la PORTA SECRETA = 10 tocs a la LLUNA -->
     <!-- far ridge -->
     <path d="M0 470 Q200 400 380 450 T760 430 T1120 410 T1440 440 V800 H0Z" fill="#2c5a45"/>
     <g fill="#24503d">
@@ -247,7 +248,7 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
     <g>
       <circle class="fly" cx="600" cy="520" r="6.4"/><circle class="fly" cx="880" cy="600" r="4.8" style="animation-delay:1.2s"/>
       <circle class="fly" cx="980" cy="480" r="5.6" style="animation-delay:2.1s"/><circle class="fly" cx="420" cy="620" r="4.8" style="animation-delay:.6s"/>
-      <g id="cuca" class="cuca"><circle cx="760" cy="460" r="46" fill="transparent"/><circle class="fly" id="cucal" cx="760" cy="460" r="4.0" style="animation-delay:3s"/></g><!-- 21-12-2026 (ella): la PORTA SECRETA = la cuca de llum MÉS A PROP DE LA LLUNA, 6 tocs --><circle class="fly" cx="1150" cy="640" r="6.4" style="animation-delay:1.7s"/>
+      <g id="cuca"><circle cx="760" cy="460" r="46" fill="transparent"/><circle class="fly" id="cucal" cx="760" cy="460" r="4.0" style="animation-delay:3s"/></g><!-- (21 a 28-12-2026, la porta secreta era aquesta cuca) --><circle class="fly" cx="1150" cy="640" r="6.4" style="animation-delay:1.7s"/>
       <circle class="fly" cx="300" cy="500" r="4.0" style="animation-delay:2.6s"/>
     </g>
   </svg>
@@ -352,8 +353,8 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
 }
 </script>
 <script>
-/* PORTA DEL BOSC (21-12-2026, ella): mentre està EN CONSTRUCCIÓ, «Entra al bosc» només funciona si s'ha tocat 6 vegades
-   la cuca de llum de la dreta. El mòbil ho recorda. Sense el secret: missatge «El bosc encara s'està preparant». */
+/* PORTA DEL BOSC (21-12-2026, ella): mentre està EN CONSTRUCCIÓ, «Entra al bosc» només funciona si s'ha tocat 10 vegades
+   la lluna (28-12-2026; abans, 6 vegades una cuca de llum). El mòbil ho recorda. Sense el secret: missatge «El bosc encara s'està preparant». */
 (() => {
   const K = 'quebiroc-porta', obert = () => { try { return localStorage.getItem(K) === '1'; } catch { return false; } };
   if (obert()) document.getElementById('avl').hidden = false;   // v521: l'enllaç a l'avís, només amb el secret
@@ -362,7 +363,7 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
   document.getElementById('avx').onclick = () => { av.hidden = true; };
   av.addEventListener('click', e => { if (e.target === av) av.hidden = true; });
   let n = 0, t0 = 0; document.querySelectorAll('.cuca').forEach(c => c.addEventListener('pointerdown', e => { e.preventDefault(); const t = Date.now(); if (t - t0 > 1500) n = 0; t0 = t; n++;
-    if (n >= 6)   /* 21-12-2026 (ella): 6 tocs */ { n = 0; try { localStorage.setItem(K, '1'); } catch {} c.classList.add('llum');
+    if (n >= 10)   /* 28-12-2026 (ella): 10 tocs a la lluna */ { n = 0; try { localStorage.setItem(K, '1'); } catch {} c.classList.add('llum');
       try { const A = new (window.AudioContext || window.webkitAudioContext)(), z = A.currentTime; [880, 1175, 1568].forEach((f, i) => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, z + i * .12); g.gain.linearRampToValueAtTime(.12, z + i * .12 + .02); g.gain.exponentialRampToValueAtTime(.001, z + i * .12 + .5); o.connect(g).connect(A.destination); o.start(z + i * .12); o.stop(z + i * .12 + .55); }); } catch {}
       setTimeout(() => c.classList.remove('llum'), 2500); } }));
 })();
