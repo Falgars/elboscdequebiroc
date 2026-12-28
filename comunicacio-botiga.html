@@ -97,7 +97,7 @@ Object.entries(D).forEach(([k, d]) => {
 document.querySelectorAll('[data-all]').forEach(b => b.onclick = () => {
   const k = b.dataset.all, els = [...document.querySelectorAll('#l-' + k + ' .say')], tx = D[k].l.map(x => x[1]);
   run++; const me = run; try { speechSynthesis.cancel(); } catch {}
-  const go = i => { if (me !== run) return; if (i >= els.length) { mark(null); return; } mark(els[i]); els[i].scrollIntoView({block: 'nearest', behavior: 'smooth'}); say(tx[i], () => setTimeout(() => go(i + 1), 350)); };
+  const go = i => { if (me !== run) return; if (i >= els.length) { mark(null); COMQ.apunta('botiga:' + k); return; } mark(els[i]); els[i].scrollIntoView({block: 'nearest', behavior: 'smooth'}); say(tx[i], () => setTimeout(() => go(i + 1), 350)); };
   go(0); });
 const show = () => { const v = D[location.hash.slice(1)] ? location.hash.slice(1) : '';
   $('menu').hidden = !!v; Object.keys(D).forEach(k => $(k).hidden = k !== v);
@@ -106,7 +106,7 @@ const show = () => { const v = D[location.hash.slice(1)] ? location.hash.slice(1
 addEventListener('hashchange', show); show();
 </script>
 <script src="simbols.js"></script>
-<script>/* 9-12-2026 (ella): FLOR grisa a cada carpeta de Comunicació; s’il·luminarà quan Comunicació doni punts */ document.querySelectorAll('.bub').forEach(b => SIMB.put(b, 'flor', false));</script>
+<script src="espurnes.js"></script><script src="com-marques.js"></script><script>/* v536: tic verd = escoltat fins al final. Abans, una flor grisa que ningú podia guanyar */ { const P = 'botiga'; COMQ.PAG[P].forEach(d => { COMQ.cantonada(document.querySelector('.bub[href="#' + d + '"]'), P + ':' + d); COMQ.boto(document.querySelector('[data-all="' + d + '"]'), P + ':' + d); }); }</script>
 <script src="tabbar.js"></script>
 </body>
 </html>

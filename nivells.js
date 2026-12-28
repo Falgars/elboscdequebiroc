@@ -27,7 +27,7 @@ window.NIV = (() => {
   const GRA = [
     [{n: "L'abecedari", i: 'Aa', k: '#1f9bd1', h: 'colors-apren.html?t=ab', t: 'ab'}, {n: 'Les vocals', i: 'a e', k: '#e0503a'}, {n: 'Les consonants', i: 'b d', k: '#ef8a25'}, {n: 'Lletres especials', i: 'ç ny', k: '#2f9e5e'}, {n: "L'apòstrof", i: "l'", k: '#7a5cf0'}],
     [{n: 'El, la, un, una', i: 'el', k: '#1f9bd1'}, {n: 'Masculí i femení', i: 'o a', k: '#d9488f'}, {n: 'Singular i plural', i: '1 2', k: '#2f9e5e'}, {n: 'Aquest i aquell', i: '👉', k: '#ef8a25'}, {n: 'Meu, teu, seu', i: 'meu', k: '#7a5cf0'}],
-    [{n: 'Ser i estar', i: 'sóc', k: '#1f9bd1'}, {n: 'El present (regulars)', i: 'parlo', k: '#2f9e5e'}, {n: 'El present (irregulars)', i: 'vaig', k: '#ef8a25'}, {n: 'El passat', i: 'ahir', k: '#7a5cf0'}, {n: 'El futur i el condicional', i: 'demà', k: '#0f9aa6'}],
+    [{n: 'Ser i estar', i: 'soc', k: '#1f9bd1'}, {n: 'El present (regulars)', i: 'parlo', k: '#2f9e5e'}, {n: 'El present (irregulars)', i: 'vaig', k: '#ef8a25'}, {n: 'El passat', i: 'ahir', k: '#7a5cf0'}, {n: 'El futur i el condicional', i: 'demà', k: '#0f9aa6'}],
     [{n: 'Les preguntes', i: '?', k: '#1f9bd1'}, {n: 'Paraules de lloc', i: '📍', k: '#2f9e5e'}, {n: 'Sempre, mai, sovint', i: '🔁', k: '#ef8a25'}, {n: 'I, però, perquè', i: 'i', k: '#7a5cf0'}, {n: 'Comparar', i: '⚖️', k: '#0f9aa6'}],
     [{n: 'Verbs amb -se', i: '-se', k: '#1f9bd1'}, {n: "M'agrada, m'agraden", i: '❤️', k: '#d9488f'}, {n: 'Haver de i caldre', i: 'cal', k: '#2f9e5e'}, {n: 'Els pronoms febles', i: 'en', k: '#ef8a25'}, {n: 'Accentuació', i: 'à é', k: '#7a5cf0', h: 'gramatica.html#acc', ts: ['sil', 'agu', 'dia', 'die']}]];   // 23-12-2026 (ella): «Els accents» → carpeta ACCENTUACIÓ amb 4 temes
   // la carpeta ACCENTUACIÓ (gramatica.html#acc): t = id a tema.js; sense h = «Aviat»
@@ -127,4 +127,36 @@ window.NIV = (() => {
     const sobra = innerHeight - hh() - 12 - (box.getBoundingClientRect().bottom - h.getBoundingClientRect().top); if (sobra > 0) box.style.paddingBottom = (parseFloat(getComputedStyle(box).paddingBottom) || 0) + sobra + 'px';   // l'últim nivell també ha de poder pujar fins a dalt
     try { history.scrollRestoration = 'manual'; } catch {} go(); };   /* 23-12-2026 (ella: «la barra de sota fa un salt estrany»): un sol salt, de seguida (abans 3 salts: ara, al cap d'un instant i als 150 ms) i el navegador ja no hi torna a posar la pàgina on era */
   return {nom, nomBr, nomCurt, reptesNiv, ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
+})();
+
+/* ★ QREP: LES MARQUES DE REPTES (v536; 28-12-2026, ella: «quadrats a tot arreu… Els deu primers jocs, glans, cap a l'arbre de casa. Els següents, moneda. Quan estàs a zona dos no perds res… els deu primers que facis, encara que repeteixis… A cada zona igual, tot s'acumula. Cc»)
+   Una UNITAT = un quadrat: «carpeta:ronda:nivell» · «vent:vent:nivell» · «abc:abc:nivell:tros» · «dia:repte:nivell».
+   En acabar-la: si en aquesta ZONA encara no hi ha 10 glans i aquesta unitat encara no n'hi ha donat cap → GLA; si no → MONEDA. (Cada quadrat, com a molt una gla per zona.)
+   Glans: `quebiroc-reptes-fets` (id de la unitat; a partir de la 2a zona, «id@zona») + `quebiroc-reptes-nivell`. Monedes: `quebiroc-reptes-mes` {'<unitat>|<zona>': n}. */
+window.QREP = (() => {
+  const RF = 'quebiroc-reptes-fets', RN = 'quebiroc-reptes-nivell', RM = 'quebiroc-reptes-mes', ll = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  /* noms d'abans de la v536 → unitat */
+  (() => { const F = ll(RF, []), N = ll(RN, {}), M = ll(RM, {}); let c = false;
+    F.forEach((f, i) => { if (/^dia:[^:@]+$/.test(f)) { const u = f + ':0'; F[i] = u; if (N[f]) { N[u] = N[f]; delete N[f]; } c = true; } });
+    Object.keys(M).forEach(k => { const [id, z] = k.split('|'), p = id.split(':'); if (p.length !== 2) return; let u;
+      if (['vent', 'sis', 'temes', 'volen'].includes(p[0])) u = `${p[0]}:${p[0]}:${p[1]}`; else if (p[0] === 'abc') u = `abc:abc:${p[1]}:0`; else if (p[0] === 'dia') u = id + ':0'; else { const f = F.find(x => x.startsWith(id + ':')); u = id + ':' + (f ? f.split('@')[0].split(':')[2] : 0); }
+      const q = u + '|' + (z || 1); M[q] = (M[q] || 0) + M[k]; delete M[k]; c = true; });
+    if (c) { put(RF, F); put(RN, N); put(RM, M); } })();
+  const glans = u => ll(RF, []).filter(f => f === u || f.startsWith(u + '@')).length;
+  const mons = u => { const M = ll(RM, {}); return Object.keys(M).reduce((a, k) => a + (k.split('|')[0] === u ? M[k] : 0), 0); };
+  const feta = u => glans(u) + mons(u) > 0;
+  const zona = () => { const z = NIV.n(), N = NIV.reptesNiv(); return ll(RF, []).filter(f => (N[f] || 1) === z); };
+  const teGla = u => zona().some(f => f === u || f.startsWith(u + '@')), plena = () => zona().length >= 10;
+  const acaba = u => { const z = NIV.n(); if (!plena() && !teGla(u)) { const F = ll(RF, []), id = F.includes(u) ? u + '@' + z : u; F.push(id); put(RF, F); const N = ll(RN, {}); N[id] = z; put(RN, N); return {gla: true}; }
+    const M = ll(RM, {}), k = u + '|' + z; M[k] = (M[k] || 0) + 1; put(RM, M); return {gla: false, n: mons(u)}; };
+  const RODO = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="11" y="11" width="78" height="78" rx="25" fill="#e4e7e3" stroke="#fff" stroke-width="7"/><rect x="7" y="7" width="86" height="86" rx="29" fill="none" stroke="#8f9a8c" stroke-width="3"/></svg>';
+  const st = document.createElement('style'); st.textContent = '.qmk{display:inline-flex;align-items:center;gap:4px;line-height:1;flex:none}.qmk svg{width:var(--qs,32px)!important;height:var(--qs,32px)!important;display:block;flex:none;animation:none!important}.qmk b{font:800 calc(var(--qs,32px)*.62)/1 Quicksand,sans-serif!important;color:#6b3f1a!important;margin:0 2px 0 -1px}'; document.head.appendChild(st);
+  /* marca sencera: quadrat, o gla i moneda amb el número (si n'hi ha més d'una) */
+  const marca = u => { const g = glans(u), m = mons(u), n = x => x > 1 ? `<b>${x}</b>` : ''; return `<span class="qmk" role="img" aria-label="${g || m ? [g && g + (g > 1 ? ' glans' : ' gla'), m && m + (m > 1 ? ' monedes' : ' moneda')].filter(Boolean).join(' i ') : 'per fer'}">${g || m ? (g ? ESP.GLA + n(g) : '') + (m ? ESP.COIN + n(m) : '') : RODO}</span>`; };
+  /* marca petita: un sol dibuix per unitat (gla, moneda o quadrat) */
+  const mini = us => `<span class="qmk" role="img" aria-label="${us.filter(feta).length} de ${us.length} fets">${us.map(u => glans(u) ? ESP.GLA : mons(u) ? ESP.COIN : RODO).join('')}</span>`;
+  /* una carpeta: un sol dibuix per a totes les seves unitats («prefixos», p. ex. «animals:») */
+  const grup = ps => { const F = ll(RF, []), M = Object.keys(ll(RM, {})), hi = L => L.some(x => ps.some(p => x.startsWith(p))); return `<span class="qmk" aria-hidden="true">${hi(F) ? ESP.GLA : hi(M) ? ESP.COIN : RODO}</span>`; };
+  const ronda = p => ll(RF, []).some(x => x.startsWith(p)) || Object.keys(ll(RM, {})).some(x => x.startsWith(p));
+  return {acaba, glans, mons, feta, teGla, plena, marca, mini, grup, ronda, RODO};
 })();

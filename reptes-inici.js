@@ -59,10 +59,10 @@ window.QGLANS = (() => {
   document.head.appendChild(st);
   const GLA = si => `<svg viewBox="0 0 30 40" aria-hidden="true"${si ? ' class="si"' : ''}><path class="cos" d="M6 15 C5 27 10 35 15 38 C20 35 25 27 24 15Z"/><path d="M15 9 V3" stroke="#6b3f1a" stroke-width="3" stroke-linecap="round"/><rect x="4" y="9" width="22" height="7" rx="3.5" fill="#7a4a22"/></svg>`;
   const pinta = j => document.querySelectorAll('.lv').forEach(b => { const l = +b.dataset.l; let g = b.querySelector('.tr'); if (!g) { g = document.createElement('span'); g.className = 'tr'; b.appendChild(g); b.classList.add('gl'); }
-    const s = te(j, l), m = mes(j, l); g.innerHTML = GLA(s) + (m ? `<b class="mes"><i>${ESP.COIN}</i>${m}</b>` : ''); g.setAttribute('role', 'img'); g.setAttribute('aria-label', (s ? 'gla aconseguida' : 'encara sense gla') + (m ? `, i ${m} monedes` : '')); });
-  const final = (j, l, top) => { const c = document.getElementById('coin'), nou = !te(j, l); c.hidden = false; c.classList.toggle('mesu', !nou);
-    if (nou) { const F = llegeix(RF, []); F.push(`${j}:${j}:${l}`); try { localStorage.setItem(RF, JSON.stringify(F)); } catch {} c.innerHTML = ESP.GLA || ESP.COIN; try { ESP.ding(); } catch {} try { ESP.glaVa(top ? 4700 : 2800); } catch {} }
-    else { const M = llegeix(MES, {}), k = `${j}:${l}|${window.NIV ? NIV.n() : 1}`; M[k] = (M[k] || 0) + 1; try { localStorage.setItem(MES, JSON.stringify(M)); } catch {} c.innerHTML = ESP.COIN + `<b>+${mes(j, l)}</b>`; /* v527: repetir = MONEDA; v533 (ella): el número puja: +1, +2, +3… (les monedes d'aquest joc i nivell) */ /* v513 (ella): la gla i «+1» al costat, grans */ try { ESP.ding(); } catch {} try { ESP.mesVa(top ? 4700 : 3000); } catch {} }
+    g.innerHTML = QREP.marca(`${j}:${j}:${l}`); });   /* v536: quadrat → gla i monedes (abans GLA(s) + monedes) */
+  const final = (j, l, top) => { const c = document.getElementById('coin'), R = QREP.acaba(`${j}:${j}:${l}`), nou = R.gla; c.hidden = false; c.classList.toggle('mesu', !nou);
+    if (nou) { c.innerHTML = ESP.GLA || ESP.COIN; try { ESP.ding(); } catch {} try { ESP.glaVa(top ? 4700 : 2800); } catch {} }
+    else { c.innerHTML = ESP.COIN + `<b>+${R.n}</b>`; /* v527: repetir = MONEDA; v533 (ella): el número puja: +1, +2, +3… (les monedes d'aquest joc i nivell) */ /* v513 (ella): la gla i «+1» al costat, grans */ try { ESP.ding(); } catch {} try { ESP.mesVa(top ? 4700 : 3000); } catch {} }
     pinta(j); };
   return {pinta, final, te, mes};
 })();

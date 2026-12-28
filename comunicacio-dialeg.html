@@ -63,7 +63,7 @@ body.jugant{padding-bottom:0}body.jugant .tabbar,body.jugant .prem,body.jugant .
 .say{border:3px solid var(--bc,#cfdcf7)!important}.say .nm{color:var(--nc,#14261e)!important}.msg .av{background:var(--ac)!important}
 </style>
 <script src="comunicacio-dialegs.js"></script>
-<script>window.TEMA_NOLINKS = 1;</script><script src="tema.js"></script><script src="espurnes.js"></script><script src="simbols.js"></script>
+<script>window.TEMA_NOLINKS = 1;</script><script src="tema.js"></script><script src="espurnes.js"></script><script src="simbols.js"></script><script src="com-marques.js"></script>
 </head>
 <body data-tab="com">
 <header>
@@ -104,7 +104,7 @@ const pinta = d => { cur = d;
 $('chat').addEventListener('click', e => { const l = e.target.closest('.say'); if (!l || !cur) return; run++; try { speechSynthesis.cancel(); } catch {} mark(l); say(cur.l[l.dataset.i][1], () => mark(null)); });
 $('all').onclick = () => { if (!cur) return; const els = [...document.querySelectorAll('#chat .say')], tx = cur.l.map(x => x[1]);
   run++; const me = run; try { speechSynthesis.cancel(); } catch {}
-  const go = i => { if (me !== run) return; if (i >= els.length) { mark(null); return; } mark(els[i]); els[i].scrollIntoView({block: 'nearest', behavior: 'smooth'}); say(tx[i], () => setTimeout(() => go(i + 1), 350)); };
+  const go = i => { if (me !== run) return; if (i >= els.length) { mark(null); COMQ.apunta(TK + ':' + cur.id); return; } mark(els[i]); els[i].scrollIntoView({block: 'nearest', behavior: 'smooth'}); say(tx[i], () => setTimeout(() => go(i + 1), 350)); };
   go(0); };
 // JOC «COMPLETA EL DIÀLEG» (v528). Un forat darrere l'altre; es toca la paraula de baix. Bé = verda i la veu diu la frase; malament = tremola i mig segon quiet. Sense rellotge ni nivells. 2 punts per paraula encertada a la primera.
 const mescla = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -133,12 +133,12 @@ $('pau').innerHTML = '<svg viewBox="0 0 100 120" aria-hidden="true"><g stroke-li
 const show = () => { const [h, m] = location.hash.slice(1).split('/'), d = T.d.find(x => x.id === h), j = !!d && m === 'joc' && d.n > 0;
   $('menu').hidden = !!d; $('view').hidden = !d || j; $('joc').hidden = $('calaix').hidden = !j; $('fi').hidden = true; document.body.classList.toggle('jugant', j); clearTimeout(tv); J = null; if (d && !j) pinta(d);
   $('ttl').textContent = j ? 'Completa el diàleg' : d ? d.t : T.t; $('back').setAttribute('href', j ? '#' + d.id : d ? '#' : 'comunicacio.html');
-  if (d) { $('jocb').hidden = !d.n; $('jocb').href = '#' + d.id + '/joc'; $('jflor').innerHTML = SIMB.flor(QPUNTS.comFets().includes(TK + ':' + d.id)); $('tdia').href = '#' + d.id; $('talt').href = '#'; }
+  if (d) { $('jocb').hidden = !d.n; $('jocb').href = '#' + d.id + '/joc'; $('jflor').innerHTML = '<span class="qmk">' + COMQ.premi(TK + ':' + d.id) + '</span>'; COMQ.boto($('all'), TK + ':' + d.id); document.querySelectorAll('.cmq').forEach(i => { i.innerHTML = COMQ.marques(i.dataset.id); }); $('tdia').href = '#' + d.id; $('talt').href = '#'; }
   document.documentElement.style.setProperty('--c', T.k);
   run++; try { speechSynthesis.cancel(); } catch {} mark(null); scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 30); if (j) { ordre = null; inici(d, true); say('Posa cada paraula al seu lloc.'); } };
 addEventListener('hashchange', show); show();
 </script>
-<script>document.querySelectorAll('.bub').forEach(b => SIMB.put(b, 'flor', QPUNTS.comFets().includes(TK + ':' + b.hash.slice(1))));</script>
+<script>document.querySelectorAll('.bub').forEach(b => COMQ.cantonada(b, TK + ':' + b.hash.slice(1)));   /* v536: tic (escoltat) i, si hi ha joc, quadrat → flor */</script>
 <script src="tabbar.js"></script>
 </body>
 </html>

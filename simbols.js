@@ -18,7 +18,7 @@
       s.className = 'simb' + (on ? ' on' : ''); s.setAttribute('aria-label', on ? 'Fet' : 'Per fer'); s.innerHTML = (kind === 'gla' ? gla : kind === 'tick' ? tick : kind === 'moneda' ? moneda : flor)(!!on);   /* 17-12-2026 (ella): a Reptes, cada ronda i cada joc = ✓ (dona una moneda de 50, no una gla) */ /* 15-12-2026 (ella, «tot igual» que Vocabulari): el PREMI de l'apartat (gris → de color); abans tick(!!on) */ el.appendChild(s); },
     // Reptes: rondes fetes (llista «carpeta:ronda:nivell»)
     fets() { try { return JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch { return []; } },
-    ronda(ck, id) { return SIMB.fets().some(f => f.startsWith(ck + ':' + id + ':')); },
+    ronda(ck, id) { if (window.QREP) return QREP.ronda(ck + ':' + id + ':');   /* v536: gla o moneda */ return SIMB.fets().some(f => f.startsWith(ck + ':' + id + ':')); },
     carpeta(ck) { let ids = null; try { ids = JSON.parse(localStorage.getItem('quebiroc-reptes-rondes-' + ck)); } catch {}
       return !!(ids && ids.length && ids.every(id => SIMB.ronda(ck, id))); }};
   // 9-12-2026 (ella, opció c): GLA QUE S'OMPLE de baix a dalt (frac 0-1) = punts que porta cap a la gla següent (25/50/75/100)

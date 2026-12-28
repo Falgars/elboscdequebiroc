@@ -22,6 +22,7 @@ main{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 14px 30px;max-
 .fulla:active{transform:scale(.97)}
 .fulla.off{pointer-events:none}.fulla.off span{font-size:20px;letter-spacing:0}.fulla span.ll{font-size:clamp(26px,8vw,34px);letter-spacing:0;line-height:1.1}
 .fulla .pr{position:absolute;right:6%;top:6%;width:clamp(34px,10vw,44px);height:clamp(34px,10vw,44px)}
+.fulla .mks{position:absolute;right:3%;top:2%;--qs:34px;font-style:normal}.fulla .mks .qmk{position:static;transform:none;text-shadow:none;letter-spacing:0}.fulla .mks svg{position:static;inset:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}.fulla .mks.nou{--qs:27px}.fulla .mks.nou .qmk{display:grid;grid-template-columns:repeat(3,auto);gap:3px}
 .fulla .nd{position:absolute;right:calc(6% + clamp(34px,10vw,44px) + 2px);top:6%;height:clamp(34px,10vw,44px);display:flex;align-items:center;padding:0 10px;border-radius:999px;background:#fff;color:#5c3510;font-weight:800;font-size:22px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
 </style>
 </head>
@@ -31,7 +32,7 @@ main{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 14px 30px;max-
   <h1>Seguim jugant</h1>
 </header>
 <main id="jocs"></main>
-<script src="simbols.js"></script>
+<script src="simbols.js"></script><script src="espurnes.js"></script>
 <script>
 (() => {
   // fulla de roure: lòbuls arrodonits a banda i banda + nervi central i tija
@@ -46,8 +47,9 @@ main{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 14px 30px;max-
     {href: 'reptes-temes.html', nom: 'Parelles de temes', de: 3 /* v518 (ella): una gla per nivell */, te: () => { try { return Math.min(3, (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).filter(x => x.startsWith('temes:')).length); } catch { return 0; } }, c: '#d64545', d: '#7a1e1e', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('temes:')); } catch { return false; } }}   /* 17-12-2026 (ella): substitueix «La lletra» (reptes-lletra.html, amagat: la correcció no era acurada) */,
     {href: 'reptes-volen.html', nom: 'Lletres que volen', de: 3 /* v522 (ella): una gla per nivell */, te: () => { try { return Math.min(3, (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).filter(x => x.startsWith('volen:')).length); } catch { return 0; } }, c: '#2f86c9', d: '#1b4d78', fet: () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).some(x => x.startsWith('volen:')); } catch { return false; } }}   /* 17-12-2026 (ella) */
   ];
+  const US = j => { const c = j.href.slice(7, -5); return c === 'abc' ? [0, 1, 2].flatMap(l => [0, 1, 2].map(t => `abc:abc:${l}:${t}`)) : [0, 1, 2].map(l => `${c}:${c}:${l}`); };
   const AVIAT = 0;   // fulles «Aviat» (17-12-2026, ella: fora la fulla grisa; abans 1)
-  document.getElementById('jocs').innerHTML = J.map(j => `<a class="fulla" href="${j.href}" aria-label="${j.nom}${j.de ? `, ${j.te()} de ${j.de} glans` : ''}">${FULLA(j.c, j.d)}<span class="${j.nom.length > 4 ? 'll' : ''}">${j.nom}</span>${j.de ? `<b class="nd">${j.te()}/${j.de}</b>` : ''}<i class="pr" data-fet="${j.fet() ? 1 : 0}"></i></a>`).join('')
+  document.getElementById('jocs').innerHTML = J.map(j => `<a class="fulla" href="${j.href}" aria-label="${j.nom}${j.de ? `, ${j.te()} de ${j.de} glans` : ''}">${FULLA(j.c, j.d)}<span class="${j.nom.length > 4 ? 'll' : ''}">${j.nom}</span><i class="mks${j.de === 9 ? ' nou' : ''}">${QREP.mini(US(j))}</i></a>`   /* v536: un quadrat per nivell (ABC, 9: 3 nivells × 3 partides). Abans: «0/3» i la gla */).join('')
     + Array.from({length: AVIAT}, () => `<div class="fulla off" aria-hidden="true">${FULLA('#d9cbb4', '#b3a081')}<span>🌱 Aviat</span></div>`).join('');
   // la gla de Reptes a la cantonada: grisa → daurada quan el joc s'ha fet alguna vegada
   document.querySelectorAll('.pr').forEach(i => { try { SIMB.put(i, 'gla' /* v464; abans 'moneda' */, /* 23-12-2026: moneda grisa/daurada (abans 'tick') */ i.dataset.fet === '1'); } catch {} });

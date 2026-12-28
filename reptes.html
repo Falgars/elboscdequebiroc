@@ -56,13 +56,17 @@ main{padding:24px 20px 32px;max-width:720px;margin:0 auto;display:grid;gap:38px}
     <a class="folder" href="reptes-quiz.html?c=mat" style="--fc:#d99a1b;--ft:#a8740f"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6M3 6h6M15 6h6M4 15l5 5M9 15l-5 5M15 16h6M15 20h6"/></svg></span><span><strong>Matemàtiques</strong><!--<small>🌱🌿🌳</small>  24-12-2026 (ella): fora els 3 simbolets dels nivells, «més aviat molesten» --></span></a>
   </div>
 </main>
-<script src="simbols.js"></script>
+<script src="simbols.js"></script><script src="espurnes.js"></script>
 <script>/* 9-12-2026 (ella): GLA a cada carpeta de Reptes: gris → daurada quan totes les seves rondes s'han fet */
 document.querySelectorAll('.folder').forEach(f => { const h = f.getAttribute('href') || ''; const ck = h.startsWith('reptes-quiz') ? (new URLSearchParams(h.split('?')[1] || '').get('c') || 'animals') : null; if (!ck) return; /* 15-12-2026 (ella): carpeta = comptador «🌰 N/M» de rondes fetes, com Vocabulari (abans SIMB.put a la cantonada) */
   let ids = null; try { ids = JSON.parse(localStorage.getItem('quebiroc-reptes-rondes-' + ck)); } catch {}
   const M = ids && ids.length ? ids.length : ({animals: 12, geo: 8, mon: 11, pla: 6, cos: 4, esp: 4, tem: 4, mtr: 4, ter: 4, mat: 8, din: 4})[ck] || 0, N = ids ? ids.filter(id => SIMB.ronda(ck, id)).length : 0;
   const c = document.createElement('small'); c.className = 'rcnt2'; c.innerHTML = `${N}/${M}`;   /* 24-12-2026 (ella, a): només «0/7», sense la moneda de 50 (no s'entenia). Abans: `<i>${SIMB.moneda(N > 0)}</i>${N}/${M}` */   /* 17-12-2026 (ella): ✓ en lloc de gla */ f.querySelector('span:not(.ic)').appendChild(c); });
-const stc = document.createElement('style'); stc.textContent = '.rcnt2{display:flex!important;align-items:center;gap:6px;margin-top:6px;font:800 21px/1 Quicksand,sans-serif!important;background:rgba(0,0,0,.2);border-radius:999px;padding:4px 14px 4px 8px;width:max-content}.rcnt2 i{width:24px;height:30px;display:block}.rcnt2 i svg{width:100%;height:100%;display:block}'; document.head.appendChild(stc);</script>
-<script src="espurnes.js"></script><script src="tabbar.js"></script>
+const stc = document.createElement('style'); stc.textContent = '.rcnt2{display:flex!important;align-items:center;gap:6px;margin-top:6px;font:800 21px/1 Quicksand,sans-serif!important;background:rgba(0,0,0,.2);border-radius:999px;padding:4px 14px 4px 8px;width:max-content}.rcnt2 i{width:24px;height:30px;display:block}.rcnt2 i svg{width:100%;height:100%;display:block}'; document.head.appendChild(stc);
+/* v536 (28-12-2026, ella: «quadrats a totes les carpetes»): a la cantonada, un quadrat gris → gla (o moneda) quan s'hi ha fet alguna cosa */
+document.querySelectorAll('.folder, .day').forEach(f => { const h = f.getAttribute('href') || '', P = h.includes('dia') ? ['dia:'] : h.includes('jocs') ? ['abc:', 'vent:', 'sis:', 'temes:', 'volen:'] : [(new URLSearchParams(h.split('?')[1] || '').get('c') || 'animals') + ':'];
+  const i = document.createElement('i'); i.className = 'qcan'; i.innerHTML = QREP.grup(P); f.style.position = 'relative'; f.appendChild(i); });
+const stq = document.createElement('style'); stq.textContent = '.qcan{position:absolute;top:-10px;right:-6px;--qs:44px;font-style:normal;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}'; document.head.appendChild(stq);</script>
+<script src="tabbar.js"></script>
 </body>
 </html>
