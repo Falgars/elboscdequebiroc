@@ -9,7 +9,7 @@ window.COMQ = (() => {
   const fet = id => ll(K).includes(id);
   const joc = id => { const [t, d] = id.split(':'), D = window.COMD && COMD[t] && COMD[t].d.find(x => x.id === d); return !!D && (D.raw || D.l.map(x => x[1])).some(x => /\[/.test(x)); };
   const premi = id => { let m = 0; try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}; for (const k in M) if (k.split('|')[0] === 'com:' + id) m += M[k]; } catch {}
-    return ll('quebiroc-com-fets').includes(id) ? SIMB.flor(true) + (m ? ESP.COIN + (m > 1 ? `<b>${m}</b>` : '') : '') : QREP.RODO; };
+    return ll('quebiroc-com-fets').includes(id) ? SIMB.flor(true) + (m && !NIV.pres ? ESP.COIN + (m > 1 ? `<b>${m}</b>` : '') : '') : QREP.RODO; };
   const marques = id => `<span class="qmk">${joc(id) ? premi(id) : ''}${TIC(fet(id))}</span>`;
   const cantonada = (b, id) => { if (!b || b.querySelector('.cmq')) return; const i = document.createElement('i'); i.className = 'cmq'; i.dataset.id = id; i.innerHTML = marques(id); b.appendChild(i); };
   const apunta = id => { const F = ll(K), nou = !F.includes(id); if (nou) { F.push(id); try { localStorage.setItem(K, JSON.stringify(F)); } catch {} }

@@ -43,6 +43,8 @@ window.NIV = (() => {
     obert = lv => TOT_OBERT || tria() === 'B' || lv <= n() || !GRISOS.includes(lv);   // 27-12-2026 (ella, v529: «torna a fer grisos els nivells de 2 a 4»): grisos amb 🔒 fins que hi arribes; v530: «la 5 també grisa»
   // 27-12-2026 (ella, v524): NOMS DE LLOC en lloc de «Nivell N» («nivell» fa pensar que l'1 és més fàcil que el 5, i no és veritat). a = nom partit en dues ratlles; c = curt; cap = «Cap al…». El 1r, triat per ella (A)
   const LLOCS = [{a: ['La clariana', 'del bosc'], c: 'La clariana', cap: 'Cap a la clariana del bosc'}, {a: ['El roure', 'de la Queralt'], c: 'El roure', cap: 'Cap al roure de la Queralt'}, {a: ['La cova', 'del Roc'], c: 'La cova', cap: 'Cap a la cova del Roc'}, {a: ['El cim', 'del Biel'], c: 'El cim', cap: 'Cap al cim del Biel'}, {a: ['La cabana', 'd’en Pau'], c: 'La cabana', cap: 'Cap a la cabana d’en Pau'}];
+  // EL PRESTATGE (28-12-2026, ella, «A1 Cc», v545): el món dels temes (B, «Triar el tema»). Les mateixes activitats, sense premis ni noms de lloc: cercle gris → tic verd, «Zona 1»… Un sol lloc on mirar-ho: `NIV.pres`, `NIV.CERCLE`, `NIV.TIC` i la classe `pres` a <html>
+  const pres = tria() === 'B', CERCLE = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="39" fill="#eceeec" stroke="#fff" stroke-width="7"/><circle cx="50" cy="50" r="43" fill="none" stroke="#9aa39a" stroke-width="4"/></svg>', TIC = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#2f9e5e" stroke="#fff" stroke-width="5"/><path d="M30 52l14 14 28-31" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>'; if (pres) document.documentElement.classList.add('pres');
   const nom = lv => LLOCS[lv - 1].a.join(' '), nomBr = lv => LLOCS[lv - 1].a.join(' <br>'), nomCurt = lv => LLOCS[lv - 1].c;
   // CAPÇALERA DE NIVELL a les llistes dels apartats (mateix aspecte a tot arreu)
   const css = `.nivh{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font:800 22px/1.1 Quicksand,system-ui,sans-serif;color:#5a3a12}
@@ -81,7 +83,7 @@ window.NIV = (() => {
     + '#nivs .bubs{grid-template-columns:1fr;gap:9px}#nivs .bub{grid-template-columns:48px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;justify-items:start;text-align:left;min-height:var(--ih,54px);padding:4px 12px;border-radius:18px}#nivs .bub::after{bottom:-10px;width:16px;height:16px}#nivs .bub .em{grid-row:1/3;width:42px;height:42px;font-size:26px}#nivs .bub h2{grid-column:2;font-size:19px;line-height:1.1}#nivs .bub .sn{grid-column:2;font-size:15px;padding:1px 8px;line-height:1.2}'
     + '#nivs .nbs{gap:7px}#nivs .nb{min-height:var(--ih,60px);grid-template-columns:64px minmax(0,1fr)}#nivs .nb .pg{padding:6px 12px 6px 22px;gap:4px;background-size:auto}#nivs .nb .pg::before{left:78px}#nivs .nb h2{font-size:20px}#nivs .nb .soon2{font-size:15px;padding:2px 10px}#nivs .nb .ic{font-size:24px}#nivs .nb .gpd{width:40px!important;height:30px!important;top:-10px}body[data-tab="com"] main,body[data-tab="gram"] main{padding-top:14px}#nivs .nivh{margin:16px 0 8px}#nivs .nivh:first-child{margin-top:0}'; document.head.appendChild(st); }
   let cssPosat = false; const posaCss = () => { if (cssPosat) return; cssPosat = true; const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); };
-  const cap = lv => { posaCss(); return `<h2 class="nivh${obert(lv) ? '' : ' tancat'}" data-niv="${lv}"><b>${lv}</b>${nom(lv)}${obert(lv) ? '' : ' <span class="cad" aria-label="tancat">🔒</span>'}</h2>`; };
+  const cap = lv => { posaCss(); if (pres) return `<h2 class="nivh" data-niv="${lv}">Zona ${lv}</h2>`; return `<h2 class="nivh${obert(lv) ? '' : ' tancat'}" data-niv="${lv}"><b>${lv}</b>${nom(lv)}${obert(lv) ? '' : ' <span class="cad" aria-label="tancat">🔒</span>'}</h2>`; };
   // un element d'un nivell tancat: gris, cadenat i, si es toca, tremola
   const tanca = el => { posaCss(); el.classList.add('niv-tancat'); el.setAttribute('aria-disabled', 'true'); if (el.tagName === 'A') { el.dataset.href = el.getAttribute('href') || ''; el.removeAttribute('href'); }
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
@@ -102,7 +104,7 @@ window.NIV = (() => {
   // PASSAR DE NIVELL (ella, 23-12-2026, «Sí cc»): amb 10 + 10 + 10 (Vocabulari, Comunicació i Gramàtica del nivell on ets), a casa surt la CERIMÒNIA
   // i un botó per pujar al nivell següent. Reptes no hi compta. (Avui ningú no hi pot arribar: Comunicació encara no dona punts.)
   // 24-12-2026 (ella, camí del mig): també REPTES compta: 10 + 10 + 10 + 10 (omple casa i passes)
-  const potPassar = () => { if (n() >= 5 || typeof QPUNTS === 'undefined') return false; const P = QPUNTS.sec(n()); return ['Vocabulari', 'Comunicació', 'Gramàtica', 'Reptes'].every(k => (P[k] || 0) >= 1000); };
+  const potPassar = () => { if (pres || n() >= 5 || typeof QPUNTS === 'undefined') return false; const P = QPUNTS.sec(n()); return ['Vocabulari', 'Comunicació', 'Gramàtica', 'Reptes'].every(k => (P[k] || 0) >= 1000); };
   const IC = ['<svg viewBox="0 0 100 100"><path d="M50 7L62 37L94 39L69 59L77 91L50 73L23 91L31 59L6 39L38 37Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="5" stroke-linejoin="round"/></svg>',
     '<svg viewBox="-17 -17 34 34">' + [0, 1, 2, 3, 4, 5].map(i => `<ellipse cy="-7.4" rx="4.6" ry="7.4" transform="rotate(${i * 60})" fill="#b48be3" stroke="#7b55b8" stroke-width=".8"/>`).join('') + '<circle r="3.9" fill="#f6f2ff"/></svg>',
     '<svg viewBox="-20 -20 40 40"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
@@ -119,7 +121,7 @@ window.NIV = (() => {
   const vesAlNivell = box => { if (!box || box.querySelectorAll('.nivh').length < 2) return; const h = box.querySelector(`[data-niv="${n()}"]`); if (!h) return;
     const hd = document.querySelector('body > header'), hh = () => hd ? hd.getBoundingClientRect().height : 0;
     // cada nivell, una pantalla: espai abans de cada títol perquè el nivell de sota no es vegi fins que es tira endavant
-    const alt = innerHeight - hh() - 12 - 100, HS = [...box.querySelectorAll('.nivh')];
+    const alt = innerHeight - hh() - 12 - (pres ? 74 : 100), HS = [...box.querySelectorAll('.nivh')];
     // 23-12-2026 (ella: «les barres encara podrien ser més amples, hi ha espai»): els 5 temes s'eixamplen fins a omplir la pantalla del mòbil (entre 56 i 110 px)
     document.body.style.setProperty('--ih', Math.max(56, Math.min(110, Math.floor((alt - 64 - 5 * 13) / 5))) + 'px'); void box.offsetHeight;
     for (let i = 1; i < HS.length; i++) { const d = HS[i].getBoundingClientRect().top - HS[i - 1].getBoundingClientRect().top; if (d < alt) HS[i].style.setProperty('margin-top', (parseFloat(getComputedStyle(HS[i]).marginTop) || 0) + alt - d + 'px', 'important'); }
@@ -127,7 +129,7 @@ window.NIV = (() => {
     const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + (document.body.scrollTop || scrollY) - hh() - 12));
     const sobra = innerHeight - hh() - 12 - (box.getBoundingClientRect().bottom - h.getBoundingClientRect().top); if (sobra > 0) box.style.paddingBottom = (parseFloat(getComputedStyle(box).paddingBottom) || 0) + sobra + 'px';   // l'últim nivell també ha de poder pujar fins a dalt
     try { history.scrollRestoration = 'manual'; } catch {} go(); };   /* 23-12-2026 (ella: «la barra de sota fa un salt estrany»): un sol salt, de seguida (abans 3 salts: ara, al cap d'un instant i als 150 ms) i el navegador ja no hi torna a posar la pàgina on era */
-  return {tria, nom, nomBr, nomCurt, reptesNiv, ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
+  return {tria, pres, CERCLE, TIC, nom, nomBr, nomCurt, reptesNiv, ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
 })();
 
 /* ★ QREP: LES MARQUES DE REPTES (v536; 28-12-2026, ella: «quadrats a tot arreu… Els deu primers jocs, glans, cap a l'arbre de casa. Els següents, moneda. Quan estàs a zona dos no perds res… els deu primers que facis, encara que repeteixis… A cada zona igual, tot s'acumula. Cc»)
@@ -151,13 +153,13 @@ window.QREP = (() => {
   const acaba = u => { const z = NIV.n(); if (!plena() && !teGla(u)) { const F = ll(RF, []), id = F.includes(u) ? u + '@' + z : u; F.push(id); put(RF, F); const N = ll(RN, {}); N[id] = z; put(RN, N); return {gla: true}; }
     const M = ll(RM, {}), k = u + '|' + z; M[k] = (M[k] || 0) + 1; put(RM, M); return {gla: false, n: mons(u)}; };
   const RODO = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="11" y="11" width="78" height="78" rx="25" fill="#e4e7e3" stroke="#fff" stroke-width="7"/><rect x="7" y="7" width="86" height="86" rx="29" fill="none" stroke="#8f9a8c" stroke-width="3"/></svg>';
-  const st = document.createElement('style'); st.textContent = '.qmk{display:inline-flex;align-items:center;gap:4px;line-height:1;flex:none}.qmk svg{width:var(--qs,32px)!important;height:var(--qs,32px)!important;display:block;flex:none;animation:none!important}.qmk b{font:800 calc(var(--qs,32px)*.62)/1 Quicksand,sans-serif!important;color:#6b3f1a!important;margin:0 2px 0 -1px}'; document.head.appendChild(st);
+  const RODA = NIV.pres ? NIV.CERCLE : RODO; const st = document.createElement('style'); st.textContent = (NIV.pres ? '.qmk b{display:none!important}.pres .nivh{font-size:25px}.pres body.toplevel[data-tab="voc"] #topics{padding-top:0!important}.pres body.toplevel[data-tab="voc"] #topics .nivh{margin-bottom:14px!important}' : '') + '.qmk{display:inline-flex;align-items:center;gap:4px;line-height:1;flex:none}.qmk svg{width:var(--qs,32px)!important;height:var(--qs,32px)!important;display:block;flex:none;animation:none!important}.qmk b{font:800 calc(var(--qs,32px)*.62)/1 Quicksand,sans-serif!important;color:#6b3f1a!important;margin:0 2px 0 -1px}'; document.head.appendChild(st);
   /* marca sencera: quadrat, o gla i moneda amb el número (si n'hi ha més d'una) */
-  const marca = u => { const g = glans(u), m = mons(u), n = x => x > 1 ? `<b>${x}</b>` : ''; return `<span class="qmk" role="img" aria-label="${g || m ? [g && g + (g > 1 ? ' glans' : ' gla'), m && m + (m > 1 ? ' monedes' : ' moneda')].filter(Boolean).join(' i ') : 'per fer'}">${g || m ? (g ? ESP.GLA + n(g) : '') + (m ? ESP.COIN + n(m) : '') : RODO}</span>`; };
+  const marca = u => { const g = glans(u), m = mons(u), n = x => x > 1 ? `<b>${x}</b>` : ''; return `<span class="qmk" role="img" aria-label="${g || m ? [g && g + (g > 1 ? ' glans' : ' gla'), m && m + (m > 1 ? ' monedes' : ' moneda')].filter(Boolean).join(' i ') : 'per fer'}">${g || m ? (g ? ESP.GLA + n(g) : '') + (m && !(NIV.pres && g) ? ESP.COIN + n(m) : '') : RODA}</span>`; };
   /* marca petita: un sol dibuix per unitat (gla, moneda o quadrat) */
-  const mini = us => `<span class="qmk" role="img" aria-label="${us.filter(feta).length} de ${us.length} fets">${us.map(u => glans(u) ? ESP.GLA : mons(u) ? ESP.COIN : RODO).join('')}</span>`;
+  const mini = us => `<span class="qmk" role="img" aria-label="${us.filter(feta).length} de ${us.length} fets">${us.map(u => glans(u) ? ESP.GLA : mons(u) ? ESP.COIN : RODA).join('')}</span>`;
   /* una carpeta: un sol dibuix per a totes les seves unitats («prefixos», p. ex. «animals:») */
-  const grup = ps => { const F = ll(RF, []), M = Object.keys(ll(RM, {})), hi = L => L.some(x => ps.some(p => x.startsWith(p))); return `<span class="qmk" aria-hidden="true">${hi(F) ? ESP.GLA : hi(M) ? ESP.COIN : RODO}</span>`; };
+  const grup = ps => { const F = ll(RF, []), M = Object.keys(ll(RM, {})), hi = L => L.some(x => ps.some(p => x.startsWith(p))); return `<span class="qmk" aria-hidden="true">${hi(F) ? ESP.GLA : hi(M) ? ESP.COIN : RODA}</span>`; };
   const ronda = p => ll(RF, []).some(x => x.startsWith(p)) || Object.keys(ll(RM, {})).some(x => x.startsWith(p));
-  return {acaba, glans, mons, feta, teGla, plena, marca, mini, grup, ronda, RODO};
+  return {acaba, glans, mons, feta, teGla, plena, marca, mini, grup, ronda, RODO: RODA};
 })();

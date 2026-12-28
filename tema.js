@@ -331,9 +331,9 @@ window.QPUNTS = (() => {
   // v541 (28-12-2026, ella: «la moneda hauria d'haver anat a parar a la carpeta»): monedes d'UN joc = totes les vegades que s'ha acabat (qualsevol nivell), menys la de l'estel o la pedra
   const jocMon = (id, g) => { const t = tipus(id, g); if (!t) return 0; let F = null; try { F = (JSON.parse(localStorage.getItem('quebiroc-' + id + '-lv-fets')) || {})[g]; } catch {} const n = F && F.n ? F.n.reduce((a, x) => a + (x || 0), 0) : 1; return Math.max(0, n - (t === 'estel' ? 1 : 0)); };
   // el que va al costat del premi del joc: moneda (si el premi és estel o pedra) i el número, a partir de 2
-  const monJoc = (id, g) => { const m = jocMon(id, g), e = tipus(id, g) === 'estel'; return m > 1 || (e && m) ? `<span class="mj" aria-hidden="true">${e ? ESP.COIN : ''}${m > 1 ? `<b>${m}</b>` : ''}</span>` : ''; };
+  const monJoc = (id, g) => { if (NIV.pres) return ''; const m = jocMon(id, g), e = tipus(id, g) === 'estel'; return m > 1 || (e && m) ? `<span class="mj" aria-hidden="true">${e ? ESP.COIN : ''}${m > 1 ? `<b>${m}</b>` : ''}</span>` : ''; };
   // v543 (ella: «no hauria d'estar en un quadrat, hauria d'anar a fora»): monedes de tot el TEMA que no surten als dos quadrats, a la cantonada de la seva carpeta
-  const monTema = id => { let n = 0; try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}; for (const k in M) if (k.split('|')[0] === id) n += M[k]; } catch {} n -= parella(id).filter(g => tipus(id, g) === 'moneda').length; return n > 0 ? `<span class="mtem" role="img" aria-label="${n}">${ESP.COIN}${n > 1 ? `<b>${n}</b>` : ''}</span>` : ''; };
+  const monTema = id => { if (NIV.pres) return ''; let n = 0; try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}; for (const k in M) if (k.split('|')[0] === id) n += M[k]; } catch {} n -= parella(id).filter(g => tipus(id, g) === 'moneda').length; return n > 0 ? `<span class="mtem" role="img" aria-label="${n}">${ESP.COIN}${n > 1 ? `<b>${n}</b>` : ''}</span>` : ''; };
   const RODO = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="11" y="11" width="78" height="78" rx="25" fill="#e4e7e3" stroke="#fff" stroke-width="7"/><rect x="7" y="7" width="86" height="86" rx="29" fill="none" stroke="#8f9a8c" stroke-width="3"/></svg>';   /* ella: un QUADRAT de puntes rodones; una rodona ja semblava una moneda */
   const mesVoc = lv => { const NV = typeof NIV !== 'undefined' ? NIV : null; if (!NV || lv !== 1) return 0; const TN = temesNiv(NV), S = dosClar(NV, TN); let n = 0;
     Object.keys(TEMES).forEach(id => { if ((TEMES[id].sec || 'Vocabulari') !== 'Vocabulari' || rodones(id) /* aquí els de més són monedes */) return; premis(id).forEach(g => { const k = id + '/' + g; if ((TN[k] || 1) === 1 && !S.has(k)) n++; }); }); return n; };
@@ -346,5 +346,5 @@ window.QPUNTS = (() => {
   const reptes = () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch { return 0; } };
   const fet = id => nA(id) >= 4 || cobert(id);
   let fetM = false; const ok = () => { if (!fetM) { fetM = true; marca(); } };
-  return {sec, mesVoc, rodones, tipus, monedes, monJoc, monTema, RODO, fet: id => (ok(), fet(id)), cobert: id => (ok(), cobert(id)), n: nA, parella, desaParella, premis, comFets};
+  return {sec, mesVoc, rodones, tipus, monedes, monJoc, monTema, RODO: typeof NIV !== 'undefined' && NIV.pres ? NIV.CERCLE : RODO, fet: id => (ok(), fet(id)), cobert: id => (ok(), cobert(id)), n: nA, parella, desaParella, premis, comFets};
 })();

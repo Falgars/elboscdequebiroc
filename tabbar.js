@@ -123,7 +123,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
         try {
           const html = await (await fetch('index.html')).text();
           const doc = new DOMParser().parseFromString(html, 'text/html');
-          /* v543 (ella): a l'entrada i al «?» de casa, 4 diapositives (sense data-fora); a cada apartat, la seva i la de la moneda */ const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl:not([data-fora])')] : [doc.querySelectorAll('#slides .sl.sec')[SEC], doc.querySelector('#slides .sl[data-fora="mon"]')].filter(Boolean), s = all[0];
+          /* v543 (ella): a l'entrada i al «?» de casa, 4 diapositives (sense data-fora); a cada apartat, la seva i la de la moneda */ const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl:not([data-fora])')] : [doc.querySelectorAll('#slides .sl.sec')[SEC], window.NIV && NIV.pres ? null : doc.querySelector('#slides .sl[data-fora="mon"]')].filter(Boolean), s = all[0]; if (window.NIV && NIV.pres && SEC !== 'tot') all.forEach(x => { const e = x.querySelector('.eq'); if (e) e.remove(); });   /* v545: al prestatge, una sola diapositiva, sense premis */
           if (!s) return;
           {   // (8-12-2026: sempre) els dibuixos de les 2 primeres diapositives tenen l'estil a la portada: el copiem (només .art/.a1-.a4 i les seves animacions)
             const css = [...doc.querySelectorAll('style')].map(x => x.textContent).join('\n'), a = css.indexOf('.art{'), b = css.indexOf('.gdots{');
@@ -151,7 +151,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
           G.querySelector('.gx').addEventListener('click', () => { G.hidden = true; try { speechSynthesis.cancel(); } catch {} });
           // v542 (ella): última diapositiva, «Com vols aprendre?». A = tanca la guia (el camí); B = obre totes les zones i va a Vocabulari
           G.addEventListener('click', e => { const b = e.target.closest('[data-tria]'); if (!b) return; const B = b.dataset.tria === 'B'; try { NIV.tria(b.dataset.tria); } catch {}
-            if (G._tanca) G._tanca(); else { G.hidden = true; try { speechSynthesis.cancel(); } catch {} } if (B) location.href = 'vocabulari.html'; });
+            if (G._tanca) G._tanca(); else { G.hidden = true; try { speechSynthesis.cancel(); } catch {} } if (B) location.href = 'paisatge.html'; /* v545: la pantalla principal del prestatge (abans, vocabulari.html) */ });
           document.body.appendChild(G);
         } catch { return; }
       }
@@ -180,7 +180,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
 // PREMI A LA CAPÇALERA DE CADA APARTAT (9-12-2026, ella, opció a): al costat del títol, el premi de l'apartat i quants en porta (de 10):
 // Vocabulari = estel, Comunicació = flor, Gramàtica = pedra, Reptes = gla (9-12-2026, ella: personatges; abans Comunicació = gla, Reptes = flor). Els mateixos punts que a casa (25 per activitat, 100 = 1 premi).
 (() => {
-  const SEC = {voc: 'Vocabulari', com: 'Comunicació', gram: 'Gramàtica', rep: 'Reptes'}[document.body.dataset.tab]; if (!SEC) return;
+  const SEC = {voc: 'Vocabulari', com: 'Comunicació', gram: 'Gramàtica', rep: 'Reptes'}[document.body.dataset.tab]; if (!SEC || (window.NIV && NIV.pres)) return;   /* v545: al prestatge, sense fila de premis */
   const IC = {
     Vocabulari: '<svg viewBox="0 0 100 100"><path d="M50 7L62 37L94 39L69 59L77 91L50 73L23 91L31 59L6 39L38 37Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="5" stroke-linejoin="round"/></svg>',
     'Comunicació': '<svg viewBox="-17 -17 34 34" aria-hidden="true">' + [0,1,2,3,4,5].map(i => `<ellipse cy="-7.4" rx="4.6" ry="7.4" transform="rotate(${i * 60})" fill="#b48be3" stroke="#7b55b8" stroke-width=".8"/>`).join('') + '<circle r="3.9" fill="#f6f2ff"/><circle cx="2.6" cy="0" r=".75" fill="#ffffff" stroke="#cdbbe8" stroke-width=".3"/><circle cx="1.3" cy="2.25" r=".75" fill="#ffffff" stroke="#cdbbe8" stroke-width=".3"/><circle cx="-1.3" cy="2.25" r=".75" fill="#ffffff" stroke="#cdbbe8" stroke-width=".3"/><circle cx="-2.6" cy="0" r=".75" fill="#ffffff" stroke="#cdbbe8" stroke-width=".3"/><circle cx="-1.3" cy="-2.25" r=".75" fill="#ffffff" stroke="#cdbbe8" stroke-width=".3"/><circle cx="1.3" cy="-2.25" r=".75" fill="#ffffff" stroke="#cdbbe8" stroke-width=".3"/><circle r="1.3" fill="#cfe6b0"/>' + '</svg>' /* 23-12-2026 (ella): HEPÀTICA LILA (herba fetgera, flor de bosc) en lloc de la margarida; res de rosa a l'app. Abans: margarida (14 pètals blancs, cor groc) */,
