@@ -76,6 +76,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
 .qg .sl p{margin:0;font:700 26px/1.3 Quicksand,sans-serif}
 .qg .sl h3{margin:-6px 0 0;font:700 28px Quicksand,sans-serif;color:#f2c14e}
 .qg .eq{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;font:800 28px/1 Quicksand,sans-serif;color:#f6efdc}.qg .eq i{display:block;font-style:normal;width:42px;height:42px}.qg .eq i.pr{width:58px;height:58px;filter:drop-shadow(0 0 10px rgba(255,214,90,.7))}.qg .eq svg{width:100%;height:100%;display:block}.qg .ch{width:150px;height:150px;animation:qbob 2.4s ease-in-out infinite}.qg .ch svg,.qg .tk svg,.qg .es svg{width:100%;height:100%;display:block}
+@property --qr{syntax:'<percentage>';inherits:false;initial-value:135%}@keyframes qllum{from{--qr:24%}to{--qr:135%}}   /* v544 (ella): la llum del foc s'escampa pel bosc */
 @keyframes qpols{0%,100%{filter:brightness(1) drop-shadow(0 0 3px rgba(255,226,130,.2))}50%{filter:brightness(1.12) drop-shadow(0 0 15px rgba(255,226,130,.9))}}   /* v543 (ella): pulsació de llum suau */
 @keyframes qbob{50%{transform:translateY(-6px)}}
 .qg .art{display:flex;align-items:center;justify-content:center;gap:14px;height:110px}
