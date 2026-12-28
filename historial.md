@@ -888,3 +888,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - GUIA, DIAPOSITIVA DELS PREMIS (28-12-2026, ella: «Cada joc, un premi i ja està. I dibuixos dels quatre premis i de la moneda. Cc»; PUBLICAT v538): fora la frase «Si hi tornes, guanyes una moneda!» i el dau; ara estel, hepàtica, pedra, gla i moneda.
 
 - GUIA, DIAPOSITIVA 2 EN TARGETES (28-12-2026, ella tria la C de 4 opcions: A grans, B al bosc, C targetes, D moneda gran; PUBLICAT v539): cada premi en una targeta de color i la moneda a sota.
+
+- GUIA, ÚLTIMA DIAPOSITIVA (28-12-2026, ella: «Faltaria una última diapositiva… No li vull dir moneda per deslligar-ho a res econòmic… la imatge d'un dau igual a moneda»; tria la A; «Cc»; PUBLICAT v540): dau = moneda, «Com més jugues, més aprens.» Descartat «Juga més i guanyaràs més» (sona a apostes). Nom possible per a la moneda, si mai en cal: «fulla d'or» (idea de Claude, no decidit).
