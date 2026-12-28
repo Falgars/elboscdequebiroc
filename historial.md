@@ -886,3 +886,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - NIVELLS NO FETS, NETS (28-12-2026, ella: «volem que tothom faci el joc al nivell que consideri»; «B Cc»; PUBLICAT v537): a Vocabulari i Gramàtica, la finestra Fàcil/Mitjà/Difícil ja no ensenya quadrats grisos, perquè gris vol dir «em falta» i no cal fer els tres. El joc queda marcat a l'arbre amb un sol nivell. Reptes, igual que abans.
 
 - GUIA, DIAPOSITIVA DELS PREMIS (28-12-2026, ella: «Cada joc, un premi i ja està. I dibuixos dels quatre premis i de la moneda. Cc»; PUBLICAT v538): fora la frase «Si hi tornes, guanyes una moneda!» i el dau; ara estel, hepàtica, pedra, gla i moneda.
+
+- GUIA, DIAPOSITIVA 2 EN TARGETES (28-12-2026, ella tria la C de 4 opcions: A grans, B al bosc, C targetes, D moneda gran; PUBLICAT v539): cada premi en una targeta de color i la moneda a sota.
