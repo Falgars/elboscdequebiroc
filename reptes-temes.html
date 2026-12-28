@@ -118,7 +118,7 @@ body.fi #fi{display:flex}
   const fin = () => { if (over) return; over = true; cancelAnimationFrame(raf); document.body.classList.add('fi'); const n = Math.round(fets / (N * PANT) * 10), top = n >= 9;   // nota sobre 10 (v482: 2 per parella)
     $('nota').textContent = n || ''; $('nota').hidden = !n;   /* v516 (ella): amb 0, cap número: només «Ànims!» */
     $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
-    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
+    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 8 ? 'Molt bé!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
     QGLANS.final('temes', LV, top);   /* v518 (ella): una gla per nivell (3) i, amb la gla feta, «+1». Abans, una sola gla per a tot el joc */
     if (top) try { ESP.festa(); /* v504 (ella): pluja d'or i música; abans, ESP.estel() */ } catch {} setTimeout(() => say($('frase').textContent), 400); };
   /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */

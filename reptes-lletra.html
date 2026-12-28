@@ -124,7 +124,7 @@ body.fi #fi{display:flex}
   $('prov').onclick = check;
   $('veure').onclick = () => { document.body.classList.add('fi'); const n = Math.round(R.filter(r => r.st === 'be').length / R.length * 10), top = n >= 9;
     $('nota').textContent = n; $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
-    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
+    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 8 ? 'Molt bé!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
     let F = []; try { F = JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch {} const id = 'lletra:lletra:' + LV, nou = !F.includes(id); $('coin').hidden = !nou;
     if (nou) { F.push(id); try { localStorage.setItem('quebiroc-reptes-fets', JSON.stringify(F)); } catch {} $('coin').innerHTML = ESP.COIN; try { ESP.ding(); } catch {} }
     if (top) try { ESP.estel(); } catch {} setTimeout(() => say($('frase').textContent), 400); };

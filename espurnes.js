@@ -25,7 +25,7 @@ const ESP = (() => {
     if (!raf) raf = requestAnimationFrame(loop);
     return new Promise(res => setTimeout(res, ms * 1.2 + 380)); };
   // Esclat d'espurnes al voltant d'un punt
-  const burst = (p, {n = 26, col = '#ffd65a', r = 90, ms = 900} = {}) => { if (PRES) return; ensure(); size(); const t = performance.now();
+  const burst = (p, {n = 26, col = '#ffd65a', r = 90, ms = 900} = {}) => { ensure(); size(); const t = performance.now();
     for (let i = 0; i < n; i++) { const an = Math.random() * 6.28, d = r * (.5 + Math.random() * .6), b = {x: p.x + Math.cos(an) * d, y: p.y + Math.sin(an) * d};
       parts.push({a: p, b, c: {x: (p.x + b.x) / 2, y: (p.y + b.y) / 2 - 20}, t0: t, ms: ms * (.7 + Math.random() * .5), r: 2.5 + Math.random() * 2.5, col, trail: []}); }
     if (!raf) raf = requestAnimationFrame(loop); };
@@ -67,7 +67,7 @@ const ESP = (() => {
   const tone = (f, t0, d, v = .18, type = 'sine') => { const a = ac(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
     o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .05); };
   const ding = () => { tone(1318.5, 0, .35, .16, 'triangle'); tone(1975.5, .09, .55, .14, 'triangle'); tone(3951, .09, .3, .03); };
-  const estel = () => { if (PRES) return; [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093].forEach((f, i) => { tone(f, i * .11, 1.1, .12, 'triangle'); tone(f * 2, i * .11, .5, .025); });
+  const estel = () => { [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093].forEach((f, i) => { tone(f, i * .11, 1.1, .12, 'triangle'); tone(f * 2, i * .11, .5, .025); });
     [261.63, 329.63, 392].forEach(f => tone(f, .8, 2.2, .07)); [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, 1.05 + i * .06, 1.6, .05, 'triangle')); };
   // FINAL D'APRENDRE (16-12-2026, ella): estil propi, VERD i tranquil (els jocs són taronja i daurat). ✓ verd gran + frase d'esforç
   // (la diu la veu) + pluja suau de fulles verdes + so tranquil. Sense número ni nota. Si hi ha `go`, després va a aquella adreça.
@@ -144,7 +144,7 @@ const ESP = (() => {
         g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); });
       if (t < DUR) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
   let festaL = false;
-  const festa = () => { if (PRES) return; fanfare(); pluja(document.getElementById('fi') || document.body);
+  const festa = () => { fanfare(); pluja(document.getElementById('fi') || document.body);
     if (festaL) return; festaL = true; const st = document.createElement('style'); st.textContent = '#fi>*:not(.orpl),.fin{position:relative;z-index:1}'; document.head.appendChild(st);   /* l'or cau per darrere del text */
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('button')) stopFan(); }, true); };
   /* v512 (ella, 27-12-2026: «celebrar cada joc, sensació de recompensa sempre… només es fa un salt»): partida amb «+1» → si no es toca res, UN SALT a la pantalla de Reptes, on puja el «+N» del costat de les 10 glans. Els botons es queden: tocar-ne un (p. ex. «Torna a jugar») anul·la el salt. */

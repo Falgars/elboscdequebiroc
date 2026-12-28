@@ -149,7 +149,8 @@ const premiSvg = premi => (TEMA.sec || 'Vocabulari') === 'Gramàtica' ? '<svg vi
 let MONP = false;   // v534: aquest joc nou dona una MONEDA (la carpeta ja té els 2 estels), amb la mateixa festa que un estel
 let VIATGE = '';   // v527: on va sola la pantalla final quan hi ha premi nou ('' = es queda)
 const glaPrize = mo => { const re = $('rearn'); re.innerHTML = ''; re.hidden = false; const big = !!mo;
-  if (NIV.pres) { re.innerHTML = `<span class="pgla">${NIV.TIC}</span>`; return; }   // v545: al prestatge, sempre el tic verd, sense viatge
+  if (NIV.pres) { re.innerHTML = `<span class="pgla" style="visibility:hidden">${NIV.TIC}</span>`; const me = st, nou = big; setTimeout(() => { const t = re.querySelector('.pgla'); if (st !== me || $('res').hidden || !t) return; t.style.visibility = 'visible';
+    t.animate([{transform: 'scale(.1)', opacity: 0}, {transform: 'scale(1.3)', opacity: 1, offset: .6}, {transform: 'scale(1)'}], {duration: 600, easing: 'ease-out'}); try { nou ? ESP.estel() : ESP.ding(); setTimeout(() => ESP.burst(ESP.centre(t), {n: 26, r: 70}), 250); } catch {} }, 500); return; }   // v545: al racó, sempre el tic verd, sense viatge; v550 (ella: «felicitar amb alegria»): amb salt, espurnes i so
   if (TEMA.nou && !big) { re.hidden = true; return; }   // Colors sense glans (ella, 8-12-2026): sense punts nous, res
   // gla de l'estel (3a o 4a; ella, 2-12-2026): també VIATJA, com les d'Aprendre: apareix gran, vola a la fletxa i es va a Colors, on s'encén a la carpeta Jugar
   if (big && TEMA.nou && typeof ESP !== 'undefined') setTimeout(() => ESP.estel(), 650);   /* v527: el joc dona el premi sencer (estel o pedra) */   // 9-12-2026 (ella, opció a): als jocs, la moneda es queda al requadre final (sense viatge); les espurnes surten en tornar al camí
@@ -624,7 +625,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       $('rgtxt').textContent = st.winner ? 'Guanya la persona A!' : 'Guanya la persona B!';
       $('rs').textContent = `${st.pts[1]} – ${st.pts[0]}`; $('rs').classList.remove('huge'); $('rs').hidden = false; $('ru').textContent = 'A – B'; $('ru').hidden = false;
       giveGla(1); if (typeof MISSIO !== 'undefined') MISSIO.mark('joc', {quiet: true}); glaPrize(nouP); mesFes(mesU);
-      if (!NIV.pres) setTimeout(() => confetti(true), 600); setTimeout(() => { $('res').hidden = false; }, 350); return;
+      setTimeout(() => confetti(true), 600); setTimeout(() => { $('res').hidden = false; }, 350); return;
     }
     if (!$('tsec').hidden && st.left <= 0) $('tsec').textContent = '0';
     const v = G.lower ? G.value() : st.score, RK = recKey(G, G.lv), best = store.get(RK);
@@ -652,8 +653,8 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     let txt, party;
     if (D) { txt = v >= st.total ? 'Fantàstic! Ho has aconseguit!' : v <= Math.round(st.total / 4) ? 'Ànims! Estàs millorant!' : v <= Math.round(st.total * .65) ? 'Bé!' : 'Molt bé!'; party = v >= st.total;
       $('rs').hidden = v <= 5; $('ru').hidden = true; $('rb').hidden = true;
-      { const n10 = st.total ? v / st.total * 10 : 0;   /* 15-12-2026 (ella): Tots Mitjà i Ràpid, també SOBRE 10 (20 de 20 = 10, «Excel·lent! Felicitats!») */
-        txt = n10 >= 9 ? 'Excel·lent! Felicitats!' : n10 >= 7 ? 'Molt bé! Segueix així!' : n10 >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
+      { const n10 = st.total ? Math.round(v / st.total * 10) : 0;   /* v550: la frase va amb el número que es veu */   /* 15-12-2026 (ella): Tots Mitjà i Ràpid, també SOBRE 10 (20 de 20 = 10, «Excel·lent! Felicitats!») */
+        txt = n10 >= 9 ? 'Excel·lent! Felicitats!' : n10 >= 8 ? 'Molt bé! Felicitats!' : n10 >= 7 ? 'Molt bé! Segueix així!' : n10 >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
         party = n10 >= 9; $('rs').textContent = Math.round(n10); $('rs').hidden = v === 0; $('rs').classList.add('huge'); } }
     else { // la primera vegada, vagi com vagi: «Fantàstic! Molt bé!» i festa; després, festa només si millora el seu rècord
       txt = zero ? 'Ànims! Estàs millorant!' : best === null ? 'Fantàstic! Molt bé!' : rec ? 'Fantàstic! Nou rècord!' : 'Molt bé!'; party = !zero && rec;
@@ -661,16 +662,17 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       $('rb').hidden = !(rec && best !== null); if (best !== null) $('rb').textContent = `Rècord anterior: ${fmt(best)}${G.Q ? ' de ' + G.Q : ''}`;
       // 15-12-2026 (ella): nivell FÀCIL/TRANQUIL dels jocs amb un màxim d'encerts (Mira i tria 10, jocs de rondes, Sopa): frase segons la nota sobre 10 i SEMPRE el número a sota
       const MX = G.lv === 0 && !G.lower ? (st.maxv || G.Q || 0) : 0;
-      if (MX) { const n10 = v / MX * 10;
-        txt = n10 >= 9 ? 'Excel·lent! Felicitats!' : n10 >= 7 ? 'Molt bé! Segueix així!' : n10 >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
+      if (MX) { const n10 = Math.round(v / MX * 10);
+        txt = n10 >= 9 ? 'Excel·lent! Felicitats!' : n10 >= 8 ? 'Molt bé! Felicitats!' : n10 >= 7 ? 'Molt bé! Segueix així!' : n10 >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
         party = n10 >= 9; $('rs').hidden = zero /* v534: amb 0, cap número (norma d'ella); abans, al Tranquil sortia */; $('rs').textContent = Math.round(n10); $('ru').hidden = true; $('rb').hidden = true; }
       else if (!G.lower && !zero && (st.maxv || G.Q) && v >= (st.maxv || G.Q)) { txt = 'Excel·lent! Felicitats!'; party = true; $('rb').hidden = true; }
       { const M2 = G.lv >= 1 && !G.lower ? (st.maxv || G.Q || 0) : 0;   /* 15-12-2026 (ella): Mitjà i Ràpid, també SOBRE 10 (5 de 5 = 10) */
+        if (M2 && !zero) { const q = Math.round(v / M2 * 10); txt = q >= 9 ? 'Excel·lent! Felicitats!' : q >= 8 ? 'Molt bé! Felicitats!' : q >= 7 ? 'Molt bé! Segueix així!' : q >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!'; party = q >= 9; }   /* v550 (ella): les mateixes frases segons la nota a tots els nivells (abans, al Mitjà i al Ràpid, «Fantàstic! Molt bé!» o «Nou rècord!») */
         if (M2 && M2 !== 10) { $('rs').textContent = Math.round(v / M2 * 10); $('ru').hidden = true; if (best !== null) $('rb').textContent = `Rècord anterior: ${Math.round(best / M2 * 10)}`; } } }   /* 15-12-2026 (ella): Mitjà i Ràpid, tot bé (10 de 10, 5 de 5…) = «Excel·lent! Felicitats!» daurat, número daurat, pluja i so */   /* 15-12-2026 (ella): al Tranquil, TOT sobre 10 (un avi: «on és el 10???») */
-    $('rgtxt').textContent = txt;
+    $('rgtxt').innerHTML = txt.replace('! ', '! <br>');   /* v550 (ella): sempre en dues ratlles */
     if (txt === 'Excel·lent! Felicitats!') $('rgtxt').innerHTML = '<span class="oro">Excel·lent!<br>Felicitats!</span>';   /* 15-12-2026 (ella): sempre en dues ratlles */ $('rs').classList.toggle('oro', txt === 'Excel·lent! Felicitats!');   /* 15-12-2026 (ella): lletres daurades */
     glaPrize(nouP);   // la missió, en una línia a part (ja no tapa la frase de l'esquirol)
-    if (party && !NIV.pres) setTimeout(() => confetti(true), 600);   // pluja daurada dins del requadre + so de celebració
+    if (party) setTimeout(() => confetti(true), 600);   // pluja daurada dins del requadre + so de celebració
     setTimeout(() => { $('res').hidden = false; }, 350);
   }
   const direct = GAMES.findIndex(g => '#' + g.id === location.hash);

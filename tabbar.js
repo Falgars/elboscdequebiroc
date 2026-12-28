@@ -71,6 +71,8 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
 .qg{position:fixed;inset:0;z-index:100000;background:#0e2a21;color:#f6efdc;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
 .qg[hidden]{display:none}
 .qg .gx{align-self:flex-end;margin-right:16px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+/* v550 (ella: «està centrat?»): el botó ✕ empenyia les diapositives 11 px avall; ara queden centrades */
+.qg .gx{position:relative;z-index:2;flex:none;margin-bottom:-52px}.qg:has(.qdots) .gx{margin-bottom:-22px}.qg:has(.qsom):not(:has(.qsom[style*="display: none"])) .gx{margin-bottom:0}
 .qg .qsl{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.qg .qsl::-webkit-scrollbar{display:none}
 .qg .sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 14px;text-align:center}
 .qg .sl p{margin:0;font:700 26px/1.3 Quicksand,sans-serif}

@@ -224,7 +224,7 @@ body.fi #fi{display:flex}
     const n = Math.round(ok / R.length * 10); $('nota').textContent = n || ''; $('nota').hidden = !n;   /* v516 (ella): amb 0, cap número: només «Ànims!» */
     const top = n >= 9;
     $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
-    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
+    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 8 ? 'Molt bé!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
     // 50 punts (una gla de Reptes) la primera vegada que s'acaba cada nivell
     const U = `abc:abc:${LV}:${TR}`, RA = QREP.acaba(U), nou = RA.gla;   /* v536 */   /* v504 (ella): 9 glans */ /* 23-12-2026 (ella, b): UNA SOLA MONEDA per joc, sigui quin sigui el nivell (abans, una per nivell) */ $('coin').hidden = false; $('coin').classList.toggle('mesu', !nou);
     if (!nou) { $('coin').innerHTML = ESP.COIN; /* v541 (ella): la moneda sola */ /* v527: MONEDA; v533 (ella): puja +1, +2… */ /* v513 (ella): la gla i «+1» al costat, grans */ try { ESP.ding(); } catch {} try { ESP.mesVa(top ? 4700 : 3000); } catch {} }

@@ -124,7 +124,7 @@ $('rec').onclick = () => inici(J.d); $('tjug').onclick = () => { clearTimeout(tv
 let tv = 0;
 const final = () => { let nm = 1; const n = Math.round(J.bons / J.F.length * 10), id = TK + ':' + J.d.id, F = QPUNTS.comFets(), nou = !F.includes(id), fl = () => QPUNTS.sec()['Comunicació'] / 100;
   if (nou) { F.push(id); try { localStorage.setItem('quebiroc-com-fets', JSON.stringify(F)); } catch {} } else try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}, k = 'com:' + id + '|' + ((window.NIV && NIV.n()) || 1); M[k] = (M[k] || 0) + 1; localStorage.setItem('quebiroc-mes', JSON.stringify(M)); nm = Object.keys(M).reduce((a, x) => a + (x.split('|')[0] === 'com:' + id ? M[x] : 0), 0); } catch {}
-  const casa = nou && fl() <= 10, or = n >= 9, fr = or ? 'Excel·lent!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
+  const casa = nou && fl() <= 10, or = n >= 9, fr = or ? 'Excel·lent!<br>Felicitats!' : n >= 8 ? 'Molt bé!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
   $('frase').innerHTML = fr; $('frase').classList.toggle('oro', or); $('nota').textContent = n || ''; $('nota').hidden = !n; $('nota').classList.toggle('oro', or);
   $('prem').innerHTML = nou ? SIMB.flor(true) : ESP.COIN; $('prem').className = 'pm' + (nou ? '' : ' mon'); $('bts').style.visibility = casa && !NIV.pres ? 'hidden' : ''; $('fi').hidden = false;
   try { nou ? ESP.estel() : ESP.ding(); setTimeout(() => ESP.burst(ESP.centre($('prem')), {n: 34, r: 80}), 300); if (or) ESP.festa(); } catch {}

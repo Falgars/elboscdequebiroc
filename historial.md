@@ -910,3 +910,6 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 29-12-2026 (v548, ella: «A Cc»): a «Com vols aprendre?», l'A diu «Entrar al bosc» (abans «Seguir el camí»); la B, «Triar el tema», igual. La portada continua dient «Entra al bosc».
 
 - 29-12-2026 (v549, ella: «Cc»): diapositiva 3, «Aquests són els apartats:» a dalt (abans, a baix, «Cada apartat, el seu premi.», massa semblant a «Cada joc, un premi.»). Provat amb personatges; ella: sense.
+
+- 29-12-2026 (v550, ella: «Cc»): frases del final noves (el 8, «Molt bé! Felicitats!») als dos mons i a tots els nivells; al racó tornen l'or, la pluja, la música, les espurnes i els sons (idea seva: qui treballa amb avis vol els jocs sense el misteri del bosc, però la felicitació alegre). «Com vols aprendre?»: «Entra al bosc» / «Tria el tema» (imperatiu).
+  (v550, ella: «està centrat?») Diapositives de la guia centrades: el botó ✕ les empenyia 11 px avall.
