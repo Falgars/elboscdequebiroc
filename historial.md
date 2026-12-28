@@ -892,3 +892,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - GUIA, ÚLTIMA DIAPOSITIVA (28-12-2026, ella: «Faltaria una última diapositiva… No li vull dir moneda per deslligar-ho a res econòmic… la imatge d'un dau igual a moneda»; tria la A; «Cc»; PUBLICAT v540): dau = moneda, «Com més jugues, més aprens.» Descartat «Juga més i guanyaràs més» (sona a apostes). Nom possible per a la moneda, si mai en cal: «fulla d'or» (idea de Claude, no decidit).
 
 - LA MONEDA, A LA CARPETA DEL JOC (28-12-2026, ella: «No cal el més 1… La moneda. Ja està»; «la moneda hauria d'haver anat a parar a la carpeta»; «No sé què fer amb els nivells… Què faries tu?»; «Cc»; PUBLICAT v541): nivells sempre nets; premi + moneda amb número a la carpeta de cada joc (Vocabulari i Gramàtica); pantalla final amb la moneda sola a tota l'app.
+
+- ESBÓS «COM VOLS APRENDRE?» (28-12-2026, NO PUBLICAT): possible última diapositiva amb dos botons iguals, «Seguir el camí» / «Triar el tema», sense subtítols. El dibuix del camí amb el dau li agrada molt («Guarda'l»): eines/esbos-cami/ (svg i png, dibuix de Claude). Pendent: el dibuix del 2n botó (ella: un dau tatxat) i què fa.
