@@ -290,6 +290,7 @@ if (TEMA.nou) (() => {
 .tree .next{animation:tnext 1.6s ease-in-out infinite}@keyframes tnext{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.08),0 0 0 0 rgba(255,200,40,0)}50%{box-shadow:0 4px 0 rgba(0,0,0,.08),0 0 0 5px #ffd84a,0 0 22px 6px rgba(255,200,40,.75)}}
 .tree .tj{font-size:clamp(19px,5.6vw,23px);gap:8px}.tree .dau{font-size:28px}
 @media (max-height:740px){.tree{padding-top:8px;padding-bottom:22px;justify-content:flex-start}.tree .br{margin-bottom:22px}.tree .lab{font-size:19px;margin-bottom:5px}.tree .tcof{padding:4px 8px 3px;font-size:16px}.tree .tcof .chest{width:58px}.tree .tmore{padding:10px 8px}.tree .games{gap:9px}.tree .tj{min-height:56px;padding:6px 10px}.tree .tj .ok{width:40px;height:40px;font-size:15px}.tree .tcof.done::after{margin-left:44px}}
+header .pcount.eq{display:none!important}   /* v543 (ella): els dos quadrats de dalt no calen, ja surten a cada joc */
 header .pcount.eq{gap:6px;padding:5px 14px}.pcount.eq i{font:900 26px/1 Quicksand,sans-serif;font-style:normal;color:#fff}
 .pcount.eq .hc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e4e6e4;border:3px solid #b9bdb9;color:#6c726c;font:900 16px/1 Quicksand,sans-serif;transition:all .4s}
 .pcount.eq .hc.on{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84a 45%,#e0a50a);border-color:#b87a06;color:#5c3500}
@@ -332,8 +333,8 @@ header .pcount.eq{gap:6px;padding:5px 14px}.pcount.eq i{font:900 26px/1 Quicksan
   show(n);
   const cel = () => { try { if (MISSIO.celPending()) setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 450, fill: 'forwards'}); setTimeout(() => { MISSIO.celSeen(); location.href = TEMA.u('paisatge.html?cel=colors'); }, 470); }, 900); } catch (e) {} };   /* directe al cel, sense la pantalla de les glans */
   // 9-12-2026 (ella, opció a): VIATGE CURT. Del dibuix del pas surten espurnes ALHORA cap a la seva xapa «25» (es torna daurada) i cap al comptador (suma +25).
-  const one = (a, done) => { if (TREE) { const o = a.querySelector('.ok'), oc = ESP.centre(o), h = pc.querySelectorAll('.ps')[RODA ? vs.indexOf(a) : Math.min(n, 1)]; ESP.estel(); a.classList.remove('pend'); ESP.burst(oc, {n: 34, r: 70}); ESP.fly(oc, ESP.centre(h), {n: 22, ms: 800});   /* v527: el premi del joc s'encén i també a dalt */
-      o.animate([{transform: 'scale(.4)'}, {transform: 'scale(1.5)'}, {transform: 'scale(1)'}], {duration: 600, easing: 'ease-out'}); setTimeout(() => { n++; show(n); ESP.burst(ESP.centre(h), {n: 24, r: 50}); done(); }, 800); return; }
+  const one = (a, done) => { if (TREE) { const o = a.querySelector('.ok'), oc = ESP.centre(o), h = pc.querySelectorAll('.ps')[RODA ? vs.indexOf(a) : Math.min(n, 1)]; ESP.estel(); a.classList.remove('pend'); ESP.burst(oc, {n: 34, r: 70}); /* v543: dalt ja no hi ha quadrats: ESP.fly(oc, ESP.centre(h), {n: 22, ms: 800}); */   /* v527: el premi del joc s'encén i també a dalt */
+      o.animate([{transform: 'scale(.4)'}, {transform: 'scale(1.5)'}, {transform: 'scale(1)'}], {duration: 600, easing: 'ease-out'}); setTimeout(() => { n++; show(n); done(); }, 800); return; }
     const src = ESP.centre(a.querySelector('.disc') || a.querySelector('.ok') || a)   /* 15-12-2026 (ella): a l'arbre, les espurnes surten de la moneda, no del dau */, o = a.querySelector('.ok'), oc = ESP.centre(o), t = num.getBoundingClientRect(), d = {x: t.left + t.width / 2, y: t.top + t.height / 2};
     ESP.ding(); ESP.burst(src, {n: 30, r: 80});
     ESP.fly(src, oc, {n: 16, ms: 650}); ESP.fly(src, d, {n: 24, ms: 900});

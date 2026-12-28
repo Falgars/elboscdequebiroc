@@ -62,6 +62,7 @@ main{padding:28px 20px 32px;max-width:720px;margin:0 auto}
 .later li{background:#fff;border:2px solid #b8e3f3;border-radius:999px;padding:6px 14px;font-weight:700;font-size:16px}
 .soon li{background:#fff;border:2px solid color-mix(in srgb,var(--c) 35%,#fff);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 .gt .pd,.nb .gpd,.nb .gt .pd{width:52px!important;height:40px!important;opacity:1!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))!important}  /* 15-12-2026: bola amb tic */
+.mtem{position:absolute;z-index:3;top:-16px;right:-8px;display:flex;align-items:center;gap:3px;font-style:normal;pointer-events:none}.mtem svg{width:40px!important;height:40px!important;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.mtem b{order:-1;min-width:28px;height:28px;box-sizing:border-box;padding:0 7px;border-radius:14px;background:#fff8e6;color:#8a4a12;font:800 19px/28px Quicksand,sans-serif;text-align:center;box-shadow:0 2px 2px rgba(0,0,0,.25)}   /* v543 */
 </style>
 </head>
 <body data-tab="gram" class="toplevel">
@@ -139,7 +140,7 @@ addEventListener('DOMContentLoaded', () => { const P = '<svg viewBox="-20 -14 40
   if (location.hash === '#acc') { const esc = x => x.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const P = '<svg viewBox="-20 -14 40 28"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>', P0 = P.replace('#4f93d6', '#c9cdd1').replace('#0f2f52', 'rgba(0,0,0,.4)');
     const PDN = ts => `<span class="pdn dos qd">${ts.flatMap(t => QPUNTS.parella(t).map(g => { const x = QPUNTS.tipus(t, g); return x === 'estel' ? P : x ? ESP.COIN : QPUNTS.RODO; })).join('')}</span>`;   /* v536: quadrat gris → pedra o moneda, un per joc */
-    box.innerHTML = '<a class="accb" href="gramatica.html" aria-label="Enrere"><span>◀</span> Accentuació</a><div class="nbs">' + NV.ACC.map(g => `<section class="nb${g.h ? '' : ' off'}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}"><div class="cov"><span class="ic" aria-hidden="true" style="${g.i.length > 3 ? 'font-size:20px' : ''}">${esc(g.i)}</span></div><div class="pg"><h2>${esc(g.n)}</h2>${g.h ? '' : '<span class="soon2">🌱 Aviat</span>'}</div>${g.h ? `<a class="nblink" href="${g.h}" aria-label="${esc(g.n)}"></a>${PDN([g.t])}` : ''}</section>`).join('') + '</div>';
+    box.innerHTML = '<a class="accb" href="gramatica.html" aria-label="Enrere"><span>◀</span> Accentuació</a><div class="nbs">' + NV.ACC.map(g => `<section class="nb${g.h ? '' : ' off'}" style="--k:${g.k};position:relative" aria-label="${esc(g.n)}"><div class="cov"><span class="ic" aria-hidden="true" style="${g.i.length > 3 ? 'font-size:20px' : ''}">${esc(g.i)}</span></div><div class="pg"><h2>${esc(g.n)}</h2>${g.h ? '' : '<span class="soon2">🌱 Aviat</span>'}</div>${g.h ? `<a class="nblink" href="${g.h}" aria-label="${esc(g.n)}"></a>${PDN([g.t])}${QPUNTS.monTema(g.t)}` : ''}</section>`).join('') + '</div>';
     addEventListener('hashchange', () => location.reload()); return; }
   addEventListener('hashchange', () => { if (location.hash === '#acc') location.reload(); });
   const esc = x => x.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

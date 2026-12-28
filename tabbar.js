@@ -76,6 +76,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
 .qg .sl p{margin:0;font:700 26px/1.3 Quicksand,sans-serif}
 .qg .sl h3{margin:-6px 0 0;font:700 28px Quicksand,sans-serif;color:#f2c14e}
 .qg .eq{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;font:800 28px/1 Quicksand,sans-serif;color:#f6efdc}.qg .eq i{display:block;font-style:normal;width:42px;height:42px}.qg .eq i.pr{width:58px;height:58px;filter:drop-shadow(0 0 10px rgba(255,214,90,.7))}.qg .eq svg{width:100%;height:100%;display:block}.qg .ch{width:150px;height:150px;animation:qbob 2.4s ease-in-out infinite}.qg .ch svg,.qg .tk svg,.qg .es svg{width:100%;height:100%;display:block}
+@keyframes qpols{0%,100%{filter:brightness(1) drop-shadow(0 0 3px rgba(255,226,130,.2))}50%{filter:brightness(1.12) drop-shadow(0 0 15px rgba(255,226,130,.9))}}   /* v543 (ella): pulsació de llum suau */
 @keyframes qbob{50%{transform:translateY(-6px)}}
 .qg .art{display:flex;align-items:center;justify-content:center;gap:14px;height:110px}
 .qg .tk{width:70px;height:78px;animation:qtk 3s ease-in-out infinite}
@@ -121,7 +122,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
         try {
           const html = await (await fetch('index.html')).text();
           const doc = new DOMParser().parseFromString(html, 'text/html');
-          const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl')] : [doc.querySelectorAll('#slides .sl.sec')[SEC]], s = all[0];
+          /* v543 (ella): a l'entrada i al «?» de casa, 4 diapositives (sense data-fora); a cada apartat, la seva i la de la moneda */ const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl:not([data-fora])')] : [doc.querySelectorAll('#slides .sl.sec')[SEC], doc.querySelector('#slides .sl[data-fora="mon"]')].filter(Boolean), s = all[0];
           if (!s) return;
           {   // (8-12-2026: sempre) els dibuixos de les 2 primeres diapositives tenen l'estil a la portada: el copiem (només .art/.a1-.a4 i les seves animacions)
             const css = [...doc.querySelectorAll('style')].map(x => x.textContent).join('\n'), a = css.indexOf('.art{'), b = css.indexOf('.gdots{');
@@ -138,7 +139,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
             const d = document.createElement('div'); d.innerHTML = PH; const st = d.querySelector('.st');
             if (PR && st) { st.querySelector('.off').innerHTML = PR; st.querySelector('.off').classList.add('gris'); st.querySelector('.on').innerHTML = PR; }
             d.querySelector('p').textContent = (SEC === 3 ? 'Cada ronda, joc o repte, 50 punts'   /* 17-12-2026 (ella) */ : SEC === 1 ? 'Cada activitat, 50 punts' : 'Cada joc, 50 punts') + '. Amb 100, guanyes ' + TX + '.'; d.querySelectorAll('.gs .g').forEach((g, i) => { if (i > 1) g.remove(); }); PH = d.innerHTML; }   /* 15-12-2026: 50 punts (abans «Cada activitat, 25 punts»), 2 monedes */
-          const extra = /* 23-12-2026 (ella, a): dins dels apartats, la 2a diapositiva (punts) s'amaga perquè la 1a ja diu «moneda + moneda = premi». Abans: typeof SEC === 'number' && PH ? [PH] : */ SEC === 'tot' ? all.slice(1).map(x => x.outerHTML) : [];   // abans: només Vocabulari (SEC === 0)
+          const extra = /* 23-12-2026 (ella, a): dins dels apartats, la 2a diapositiva (punts) s'amaga perquè la 1a ja diu «moneda + moneda = premi». Abans: typeof SEC === 'number' && PH ? [PH] : */ all.slice(1).map(x => x.outerHTML);   // abans: només Vocabulari (SEC === 0)
           G.innerHTML = '<button class="gx" type="button" aria-label="Tanca">✕</button><div class="qsl">' + s.outerHTML + extra.join('') + '</div>' +
             (extra.length ? '<div class="qdots">' + '<i></i>'.repeat(extra.length + 1) + '</div>' : '');
           const sl = G.querySelector('.qsl'), dots = [...G.querySelectorAll('.qdots i')];
@@ -156,10 +157,10 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
       G.hidden = false; G._reset();
       // 22-12-2026 (ella; idea de la 2a amiga): la 1a vegada que s'entra a CASA, la guia surt sola, SENSE botó per saltar-la;
       // a l'última diapositiva surt «Som-hi!», que la tanca. Després, la guia continua al «?» com sempre.
-      if (q._primer) { q._primer = false; const gx = G.querySelector('.gx'), sl = G.querySelector('.qsl'); gx.style.visibility = 'hidden';
+      if (q._primer) { q._primer = false; const gx = G.querySelector('.gx'), sl = G.querySelector('.qsl'); if (SEC === 'tot') gx.style.visibility = 'hidden'; else gx.addEventListener('click', () => { const b = G.querySelector('.qsom'); if (b) b.style.display = 'none'; });
         let sh = G.querySelector('.qsom'); if (!sh) { sh = document.createElement('button'); sh.type = 'button'; sh.className = 'qsom'; sh.textContent = 'Som-hi!'; G.appendChild(sh);
           const st = document.createElement('style'); st.textContent = '.qg .qsom{align-self:center;margin:6px 0 4px;min-height:58px;padding:0 44px;border-radius:999px;border:0;background:#f2c14e;color:#3b2400;font:800 22px Quicksand,sans-serif;box-shadow:0 5px 0 #a8790f;visibility:hidden}'; document.head.appendChild(st); }
-        const tanca = () => { G.hidden = true; gx.style.visibility = ''; sh.style.visibility = 'hidden'; try { localStorage.setItem('quebiroc-guia-auto', '1'); speechSynthesis.cancel(); } catch {} document.documentElement.classList.remove('primer'); };
+        const tanca = () => { G.hidden = true; gx.style.visibility = ''; sh.style.visibility = 'hidden'; if (SEC !== 'tot') sh.style.display = 'none'; try { if (SEC === 'tot') localStorage.setItem('quebiroc-guia-auto', '1'); speechSynthesis.cancel(); } catch {} document.documentElement.classList.remove('primer'); };
         sh.onclick = tanca; G._tanca = tanca; if (G.querySelector('[data-tria]')) sh.style.display = 'none';   /* v542: els dos botons fan de «Som-hi!» */
         const mira = () => { const last = Math.round(sl.scrollLeft / sl.clientWidth) >= sl.children.length - 1; sh.style.visibility = last ? 'visible' : 'hidden'; };
         sl.addEventListener('scroll', mira); mira(); }
@@ -167,6 +168,9 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
     });
     // 22-12-2026 (ella): la 1a vegada a casa, la guia s'obre sola
     if (SEC === 'tot') { let vista = false; try { vista = !!localStorage.getItem('quebiroc-guia-auto'); } catch {} if (!vista) { q._primer = true; q.click(); }   /* 23-12-2026: sense espera (abans 700 ms), perquè casa no es vegi abans */ }
+    // v543 (28-12-2026, ella): la 1a vegada que s'obre cada APARTAT, dues diapositives (l'apartat i la moneda), una sola vegada. Un vel del color de la guia evita que es vegi l'apartat abans
+    else if (/(vocabulari|comunicacio|gramatica|reptes)\.html$/.test(location.pathname) && !location.search) { const KA = 'quebiroc-guia-' + document.body.dataset.tab; let vist = true; try { vist = !!localStorage.getItem(KA); localStorage.setItem(KA, '1'); } catch {}
+      if (!vist) { const vel = document.createElement('div'); vel.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0e2a21'; document.body.appendChild(vel); q._primer = true; q.click(); const t0 = Date.now(), it = setInterval(() => { if ((G && !G.hidden) || Date.now() - t0 > 4000) { clearInterval(it); vel.remove(); } }, 80); } }
     // 9-12-2026 (ella, opció b): tocar la fila dels 10 premis de la capçalera obre el «?» a la 2a diapositiva (monedes ➜ premi)
     document.addEventListener('click', e => { const pr = e.target.closest('.prem'); if (!pr || typeof SEC !== 'number') return; q._to = 0; /* 23-12-2026: ara només hi ha una diapositiva (abans q._to = 1) */ q.click(); });
   }
