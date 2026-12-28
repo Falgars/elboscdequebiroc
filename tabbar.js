@@ -123,7 +123,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
         try {
           const html = await (await fetch('index.html')).text();
           const doc = new DOMParser().parseFromString(html, 'text/html');
-          /* v543 (ella): a l'entrada i al «?» de casa, 4 diapositives (sense data-fora); a cada apartat, la seva i la de la moneda */ const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl:not([data-fora])')] : [doc.querySelectorAll('#slides .sl.sec')[SEC], window.NIV && NIV.pres ? null : doc.querySelector('#slides .sl[data-fora="mon"]')].filter(Boolean), s = all[0]; if (window.NIV && NIV.pres && SEC !== 'tot') all.forEach(x => { const e = x.querySelector('.eq'); if (e) e.remove(); });   /* v545: al prestatge, una sola diapositiva, sense premis */
+          /* v543 (ella): a l'entrada i al «?» de casa, 4 diapositives (sense data-fora); a cada apartat, la seva i la de la moneda */ const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl:not([data-fora])')].slice(window.NIV && NIV.pres ? -1 : 0) /* v547: al racó, només «Com vols aprendre?» */ : [doc.querySelectorAll('#slides .sl.sec')[SEC], window.NIV && NIV.pres ? null : doc.querySelector('#slides .sl[data-fora="mon"]')].filter(Boolean), s = all[0]; if (window.NIV && NIV.pres && SEC !== 'tot') all.forEach(x => { const e = x.querySelector('.eq'); if (e) e.remove(); });   /* v545: al prestatge, una sola diapositiva, sense premis */
           if (!s) return;
           {   // (8-12-2026: sempre) els dibuixos de les 2 primeres diapositives tenen l'estil a la portada: el copiem (només .art/.a1-.a4 i les seves animacions)
             const css = [...doc.querySelectorAll('style')].map(x => x.textContent).join('\n'), a = css.indexOf('.art{'), b = css.indexOf('.gdots{');
@@ -151,7 +151,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
           G.querySelector('.gx').addEventListener('click', () => { G.hidden = true; try { speechSynthesis.cancel(); } catch {} });
           // v542 (ella): última diapositiva, «Com vols aprendre?». A = tanca la guia (el camí); B = obre totes les zones i va a Vocabulari
           G.addEventListener('click', e => { const b = e.target.closest('[data-tria]'); if (!b) return; const B = b.dataset.tria === 'B'; try { NIV.tria(b.dataset.tria); } catch {}
-            if (G._tanca) G._tanca(); else { G.hidden = true; try { speechSynthesis.cancel(); } catch {} } if (B) location.href = 'paisatge.html'; /* v545: la pantalla principal del prestatge (abans, vocabulari.html) */ });
+            if (G._tanca) G._tanca(); else { G.hidden = true; try { speechSynthesis.cancel(); } catch {} } if (B || (window.NIV && NIV.pres)) location.href = 'paisatge.html'; /* v545: la pantalla principal del prestatge (abans, vocabulari.html) */ });
           document.body.appendChild(G);
         } catch { return; }
       }
