@@ -531,7 +531,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     (g.levels || []).forEach((L, k) => { if (ls.get('last-' + recKey(Object.assign({}, g, L), k), null) !== null || ls.get('last-' + g.id + '-' + k + '-ct', null) !== null) { R.n[k] = 1; if (R.p < 0) R.p = k; } }); if (R.p < 0) { R.p = 0; R.n[0] = 1; } return R; };
   const lvApunta = g => { if (g.lv === undefined) return; const F = lvFets(GAMES[g.idx]); if (F.p < 0) F.p = g.lv; F.n[g.lv] = (F.n[g.lv] || 0) + 1; const M = ls.get('lv-fets', {}); M[g.id] = F; ls.set('lv-fets', M); };
   const lvPremi = (g, k) => { if (!QPUNTS.rodones(TEMA.id)) return ''; const F = lvFets(g), t = F.n[k] || 0, est = F.p === k && QPUNTS.tipus(TEMA.id, g.id) === 'estel', m = t - (est ? 1 : 0);
-    return `<span class="lvp">${!t ? QPUNTS.RODO : (est ? premiSvg(true) : '') + (m > 0 ? ESP.COIN + (m > 1 ? `<b>${m}</b>` : '') : '')}</span>`; };
+    return !t ? '' : `<span class="lvp">${(est ? premiSvg(true) : '') + (m > 0 ? ESP.COIN + (m > 1 ? `<b>${m}</b>` : '') : '')}</span>`; };   /* v537 (ella: «B»): nivell no fet = net, sense quadrat gris; cadascú fa el joc al nivell que vol */
   function pickLevel(i, daily) {
     const g = GAMES[i]; window.QGID = g.id; let sel = lvNow(g); const NM = g.kind === 'pensar' || g.id === 'duel' ? LVP : LVN;   /* 15-12-2026 (ella): el Duel, Fàcil/Mitjà/Difícil */
     document.body.style.setProperty('--gc', g.c); document.body.style.setProperty('--gt', g.t || '#fff');
