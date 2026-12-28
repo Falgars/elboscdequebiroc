@@ -142,11 +142,14 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
           G.innerHTML = '<button class="gx" type="button" aria-label="Tanca">✕</button><div class="qsl">' + s.outerHTML + extra.join('') + '</div>' +
             (extra.length ? '<div class="qdots">' + '<i></i>'.repeat(extra.length + 1) + '</div>' : '');
           const sl = G.querySelector('.qsl'), dots = [...G.querySelectorAll('.qdots i')];
-          let cur = -1; const onS = () => { const k = Math.round(sl.scrollLeft / sl.clientWidth); if (k === cur) return; cur = k; dots.forEach((d, i) => d.classList.toggle('on', i === k)); say(sl.children[k].querySelector('p').textContent); if (k === 1 && sl.querySelector('.v2')) arrows(); };
+          let cur = -1; const onS = () => { const k = Math.round(sl.scrollLeft / sl.clientWidth); if (k === cur) return; cur = k; dots.forEach((d, i) => d.classList.toggle('on', i === k)); { const pv = sl.children[k].querySelector('p'); say(pv.dataset.veu || pv.textContent); } if (k === 1 && sl.querySelector('.v2')) arrows(); };
           sl.addEventListener('scroll', () => { clearTimeout(sl._t); sl._t = setTimeout(onS, 120); });
           dots.forEach((d, i) => d.addEventListener('click', () => sl.scrollTo({left: i * sl.clientWidth, behavior: 'smooth'})));
           G._reset = () => { sl.scrollLeft = 0; cur = -1; if (dots.length) onS(); else say(sl.querySelector('p').textContent); };
           G.querySelector('.gx').addEventListener('click', () => { G.hidden = true; try { speechSynthesis.cancel(); } catch {} });
+          // v542 (ella): última diapositiva, «Com vols aprendre?». A = tanca la guia (el camí); B = obre totes les zones i va a Vocabulari
+          G.addEventListener('click', e => { const b = e.target.closest('[data-tria]'); if (!b) return; const B = b.dataset.tria === 'B'; try { NIV.tria(b.dataset.tria); } catch {}
+            if (G._tanca) G._tanca(); else { G.hidden = true; try { speechSynthesis.cancel(); } catch {} } if (B) location.href = 'vocabulari.html'; });
           document.body.appendChild(G);
         } catch { return; }
       }
@@ -157,7 +160,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
         let sh = G.querySelector('.qsom'); if (!sh) { sh = document.createElement('button'); sh.type = 'button'; sh.className = 'qsom'; sh.textContent = 'Som-hi!'; G.appendChild(sh);
           const st = document.createElement('style'); st.textContent = '.qg .qsom{align-self:center;margin:6px 0 4px;min-height:58px;padding:0 44px;border-radius:999px;border:0;background:#f2c14e;color:#3b2400;font:800 22px Quicksand,sans-serif;box-shadow:0 5px 0 #a8790f;visibility:hidden}'; document.head.appendChild(st); }
         const tanca = () => { G.hidden = true; gx.style.visibility = ''; sh.style.visibility = 'hidden'; try { localStorage.setItem('quebiroc-guia-auto', '1'); speechSynthesis.cancel(); } catch {} document.documentElement.classList.remove('primer'); };
-        sh.onclick = tanca;
+        sh.onclick = tanca; G._tanca = tanca; if (G.querySelector('[data-tria]')) sh.style.display = 'none';   /* v542: els dos botons fan de «Som-hi!» */
         const mira = () => { const last = Math.round(sl.scrollLeft / sl.clientWidth) >= sl.children.length - 1; sh.style.visibility = last ? 'visible' : 'hidden'; };
         sl.addEventListener('scroll', mira); mira(); }
       if (q._to) { const sl = G.querySelector('.qsl'), k = q._to; q._to = 0; requestAnimationFrame(() => { sl.scrollLeft = k * sl.clientWidth; }); }

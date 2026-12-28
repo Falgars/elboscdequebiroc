@@ -894,3 +894,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - LA MONEDA, A LA CARPETA DEL JOC (28-12-2026, ella: «No cal el més 1… La moneda. Ja està»; «la moneda hauria d'haver anat a parar a la carpeta»; «No sé què fer amb els nivells… Què faries tu?»; «Cc»; PUBLICAT v541): nivells sempre nets; premi + moneda amb número a la carpeta de cada joc (Vocabulari i Gramàtica); pantalla final amb la moneda sola a tota l'app.
 
 - ESBÓS «COM VOLS APRENDRE?» (28-12-2026, NO PUBLICAT): possible última diapositiva amb dos botons iguals, «Seguir el camí» / «Triar el tema», sense subtítols. El dibuix del camí amb el dau li agrada molt («Guarda'l»): eines/esbos-cami/ (svg i png, dibuix de Claude). Pendent: el dibuix del 2n botó (ella: un dau tatxat) i què fa.
+
+- «COM VOLS APRENDRE?» (28-12-2026, ella: «Botó amb Opció A ben visible. Botó amb opció B ben visible. Si no toquen el B, es va a A per defecte»; «Cc»; PUBLICAT v542): última diapositiva de la guia. A = seguir el camí (cadenats); B = triar el tema (tot obert, va a Vocabulari). Sense dau tatxat (dins dels temes també hi ha jocs) i sense subtítols. No passa sola: hi ha qui llegeix a poc a poc.

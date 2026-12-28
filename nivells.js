@@ -39,7 +39,8 @@ window.NIV = (() => {
     const g = parseInt(String(T.grup).split('-')[0], 10); for (let i = 0; i < 5; i++) if (VOC[i].includes(g)) return i + 1; return 0; };
   const deVoc = i => { for (let k = 0; k < 5; k++) if (VOC[k].includes(i)) return k + 1; return 0; };
   // 27-12-2026 (ella, v524, PROVA: «Tot obert»; una persona que ho prova només vol, p. ex., el tema del restaurant): cap tema tancat. Per tornar als cadenats: TOT_OBERT = false
-  const TOT_OBERT = false, GRISOS = [2, 3, 4, 5], obert = lv => TOT_OBERT || lv <= n() || !GRISOS.includes(lv);   // 27-12-2026 (ella, v529: «torna a fer grisos els nivells de 2 a 4»): grisos amb 🔒 fins que hi arribes; v530: «la 5 també grisa»
+  const TOT_OBERT = false, GRISOS = [2, 3, 4, 5], tria = v => { try { if (v) localStorage.setItem('quebiroc-tria', v); return localStorage.getItem('quebiroc-tria') === 'B' ? 'B' : 'A'; } catch { return 'A'; } } /* v542 (ella): «Com vols aprendre?» A = el camí (per defecte), B = triar el tema: totes les zones obertes */,
+    obert = lv => TOT_OBERT || tria() === 'B' || lv <= n() || !GRISOS.includes(lv);   // 27-12-2026 (ella, v529: «torna a fer grisos els nivells de 2 a 4»): grisos amb 🔒 fins que hi arribes; v530: «la 5 també grisa»
   // 27-12-2026 (ella, v524): NOMS DE LLOC en lloc de «Nivell N» («nivell» fa pensar que l'1 és més fàcil que el 5, i no és veritat). a = nom partit en dues ratlles; c = curt; cap = «Cap al…». El 1r, triat per ella (A)
   const LLOCS = [{a: ['La clariana', 'del bosc'], c: 'La clariana', cap: 'Cap a la clariana del bosc'}, {a: ['El roure', 'de la Queralt'], c: 'El roure', cap: 'Cap al roure de la Queralt'}, {a: ['La cova', 'del Roc'], c: 'La cova', cap: 'Cap a la cova del Roc'}, {a: ['El cim', 'del Biel'], c: 'El cim', cap: 'Cap al cim del Biel'}, {a: ['La cabana', 'd’en Pau'], c: 'La cabana', cap: 'Cap a la cabana d’en Pau'}];
   const nom = lv => LLOCS[lv - 1].a.join(' '), nomBr = lv => LLOCS[lv - 1].a.join(' <br>'), nomCurt = lv => LLOCS[lv - 1].c;
@@ -126,7 +127,7 @@ window.NIV = (() => {
     const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + (document.body.scrollTop || scrollY) - hh() - 12));
     const sobra = innerHeight - hh() - 12 - (box.getBoundingClientRect().bottom - h.getBoundingClientRect().top); if (sobra > 0) box.style.paddingBottom = (parseFloat(getComputedStyle(box).paddingBottom) || 0) + sobra + 'px';   // l'últim nivell també ha de poder pujar fins a dalt
     try { history.scrollRestoration = 'manual'; } catch {} go(); };   /* 23-12-2026 (ella: «la barra de sota fa un salt estrany»): un sol salt, de seguida (abans 3 salts: ara, al cap d'un instant i als 150 ms) i el navegador ja no hi torna a posar la pàgina on era */
-  return {nom, nomBr, nomCurt, reptesNiv, ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
+  return {tria, nom, nomBr, nomCurt, reptesNiv, ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
 })();
 
 /* ★ QREP: LES MARQUES DE REPTES (v536; 28-12-2026, ella: «quadrats a tot arreu… Els deu primers jocs, glans, cap a l'arbre de casa. Els següents, moneda. Quan estàs a zona dos no perds res… els deu primers que facis, encara que repeteixis… A cada zona igual, tot s'acumula. Cc»)

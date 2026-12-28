@@ -35,14 +35,14 @@ S2=f'''<svg viewBox="0 0 316 138" width="316" height="138" style="display:block"
 {fold(72,76,-9,'#3f9a57','#2b7240',cor)}{fold(244,76,9,'#5a88b8','#3d6690',mal)}<g transform="translate(158 68) scale(1.18)">{fold(0,0,0,'#f08a2c','#c4651a',fork)}</g></svg>'''
 tat=lambda x,y,s:f'<g opacity=".92">{dau(x,y,s,-7)}</g><g transform="translate({x} {y}) scale({s})"><path d="M-46 42L46-42" stroke="#fff6e2" stroke-width="17" stroke-linecap="round"/><path d="M-46 42L46-42" stroke="#c8321f" stroke-width="10" stroke-linecap="round"/></g>'
 base='<svg viewBox="0 0 316 138" width="316" height="138" style="display:block"><rect width="316" height="138" fill="#f3d9a0"/><path d="M0 106Q80 88 160 102T316 96V138H0Z" fill="#dcb571"/>'
-S2A=base+tat(158,68,1.15)+'</svg>'
+S2A=base+f'{fold(72,74,-9,"#3f9a57","#2b7240",cor)}{fold(244,74,9,"#5a88b8","#3d6690",mal)}<g transform="translate(158 70) scale(1.22)">{fold(0,0,0,"#f08a2c","#c4651a",fork)}</g></svg>'
 S2B=base+f'{fold(150,72,-7,"#3f9a57","#2b7240",cor)}{fold(262,72,8,"#5a88b8","#3d6690",mal)}<g transform="translate(206 70) scale(1.12)">{fold(0,0,0,"#f08a2c","#c4651a",fork)}</g>'+tat(56,72,.9)+'</svg>'
-card=lambda s,bg,sh,col,a:f'<div style="width:316px;border-radius:26px;overflow:hidden;background:{bg};box-shadow:0 6px 0 {sh};color:{col};flex:none">{s}<div style="height:62px;display:grid;place-items:center;font:800 28px/1.1 Quicksand,sans-serif">{a}</div></div>'
-H=lambda s:'<p style="font-size:29px;margin-bottom:-4px">Com vols aprendre?</p>'+card(S1,'#23703f','#154a29','#fff','Seguir el camí')+'<div style="height:0;margin:-8px 0"></div>'+card(s,'#fff6e2','#b98a3c','#4a2c0a','Triar el tema')
+card=lambda s,bg,sh,col,a,L,lb:f'<div style="width:316px;border-radius:26px;overflow:hidden;background:{bg};box-shadow:0 6px 0 {sh};color:{col};flex:none">{s}<div style="height:62px;display:flex;align-items:center;justify-content:center;gap:14px;font:800 28px/1.1 Quicksand,sans-serif"><span style="width:46px;height:46px;border-radius:50%;flex:none;background:{lb};color:{bg};display:grid;place-items:center;font-size:30px">{L}</span>{a}</div></div>'
+H=lambda s:'<p style="font-size:29px;margin-bottom:-4px">Com vols aprendre?</p>'+card(S1,'#23703f','#154a29','#fff','Seguir el camí','A','#ffd84a')+'<div style="height:0;margin:-8px 0"></div>'+card(s,'#fff6e2','#b98a3c','#4a2c0a','Triar el tema','B','#b5541a')
 open('/tmp/t/cami.svg','w').write(S1.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ',1))
 with sync_playwright() as p:
     b=p.chromium.launch()
-    for n,s2 in (("A",S2A),("B",S2B)):
+    for n,s2 in (("AB",S2A),):
      h=H(s2); g=b.new_context(viewport={'width':360,'height':640},device_scale_factor=2,service_workers='block').new_page()
      g.add_init_script("localStorage['quebiroc-porta-lluna']='1'")
      g.goto('http://localhost:8123/paisatge.html'); g.wait_for_timeout(1800)
