@@ -902,3 +902,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - PRIMERA DIAPOSITIVA MÉS BONICA (28-12-2026, ella tria la 3 de tres propostes; «Cc»; PUBLICAT v544): el bosc de casa a les fosques i la llum del foc que s'escampa fins a encendre estels, hepàtiques, pedres i glans.
 
 - 28-12-2026 (v545, ella: «A1 Cc»): EL PRESTATGE, primera part. Ella va dir que s'hi entrés només per la barra (ni llibres per tocar); 4 + 4 propostes de pantalla principal (eines/esbos-prestatge/), tria la A1 (butaca verda, manteta taronja, llum). Nou prestatge.js; `NIV.pres`; cercles grisos i tics verds a tota l'app quan s'ha triat B; Vocabulari sencer amb final sobri. B ara va a la pantalla principal del prestatge. Dins del prestatge, el «?» de cada apartat és una sola diapositiva, sense premis.
+
+- 28-12-2026 (v546, ella: «El racó Cc»): el món dels temes es diu EL RACÓ (descartats: el prestatge, el racó de lectura, el despatx, la biblioteca). Finals sobris a Com, Gra i Rep, com a Voc. Ella pensa a posar els botons de canviar de món a les 5 cases del bosc i a la sala del racó: maquetes ensenyades, per decidir.
