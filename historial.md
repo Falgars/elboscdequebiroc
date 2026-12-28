@@ -906,3 +906,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 28-12-2026 (v546, ella: «El racó Cc»): el món dels temes es diu EL RACÓ (descartats: el prestatge, el racó de lectura, el despatx, la biblioteca). Finals sobris a Com, Gra i Rep, com a Voc. Ella pensa a posar els botons de canviar de món a les 5 cases del bosc i a la sala del racó: maquetes ensenyades, per decidir.
 
 - 29-12-2026 (v547, ella: «Cc»): botó rodó per canviar de món (butaca a les 5 cases, arbre al racó), al mateix lloc, amb una pregunta abans de canviar; 0/40 dins del botó del progrés («No m'agrada que tapi la lluna»); diapositiva «Com vols aprendre?»: la B, amb la butaca, el prestatge i el llum del racó (idea d'ella: «per fer joc amb després»).
+
+- 29-12-2026 (v548, ella: «A Cc»): a «Com vols aprendre?», l'A diu «Entrar al bosc» (abans «Seguir el camí»); la B, «Triar el tema», igual. La portada continua dient «Entra al bosc».
