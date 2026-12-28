@@ -525,11 +525,18 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
   $('daily').addEventListener('click', () => start(dailyGame(), true));
   $('cards').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) start(+c.dataset.i); });
   hud();
+  /* v535 (28-12-2026, ella: «quadrats grisos a nivell fàcil, mitjà i difícil»): UN PREMI PER NIVELL (a la clariana). El joc dona el seu premi (estel, pedra o moneda) la 1a vegada que s'acaba, al nivell que sigui; els ALTRES NIVELLS, una moneda; repetir un nivell, una altra moneda (amb el número).
+     `lv-fets` = {joc: {p: nivell del 1r premi, n: [vegades per nivell]}}. Els jocs fets abans de la v535: es miren els rècords desats de cada nivell. */
+  const lvFets = g => { const M = ls.get('lv-fets', {}); if (M[g.id]) return M[g.id]; const R = {p: -1, n: [0, 0, 0]}; if (!ls.get('fets', []).includes(g.id)) return R;
+    (g.levels || []).forEach((L, k) => { if (ls.get('last-' + recKey(Object.assign({}, g, L), k), null) !== null || ls.get('last-' + g.id + '-' + k + '-ct', null) !== null) { R.n[k] = 1; if (R.p < 0) R.p = k; } }); if (R.p < 0) { R.p = 0; R.n[0] = 1; } return R; };
+  const lvApunta = g => { if (g.lv === undefined) return; const F = lvFets(GAMES[g.idx]); if (F.p < 0) F.p = g.lv; F.n[g.lv] = (F.n[g.lv] || 0) + 1; const M = ls.get('lv-fets', {}); M[g.id] = F; ls.set('lv-fets', M); };
+  const lvPremi = (g, k) => { if (!QPUNTS.rodones(TEMA.id)) return ''; const F = lvFets(g), t = F.n[k] || 0, est = F.p === k && QPUNTS.tipus(TEMA.id, g.id) === 'estel', m = t - (est ? 1 : 0);
+    return `<span class="lvp">${!t ? QPUNTS.RODO : (est ? premiSvg(true) : '') + (m > 0 ? ESP.COIN + (m > 1 ? `<b>${m}</b>` : '') : '')}</span>`; };
   function pickLevel(i, daily) {
     const g = GAMES[i]; window.QGID = g.id; let sel = lvNow(g); const NM = g.kind === 'pensar' || g.id === 'duel' ? LVP : LVN;   /* 15-12-2026 (ella): el Duel, Fàcil/Mitjà/Difícil */
     document.body.style.setProperty('--gc', g.c); document.body.style.setProperty('--gt', g.t || '#fff');
     $('album').hidden = true;
-    const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv" data-l="${k}"><b>${LVI[k]}</b><span><strong>${NM[k]}</strong></span><i></i></button>`).join(''); };   /* 25-12-2026 (ella, «Sí Cc», v469): CAP NIVELL MARCAT; tocar el nivell = Som-hi! Abans: class lv on + ✓ al triat i botó #lgo */
+    const paint = () => { $('lvls').innerHTML = g.levels.map((L, k) => `<button type="button" class="lv" data-l="${k}"><b>${LVI[k]}</b><span><strong>${NM[k]}</strong></span>${lvPremi(g, k)}<i></i></button>`).join(''); };   /* 25-12-2026 (ella, «Sí Cc», v469): CAP NIVELL MARCAT; tocar el nivell = Som-hi! Abans: class lv on + ✓ al triat i botó #lgo */
     paint();
     $('lvls').onclick = e => { const b = e.target.closest('.lv'); if (b) { sel = +b.dataset.l; ls.set(lvKey(g), sel); $('lvl').hidden = true; start(i, daily, sel); } };   /* v469: abans només el marcava (paint) */
     $('lgo').onclick = () => { ls.set(lvKey(g), sel); $('lvl').hidden = true; start(i, daily, sel); };
@@ -605,6 +612,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
     const nouP = QPUNTS.parella(TEMA.id).includes(G.id) && !ls.get('fets', []).includes(G.id), mesU = !nouP; if (nouP) QPUNTS.desaParella(TEMA.id);
     const mesFes = ok => { let nm = 1; /* v533 (ella): el número puja: +1, +2… = les monedes del tema, com a «JUGAR» de l'arbre */ if (ok) try { const M = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}, k = TEMA.id + '|' + ((window.NIV && NIV.n()) || 1) /* v524: el lloc on ets (abans, el nivell del tema) */; M[k] = (M[k] || 0) + 1; localStorage.setItem('quebiroc-mes', JSON.stringify(M)); nm = Object.keys(M).reduce((a, x) => a + (x.split('|')[0] === TEMA.id ? M[x] : 0), 0); } catch {}
       { const e = $('rmes'); if (e) { e.hidden = !ok; try { e.innerHTML = ESP.COIN + `<b>+${nm}</b>`; if (ok) setTimeout(() => ESP.ding(), 700); } catch { e.innerHTML = '<b>+1</b>'; } } } };   /* si aquesta partida ja dona moneda (misOk), no hi ha +1 */
+    lvApunta(G);   /* v535: abans d'apuntar el joc a «fets» */
     { const f = ls.get('fets', []); if (!f.includes(G.id)) { f.push(G.id); ls.set('fets', f); } }   // estrella de «fet»: es queda encesa
     { const p1 = prem(), arb = new URLSearchParams(location.search).get('s') === '1'; VIATGE = !nouP ? '' : p1 > p0 && p1 <= 10 ? 'paisatge.html?cel=1' : arb ? TEMA.u('colors-apren.html') : ''; MONP = nouP && QPUNTS.rodones(TEMA.id) && QPUNTS.tipus(TEMA.id, G.id) === 'moneda'; /* la suma QPUNTS.monedes(), dins de sec() */ }   /* v527; el viatge el fa glaPrize */
     if (G.duel) {
