@@ -356,7 +356,7 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
 /* PORTA DEL BOSC (21-12-2026, ella): mentre està EN CONSTRUCCIÓ, «Entra al bosc» només funciona si s'ha tocat 10 vegades
    la lluna (28-12-2026; abans, 6 vegades una cuca de llum). El mòbil ho recorda. Sense el secret: missatge «El bosc encara s'està preparant». */
 (() => {
-  const K = 'quebiroc-porta', obert = () => { try { return localStorage.getItem(K) === '1'; } catch { return false; } };
+  const K = 'quebiroc-porta-lluna', obert = () => { try { return localStorage.getItem(K) === '1'; } catch { return false; } };
   if (obert()) document.getElementById('avl').hidden = false;   // v521: l'enllaç a l'avís, només amb el secret
   const av = document.getElementById('aviat');
   document.querySelectorAll('a.btn[href="paisatge.html"]').forEach(a => a.addEventListener('click', e => { if (obert()) return; e.preventDefault(); av.hidden = false; }, true));

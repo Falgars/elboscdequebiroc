@@ -1,10 +1,10 @@
 // PORTA DEL BOSC (21-12-2026, ella): mentre l'app està EN CONSTRUCCIÓ, només hi entra qui sap el secret:
-// tocar 10 vegades la lluna de la portada (28-12-2026; abans, 6 vegades una cuca de llum). El mòbil ho recorda (localStorage 'quebiroc-porta').
+// tocar 10 vegades la lluna de la portada (28-12-2026; abans, 6 vegades una cuca de llum). El mòbil ho recorda (localStorage 'quebiroc-porta-lluna'; v532: nom nou, perquè qui havia entrat amb el secret vell hagi de fer el nou).
 // Qualsevol pàgina de dins, sense el secret, torna a la portada. (Per obrir l'app a tothom: posar OBERTA = true.)
 (function () {
   var OBERTA = false;
   if (OBERTA) return;
-  try { if (localStorage.getItem('quebiroc-porta') === '1') return; } catch (e) { return; }
+  try { if (localStorage.getItem('quebiroc-porta-lluna') === '1') return; } catch (e) { return; }
   location.replace('index.html');
 })();
 
