@@ -313,8 +313,15 @@ window.QPUNTS = (() => {
     if (canvi) try { localStorage.setItem('quebiroc-temes-nivell', JSON.stringify(M)); } catch {} return M; };
   // v528: COMUNICACIÓ: cada diàleg completat = una FLOR (`quebiroc-com-fets` = ['<tema>:<diàleg>']); el lloc, a `quebiroc-temes-nivell` amb la clau «com/<tema>:<diàleg>»
   const comFets = () => llista('quebiroc-com-fets');
-  const sec = lv => { marca(); const P = {Vocabulari: 0, 'Comunicació': 0, 'Gramàtica': 0, Reptes: 0}; const NV = typeof NIV !== 'undefined' ? NIV : null; if (lv === undefined) lv = NV ? NV.n() : 0; const TN = NV ? temesNiv(NV) : {};
-    Object.keys(TEMES).forEach(id => { const T = TEMES[id], s = T.sec || 'Vocabulari'; premis(id).forEach(g => { if (lv && NV) { const k = TN[id + '/' + g]; if (k && k !== lv) return; } P[s] = (P[s] || 0) + 100; }); });
+  // v533 (28-12-2026, ella, «Cc», A PROVA: només LA CLARIANA i Vocabulari): DOS ESTELS PER CARPETA GRAN (5 carpetes × 2 = 10). Els 2 primers jocs de cada carpeta omplen la fila de dalt i el cel de casa; els de més es veuen a dins de la carpeta i com a «+N» a «El meu progrés».
+  // dosClar(TN) = els jocs («tema/joc») que compten per a la clariana (primer els fets allà; són de la clariana encara que s'hagin fet en un altre lloc)
+  const carp = T => parseInt(String(T.grup).split('-')[0], 10);
+  const dosClar = (NV, TN) => { const C = {}, S = new Set(); Object.keys(TEMES).forEach(id => { const T = TEMES[id]; if ((T.sec || 'Vocabulari') !== 'Vocabulari' || NV.deTema(id) !== 1) return; const g = carp(T); premis(id).forEach(x => (C[g] = C[g] || []).push(id + '/' + x)); });
+    Object.values(C).forEach(a => a.sort((x, y) => (TN[x] !== 1) - (TN[y] !== 1)).slice(0, 2).forEach(x => S.add(x))); return S; };
+  const mesVoc = lv => { const NV = typeof NIV !== 'undefined' ? NIV : null; if (!NV || lv !== 1) return 0; const TN = temesNiv(NV), S = dosClar(NV, TN); let n = 0;
+    Object.keys(TEMES).forEach(id => { if ((TEMES[id].sec || 'Vocabulari') !== 'Vocabulari') return; premis(id).forEach(g => { const k = id + '/' + g; if ((TN[k] || 1) === 1 && !S.has(k)) n++; }); }); return n; };
+  const sec = lv => { marca(); const P = {Vocabulari: 0, 'Comunicació': 0, 'Gramàtica': 0, Reptes: 0}; const NV = typeof NIV !== 'undefined' ? NIV : null; if (lv === undefined) lv = NV ? NV.n() : 0; const TN = NV ? temesNiv(NV) : {}, DC = lv && NV ? dosClar(NV, TN) : null;
+    Object.keys(TEMES).forEach(id => { const T = TEMES[id], s = T.sec || 'Vocabulari'; premis(id).forEach(g => { if (lv && NV) { const j = id + '/' + g, k = TN[j]; if (DC.has(j)) { if (lv !== 1) return; } else if (k && k !== lv || (lv === 1 && s === 'Vocabulari')) return; } P[s] = (P[s] || 0) + 100; }); });
     comFets().forEach(d => { const k = TN['com/' + d]; if (lv && NV && k && k !== lv) return; P['Comunicació'] += 100; });
     // 24-12-2026 (ella): REPTES COM ELS ALTRES 3: cada nivell, les seves monedes (sec(0) = totes). Abans: P.Reptes += 50 * reptes() (sempre totes)
     let M = {}; try { M = NV && NV.reptesNiv ? NV.reptesNiv() : {}; } catch {} P.Reptes += 100 * reptesL().filter(id => !lv || !NV || (M[id] || 1) === lv).length; return P; }; /* 25-12-2026 (ella, Ok Cc, v464): a REPTES CADA ACTIVITAT = UNA GLA SENCERA (100 punts; abans 50 = mitja gla) */
@@ -322,5 +329,5 @@ window.QPUNTS = (() => {
   const reptes = () => { try { return (JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []).length; } catch { return 0; } };
   const fet = id => nA(id) >= 4 || cobert(id);
   let fetM = false; const ok = () => { if (!fetM) { fetM = true; marca(); } };
-  return {sec, fet: id => (ok(), fet(id)), cobert: id => (ok(), cobert(id)), n: nA, parella, desaParella, premis, comFets};
+  return {sec, mesVoc, fet: id => (ok(), fet(id)), cobert: id => (ok(), cobert(id)), n: nA, parella, desaParella, premis, comFets};
 })();

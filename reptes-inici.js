@@ -62,7 +62,7 @@ window.QGLANS = (() => {
     const s = te(j, l), m = mes(j, l); g.innerHTML = GLA(s) + (m ? `<b class="mes"><i>${ESP.COIN}</i>${m}</b>` : ''); g.setAttribute('role', 'img'); g.setAttribute('aria-label', (s ? 'gla aconseguida' : 'encara sense gla') + (m ? `, i ${m} monedes` : '')); });
   const final = (j, l, top) => { const c = document.getElementById('coin'), nou = !te(j, l); c.hidden = false; c.classList.toggle('mesu', !nou);
     if (nou) { const F = llegeix(RF, []); F.push(`${j}:${j}:${l}`); try { localStorage.setItem(RF, JSON.stringify(F)); } catch {} c.innerHTML = ESP.GLA || ESP.COIN; try { ESP.ding(); } catch {} try { ESP.glaVa(top ? 4700 : 2800); } catch {} }
-    else { const M = llegeix(MES, {}), k = `${j}:${l}|${window.NIV ? NIV.n() : 1}`; M[k] = (M[k] || 0) + 1; try { localStorage.setItem(MES, JSON.stringify(M)); } catch {} c.innerHTML = ESP.COIN + '<b>+1</b>'; /* v527: repetir = MONEDA */ /* v513 (ella): la gla i «+1» al costat, grans */ try { ESP.ding(); } catch {} try { ESP.mesVa(top ? 4700 : 3000); } catch {} }
+    else { const M = llegeix(MES, {}), k = `${j}:${l}|${window.NIV ? NIV.n() : 1}`; M[k] = (M[k] || 0) + 1; try { localStorage.setItem(MES, JSON.stringify(M)); } catch {} c.innerHTML = ESP.COIN + `<b>+${mes(j, l)}</b>`; /* v527: repetir = MONEDA; v533 (ella): el número puja: +1, +2, +3… (les monedes d'aquest joc i nivell) */ /* v513 (ella): la gla i «+1» al costat, grans */ try { ESP.ding(); } catch {} try { ESP.mesVa(top ? 4700 : 3000); } catch {} }
     pinta(j); };
   return {pinta, final, te, mes};
 })();

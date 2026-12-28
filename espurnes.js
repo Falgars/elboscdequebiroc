@@ -33,6 +33,7 @@ const ESP = (() => {
   // Premi d'una parada del sender (2-12-2026, ella): la gla apareix de petit a gran al mig, amb espurnes, i vola cap a la fletxa de tornar; després es va a href
   // 8-12-2026 (ella): «Ja no posis glans a Colors» → moneda daurada «25» (punts nous) o ✓ (repassar)
   const NOGLA = () => typeof TEMA !== 'undefined' && TEMA.nou;
+  /* v533: cada moneda porta el SEU daurat (id propi). Abans, totes compartien l'id «cg25» i, si la primera de la pàgina era en una part amagada, les altres perdien el daurat i es veien marrons */ let nCoin = 0; const coin = () => COIN.replace(/cg25/g, 'cg25-' + (++nCoin));
   const COIN = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cg25" cx="35%" cy="30%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffd84a"/><stop offset="1" stop-color="#e0a114"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#cg25)" stroke="#b87a06" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#8a5200" stroke-width="3" opacity=".55"/><path d="M50 76V64M50 66C42 68 37 63 40 57C33 56 32 48 38 45C34 39 39 32 45 34C46 27 54 27 55 34C61 32 66 39 62 45C68 48 67 56 60 57C63 63 58 68 50 66Z" fill="#c98a12" stroke="#8a5200" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';   // 15-12-2026 (ella): 50 punts per joc (abans 25)   /* v527: sense el 50; moneda = partida extra */
   const CHECK = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#2f9e44" stroke="#1d6b2d" stroke-width="6"/><path d="M29 52l14 14 28-30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const prize = (svg, href, target, opt = {}) => {
@@ -149,7 +150,7 @@ const ESP = (() => {
   let mesT = 0;
   const mesVa = (ms = 3000, desti = 'reptes.html?mes=1') => { clearTimeout(mesT); mesT = setTimeout(() => { mesT = 0; document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, easing: 'ease-in', fill: 'forwards'}); setTimeout(() => { location.href = desti; }, 420); }, ms); };
   document.addEventListener('click', e => { if (mesT && e.target.closest && e.target.closest('button,a')) { clearTimeout(mesT); mesT = 0; } }, true);
-  return {GLA, GLAG, mesVa, festa, festaFi: stopFan, glaVa, glaDesti, fly, burst, centre, calm, prize, done, COIN, CHECK, NOGLA, ding, estel, apren, brotSvg, brotFet};
+  return {GLA, GLAG, mesVa, festa, festaFi: stopFan, glaVa, glaDesti, fly, burst, centre, calm, prize, done, get COIN() { return coin(); }, CHECK, NOGLA, ding, estel, apren, brotSvg, brotFet};
 })();
 
 // PERSONATGES DEL BOSC (9-12-2026, ella): el BIEL (pit-roig) a Vocabulari, el ROC (tritó) a Gramàtica, la QUERALT (esquirol) a Reptes.

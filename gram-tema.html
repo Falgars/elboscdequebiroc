@@ -342,11 +342,11 @@ body:not(.act) main{padding:0 0 calc(100px + env(safe-area-inset-bottom))}
   function j1() { ritme(1, 'Compta les síl·labes', () => a2(true)); }
   function j2() { ritme(2, 'Talla la paraula', () => talla((b, n) => final(2, b, n), 8, 'Talla la paraula')); }
   // FINAL DELS JOCS: nota sobre 10, frase, moneda de 50 (la 1a vegada) i, si fa un premi nou, viatge a casa
-  function final(g, bons, n) { treu(); if (!location.hash.startsWith('#j')) return; const nota = Math.round(bons * 10 / n), F = get('fets', []), nou = !F.includes(g);   /* v520 (ella, 27-12-2026): quedar-se sense temps és acabar el joc: moneda igualment. Abans: && bons > 0 */
+  function final(g, bons, n) { treu(); if (!location.hash.startsWith('#j')) return; const nota = Math.round(bons * 10 / n), F = get('fets', []), nou = !F.includes(g); let nm = 1;   /* v520 (ella, 27-12-2026): quedar-se sense temps és acabar el joc: moneda igualment. Abans: && bons > 0 */
     const prem = () => { try { return Math.floor((QPUNTS.sec()['Gramàtica'] || 0) / 100); } catch { return 0; } }, p0 = prem();
-    if (nou) { F.push(g); set('fets', F); } else try { const Q = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}, k = T.id + '|' + ((window.NIV && NIV.n()) || 1); Q[k] = (Q[k] || 0) + 1; localStorage.setItem('quebiroc-mes', JSON.stringify(Q)); } catch {}   /* v527: repetir = moneda */
+    if (nou) { F.push(g); set('fets', F); } else try { const Q = JSON.parse(localStorage.getItem('quebiroc-mes')) || {}, k = T.id + '|' + ((window.NIV && NIV.n()) || 1); Q[k] = (Q[k] || 0) + 1; localStorage.setItem('quebiroc-mes', JSON.stringify(Q)); nm = Object.keys(Q).reduce((a, x) => a + (x.split('|')[0] === T.id ? Q[x] : 0), 0); } catch {}   /* v527: repetir = moneda */
     const p1 = prem(), msg = nota >= 9 ? 'Excel·lent! Felicitats!' : nota >= 7 ? 'Molt bé! Segueix així!' : nota >= 5 ? 'Bé! Segueix així!' : 'Ànims! Estàs millorant!';
-    A.innerHTML = `<div class="fin"><div class="nota${nota >= 9 ? ' or' : ''}">${nota}</div><div class="msg">${msg}</div><div class="coin${nou ? '' : ' mesu'}" id="cn">${nou ? PEDRA : ESP.COIN + '<b>+1</b>'}</div>
+    A.innerHTML = `<div class="fin"><div class="nota${nota >= 9 ? ' or' : ''}">${nota}</div><div class="msg">${msg}</div><div class="coin${nou ? '' : ' mesu'}" id="cn">${nou ? PEDRA : ESP.COIN + `<b>+${nm}</b>`}</div>
       <div class="row"><button class="go" type="button" data-go="resum"><span class="cfi">${COFRE}</span> Repassa</button><button class="go or" type="button" id="re">↻ Torna a jugar</button></div><button class="go" type="button" data-go="" style="background:#fff;color:#2b7a42;box-shadow:0 4px 0 #cfd8d1">Altres jocs</button></div>`;
     $('re').onclick = () => vista(); if (nota >= 9) try { ESP.festa(); } catch {}   /* v504 (ella): pluja d'or i música */
     try { say(msg); if (nou) ESP.estel(); else ESP.ding(); { ESP.burst(ESP.centre($('cn')), {n: 40}); } } catch {}
