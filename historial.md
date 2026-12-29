@@ -917,3 +917,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 29-12-2026 (v551, ella: «durant mig segon es veu la clariana», «Cc»): en triar la B, la diapositiva es queda posada fins que s'obre el racó; al racó, la clariana s'amaga des del primer instant (paisatge.html, `html.pres`).
 
 - 29-12-2026 (v552, ella: «durant mig segon es veu una altra cosa», «Cc»): la 1a vegada que s'obre cada apartat, la pantalla neix del color de la guia (nivells.js, classe `guia1`); l'apartat no es veu fins que es tanquen les diapositives. Comprovat fotograma a fotograma, 4 apartats × 2 mons.
+
+- 29-12-2026 (v553, ella: «al racó ha sortit un viatge», «Cc»): a la sala del racó, les espurnes dels premis nous volaven (la casa del bosc hi continua per sota); ara, al racó, cap viatge. Els premis es desen igual.

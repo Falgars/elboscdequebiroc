@@ -176,7 +176,7 @@ if(!DEMO) try{localStorage.setItem('quebiroc-cel-punts',JSON.stringify(PTS))}cat
 if(CEL) history.replaceState(null,'','paisatge.html');
 const ON0=s=>Math.max(0,Math.min(10,Math.floor((OLD[s]||0)/100)));
 const EL=MONW||{Vocabulari:[...box.children],'Comunicació':[...document.getElementById('gFlo').children],'Gramàtica':[...document.getElementById('gPed').children],Reptes:[...document.getElementById('gGla').children]};
-const nous=[]; SECS.forEach(s=>{ for(let k=ON0(s);k<N(s);k++) nous.push(EL[s][k]); });
+const nous=[]; if(!(window.NIV&&NIV.pres)) /* v553 (ella: «al racó ha sortit un viatge»): al racó, cap viatge de premis */ SECS.forEach(s=>{ for(let k=ON0(s);k<N(s);k++) nous.push(EL[s][k]); });
 nous.forEach(e=>{ e.dataset.on=e.innerHTML; e.classList.replace('on','off'); e.style.visibility='hidden'; });
 if(!nous.length) setTimeout(()=>GUIA(),700);
 if(nous.length) setTimeout(async()=>{ const tab=document.querySelector('.tabbar a'); const from=tab?ESP.centre(tab):{x:40,y:innerHeight-40};
