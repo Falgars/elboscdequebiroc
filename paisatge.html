@@ -222,7 +222,8 @@ const GUIA=()=>{ if(DEMO||MONW||NIV.pres||window.QPEND) return; const k=nv===0?'
   addEventListener('message',e=>{ if(e.data==='tanca-foguera') tanca(); });
   document.addEventListener('visibilitychange',()=>{ if(document.hidden && window.NIT && window.NIT.on) window.NIT.stop(); }); })();
 // BOTÓ AMAGAT per a proves (2-12-2026): tocar la lluna 5 vegades seguides → esborra tot el progrés d'aquest mòbil, amb pregunta abans
-(()=>{ let n=0, t=0; const m=document.getElementById('moon'); if(!m) return; m.style.pointerEvents='auto';
+/* 29-12-2026 (ella): «Només a la portada»: aquí, apagat (guardat). Ara s'esborra amb 6 tocs a la cuca de la portada (index.html) */ const LLUNA_ESBORRA=false;
+(()=>{ let n=0, t=0; const m=document.getElementById('moon'); if(!m||!LLUNA_ESBORRA) return; m.style.pointerEvents='auto';
   m.addEventListener('click', e=>{ e.stopPropagation(); clearTimeout(t); t=setTimeout(()=>n=0,1500); if(++n<5) return; n=0;
     const d=document.createElement('div'); d.id='reset';
     d.innerHTML='<div class="rb"><b>Vols esborrar tot el teu progrés?</b>Punts, premis i rècords de tota la web, en aquest mòbil. No es pot desfer.<button id="rsi" type="button">Sí, esborra-ho</button><button id="rno" type="button">No</button></div>';
