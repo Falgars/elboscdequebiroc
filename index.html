@@ -53,6 +53,10 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .fly{fill:#fff2a0;filter:drop-shadow(0 0 6px #ffe066) drop-shadow(0 0 14px rgba(255,214,90,.8));animation:glow 4s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
+#reset{position:fixed;inset:0;z-index:9500;background:rgba(10,15,40,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+#reset .rb{background:#fff;border-radius:22px;padding:22px 20px;max-width:330px;text-align:center;font:600 18px/1.35 Quicksand,system-ui,sans-serif;color:#2b2b2b}
+#reset .rb b{display:block;font-size:20px;margin-bottom:8px}#reset button{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:999px;font:800 18px Quicksand,system-ui,sans-serif}
+#rsi{background:#d9534f;color:#fff}#rno{background:#eee6d8;color:#3a2b10}
 .cuca{pointer-events:all;cursor:default;touch-action:manipulation}
 .cuca.llum .disc{filter:drop-shadow(0 0 14px #fff3a0) drop-shadow(0 0 40px #ffd84a)}
 .hero .copy{pointer-events:none}.hero .copy a,.hero .copy button{pointer-events:auto}   /* 21-12-2026: els tocs passen a través del títol fins a la cuca */
@@ -380,6 +384,14 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
     if (n >= 10)   /* 28-12-2026 (ella): 10 tocs a la lluna */ { n = 0; try { localStorage.setItem(K, '1'); } catch {} c.classList.add('llum');
       try { const A = new (window.AudioContext || window.webkitAudioContext)(), z = A.currentTime; [880, 1175, 1568].forEach((f, i) => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, z + i * .12); g.gain.linearRampToValueAtTime(.12, z + i * .12 + .02); g.gain.exponentialRampToValueAtTime(.001, z + i * .12 + .5); o.connect(g).connect(A.destination); o.start(z + i * .12); o.stop(z + i * .12 + .55); }); } catch {}
       setTimeout(() => c.classList.remove('llum'), 2500); } }));
+  /* v566 (29-12-2026, ella): 6 tocs a la CUCA DE LLUM de prop de la lluna = esborrar les activitats fetes en aquest mòbil, amb pregunta abans. La porta secreta (10 tocs a la lluna) no s'esborra. Només si ja s'ha entrat amb el secret. */
+  let m = 0, t1 = 0; const cu = document.getElementById('cuca'); cu.style.pointerEvents = 'all'; cu.style.touchAction = 'manipulation';
+  cu.addEventListener('pointerdown', e => { e.preventDefault(); const t = Date.now(); if (t - t1 > 1500) m = 0; t1 = t; if (++m < 6 || !obert() || document.getElementById('reset')) return; m = 0;
+    setTimeout(() => { const d = document.createElement('div'); d.id = 'reset';
+      d.innerHTML = '<div class="rb"><b>Vols esborrar<br>les activitats fetes?</b>Premis i rècords, en aquest mòbil. No es pot desfer.<button id="rsi" type="button">Sí, esborra-ho</button><button id="rno" type="button">No</button></div>';
+      document.body.appendChild(d); d.querySelector('#rno').onclick = () => d.remove();
+      d.querySelector('#rsi').onclick = () => { try { Object.keys(localStorage).filter(k => (k.startsWith('quebiroc-') && k !== 'quebiroc-install-dismissed' && k !== K) || k.startsWith('memory-')).forEach(k => localStorage.removeItem(k)); Object.keys(sessionStorage).filter(k => k.startsWith('quebiroc-')).forEach(k => sessionStorage.removeItem(k)); } catch {}
+        d.querySelector('.rb').innerHTML = '<b>Fet.</b>Tot torna a començar.'; setTimeout(() => d.remove(), 1500); }; }, 450); });   // espera un moment: així el darrer toc no cau damunt d'un botó
 })();
 </script>
 <script src="tabbar.js"></script>
