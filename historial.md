@@ -915,3 +915,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
   (v550, ella: «està centrat?») Diapositives de la guia centrades: el botó ✕ les empenyia 11 px avall.
 
 - 29-12-2026 (v551, ella: «durant mig segon es veu la clariana», «Cc»): en triar la B, la diapositiva es queda posada fins que s'obre el racó; al racó, la clariana s'amaga des del primer instant (paisatge.html, `html.pres`).
+
+- 29-12-2026 (v552, ella: «durant mig segon es veu una altra cosa», «Cc»): la 1a vegada que s'obre cada apartat, la pantalla neix del color de la guia (nivells.js, classe `guia1`); l'apartat no es veu fins que es tanquen les diapositives. Comprovat fotograma a fotograma, 4 apartats × 2 mons.

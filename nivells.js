@@ -49,6 +49,10 @@ window.NIV = (() => {
     const st = document.createElement('style'); st.textContent = `.pres #fi .q,.pres #fi .pau,.pres .end .fox{display:none!important}.pres #fi #nota,.pres .end .big{order:-1}
 .pres #fi #nota:not(.oro),.pres #fi #frase:not(.oro),.pres .end .big:not(.or),.pres .end .bub:not(.or),.pres .fin .nota:not(.or),.pres .fin .msg{color:#2b4a5a!important}.pres .end .bub{background:none!important;box-shadow:none!important}
 .pres #fi .coin:not([hidden]),.pres #fi .pm,.pres .end .flor,.pres .fin .coin{display:block!important;width:76px!important;height:76px!important;margin:4px auto 8px!important;filter:none!important}.pres #fi .coin svg,.pres #fi .pm svg,.pres .end .flor svg,.pres .fin .coin svg{width:76px!important;height:76px!important;display:block}`; document.head.appendChild(st); }
+  /* v552 (ella: «durant mig segon es veu una altra cosa»): la 1a vegada que s'obre un apartat, la pàgina ja neix del color de la guia (classe `guia1`); tabbar.js la treu quan la diapositiva ja es veu */
+  { const m = location.pathname.match(/(vocabulari|comunicacio|gramatica|reptes)\.html$/); let nova = false; try { nova = !!m && !location.search && !localStorage.getItem('quebiroc-guia-' + {vocabulari: 'voc', comunicacio: 'com', gramatica: 'gram', reptes: 'rep'}[m[1]]); } catch {}
+    if (nova) { const st = document.createElement('style'); st.textContent = 'html.guia1,html.guia1 body{background:#0e2a21!important}html.guia1 body>*:not(.qg){visibility:hidden!important}html.guia1 body>*:not(.qg) *{visibility:hidden!important}'; document.head.appendChild(st);
+      document.documentElement.classList.add('guia1'); setTimeout(() => document.documentElement.classList.remove('guia1'), 6000); } }
   const nom = lv => LLOCS[lv - 1].a.join(' '), nomBr = lv => LLOCS[lv - 1].a.join(' <br>'), nomCurt = lv => LLOCS[lv - 1].c;
   // CAPÇALERA DE NIVELL a les llistes dels apartats (mateix aspecte a tot arreu)
   const css = `.nivh{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font:800 22px/1.1 Quicksand,system-ui,sans-serif;color:#5a3a12}
