@@ -101,31 +101,33 @@ window.NIV = (() => {
   const canvi = () => { posaCss(); const d = document.createElement('div'); d.className = 'niv-dlg';
     d.innerHTML = `<div><label for="nivpw">Contrasenya</label><input id="nivpw" type="password" autocomplete="off" autocapitalize="none"><div class="bts"><button type="button" class="no" data-x>✕</button><span></span><span></span><span></span><button type="button" data-ok>✓</button></div></div>`;
     document.body.appendChild(d); const inp = d.querySelector('input');
-    const tria = () => { d.firstElementChild.innerHTML = `<span>Tria el lloc:</span><div class="bts">${[1, 2, 3, 4, 5].map(k => `<button type="button" data-n="${k}"${k === n() ? ' class="ara"' : ''}>${k}</button>`).join('')}</div><div class="bts"><button type="button" class="no" data-x style="grid-column:1/-1">✕</button></div>`; };
+    const tria = () => { d.firstElementChild.innerHTML = `<span>Tria el lloc:</span><div class="bts">${[1, 2, 3, 4, 5].map(k => `<button type="button" data-n="${k}"${k === n() ? ' class="ara"' : ''}>${k}</button>`).join('')}</div><div class="bts"><button type="button" data-final style="grid-column:1/-1;width:auto;padding:0 18px">Final</button><button type="button" class="no" data-x style="grid-column:1/-1">✕</button></div>`; };
     const prova = () => { if (inp.value.trim().toLowerCase() === CLAU) tria(); else { inp.value = ''; inp.classList.remove('niv-tr'); void inp.offsetWidth; inp.classList.add('niv-tr'); } };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') prova(); });
     tria();   // 23-12-2026 (ella): SENSE CONTRASENYA («escriure-la se'm fa pesat; 5 tocs a Nivell 1 és suficient»): els 5 tocs obren directament els botons 1-5
-    d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b && e.target !== d) return; if (e.target === d || b.hasAttribute('data-x')) return d.remove();
+    d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b && e.target !== d) return; if (e.target === d || b.hasAttribute('data-x')) return d.remove(); if (b.hasAttribute('data-final')) { d.remove(); return viatge(6, () => {}); }   /* v571: de prova, el final */
       if (b.hasAttribute('data-ok')) return prova(); if (b.dataset.n) { const lv = +b.dataset.n, d0 = n() !== lv; posa(lv); d.remove(); if (d0) viatge(lv, () => location.reload()); else location.reload(); }   /* v564: de prova, també es veu el vídeo */ }); };
   // 5 tocs seguits en un element → contrasenya
   const secret = el => { if (!el) return; let c = 0, t = 0; el.addEventListener('click', () => { const a = Date.now(); c = a - t < 1500 ? c + 1 : 1; t = a; if (c >= 5) { c = 0; canvi(); } }); };
   // PASSAR DE NIVELL (ella, 23-12-2026, «Sí cc»): amb 10 + 10 + 10 (Vocabulari, Comunicació i Gramàtica del nivell on ets), a casa surt la CERIMÒNIA
   // i un botó per pujar al nivell següent. Reptes no hi compta. (Avui ningú no hi pot arribar: Comunicació encara no dona punts.)
   // 24-12-2026 (ella, camí del mig): també REPTES compta: 10 + 10 + 10 + 10 (omple casa i passes)
-  const potPassar = () => { if (pres || n() >= 5 || typeof QPUNTS === 'undefined') return false; const P = QPUNTS.sec(n()); return ['Vocabulari', 'Comunicació', 'Gramàtica', 'Reptes'].every(k => (P[k] || 0) >= 1000); };
+  // v571 (ella, 29-12-2026, «3 Cc»): EL FINAL. Amb la cabana plena, «Felicitats!» i el vídeo del final (cami-final.mp4), una sola vegada; després es torna a veure al TOTAL d'«El meu progrés»
+  const finalVist = () => { try { return !!localStorage.getItem('quebiroc-final-vist'); } catch { return true; } };
+  const potPassar = () => { if (pres || (n() >= 5 && finalVist()) || typeof QPUNTS === 'undefined') return false; const P = QPUNTS.sec(n()); return ['Vocabulari', 'Comunicació', 'Gramàtica', 'Reptes'].every(k => (P[k] || 0) >= 1000); };
   const IC = ['<svg viewBox="0 0 100 100"><path d="M50 7L62 37L94 39L69 59L77 91L50 73L23 91L31 59L6 39L38 37Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="5" stroke-linejoin="round"/></svg>',
     '<svg viewBox="-17 -17 34 34">' + [0, 1, 2, 3, 4, 5].map(i => `<ellipse cy="-7.4" rx="4.6" ry="7.4" transform="rotate(${i * 60})" fill="#b48be3" stroke="#7b55b8" stroke-width=".8"/>`).join('') + '<circle r="3.9" fill="#f6f2ff"/></svg>',
     '<svg viewBox="-20 -20 40 40"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
     '<svg viewBox="-10 -16 20 31"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>'];   /* + la gla (Reptes) */
   // v564 (ella): el VÍDEO DEL CAMÍ de cada lloc, abans d'arribar-hi. Per ara, el del roure (2); quan n'hi hagi més, afegir-los aquí
-  const VIDS = {2: {src: 'cami-roure.mp4', fi: 28.6, nav: true}, 3: {src: 'cami-cova.mp4', fi: 32.4, nav: true}, 4: {src: 'cami-cim.mp4', fi: 34.9, nav: true}, 5: {src: 'cami-cabana.mp4', fi: 36.5, nav: true}}, viatge = (lv, fi) => { if (window.CAMIV && VIDS[lv]) CAMIV.posa(fi, VIDS[lv]); else fi(); };
+  const VIDS = {2: {src: 'cami-roure.mp4', fi: 28.6, nav: true}, 3: {src: 'cami-cova.mp4', fi: 32.4, nav: true}, 4: {src: 'cami-cim.mp4', fi: 34.9, nav: true}, 5: {src: 'cami-cabana.mp4', fi: 36.5, nav: true}, 6: {src: 'cami-final.mp4', fi: 999, w: 390, h: 844, queda: true, vull: true}}, viatge = (lv, fi) => { if (window.CAMIV && VIDS[lv]) CAMIV.posa(fi, VIDS[lv]); else fi(); };
   const cerimonia = (prova) => { posaCss(); const k = n(), E = typeof ESP !== 'undefined' ? ESP : null, d = document.createElement('div'); d.className = 'niv-cer';
     d.innerHTML = `<div class="nc-in"><div class="nc-f">Felicitats!</div><div class="nc-med"><b>${k}</b><i>✓</i></div><div class="nc-t">${nomBr(k)}</div><div class="nc-ic">${IC.map(x => `<span><i>${x}</i>10</span>`).join('')}</div>
-      <button type="button" class="nc-go">${k < 5 ? `${LLOCS[k].cap} ➜` : '✓'}</button></div>`;
+      <button type="button" class="nc-go">${k < 5 ? `${LLOCS[k].cap} ➜` : 'Mira el cel ➜'}</button></div>`;
     document.body.appendChild(d); if (VIDS[k + 1]) try { CAMIV.carrega(VIDS[k + 1].src); } catch {}
     try { E && E.estel && E.estel(); } catch {}
     const med = d.querySelector('.nc-med'); [300, 900, 1500, 2300].forEach(t => setTimeout(() => { try { E && E.burst(E.centre(med), {n: 40, r: 140}); } catch {} }, t));
-    d.querySelector('.nc-go').onclick = () => { if (prova || k >= 5) return d.remove(); posa(k + 1); d.querySelector('.nc-in').animate([{opacity: 1, transform: 'scale(1)'}, {opacity: 0, transform: 'scale(1.15)'}], {duration: 500, fill: 'forwards'}); setTimeout(() => viatge(k + 1, () => { location.href = 'paisatge.html'; }), 520); }; };
+    d.querySelector('.nc-go').onclick = () => { if (prova) return d.remove(); if (k >= 5) { try { localStorage.setItem('quebiroc-final-vist', '1'); } catch {} viatge(6, () => {}); return setTimeout(() => d.remove(), 900); } posa(k + 1); d.querySelector('.nc-in').animate([{opacity: 1, transform: 'scale(1)'}, {opacity: 0, transform: 'scale(1.15)'}], {duration: 500, fill: 'forwards'}); setTimeout(() => viatge(k + 1, () => { location.href = 'paisatge.html'; }), 520); }; };
   // 23-12-2026 (ella, «l'exemple per a tots»): en obrir un apartat, la pantalla comença al NIVELL ON ETS; per repassar els d'abans, es tira enrere (amunt)
   // 23-12-2026 (ella, 14:03): a cada apartat NOMÉS ES VEU EL NIVELL ON ETS (títol + els seus 5 temes); ni els anteriors ni els següents (més espai)
   const nomesAquest = false,   /* v432 només el nivell on ets; v433 (ella, 14:06): tots, però cada nivell ocupa una PANTALLA SENCERA: es veu només el teu; tirant enrere, els d'abans (en color); endavant, els següents (grisos) */ mostra = lv => !nomesAquest || lv === n();
