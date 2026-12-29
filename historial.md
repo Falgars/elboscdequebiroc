@@ -961,3 +961,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 29-12-2026 (v572, ella: «Hi hauria possibilitat de fer pdf de l'última pantalla? O JPG»; «Sí Cc»; «Pot fer il·lusió tenir-la, oi?»): botó «Desa la imatge» al final del camí. JPG i no PDF (jo): va a les fotos, es pot enviar i posar de fons. Provat a 360 i 390 (baixar, enviar i, simulat, iPhone).
 
 - 30-12-2026 (v573, ella: «Desa la imatge sí. Envia-la no. Torna al bosc no. Icona portada sí que es vegi»; després, «No molesta una mica la icona?», «Potser es veu massa poc», «O com abans, ja estava bé», «Cc»): a la pantalla final del camí només queden «Desa la imatge» i la icona de la portada. Provat a 360 i 390.
+
+- 30-12-2026 (nota, sense canvis a l'app): ella fa la llista de tasques (Vocabulari, Reptes, vídeos, imatges, Comunicació, Gramàtica, músiques i so) i vol treballar per parts, sense afanyar-se amb Gramàtica ni Comunicació.
