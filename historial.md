@@ -923,3 +923,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 29-12-2026 (v554, ella: «Viatge global cc»): en passar del racó al bosc, tots els premis nous volen alhora de la caseta al seu lloc, una sola vegada; també en arribar a un paisatge nou.
 
 - 29-12-2026 (sense versió nova, la web no canvia; ella: «Cc»): guardades a `eines/video-cami/` les eines dels vídeos del camí fins a la clariana (12 esquemes amb so, tot fet per nosaltres). Les 1-8 la inquietaven (mussols, foscor); de la 9 a la 12, «misteriós però segur». Vol més soroll de riu, hepàtiques i la fusió final. Encara no n'ha triat cap.
+
+- 29-12-2026 (v555, ella: «Les lletres de la portada haurien d'anar més avall», «Cc»): l'enllaç de l'avís legal (v514, només visible amb el secret) empenyia el títol, el cartell i el botó uns 50 px cap amunt; ara va a l'espai buit de sota i les lletres tornen on eren, amb secret o sense.
