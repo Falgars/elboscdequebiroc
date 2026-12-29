@@ -2,10 +2,10 @@
 <html lang="ca"><head><meta charset="utf-8">
 <script src="porta.js"></script><script src="nivells.js"></script><script>/* 23-12-2026 (ella): ELS MONS. Del Nivell 2 al 5, casa és el seu món (mon2.js … mon5.js) */ if(window.NIV&&NIV.n()>1) document.write('<script src="mon'+NIV.n()+'.js"><\/script>');</script>
 <script>/* 23-12-2026 (ella): la 1a vegada, casa NO s'ha de veure abans de la guia: la pantalla queda del color de la guia fins que la guia es tanca */
-try { if (!localStorage.getItem('quebiroc-guia-auto')) document.documentElement.classList.add('primer'); } catch {}
+/* v558: QFALTA = la 1a vegada va triar el racó i ara entra al bosc per primer cop: abans, les diapositives del bosc */ window.QFALTA = false; try { window.QFALTA = localStorage.getItem('quebiroc-guia-falta') === '1' && localStorage.getItem('quebiroc-tria') !== 'B'; if (window.QFALTA || !localStorage.getItem('quebiroc-guia-auto')) document.documentElement.classList.add('primer'); } catch {}
 setTimeout(() => { if (!document.querySelector('.qg:not([hidden])')) document.documentElement.classList.remove('primer'); }, 5000);   /* per si la guia no es pot obrir (sense xarxa…): casa torna a veure's */</script>
 <style>/* v551: al racó, la clariana no s'ha de veure ni un instant */html.pres,html.pres body{background:#f7efdf!important}html.pres body>.app{visibility:hidden!important}</style>
-<style>html.primer,html.primer body{background:#0e2a21!important}html.primer body>*:not(.qg){visibility:hidden!important}</style>
+<style>html.primer,html.primer body{background:#0e2a21!important}html.primer body>*:not(.qg):not(.camiv){visibility:hidden!important}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El teu bosc · Quebiroc</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -166,19 +166,19 @@ const MONW=(()=>{ if(!window.MON) return null; const sc=document.getElementById(
   return L; })();
 // 23-12-2026 (ella): NIVELLS. El títol diu el nivell on ets; 5 tocs al títol = contrasenya per canviar de nivell (proves)
 /* v554 (29-12-2026, ella, «Viatge global Cc»): qui arriba al bosc des del racó (o a un paisatge nou) veu volar TOTS els premis nous ALHORA, una sola vegada */
-let GLOB=false; if(!(window.NIV&&NIV.pres)) try{ GLOB=localStorage.getItem('quebiroc-global')==='1'; localStorage.removeItem('quebiroc-global'); }catch{}
+let GLOB=false; if(!(window.NIV&&NIV.pres)&&!window.QFALTA) try{ GLOB=localStorage.getItem('quebiroc-global')==='1'; localStorage.removeItem('quebiroc-global'); }catch{}
 if(window.NIV){ const h=document.getElementById('hniv'); h.innerHTML=NIV.nomBr(NIV.n()); h.classList.add('lloc'); /* v524 (ella): el nom del lloc; abans, «Nivell N» */ document.getElementById('hcnt').setAttribute('aria-label','Premis: '+NIV.nom(NIV.n())); h.style.cursor='pointer'; NIV.secret(h);
   // 23-12-2026 (ella): PASSAR DE NIVELL amb 10+10+10 → cerimònia (després de la de ?cel=1 si n'hi ha). Per veure-la de prova: paisatge.html?demo=10,10,10 (no canvia de nivell)
-  const D3=DEMO&&N('Vocabulari')>=10&&N('Comunicació')>=10&&N('Gramàtica')>=10; if(D3||NIV.potPassar()) setTimeout(()=>NIV.cerimonia(D3), new URLSearchParams(location.search).get('cel')?6500:GLOB?5000:1200); }
+  const D3=DEMO&&N('Vocabulari')>=10&&N('Comunicació')>=10&&N('Gramàtica')>=10; if(!window.QFALTA&&(D3||NIV.potPassar())) setTimeout(()=>NIV.cerimonia(D3), new URLSearchParams(location.search).get('cel')?6500:GLOB?5000:1200); }
 // PREMIS NOUS des de l'última visita: s'encenen davant teu, un darrere l'altre (espurnes des de la caseta + so)
 let OLD=null; try{OLD=JSON.parse(localStorage.getItem('quebiroc-cel-punts'))}catch{}
 const CEL=!!new URLSearchParams(location.search).get('cel');
 if(!OLD||DEMO) OLD=CEL||GLOB?{}:PTS;
-if(!DEMO&&!(window.NIV&&NIV.pres)) /* v554: al racó no s'apunta, perquè volin en arribar al bosc */ try{localStorage.setItem('quebiroc-cel-punts',JSON.stringify(PTS))}catch{}
+if(!DEMO&&!window.QFALTA&&!(window.NIV&&NIV.pres)) /* v554: al racó no s'apunta, perquè volin en arribar al bosc */ try{localStorage.setItem('quebiroc-cel-punts',JSON.stringify(PTS))}catch{}
 if(CEL) history.replaceState(null,'','paisatge.html');
 const ON0=s=>Math.max(0,Math.min(10,Math.floor((OLD[s]||0)/100)));
 const EL=MONW||{Vocabulari:[...box.children],'Comunicació':[...document.getElementById('gFlo').children],'Gramàtica':[...document.getElementById('gPed').children],Reptes:[...document.getElementById('gGla').children]};
-const nous=[]; if(!(window.NIV&&NIV.pres)) /* v553 (ella: «al racó ha sortit un viatge»): al racó, cap viatge de premis */ SECS.forEach(s=>{ for(let k=ON0(s);k<N(s);k++) nous.push(EL[s][k]); });
+const nous=[]; if(!window.QFALTA&&!(window.NIV&&NIV.pres)) /* v553 (ella: «al racó ha sortit un viatge»): al racó, cap viatge de premis */ SECS.forEach(s=>{ for(let k=ON0(s);k<N(s);k++) nous.push(EL[s][k]); });
 nous.forEach(e=>{ e.dataset.on=e.innerHTML; e.classList.replace('on','off'); e.style.visibility='hidden'; });
 if(!nous.length) setTimeout(()=>GUIA(),700);
 if(nous.length) setTimeout(async()=>{ const tab=document.querySelector('.tabbar a'); const from=tab?ESP.centre(tab):{x:40,y:innerHeight-40};
@@ -192,7 +192,7 @@ if(nous.length) setTimeout(async()=>{ const tab=document.querySelector('.tabbar 
 // Desapareix per sempre quan s'ha tocat Vocabulari (`quebiroc-cami-voc`). El «?» ja no fa llum.
 // 9-12-2026 (ella): també per al 2n ESTEL: quan ja n'hi ha un d'encès, el cercle va al següent estel gris i la fletxa a Vocabulari, fins que es torna a tocar Vocabulari (`quebiroc-cami-voc2`). Surt DESPRÉS de l'animació del premi nou.
 // 9-12-2026 (ella): cada fletxa (1r i 2n estel) surt NOMÉS UNA VEGADA, la primera que es veu casa (`<clau>-vist`), encara que no es toqui Vocabulari.
-const GUIA=()=>{ if(DEMO||MONW||NIV.pres) return; const k=nv===0?'quebiroc-cami-voc':nv===1?'quebiroc-cami-voc2':null; if(!k) return; let fet=true; try{fet=!!localStorage.getItem(k)||!!localStorage.getItem(k+'-vist'); localStorage.setItem(k+'-vist','1')}catch{} if(fet) return;
+const GUIA=()=>{ if(DEMO||MONW||NIV.pres||window.QFALTA) return; const k=nv===0?'quebiroc-cami-voc':nv===1?'quebiroc-cami-voc2':null; if(!k) return; let fet=true; try{fet=!!localStorage.getItem(k)||!!localStorage.getItem(k+'-vist'); localStorage.setItem(k+'-vist','1')}catch{} if(fet) return;
   const st0=box.children[nv], tab=document.querySelector('.tabbar [data-k="voc"]'); if(!st0||!tab) return;
   const NS='http://www.w3.org/2000/svg', sv=document.createElementNS(NS,'svg'); sv.setAttribute('class','guia1'); sv.setAttribute('aria-hidden','true');
   const cs=document.createElement('style'); cs.textContent=`.guia1{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;overflow:visible}
@@ -233,4 +233,5 @@ const GUIA=()=>{ if(DEMO||MONW||NIV.pres) return; const k=nv===0?'quebiroc-cami-
   }); })();
 </script>
 <script src="foguera-so.js"></script>
-<script src="prestatge.js"></script><script src="tabbar.js"></script></body></html>
+<script src="prestatge.js"></script><script src="cami-video.js"></script>
+<script src="tabbar.js"></script></body></html>
