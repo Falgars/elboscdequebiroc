@@ -21,8 +21,20 @@ window.CAMIV = (() => {
       const q = sc.getBoundingClientRect(); d.style.transition = 'background .9s,opacity .9s'; d.style.background = 'transparent'; v.style.transform = `translate(${q.x - ox}px,${q.y - oy}px) scale(${q.width / (360 * c)},${q.height / (624 * c)})`; setTimeout(surt, 1300); };
     const vis = () => { if (document.hidden) v.pause(); else v.play().catch(() => {}); }; document.addEventListener('visibilitychange', vis);
     const t = setTimeout(() => { if (v && v.currentTime < .1) acaba(); }, 6000);   // sense xarxa o molt lent: directe a casa
-    v.addEventListener('timeupdate', () => { if (v && v.currentTime > FI) acaba(true); }); v.addEventListener('ended', () => { if (!opc.queda) return acaba(true); b.textContent = 'Torna al bosc ➜'; b.setAttribute('aria-label', 'Torna al bosc'); b.style.background = '#2f9e44'; });   /* v571: el final es queda a la pantalla fins que la persona vol */ v.addEventListener('error', () => acaba()); b.addEventListener('click', () => acaba());
+    v.addEventListener('timeupdate', () => { if (v && v.currentTime > FI) acaba(true); }); v.addEventListener('ended', () => { if (!opc.queda) return acaba(true); b.textContent = 'Torna al bosc ➜'; b.setAttribute('aria-label', 'Torna al bosc'); b.style.background = '#2f9e44'; if (opc.img) desa(d, b, opc.img); });   /* v571: el final es queda a la pantalla fins que la persona vol */ v.addEventListener('error', () => acaba()); b.addEventListener('click', () => acaba());
     v.currentTime = 0; v.play().catch(() => { v.muted = true; v.play().catch(() => acaba()); });
+  };
+  // v572 (ella, 29-12-2026, «Sí Cc»): «DESA LA IMATGE», al costat de «Torna al bosc ➜». La imatge (cami-final.jpg) no porta cap dada de la persona.
+  // Android i ordinador: es baixa directament (Galeria / Baixades) i, després, el mateix botó serveix per enviar-la. iPhone: s'obre el menú del mòbil (Desa la imatge / envia).
+  const desa = (d, b, src) => {
+    const nom = 'el-bosc-de-quebiroc.jpg', ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), s = document.createElement('button');
+    b.style.padding = '0 13px'; b.style.fontSize = '16.5px'; b.style.whiteSpace = 'nowrap'; b.style.right = '12px';
+    s.type = 'button'; s.className = 'desa'; s.textContent = 'Desa la imatge'; s.style.cssText = 'position:absolute;left:12px;top:14px;min-height:48px;padding:0 13px;border:0;border-radius:999px;background:#e8730c;color:#fff;font:700 16.5px Quicksand,sans-serif;white-space:nowrap;cursor:pointer'; d.appendChild(s);
+    let f = null, desada = false; fetch(src).then(r => r.ok ? r.blob() : null).then(x => { if (x) f = new File([x], nom, {type: 'image/jpeg'}); }).catch(() => {});
+    const pot = () => { try { return !!(f && navigator.canShare && navigator.canShare({files: [f]})); } catch { return false; } };
+    const baixa = () => { const a = document.createElement('a'), u = f ? URL.createObjectURL(f) : src; a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); if (f) setTimeout(() => URL.revokeObjectURL(u), 20000); desada = true; s.textContent = '✓ Desada'; s.disabled = true; setTimeout(() => { s.disabled = false; s.textContent = pot() ? 'Envia-la' : 'Desa la imatge'; if (!pot()) desada = false; }, 2200); };
+    const envia = () => navigator.share({files: [f]}).catch(e => { if (e && e.name !== 'AbortError') baixa(); });
+    s.addEventListener('click', () => { if (pot() && (ios || desada)) envia(); else baixa(); });
   };
   return {carrega, posa};
 })();
