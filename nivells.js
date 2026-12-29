@@ -118,7 +118,7 @@ window.NIV = (() => {
     '<svg viewBox="-20 -20 40 40"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
     '<svg viewBox="-10 -16 20 31"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>'];   /* + la gla (Reptes) */
   // v564 (ella): el VÍDEO DEL CAMÍ de cada lloc, abans d'arribar-hi. Per ara, el del roure (2); quan n'hi hagi més, afegir-los aquí
-  const VIDS = {2: {src: 'cami-roure.mp4', fi: 28.6, nav: true}, 3: {src: 'cami-cova.mp4', fi: 32.4, nav: true}, 4: {src: 'cami-cim.mp4', fi: 34.9, nav: true}}, viatge = (lv, fi) => { if (window.CAMIV && VIDS[lv]) CAMIV.posa(fi, VIDS[lv]); else fi(); };
+  const VIDS = {2: {src: 'cami-roure.mp4', fi: 28.6, nav: true}, 3: {src: 'cami-cova.mp4', fi: 32.4, nav: true}, 4: {src: 'cami-cim.mp4', fi: 34.9, nav: true}, 5: {src: 'cami-cabana.mp4', fi: 36.5, nav: true}}, viatge = (lv, fi) => { if (window.CAMIV && VIDS[lv]) CAMIV.posa(fi, VIDS[lv]); else fi(); };
   const cerimonia = (prova) => { posaCss(); const k = n(), E = typeof ESP !== 'undefined' ? ESP : null, d = document.createElement('div'); d.className = 'niv-cer';
     d.innerHTML = `<div class="nc-in"><div class="nc-f">Felicitats!</div><div class="nc-med"><b>${k}</b><i>✓</i></div><div class="nc-t">${nomBr(k)}</div><div class="nc-ic">${IC.map(x => `<span><i>${x}</i>10</span>`).join('')}</div>
       <button type="button" class="nc-go">${k < 5 ? `${LLOCS[k].cap} ➜` : '✓'}</button></div>`;
@@ -140,7 +140,7 @@ window.NIV = (() => {
     const go = () => scrollTo(0, Math.max(0, h.getBoundingClientRect().top + (document.body.scrollTop || scrollY) - hh() - 12));
     const sobra = innerHeight - hh() - 12 - (box.getBoundingClientRect().bottom - h.getBoundingClientRect().top); if (sobra > 0) box.style.paddingBottom = (parseFloat(getComputedStyle(box).paddingBottom) || 0) + sobra + 'px';   // l'últim nivell també ha de poder pujar fins a dalt
     try { history.scrollRestoration = 'manual'; } catch {} go(); };   /* 23-12-2026 (ella: «la barra de sota fa un salt estrany»): un sol salt, de seguida (abans 3 salts: ara, al cap d'un instant i als 150 ms) i el navegador ja no hi torna a posar la pàgina on era */
-  return {tria, pres, CERCLE, TIC, nom, nomBr, nomCurt, reptesNiv, ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
+  return {tria, pres, CERCLE, TIC, nom, nomBr, nomCurt, reptesNiv, ACC, n, posa, vesAlNivell, mostra, potPassar, cerimonia, VIDS, VOC, COM, GRA, deTema, deVoc, obert, cap, tanca, canvi, secret};
 })();
 
 /* ★ QREP: LES MARQUES DE REPTES (v536; 28-12-2026, ella: «quadrats a tot arreu… Els deu primers jocs, glans, cap a l'arbre de casa. Els següents, moneda. Quan estàs a zona dos no perds res… els deu primers que facis, encara que repeteixis… A cada zona igual, tot s'acumula. Cc»)

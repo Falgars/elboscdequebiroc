@@ -3,15 +3,15 @@
 // v564 (29-12-2026, ella, «Cc»): VÍDEO DEL ROURE (cami-roure.mp4, «pedra a pedra», eines/video-roure): en passar de la clariana al roure de la Queralt, després de la cerimònia (nivells.js). opc = {src, fi: segon en què acaba, nav: en acabar s'obre una altra pàgina}
 window.CAMIV = (() => {
   let v = null;
-  const carrega = (src = 'cami-bosc.mp4') => { if ((v && v.dataset.src === src) || matchMedia('(prefers-reduced-motion:reduce)').matches) return; v = document.createElement('video'); v.preload = 'auto'; v.playsInline = true; v.setAttribute('playsinline', ''); v.dataset.src = v.src = src; v.dataset.src = src; };
+  const carrega = (src = 'cami-bosc.mp4', vull) => { if (vull && v && v.error) v = null; if ((v && v.dataset.src === src) || (!vull && matchMedia('(prefers-reduced-motion:reduce)').matches)) return;   /* vull (v570): la persona ha tocat el dibuix a «El meu progrés» per tornar-lo a veure */ v = document.createElement('video'); v.preload = 'auto'; v.playsInline = true; v.setAttribute('playsinline', ''); v.dataset.src = v.src = src; v.dataset.src = src; };
   const posa = (fi, opc = {}) => {
-    carrega(opc.src); const FI = opc.fi || 25.9; if (!v || v.error) return fi();
+    carrega(opc.src, opc.vull); const FI = opc.fi || 25.9; if (!v || v.error) return fi();
     const d = document.createElement('div'); d.className = 'camiv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'El camí fins a la clariana del bosc');
     d.style.cssText = 'position:fixed;inset:0;z-index:100000;background:#0e1626;transition:opacity .9s';
     // el vídeo és 360×624 (la clariana de casa); omple la pantalla i, al final, s'ajusta al lloc exacte de la clariana
     const c = Math.max(innerWidth / 360, innerHeight / 624), ox = (innerWidth - 360 * c) / 2, oy = (innerHeight - 624 * c) / 2; d.style.overflow = 'hidden';
     v.style.cssText = `position:absolute;left:${ox}px;top:${oy}px;width:${360 * c}px;height:${624 * c}px;display:block;transform-origin:0 0;transition:transform 1.3s ease-in-out,opacity .9s`; d.appendChild(v);
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Salta ➜'; b.setAttribute('aria-label', 'Salta el vídeo');
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = opc.vull ? 'Tanca ✕' : 'Salta ➜'; b.setAttribute('aria-label', opc.vull ? 'Tanca el vídeo' : 'Salta el vídeo');
     b.style.cssText = 'position:absolute;right:14px;top:14px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:rgba(8,18,30,.5);color:#fff;font:700 18px Quicksand,sans-serif;cursor:pointer'; d.appendChild(b);
     document.body.appendChild(d);
     let fet = false; const acaba = suau => { if (fet) return; fet = true; clearTimeout(t); document.removeEventListener('visibilitychange', vis); b.remove(); if (!opc.nav) fi(); d.style.pointerEvents = 'none';
