@@ -19,7 +19,7 @@ if (window.NIV) {
     // v556 (ella, 29-12-2026): tres idees amb guionet i botons amb «Sí, …» / «No, …». Abans: «Hi ha els mateixos jocs, i tries el tema que vols. Pots tornar al bosc quan vulguis.» · «Em quedo al bosc» / «Vaig al racó»
     d.innerHTML = '<div>' + (R ? ARBRE : BUTACA) + (R ? '<b>Vols anar al bosc?</b>' : '<b>Vols anar al racó?</b>')
       + '<ul>' + ['Hi ha els mateixos jocs.', R ? 'Segueixes un camí.' : 'Tries el tema que vols.', 'Pots tornar quan vulguis.'].map(f => '<li>' + f + '</li>').join('') + '</ul>'
-      + '<button type="button" class="va">' + (R ? 'Sí, vaig al bosc' : 'Sí, vaig al racó') + '</button><button type="button" class="queda">' + (R ? 'No, em quedo al racó' : 'No, em quedo al bosc') + '</button></div>';   // els dos botons iguals i el «Sí» a dalt
+      + '<button type="button" class="va">' + (R ? 'Sí, vull anar al bosc' : 'Sí, vull anar al racó') + '</button><button type="button" class="queda">' + (R ? 'No, vull quedar-me al racó' : 'No, vull quedar-me al bosc') + '</button></div>';   // els dos botons iguals i el «Sí» a dalt
     const fora = () => { d.remove(); removeEventListener('keydown', esc); b.focus(); }, esc = e => { if (e.key === 'Escape') fora(); }; addEventListener('keydown', esc);
     d.onclick = e => { if (e.target === d || e.target.closest('.queda')) return fora(); if (e.target.closest('.va')) { NIV.tria(R ? 'A' : 'B'); location.replace('paisatge.html'); } };
     document.body.appendChild(d); d.querySelector('.queda').focus({focusVisible: false}); };

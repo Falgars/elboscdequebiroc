@@ -927,3 +927,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 29-12-2026 (v555, ella: «Les lletres de la portada haurien d'anar més avall», «Cc»): l'enllaç de l'avís legal (v514, només visible amb el secret) empenyia el títol, el cartell i el botó uns 50 px cap amunt; ara va a l'espai buit de sota i les lletres tornen on eren, amb secret o sense.
 
 - 29-12-2026 (v556, ella: «les tres idees a sota, amb guionet» i «sí i no amb coma després, als botons»; «Cc»): pregunta per canviar de món. Tres idees curtes amb guionet i botons «Sí, vaig al racó» / «No, em quedo al bosc» (i al revés des del racó). Opció c (proposta meva): els dos botons iguals i blancs, amb el «Sí» a dalt; abans, el de quedar-se era verd i gran.
+
+- 29-12-2026 (v557, ella: «Sí, vull anar al bosc. / No, vull quedar-me al racó.», «Cc»): botons de la pregunta per canviar de món amb «vull», com la pregunta («Vols…?»); abans «Sí, vaig al racó» / «No, em quedo al bosc». Lletra una mica més petita als mòbils estrets perquè càpiga en una línia.
