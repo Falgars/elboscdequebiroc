@@ -125,7 +125,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
         try {
           const html = await (await fetch('index.html')).text();
           const doc = new DOMParser().parseFromString(html, 'text/html');
-          /* v543 (ella): a l'entrada i al «?» de casa, 4 diapositives (sense data-fora); a cada apartat, la seva i la de la moneda */ const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl:not([data-fora])')].slice(window.QFALTA ? 1 : 0, window.NIV && NIV.pres ? 1 : 9) /* v558 (ella): «Com vols aprendre?» és la PRIMERA; després, les del bosc. Al racó, només la primera (v547) */ : [doc.querySelectorAll('#slides .sl.sec')[SEC], window.NIV && NIV.pres ? null : doc.querySelector('#slides .sl[data-fora="mon"]')].filter(Boolean), s = all[0]; if (window.NIV && NIV.pres && SEC !== 'tot') all.forEach(x => { const e = x.querySelector('.eq'); if (e) e.remove(); });   /* v545: al prestatge, una sola diapositiva, sense premis */
+          /* v543 (ella): a l'entrada i al «?» de casa, 4 diapositives (sense data-fora); a cada apartat, la seva i la de la moneda */ const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl:not([data-fora])')].slice(window.QFALTA ? 1 : 0, (window.NIV && NIV.pres) || window.QENTRA ? 1 : 9) /* v558 (ella): «Com vols aprendre?» és la PRIMERA; després, les del bosc. Al racó, només la primera (v547) */ : [doc.querySelectorAll('#slides .sl.sec')[SEC], window.NIV && NIV.pres ? null : doc.querySelector('#slides .sl[data-fora="mon"]')].filter(Boolean), s = all[0]; if (window.NIV && NIV.pres && SEC !== 'tot') all.forEach(x => { const e = x.querySelector('.eq'); if (e) e.remove(); });   /* v545: al prestatge, una sola diapositiva, sense premis */
           if (!s) return;
           {   // (8-12-2026: sempre) els dibuixos de les 2 primeres diapositives tenen l'estil a la portada: el copiem (només .art/.a1-.a4 i les seves animacions)
             const css = [...doc.querySelectorAll('style')].map(x => x.textContent).join('\n'), a = css.indexOf('.art{'), b = css.indexOf('.gdots{');
@@ -153,7 +153,8 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
           G._reset = () => { sl.scrollLeft = 0; cur = -1; if (dots.length) onS(); else say(sl.querySelector('p').textContent); };
           G.querySelector('.gx').addEventListener('click', () => { G.hidden = true; try { speechSynthesis.cancel(); } catch {} });
           // v542 (ella): última diapositiva, «Com vols aprendre?». A = tanca la guia (el camí); B = obre totes les zones i va a Vocabulari
-          G.addEventListener('click', e => { const b = e.target.closest('[data-tria]'); if (!b) return; const B = b.dataset.tria === 'B'; const VA = B || (window.NIV && NIV.pres);
+          G.addEventListener('click', e => { const b = e.target.closest('[data-tria]'); if (!b) return; const B = b.dataset.tria === 'B'; if (window.QENTRA) { try { NIV.tria(b.dataset.tria); sessionStorage.removeItem('quebiroc-entra'); speechSynthesis.cancel(); } catch {} location.replace('paisatge.html'); return; }   /* v559: venia de la portada */
+            const VA = B || (window.NIV && NIV.pres);
             if (G._primera) { try { if (B) localStorage.setItem('quebiroc-guia-falta', '1'); } catch {}   /* v558: les diapositives del bosc, el dia que hi entri */
               if (!B) { try { NIV.tria('A'); } catch {} G._obre(); sl.scrollTo({left: sl.clientWidth, behavior: 'smooth'}); return; } }
             try { NIV.tria(b.dataset.tria); } catch {}
@@ -175,7 +176,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
       if (q._to) { const sl = G.querySelector('.qsl'), k = q._to; q._to = 0; requestAnimationFrame(() => { sl.scrollLeft = k * sl.clientWidth; }); }
     });
     // 22-12-2026 (ella): la 1a vegada a casa, la guia s'obre sola
-    if (SEC === 'tot') { let vista = false; try { vista = !!localStorage.getItem('quebiroc-guia-auto') && !window.QFALTA; } catch {} if (!vista) { q._primer = true; q.click(); }   /* 23-12-2026: sense espera (abans 700 ms), perquè casa no es vegi abans */ }
+    if (SEC === 'tot') { let vista = false; try { vista = !!localStorage.getItem('quebiroc-guia-auto') && !window.QPEND; } catch {} if (!vista) { q._primer = true; q.click(); }   /* 23-12-2026: sense espera (abans 700 ms), perquè casa no es vegi abans */ }
     // v543 (28-12-2026, ella): la 1a vegada que s'obre cada APARTAT, dues diapositives (l'apartat i la moneda), una sola vegada. Un vel del color de la guia evita que es vegi l'apartat abans
     else if (/(vocabulari|comunicacio|gramatica|reptes)\.html$/.test(location.pathname) && !location.search) { const KA = 'quebiroc-guia-' + document.body.dataset.tab; let vist = true; try { vist = !!localStorage.getItem(KA); localStorage.setItem(KA, '1'); } catch {}
       if (!vist) { const vel = document.createElement('div'); vel.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0e2a21'; document.body.appendChild(vel); q._primer = true; q.click(); const t0 = Date.now(), it = setInterval(() => { if ((G && !G.hidden) || Date.now() - t0 > 4000) { clearInterval(it); vel.remove(); document.documentElement.classList.remove('guia1'); } }, 80); } }

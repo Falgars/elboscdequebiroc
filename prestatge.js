@@ -12,7 +12,8 @@ if (window.NIV && NIV.pres) {
   document.body.appendChild(d);
 }
 // CANVIAR DE MÓN (v547, 29-12-2026, ella, «Cc»): el mateix botó rodó al mateix lloc a les 5 cases del bosc (una butaca) i al racó (un arbre). Abans de canviar, una pregunta (ella: «potser algú clicarà només per provar i es confondrà»).
-if (window.NIV) {
+const BOTO_MON = false;   // v559 (ella, 29-12-2026: «A Cc»): SENSE botó a les cases; es canvia tornant a la portada («Entra» → «Com vols aprendre?») o al «?». Per tornar-lo a posar: true (i .hprog a right:116px, paisatge.html)
+if (window.NIV && BOTO_MON) {
   const R = NIV.pres, BUTACA = '<svg viewBox="0 0 48 48" width="34" height="34"><path d="M10 40v4M38 40v4" stroke="#6b4426" stroke-width="4" stroke-linecap="round"/><rect x="10" y="6" width="28" height="32" rx="9" fill="#3f7d4d"/><rect x="14" y="10" width="20" height="20" rx="6" fill="#5a9c62"/><rect x="4" y="21" width="10" height="20" rx="5" fill="#2f6b4f"/><rect x="34" y="21" width="10" height="20" rx="5" fill="#2f6b4f"/><rect x="13" y="28" width="22" height="8" rx="4" fill="#7dbb87"/><rect x="33" y="20" width="12" height="13" rx="3" fill="#e08a3a"/><path d="M33 25h12M33 29h12" stroke="#f6d08a" stroke-width="1.8"/></svg>', ARBRE = '<svg viewBox="0 0 48 48" width="38" height="38"><rect x="20" y="28" width="8" height="17" rx="2" fill="#6b4526"/><circle cx="13" cy="24" r="11" fill="#1f5f38"/><circle cx="35" cy="24" r="11" fill="#1f5f38"/><circle cx="24" cy="15" r="13" fill="#2f7d49"/></svg>';
   const b = document.createElement('button'); b.type = 'button'; b.className = 'monb'; b.setAttribute('aria-label', R ? 'Ves al bosc' : 'Ves al racó'); b.innerHTML = R ? ARBRE : BUTACA; document.body.appendChild(b);
   b.onclick = () => { const d = document.createElement('div'); d.className = 'mond'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', R ? 'Vols anar al bosc?' : 'Vols anar al racó?');

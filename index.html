@@ -368,7 +368,7 @@ body.has-tabbar .hero{min-height:min(calc(100svh - 86px - env(safe-area-inset-bo
   const K = 'quebiroc-porta-lluna', obert = () => { try { return localStorage.getItem(K) === '1'; } catch { return false; } };
   if (obert()) document.getElementById('avl').hidden = false;   // v521: l'enllaç a l'avís, només amb el secret
   const av = document.getElementById('aviat');
-  document.querySelectorAll('a.btn[href="paisatge.html"]').forEach(a => a.addEventListener('click', e => { if (obert()) return; e.preventDefault(); av.hidden = false; }, true));
+  document.querySelectorAll('a.btn[href="paisatge.html"]').forEach(a => a.addEventListener('click', e => { if (obert()) { try { sessionStorage.setItem('quebiroc-entra', '1'); } catch {} return; }   /* v559 (ella): cada vegada que s'entra per la portada, es tria el bosc o el racó */ e.preventDefault(); av.hidden = false; }, true));
   document.getElementById('avx').onclick = () => { av.hidden = true; };
   av.addEventListener('click', e => { if (e.target === av) av.hidden = true; });
   let n = 0, t0 = 0; document.querySelectorAll('.cuca').forEach(c => c.addEventListener('pointerdown', e => { e.preventDefault(); const t = Date.now(); if (t - t0 > 1500) n = 0; t0 = t; n++;
