@@ -118,11 +118,11 @@ window.NIV = (() => {
     '<svg viewBox="-20 -20 40 40"><ellipse rx="17" ry="11" fill="#4f93d6" stroke="#0f2f52" stroke-width="1.5"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/></svg>',
     '<svg viewBox="-10 -16 20 31"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#d9963f" stroke="#7a4f1c" stroke-width="1.4"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#7a5230"/><path d="M0 -11v-4" stroke="#5a3818" stroke-width="2" stroke-linecap="round"/></svg>'];   /* + la gla (Reptes) */
   // v564 (ella): el VÍDEO DEL CAMÍ de cada lloc, abans d'arribar-hi. Per ara, el del roure (2); quan n'hi hagi més, afegir-los aquí
-  const VIDS = {2: {src: 'cami-roure.mp4', fi: 28.6, nav: true}}, viatge = (lv, fi) => { if (window.CAMIV && VIDS[lv]) CAMIV.posa(fi, VIDS[lv]); else fi(); };
+  const VIDS = {2: {src: 'cami-roure.mp4', fi: 28.6, nav: true}, 3: {src: 'cami-cova.mp4', fi: 32.4, nav: true}}, viatge = (lv, fi) => { if (window.CAMIV && VIDS[lv]) CAMIV.posa(fi, VIDS[lv]); else fi(); };
   const cerimonia = (prova) => { posaCss(); const k = n(), E = typeof ESP !== 'undefined' ? ESP : null, d = document.createElement('div'); d.className = 'niv-cer';
     d.innerHTML = `<div class="nc-in"><div class="nc-f">Felicitats!</div><div class="nc-med"><b>${k}</b><i>✓</i></div><div class="nc-t">${nomBr(k)}</div><div class="nc-ic">${IC.map(x => `<span><i>${x}</i>10</span>`).join('')}</div>
       <button type="button" class="nc-go">${k < 5 ? `${LLOCS[k].cap} ➜` : '✓'}</button></div>`;
-    document.body.appendChild(d); if (k === 1) try { CAMIV.carrega('cami-roure.mp4'); } catch {}
+    document.body.appendChild(d); if (VIDS[k + 1]) try { CAMIV.carrega(VIDS[k + 1].src); } catch {}
     try { E && E.estel && E.estel(); } catch {}
     const med = d.querySelector('.nc-med'); [300, 900, 1500, 2300].forEach(t => setTimeout(() => { try { E && E.burst(E.centre(med), {n: 40, r: 140}); } catch {} }, t));
     d.querySelector('.nc-go').onclick = () => { if (prova || k >= 5) return d.remove(); posa(k + 1); d.querySelector('.nc-in').animate([{opacity: 1, transform: 'scale(1)'}, {opacity: 0, transform: 'scale(1.15)'}], {duration: 500, fill: 'forwards'}); setTimeout(() => viatge(k + 1, () => { location.href = 'paisatge.html'; }), 520); }; };
