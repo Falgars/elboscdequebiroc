@@ -165,14 +165,16 @@ const MONW=(()=>{ if(!window.MON) return null; const sc=document.getElementById(
   w.querySelectorAll('[data-moon]').forEach(m=>m.addEventListener('click',e=>{ e.stopPropagation(); document.getElementById('moon').dispatchEvent(new MouseEvent('click')); }));
   return L; })();
 // 23-12-2026 (ella): NIVELLS. El títol diu el nivell on ets; 5 tocs al títol = contrasenya per canviar de nivell (proves)
+/* v554 (29-12-2026, ella, «Viatge global Cc»): qui arriba al bosc des del racó (o a un paisatge nou) veu volar TOTS els premis nous ALHORA, una sola vegada */
+let GLOB=false; if(!(window.NIV&&NIV.pres)) try{ GLOB=localStorage.getItem('quebiroc-global')==='1'; localStorage.removeItem('quebiroc-global'); }catch{}
 if(window.NIV){ const h=document.getElementById('hniv'); h.innerHTML=NIV.nomBr(NIV.n()); h.classList.add('lloc'); /* v524 (ella): el nom del lloc; abans, «Nivell N» */ document.getElementById('hcnt').setAttribute('aria-label','Premis: '+NIV.nom(NIV.n())); h.style.cursor='pointer'; NIV.secret(h);
   // 23-12-2026 (ella): PASSAR DE NIVELL amb 10+10+10 → cerimònia (després de la de ?cel=1 si n'hi ha). Per veure-la de prova: paisatge.html?demo=10,10,10 (no canvia de nivell)
-  const D3=DEMO&&N('Vocabulari')>=10&&N('Comunicació')>=10&&N('Gramàtica')>=10; if(D3||NIV.potPassar()) setTimeout(()=>NIV.cerimonia(D3), new URLSearchParams(location.search).get('cel')?6500:1200); }
+  const D3=DEMO&&N('Vocabulari')>=10&&N('Comunicació')>=10&&N('Gramàtica')>=10; if(D3||NIV.potPassar()) setTimeout(()=>NIV.cerimonia(D3), new URLSearchParams(location.search).get('cel')?6500:GLOB?5000:1200); }
 // PREMIS NOUS des de l'última visita: s'encenen davant teu, un darrere l'altre (espurnes des de la caseta + so)
 let OLD=null; try{OLD=JSON.parse(localStorage.getItem('quebiroc-cel-punts'))}catch{}
 const CEL=!!new URLSearchParams(location.search).get('cel');
-if(!OLD||DEMO) OLD=CEL?{}:PTS;
-if(!DEMO) try{localStorage.setItem('quebiroc-cel-punts',JSON.stringify(PTS))}catch{}
+if(!OLD||DEMO) OLD=CEL||GLOB?{}:PTS;
+if(!DEMO&&!(window.NIV&&NIV.pres)) /* v554: al racó no s'apunta, perquè volin en arribar al bosc */ try{localStorage.setItem('quebiroc-cel-punts',JSON.stringify(PTS))}catch{}
 if(CEL) history.replaceState(null,'','paisatge.html');
 const ON0=s=>Math.max(0,Math.min(10,Math.floor((OLD[s]||0)/100)));
 const EL=MONW||{Vocabulari:[...box.children],'Comunicació':[...document.getElementById('gFlo').children],'Gramàtica':[...document.getElementById('gPed').children],Reptes:[...document.getElementById('gGla').children]};
@@ -180,6 +182,9 @@ const nous=[]; if(!(window.NIV&&NIV.pres)) /* v553 (ella: «al racó ha sortit u
 nous.forEach(e=>{ e.dataset.on=e.innerHTML; e.classList.replace('on','off'); e.style.visibility='hidden'; });
 if(!nous.length) setTimeout(()=>GUIA(),700);
 if(nous.length) setTimeout(async()=>{ const tab=document.querySelector('.tabbar a'); const from=tab?ESP.centre(tab):{x:40,y:innerHeight-40};
+  if(GLOB&&nous.length>1){ const L=nous.map(e=>{ const r=e.getBoundingClientRect(); return {e,to:{x:r.left+r.width/2,y:r.top+r.height/2}}; }), k=L.length;
+    await Promise.all(L.map(({to})=>ESP.fly(from,to,{n:Math.max(6,Math.min(26,Math.floor(260/k))),ms:1400})));
+    ESP.estel(); L.forEach(({e,to})=>{ e.style.visibility=''; e.classList.replace('off','on'); ESP.burst(to,{n:Math.max(5,Math.min(40,Math.floor(220/k)))}); }); setTimeout(()=>GUIA(),1000); return; }
   for(const e of nous){ const r=e.getBoundingClientRect(), to={x:r.left+r.width/2,y:r.top+r.height/2};
     await ESP.fly(from,to,{n:26,ms:1300}); e.style.visibility=''; e.classList.replace('off','on'); ESP.estel(); ESP.burst(to,{n:40});
     await new Promise(r=>setTimeout(r,600)); } setTimeout(()=>GUIA(),400); },500);
