@@ -985,3 +985,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Ella: a «Ara tu!», passant amb el dit, saltaven dues paraules: scroll-snap-stop, i si ja s'ha passat, el «Molt bé!» no en passa una altra. No reproduït aquí: que ho provi ella.
 - «Digues: …» tapava la paraula als mòbils petits: arreglat.
 - Vist i no tocat: Duel Difícil a 360x640, «Persona A» tapa un tros de «Toca:» i les boles de baix surten una mica.
+
+## v580 (30-12-2026) · Nombres 11-20 i arbre del tema
+- Cofre 11-20: set, vuit i nou en taronja dins de disset, divuit, dinou. La sèrie: amb 5 respostes, les dues de baix al mig; amb 4, dues i dues.
+- Arbre (Vocabulari i Gramàtica): tronc fins a baix, fulles de la 2a branca diferents, títols amb vora blanca. Copa i colors, com abans.
