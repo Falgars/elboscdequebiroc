@@ -32,6 +32,9 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
     `<a href="${href}" data-k="${id}" style="--tc:${col}"${id === 'pres' ? ` class="home" aria-label="${label}"` : ''}${id === here ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>${id === 'pres' ? '' : label}</a>`).join('');
   // PORTADA SENSE BARRA DE BAIX (8-12-2026, ella, consell d'un informàtic): la portada és l'entrada; «Entra al bosc» ja hi porta
   if (!/(^|\/)(index\.html)?$/.test(location.pathname)) { document.body.appendChild(nav); document.body.classList.add('has-tabbar'); }
+  // v575 (30-12-2026, ella: la barra de baix, tallada a la clariana i al progrés): si el tros de pantalla que es veu de debò (visualViewport) acaba més amunt que la pàgina (p. ex. la barra d'adreça o els botons del mòbil), la barra puja just el que cal. No fa res amb la pantalla ampliada amb els dits ni amb el teclat del mòbil obert (més de 160 px).
+  if (window.visualViewport && nav.isConnected) { const V = window.visualViewport, puja = () => { const f = Math.round(document.documentElement.clientHeight - V.height - V.offsetTop); nav.style.marginBottom = V.scale < 1.02 && f > 0 && f <= 160 ? f + 'px' : ''; };
+    puja(); V.addEventListener('resize', puja); V.addEventListener('scroll', puja); ['resize', 'pageshow', 'load', 'orientationchange'].forEach(e => window.addEventListener(e, () => { puja(); setTimeout(puja, 400); })); }
   // CAMINS DE LA PRIMERA VEGADA (8-12-2026, ella): sense frases; una cosa fa pampallugues (resplendor daurat suau) només fins que es toca la primera vegada.
   // 1 a casa: el «?» (+ la fletxa)  →  2 a la barra: Vocabulari  →  3 dins de Vocabulari: Colors
   window.CAMI = {get: k => { try { return !!localStorage.getItem('quebiroc-cami-' + k); } catch { return true; } }, done: k => { try { localStorage.setItem('quebiroc-cami-' + k, '1'); } catch {} },

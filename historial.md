@@ -965,3 +965,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 30-12-2026 (nota, sense canvis a l'app): ella fa la llista de tasques (Vocabulari, Reptes, vídeos, imatges, Comunicació, Gramàtica, músiques i so) i vol treballar per parts, sense afanyar-se amb Gramàtica ni Comunicació.
 
 - 30-12-2026 (v574, ella: «Al progrés els punts extra els posaria a la secció corresponent, s’entén més»; «Total compta monedes també. És esforç»; «Cc»): a «El meu progrés», les monedes surten a la fila de cada apartat i el TOTAL suma premis i monedes. La targeta de monedes del costat del TOTAL, amagada. Provat a 360 i 390, llocs 1, 3 i 5.
+
+- 30-12-2026 (v575, ella: «No veig bé la barra de baix», tallada a la clariana i al progrés; «Arreglar-ho», «Cc»): el progrés ja no es mou ni passa per sota dels botons del mòbil (sense viewport-fit=cover, es mou el body); tabbar.js: si la part visible de la pantalla és més curta que la pàgina, la barra puja el que cal (`puja`, visualViewport). Aquí no s’ha pogut reproduir: PENDENT que ella ho miri al seu mòbil.
