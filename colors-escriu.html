@@ -19,7 +19,7 @@ header{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-i
 .back{width:48px;height:48px;border-radius:50%;background:#3f9b57;display:grid;place-items:center;flex:none}
 header h1{margin:0;font-size:24px;line-height:1.1;flex:1;white-space:nowrap}
 .dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:52%}
-.dots i{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.15)}.dots i.ok{background:#2fbf71}.dots i.now{background:#2a1a0e;transform:scale(1.25)}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.15)}.dots i.ok{background:#2fbf71}   /* v586 (ella): botonets només GRIS (per fer), VERD o VERMELL; el d'ara, gris (abans, negre) */
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:8px;padding:4px 12px;min-height:0}
 .pic{display:flex;align-items:center;gap:14px}
 .pic .blob{width:min(52vw,27vh,230px);height:min(52vw,27vh,230px)}   /* v582 (ella): més gran (abans 34vw, 22vh, 150px) */
@@ -105,7 +105,7 @@ body.end main>*:not(.fin){display:none}body.end .fin{display:flex}body.end .kb{d
   const show = () => { const v = order[pos]; word = WR(COLORS[v].w); typed = []; sensAc = []; lock = false;
     $('pic').innerHTML = blob(v); $('dots').innerHTML = order.map((_, i) => `<i class="${i < pos ? 'ok' : i === pos ? 'now' : ''}"></i>`).join('');
     slots(); if (MODE === 'dictat') setTimeout(say, 250); };
-  const done = () => { lock = true; try { const e = escrites(), w = COLORS[order[pos]].w; e[w] = e[w] || [0, 0]; e[w][MI]++; localStorage.setItem(KE, JSON.stringify(e)); } catch {} $('slots').classList.add('done'); try { ESP.ding(); } catch {}   /* 16-12-2026 (ella): cada paraula bé = sorollet + tic */
+  const done = () => { lock = true; { const d = $('dots').children[pos]; if (d) d.className = 'ok'; } try { const e = escrites(), w = COLORS[order[pos]].w; e[w] = e[w] || [0, 0]; e[w][MI]++; localStorage.setItem(KE, JSON.stringify(e)); } catch {} $('slots').classList.add('done'); try { ESP.ding(); } catch {}   /* 16-12-2026 (ella): cada paraula bé = sorollet + tic */
     const t = document.createElement('span'); t.className = 'wok'; t.innerHTML = ESP.CHECK; $('slots').appendChild(t); setTimeout(say, 350);   /* el tic, al costat de la paraula */
     setTimeout(() => { pos++; if (pos < order.length) show(); else end(); }, 1500); };
   const key = k => { if (lock) return; const i = nextIdx();

@@ -40,7 +40,7 @@ body.pensa .slide.done .word{visibility:visible}
 .bar button[disabled]{opacity:.4}
 .dots{display:flex;gap:6px;flex-basis:100%;justify-content:center;order:-1}
 .dots i{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.18)}
-.dots i.on{background:#2a1a0e;transform:scale(1.3)}
+.dots i.on{background:#2fbf71}   /* v586 (ella): botonets només GRIS (per fer), VERD o VERMELL; el d'ara, gris (abans, negre) */
 .restart{position:fixed;z-index:8;left:16px;bottom:calc(96px + env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#fff;color:#2a1a0e;font-weight:700;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.18);animation:rin .4s ease both}
 .restart.on{display:flex}
 .restart:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
@@ -117,7 +117,7 @@ body.auto.paused .paused-tag{display:block}
   const bump = i => { const b = deck.querySelectorAll('.big')[i]; b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); };
   let sayTok = 0;
   const say = (i, then) => { const my = ++sayTok; bump(i); diuF(COLORS[i], () => { if (my === sayTok && then) then(); }, gap + 550); };
-  const mark = () => { dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === cur)); $('prev').disabled = cur === 0; $('next').disabled = cur === COLORS.length - 1; $('restart').classList.toggle('on', cur === COLORS.length - 1); };
+  const mark = () => { dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', deck.children[k].classList.contains('done') || (k !== cur && vist.has(k)))); $('prev').disabled = cur === 0; $('next').disabled = cur === COLORS.length - 1; $('restart').classList.toggle('on', cur === COLORS.length - 1); };
   const go = (i, jump) => { i = Math.max(0, Math.min(COLORS.length - 1, i)); deck.children[i].scrollIntoView({behavior: jump ? 'instant' : 'smooth', inline: 'start'}); onSlide(i); };
   const pill = $('pill');
   const show = (t, cls) => { pill.className = 'pill on ' + (cls || ''); $('pill-t').textContent = t; };
@@ -125,7 +125,7 @@ body.auto.paused .paused-tag{display:block}
 
   // ---------- Mira i escolta: passes by itself ----------
   const autoNext = () => { clearTimeout(autoT); if (!auto || paused) return;
-    autoT = setTimeout(() => { if (!auto || paused) return; deck.children[cur].classList.add('done');   /* 16-12-2026 (ella): tic verd a cada paraula */ if (cur < COLORS.length - 1) { const c0 = cur; setTimeout(() => { if (auto && !paused && cur === c0) go(cur + 1); }, 550); } else { auto = false; document.body.classList.remove('auto', 'paused'); senderDone(mode === 'pensa' ? 3 : 1); if (mode === 'mira') { const mis = MISSIO.mark('apren', {quiet: true}); hide(); if (!mis) { ESP.done(GLAF); return; }   /* en repassar (sense gla nova): només una gla amb espurnes (ella, 3-12-2026) */ ESP.prize(GLA2, MISSIO.curt() ? 'vocabulari.html?gla=2#colors' : 'colors-apren.html?gla=2' + (mis === 'done' ? '&cel=1' : ''), '#topsq', {arc: true, fade: true}); return; } MISSIO.mark('apren', {quiet: true}); hide(); ESP.done(GLAF); } }, gap); };
+    autoT = setTimeout(() => { if (!auto || paused) return; deck.children[cur].classList.add('done'); mark();   /* 16-12-2026 (ella): tic verd a cada paraula */ if (cur < COLORS.length - 1) { const c0 = cur; setTimeout(() => { if (auto && !paused && cur === c0) go(cur + 1); }, 550); } else { auto = false; document.body.classList.remove('auto', 'paused'); senderDone(mode === 'pensa' ? 3 : 1); if (mode === 'mira') { const mis = MISSIO.mark('apren', {quiet: true}); hide(); if (!mis) { ESP.done(GLAF); return; }   /* en repassar (sense gla nova): només una gla amb espurnes (ella, 3-12-2026) */ ESP.prize(GLA2, MISSIO.curt() ? 'vocabulari.html?gla=2#colors' : 'colors-apren.html?gla=2' + (mis === 'done' ? '&cel=1' : ''), '#topsq', {arc: true, fade: true}); return; } MISSIO.mark('apren', {quiet: true}); hide(); ESP.done(GLAF); } }, gap); };
   // three speeds: Tranquil, Mitjà, Ràpid (Ràpid by default)
   document.querySelector('.speed').addEventListener('click', e => { const b = e.target.closest('button'); e.stopPropagation(); if (!b) return;
     gap = +b.dataset.gap; document.querySelectorAll('.speed button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
@@ -164,7 +164,7 @@ body.auto.paused .paused-tag{display:block}
       else if (tries < 3) listen(); else show('Toca per tornar a provar', 'ko'); };
     try { rec.start(); listening = true; show(`Digues: ${COLORS[want].w}${COLORS[want].f ? ' / ' + COLORS[want].f : ''}`, 'hear'); } catch { show('Toca per tornar a provar', 'ko'); }
   };
-  const success = i => { tries = 0; chime(true); deck.children[i].classList.add('done'); show('Molt bé!', 'ok');
+  const success = i => { tries = 0; chime(true); deck.children[i].classList.add('done'); mark(); show('Molt bé!', 'ok');
     setTimeout(() => { if (cur !== i) return;   /* v579 (ella): si ja ha passat amb el dit, no en saltis una altra */ if (i < COLORS.length - 1) go(i + 1); else finRep(); }, 1000); };
   /* v582 (ella): SENSE MICRÒFON TAMBÉ S'ACABA. Qui passa totes les paraules (amb el dit o amb ▶) té el tic i el brot, encara que no les digui.
      A l'última: ▶ acaba de seguida; si no es toca res, s'acaba sola al cap d'uns segons (temps per dir-la). */

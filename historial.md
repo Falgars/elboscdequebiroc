@@ -1014,3 +1014,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## v585 (31-12-2026) · Final d'Aprendre més suau
 - Foses entre l'activitat, la felicitació i la llista. L'espai es fa verd mentre el fruit el tapa.
 - Amagat el botó «Torna a començar» de la felicitació de Dictat i Escriu-ho (ja no feia res).
+
+## v586 (31-12-2026) · Punts i botonets
+- Els punts del botó d'Aprendre marquen les activitats fetes de debò, no quantes.
+- Botonets sense negre: gris, verd o vermell (Aprendre, Cops de vent, Paraula amagada, Lletres que volen).
