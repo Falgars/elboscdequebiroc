@@ -971,3 +971,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 30-12-2026 (v576, ella: «Pot ser que la clariana no refresqui?», «Cc»): casa, el progrés i els 4 apartats es posen al dia sols: en tornar enrere (pàgina «congelada» pel mòbil) si ha canviat el progrés, i després de 30 minuts amagats (tabbar.js). Provat simulant-ho. Abans, la barra tallada i les «pantalles paralitzades» (v575): després de reiniciar el mòbil, ella diu «Sembla que ara va»; 24 pantalles provades aquí sense cap error.
 
 - 30-12-2026 (v577, ella: «Ni la clariana ni el racó refresquen», «Cc»): TIRAR CAP AVALL AMB EL DIT torna a carregar la pantalla a casa (bosc i racó), progrés, Vocabulari, Comunicació i Gramàtica: rodona blanca amb fletxa taronja (`.qtira`, tabbar.js). El gest del mòbil s’havia perdut quan vam deixar quietes aquestes pantalles (v435 i 24-12). Reptes ja ho fa sol. Provat a 360 i 390.
+
+- 30-12-2026 (nota, sense canvis a l’app): per als vídeos, ella vol recordar dos programes: Google Flow i Adobe Firefly.
