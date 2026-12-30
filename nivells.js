@@ -15,7 +15,7 @@ window.NIV = (() => {
   try { reptesNiv(); } catch {}
   // VOCABULARI: números = posició a la llista VOC de vocabulari.html (= «grup» dels temes a tema.js), en l'ordre d'ella.
   // 22 El restaurant, 23 Tràmits, 24 L'habitatge, 25 Buscar feina: temes nous, encara «Aviat».
-  const VOC = [[1, 2, 3, 4, 0],   /* 21 Salutacions i cortesia: tret (ella, 23-12-2026: és a Comunicació, no a Vocabulari) */ [7, 9, 5, 10, 22], [6, 11, 8, 23, 24], [13, 12, 20, 19, 16], [18, 17, 14, 15, 26]]   /* 26-12-2026 (ella, v480): Temps atmosfèric (16) passa del N5 al N4; Buscar feina (25) dins de La feina (13); 15 Paisatges (abans Natura), 26 Plantes */;
+  const VOC = [[1, 2, 0, 3, 4],   /* v578 (30-12-2026, ella: «Jo posaria colors al 3»): Colors, la 3a carpeta (abans, l'última) */   /* 21 Salutacions i cortesia: tret (ella, 23-12-2026: és a Comunicació, no a Vocabulari) */ [7, 9, 5, 10, 22], [6, 11, 8, 23, 24], [13, 12, 20, 19, 16], [18, 17, 14, 15, 26]]   /* 26-12-2026 (ella, v480): Temps atmosfèric (16) passa del N5 al N4; Buscar feina (25) dins de La feina (13); 15 Paisatges (abans Natura), 26 Plantes */;
   // COMUNICACIÓ (lligada a Vocabulari). h = pàgina feta; sense h = «Aviat».
   const COM = [
     [{n: 'Salutacions', e: '👋', k: '#f08c2e', h: 'comunicacio-dialeg.html?t=sal', s: '3 diàlegs'}, {n: 'Presentació', e: '🙋', k: '#3d7bf0', h: 'comunicacio-presentacio.html', s: '2 textos'}, {n: 'Quin dia i quina hora és?', e: '🕒', k: '#e0a100', h: 'comunicacio-dialeg.html?t=hora', s: '2 diàlegs'}, {n: 'Al metge', e: '🩺', k: '#0f9aa6', h: 'comunicacio-dialeg.html?t=metge', s: '2 diàlegs'}],

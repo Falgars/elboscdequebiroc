@@ -52,12 +52,12 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
   // 1 a casa: el «?» (+ la fletxa)  →  2 a la barra: Vocabulari  →  3 dins de Vocabulari: Colors
   window.CAMI = {get: k => { try { return !!localStorage.getItem('quebiroc-cami-' + k); } catch { return true; } }, done: k => { try { localStorage.setItem('quebiroc-cami-' + k, '1'); } catch {} },
     blink(el, k) { if (!el || CAMI.get(k)) return; el.classList.add('cami'); el.addEventListener('click', () => { CAMI.done(k); el.classList.remove('cami'); }, {once: true}); }};
-  { const cs = document.createElement('style'); cs.textContent = '.cami{animation:cami 1.3s ease-in-out infinite}@keyframes cami{0%,100%{box-shadow:0 0 0 0 rgba(255,214,90,0),0 4px 0 rgba(0,0,0,.1);filter:none}50%{box-shadow:0 0 0 6px #ffbf1f,0 0 28px 10px rgba(255,180,20,.85);filter:brightness(1.12)}}@media (prefers-reduced-motion:reduce){.cami{animation:none;box-shadow:0 0 0 5px #ffd65a}}';
+  { const cs = document.createElement('style'); cs.textContent = '.cami{animation:cami 1.3s ease-in-out infinite}.folder.cami{animation-name:camif}@keyframes camif{50%{box-shadow:0 0 0 6px #ffbf1f,0 0 26px 8px rgba(255,191,31,.65)}}@keyframes cami{0%,100%{box-shadow:0 0 0 0 rgba(255,214,90,0),0 4px 0 rgba(0,0,0,.1);filter:none}50%{box-shadow:0 0 0 6px #ffbf1f,0 0 28px 10px rgba(255,180,20,.85);filter:brightness(1.12)}}@media (prefers-reduced-motion:reduce){.cami{animation:none;box-shadow:0 0 0 5px #ffd65a}}';
     document.head.appendChild(cs);
     let gv = false; try { gv = !!localStorage.getItem('quebiroc-guia-vista'); } catch {}
     if (/vocabulari\.html$/.test(location.pathname)) CAMI.done('voc');   // ja hi és
     if (gv || here === 'pres') CAMI.blink(nav.querySelector('[data-k="voc"]'), 'voc');   // 9-12-2026: a casa, Vocabulari brilla de seguida (amb la fletxa taronja)
-    const t0 = window.NIV ? document.querySelector('#topics > [data-i="0"]') : document.querySelector('#topics > :first-child');   /* 23-12-2026: amb els nivells, la 1a cosa és el títol «Nivell 1»; brilla Colors */ if (t0 && CAMI.get('voc') && !location.hash) CAMI.blink(t0, 'colors');
+    const t0 = window.NIV ? /* v578 (ella: A): Nombres, la 1a carpeta; abans Colors */ document.querySelector('#topics > [data-i="1"]') : document.querySelector('#topics > :first-child');   /* 23-12-2026: amb els nivells, la 1a cosa és el títol «Nivell 1»; brilla Colors */ if (t0 && CAMI.get('voc') && !location.hash) CAMI.blink(t0, 'colors');
     const fa0 = document.querySelector('#colfolders a'); if (fa0 && /^#(colors|c10)$/.test(location.hash) && !/[?&]t=/.test(location.search)) CAMI.blink(fa0, 'aprendre'); }
   // CASETA per tornar a l'inici (2-12-2026, ella): a dalt a la dreta de les pantalles de dins (no a la portada ni durant una activitat)
   if (false) {   // CASETA DE DALT TRETA (8-12-2026, ella): ara la casa és el primer botó de la barra de baix
