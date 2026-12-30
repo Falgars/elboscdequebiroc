@@ -1010,3 +1010,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - La veu no llegia la frase d'Aprendre perquè el mòbil encara carregava les veus: ara s'espera.
 - «un, una» i «dos, dues»: una sola bola, dites amb ritme regular. Provat i descartat: una bola per a cada forma.
 - El fruit surt de l'espai gris; en volar, l'espai es fa verd.
+
+## v585 (31-12-2026) · Final d'Aprendre més suau
+- Foses entre l'activitat, la felicitació i la llista. L'espai es fa verd mentre el fruit el tapa.
+- Amagat el botó «Torna a començar» de la felicitació de Dictat i Escriu-ho (ja no feia res).
