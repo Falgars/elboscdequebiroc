@@ -989,3 +989,7 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## v580 (30-12-2026) · Nombres 11-20 i arbre del tema
 - Cofre 11-20: set, vuit i nou en taronja dins de disset, divuit, dinou. La sèrie: amb 5 respostes, les dues de baix al mig; amb 4, dues i dues.
 - Arbre (Vocabulari i Gramàtica): tronc fins a baix, fulles de la 2a branca diferents, títols amb vora blanca. Copa i colors, com abans.
+
+## v581 (30-12-2026) · Nombres 20-100
+- vint-i-un, trenta-un, quaranta-un… a Vocabulari, Nombres grans, Reptes i cofres (font: Optimot; el micròfon accepta també la forma amb «u»).
+- Dictat i Escriu-ho: la paraula llarga cap en una sola línia. Mira i tria (20-100): respostes en dues columnes. Duel Difícil en mòbils baixos: tot hi cap i «Persona A» no tapa la frase (allà, sense «Toca:»).

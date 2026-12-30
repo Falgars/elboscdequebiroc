@@ -89,7 +89,7 @@
 #= | igual !
 #100 | cent !
 #1.000 | mil !
-#31 | trenta-u !
+#31 | trenta-un !
 ## mat:multiplicar:0
 🧺 | el cistell
 🍎 | la poma

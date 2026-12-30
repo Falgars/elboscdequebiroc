@@ -128,7 +128,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
   · PENDENT DE PENSAR: treure els números 1-5 (dibuixet de cada lloc?), com organitzar els temes.
 - `nivells.js` (carregat a totes les pàgines, després de porta.js): `NIV.n()` nivell on ets (`quebiroc-nivell`, 1 si no n'hi ha); llistes `NIV.VOC` (números de VOC de vocabulari.html), `NIV.COM`, `NIV.GRA`; `NIV.deTema(id)`.
 - ★ ORDRE DE LA CLARIANA I DE LA ZONA 1, VOCABULARI (ella, 30-12-2026, v578, «A Cc»): Nombres · Dies, mesos i estacions · COLORS · El cos · La salut. La 1a vegada fa pampallugues NOMBRES (abans, Colors). REVISIÓ DE VOCABULARI, EN CURS: carpeta per carpeta, començant per la clariana; el que es canvia val alhora per al racó.
-- REVISIÓ DE VOCABULARI, ON SOM: Nombres 0-10 (v579) i 11-20 (v580) fets. Següent: Nombres 20-100.
+- REVISIÓ DE VOCABULARI, ON SOM: Nombres 0-10 (v579), 11-20 (v580) i 20-100 (v581) fets. Següent: Nombres grans. A tots els temes i jocs: «vint-i-un, trenta-un…» (no «-u»; les dues formes són correctes); la «u» de les dates (el vint-i-u de març) s'ha d'explicar a Comunicació, «Quin dia i quina hora és?».
 - TRUCS DE MEMÒRIA (v580; li agraden molt: proposar-ne als altres temes): al cofre, una part de la paraula en taronja, sense text (camp `m` a les dades, `.trc`): disset, divuit, dinou.
 - ARBRE DEL TEMA (v580): model `e` (colors-apren.html i gram-tema.html): copa i colors de sempre (els prefereix; la copa ampla, model `d`, descartada), tronc fins a la barra amb arrels, fulles diferents a la 2a branca, títols amb vora blanca.
 - NOTES (30-12-2026): el magatzem és PÚBLIC i les IA el llegeixen. Notes curtes i sense frases literals d'ella. Pendent, quan ella vulgui: magatzem privat `quebiroc-notes` (l'ha de crear ella).

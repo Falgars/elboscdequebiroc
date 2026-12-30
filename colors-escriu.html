@@ -28,6 +28,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 body.m-escriu .spk{display:none}
 .slots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:100%}
 .sl{width:clamp(28px,8.6vw,40px);height:clamp(40px,11vw,52px);border-radius:10px;background:#fff;border:3px solid #d9c9b3;display:grid;place-items:center;font:800 clamp(22px,6.6vw,30px)/1 Quicksand,sans-serif;color:#2a1a0e}
+.slots.estret{gap:3px}.slots.estret .sl{width:var(--sw);border-width:2px;border-radius:8px;font-size:clamp(20px,calc(var(--sw) * .95),30px)}.slots.estret .sl.fix{width:10px;min-width:0}
 .sl.cur{border-color:#3f9b57;box-shadow:0 0 0 3px rgba(63,155,87,.25)}
 .sl.fix{border-color:transparent;background:transparent;width:auto;min-width:12px}
 .sl.bad{border-color:#d62828;background:#ffe1e1;color:#b01818;animation:shk .35s}
@@ -88,7 +89,12 @@ body.end main>*:not(.fin){display:none}body.end .fin{display:flex}body.end .kb{d
     // casella per a cada lletra; espais, guionets i apòstrofs ja hi són
     // v525: dues paraules que no caben en una renglera: es parteix per l'espai del mig, mai per dins d'una paraula
     const esp = [...word].map((c, i) => c === ' ' ? i : -1).filter(i => i > 0), mig = word.length / 2, tall = word.length > 9 && esp.length ? esp.sort((x, y) => Math.abs(x - mig) - Math.abs(y - mig))[0] : -1;
-    s.innerHTML = [...word].map((ch, i) => LET.test(ch) ? `<span class="sl${i === nextIdx() ? ' cur' : ''}${sensAc[i] && typed[i] ? ' acc' : ''}">${typed[i] || ''}</span>` : `<span class="sl fix"${i === tall ? ' style="flex:0 0 100%;height:2px"' : ''}>${ch === ' ' ? '&nbsp;' : ch}</span>`).join(''); };
+    s.innerHTML = [...word].map((ch, i) => LET.test(ch) ? `<span class="sl${i === nextIdx() ? ' cur' : ''}${sensAc[i] && typed[i] ? ' acc' : ''}">${typed[i] || ''}</span>` : `<span class="sl fix"${i === tall ? ' style="flex:0 0 100%;height:2px"' : ''}>${ch === ' ' ? '&nbsp;' : ch}</span>`).join(''); cap(); };
+  /* v581: la paraula llarga cap en una sola línia (abans, l'última lletra queia sola) */
+  const cap = () => { const s = $('slots'); s.classList.remove('estret'); s.style.removeProperty('--sw'); const c = [...s.querySelectorAll('.sl')], L = [[]]; c.forEach(e => { if (e.style.flexBasis === '100%') L.push([]); else L[L.length - 1].push(e); });
+    const W = Math.min(s.parentElement.clientWidth - 24, 640), w0 = (s.querySelector('.sl:not(.fix)') || s).offsetWidth, w = Math.min(...L.map(l => { const f = l.filter(e => e.classList.contains('fix')).length, n = l.length - f; return n ? (W - f * 10 - (l.length - 1) * 3) / n : 99; }));
+    const parteix = L.some(l => new Set(l.map(e => Math.round(e.offsetTop + e.offsetHeight / 2))).size > 1);
+    if ((w < w0 || parteix) && w >= 20) { s.classList.add('estret'); s.style.setProperty('--sw', Math.floor(Math.min(w, w0) * 10) / 10 + 'px'); } };
   const nextIdx = () => { for (let i = 0; i < word.length; i++) if (LET.test(word[i]) && !typed[i]) return i; return -1; };
   const show = () => { const v = order[pos]; word = WR(COLORS[v].w); typed = []; sensAc = []; lock = false;
     $('pic').innerHTML = blob(v); $('dots').innerHTML = order.map((_, i) => `<i class="${i < pos ? 'ok' : i === pos ? 'now' : ''}"></i>`).join('');

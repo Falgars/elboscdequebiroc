@@ -518,6 +518,9 @@ body.lv0 #sm{font-size:28px}
 #tomenu .miniarbre{width:50px;height:60px;flex:none}
 /* 16-12-2026: Altres nombres, noms llargs */
 body.t-nalt .opts.six{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.t-n100 .opts.six:not(:has(>.picopt)){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* v581: Duel Difícil en mòbils baixos: tot hi cap i «Persona A» no tapa la frase */
+@media (max-height:740px){.half:has(.opts.six){gap:6px;padding:6px 14px;justify-content:space-between}.half:has(.opts.six) .dtarget{font-size:0!important;margin:0 34px 0 116px!important;height:36px;display:grid;place-items:center}.half:has(.opts.six) .dwho{font-size:17px;padding:2px 9px}.half:has(.opts.six) .dtarget b{font-size:20px!important;line-height:1.1;white-space:nowrap}.half .opts.six{gap:8px}.half .opts.six .opt.picopt{padding:4px;min-height:0;height:calc((50svh - 39px - 74px) / 2)}.half .opts.six .picopt .blob,.half .opts.six .picopt .pic{height:100%!important;width:auto!important;max-width:100%!important;max-height:100%!important;margin:0 auto}}
 body.t-nalt .opts .opt{font-size:clamp(17px,5vw,22px);line-height:1.2}
 body.t-nalt .bigname{font-size:clamp(28px,8.5vw,44px)}
 body.t-nalt .dtarget{font-size:clamp(18px,5.4vw,24px)!important;line-height:1.15}

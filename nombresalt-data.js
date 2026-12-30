@@ -1,7 +1,7 @@
 // ALTRES NOMBRES (16-12-2026, ella, opció a): al cofre, la regla del D-U-C (guionets) i 10 exemples
 // (centenes, milers i milions). Als jocs, només nombres curts: centenes i milers a l'atzar (100-9.999).
 const NALT_W = (() => {
-  const U = ['zero', 'u', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou'],
+  const U = ['zero', 'un', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou'],
     X = ['deu', 'onze', 'dotze', 'tretze', 'catorze', 'quinze', 'setze', 'disset', 'divuit', 'dinou'],
     D = ['', '', 'vint', 'trenta', 'quaranta', 'cinquanta', 'seixanta', 'setanta', 'vuitanta', 'noranta'];
   const dos = n => n < 10 ? U[n] : n < 20 ? X[n - 10] : D[Math.floor(n / 10)] + (n % 10 ? (n < 30 ? '-i-' : '-') + U[n % 10] : '');

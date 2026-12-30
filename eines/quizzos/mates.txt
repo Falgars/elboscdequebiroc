@@ -12,7 +12,7 @@ Quantes rodes té una bicicleta? | 2️⃣ dues | 4️⃣ quatre | 3️⃣ tres 
 Quantes potes té un gos? | 4️⃣ quatre | 2️⃣ dues | 6️⃣ sis | 8️⃣ vuit
 Quants ulls té una persona? | 2️⃣ dos | 1️⃣ un | 3️⃣ tres | 4️⃣ quatre
 # 1
-Quin nombre ve després del 19? | 🔢 vint | 🔢 divuit | 🔢 trenta | 🔢 vint-i-u
+Quin nombre ve després del 19? | 🔢 vint | 🔢 divuit | 🔢 trenta | 🔢 vint-i-un
 Quin nombre ve abans del 50? | 🔢 quaranta-nou | 🔢 cinquanta-u | 🔢 quaranta | 🔢 seixanta
 Quants són dues desenes? | 🔢 vint | 🔢 dotze | 🔢 dos | 🔢 dues-centes
 Quin nombre és parell? | 🔢 vuit | 🔢 set | 🔢 cinc | 🔢 tres
