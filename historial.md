@@ -1005,3 +1005,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Dictat i Escriu-ho: 5 paraules cadascun (abans 10), diferents; en tornar-hi, primer les menys escrites. Tots dos amb compte enrere.
 - El fruit neix del tic i vola a l'arbre. Fruits al mateix lloc a les dues pàgines. 7 punts al botó d'Aprendre.
 - Mòbil petit: títol més avall perquè no tapi fruits; amb títols de dues línies, la llista s'estreny.
+
+## v584 (30-12-2026) · Veu de les instruccions, un/una i fruit des del gris
+- La veu no llegia la frase d'Aprendre perquè el mòbil encara carregava les veus: ara s'espera.
+- «un, una» i «dos, dues»: una sola bola, dites amb ritme regular. Provat i descartat: una bola per a cada forma.
+- El fruit surt de l'espai gris; en volar, l'espai es fa verd.

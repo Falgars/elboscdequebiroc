@@ -11,4 +11,5 @@ COLOR_SAY.splice(0, COLOR_SAY.length,
   ['sis', 'seis', 'sise', '6'], ['set', 'sete', 'siete', '7'], ['vuit', 'buit', 'vuitt', 'buic', '8'], ['nou', 'now', 'no', 'nove', '9'], ['deu', 'deo', 'dew', 'dau', '10'], ['zero', 'sero', 'cero', 'ze', 'xero', '0']);
 COLORS[0].f = 'una'; COLORS[1].f = 'dues';   // v579 (ella): el femení, petit, a la targeta del cofre
 if (/colors-pres/.test(location.pathname)) [COLORS, COLOR_SAY].forEach(a => a.unshift(a.pop()));   // Mira i escolta, Ara tu! i Com es diu?: 0, 1, 2…
+// v584 (ella): UNA SOLA BOLA per a «un / una» i «dos / dues»; la veu diu les dues formes, amb el mateix ritme que si fossin dos nombres (`diuF`, tema.js)
 Object.keys(METAL).forEach(k => delete METAL[k]);

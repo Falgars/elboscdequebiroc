@@ -118,7 +118,7 @@ const ESP = (() => {
   /* v582 (ella): acabada la planta, es torna SOLA a la llista «Aprèn» del tema, amb el tic posat. Tocar la pantalla = hi va de seguida */
   const LLISTA = () => { if (typeof TEMA === 'undefined' || !/colors-(pres|escriu)\.html/.test(location.pathname)) return null; const u = TEMA.u('colors-apren.html'); return u + (u.includes('?') ? '&' : '?') + 'pr=1'; };
   const apren = (txt, go, act) => { go = LLISTA() || go; const t0 = Date.now(); const B0 = (typeof TEMA !== 'undefined' && act) ? brotFet(act) : null;   /* 17-12-2026: es desa de seguida (abans, si sorties abans que acabés la veu, no quedava el tic) */
-    const wait = () => { let sp = false; try { sp = speechSynthesis.speaking || speechSynthesis.pending; } catch {} if (sp && Date.now() - t0 < 3000) return setTimeout(wait, 150); setTimeout(() => apren0(txt, go, act, B0), 250); }; wait(); };
+    const wait = () => { let sp = false; try { sp = speechSynthesis.speaking || speechSynthesis.pending || window.VEU2; } catch {} if (sp && Date.now() - t0 < 3000) return setTimeout(wait, 150); setTimeout(() => apren0(txt, go, act, B0), 250); }; wait(); };
   const apren0 = (txt, go, act, B0) => { const o = document.createElement('div'); o.className = 'aprfin';
     o.style.cssText = 'position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:radial-gradient(circle at 50% 42%,#e8f7ea,#fff8ec 70%);pointer-events:' + (go ? 'auto' : 'none');
     const B = PRES ? null : B0 || null;

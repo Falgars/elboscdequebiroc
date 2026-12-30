@@ -71,6 +71,10 @@
    Sense veu, només el temps de llegir. Ho fan servir colors-joc.js, gram-tema.html i reptes-inici.js: la frase queda quieta i, a sota, hi surten els números. */
 window.QLLEGIR = (text, done, rate = .95) => { const t = String(text).replace(/\u2011/g, '-'), min = 1200 + t.length * 45, t0 = performance.now(); let fet = false;
   const seg = () => { if (fet) return; fet = true; setTimeout(done, Math.max(350, min - (performance.now() - t0))); };
-  const v = typeof CA !== 'undefined' && CA.voice; if (!v) return seg();
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = rate; u.onend = seg; u.onerror = seg; window.QLLEGIR.u = u; speechSynthesis.speak(u); setTimeout(seg, min + 6000); } catch { seg(); } };
+  /* v584 (ella: a Aprendre no se sentia la frase): en obrir la pàgina, el mòbil encara carrega les veus; s'espera la catalana fins a 2,5 s */
+  const veu = () => { if (typeof CA === 'undefined') return null; if (!CA.voice) try { CA.voice = speechSynthesis.getVoices().find(x => /^ca(-|_|$)/i.test(x.lang)) || null; } catch {} return CA.voice; };
+  const parla = (v, cop) => { try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); let viu = false; const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = rate; u.onstart = () => { viu = true; };
+      u.onend = seg; u.onerror = () => { if (window.QLLEGIR.u === u) seg(); }; window.QLLEGIR.u = u; speechSynthesis.speak(u); setTimeout(seg, min + 6000);
+      if (!cop) setTimeout(() => { if (!viu && !fet && !speechSynthesis.speaking) parla(v, 1); }, 1200);   /* si el mòbil se l'ha empassat, un segon intent */ } catch { seg(); } };
+  const espera = () => { const v = veu(); if (v) return parla(v); let n = 0; try { n = speechSynthesis.getVoices().length; } catch {} if (typeof CA === 'undefined' || typeof speechSynthesis === 'undefined' || performance.now() - t0 > (n ? 700 : 2500)) return seg(); setTimeout(espera, 80); }; espera(); };
 

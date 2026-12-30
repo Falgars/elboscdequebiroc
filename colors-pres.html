@@ -110,13 +110,13 @@ body.auto.paused .paused-tag{display:block}
   const mq = new URLSearchParams(location.search).get('mode'), mode = mq === 'repeteix' ? 'repeteix' : mq === 'pensa' ? 'pensa' : 'mira';
   const $ = id => document.getElementById(id);
   const deck = $('deck');
-  deck.innerHTML = COLORS.map((k, i) => `<section class="slide" style="--c:${k.c}" aria-label="${k.w}"><button class="big" type="button" data-i="${i}" aria-label="Escolta ${k.w}">${blob(i)}</button><p class="word">${k.w}</p></section>`).join('');
+  deck.innerHTML = COLORS.map((k, i) => `<section class="slide" style="--c:${k.c}" aria-label="${k.w}"><button class="big" type="button" data-i="${i}" aria-label="Escolta ${k.w}">${blob(i)}</button><p class="word"${k.f ? ' style="white-space:nowrap;font-size:min(56px,14.5vw)"' : ''}>${k.w}${k.f ? ` / <span style="color:#1f6fb2">${k.f}</span>` : ''}</p></section>`).join('');
   const dots = document.createElement('div'); dots.className = 'dots'; dots.innerHTML = COLORS.map(() => '<i></i>').join(''); $('hear').after(dots);
 
   let cur = 0, started = false, auto = false, paused = false, gap = 400, autoT = 0, talk = false;
   const bump = i => { const b = deck.querySelectorAll('.big')[i]; b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); };
   let sayTok = 0;
-  const say = (i, then) => { const my = ++sayTok; bump(i); sayCa(COLORS[i].w, () => { if (my === sayTok && then) then(); }); };
+  const say = (i, then) => { const my = ++sayTok; bump(i); diuF(COLORS[i], () => { if (my === sayTok && then) then(); }, gap + 550); };
   const mark = () => { dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === cur)); $('prev').disabled = cur === 0; $('next').disabled = cur === COLORS.length - 1; $('restart').classList.toggle('on', cur === COLORS.length - 1); };
   const go = (i, jump) => { i = Math.max(0, Math.min(COLORS.length - 1, i)); deck.children[i].scrollIntoView({behavior: jump ? 'instant' : 'smooth', inline: 'start'}); onSlide(i); };
   const pill = $('pill');
@@ -135,7 +135,7 @@ body.auto.paused .paused-tag{display:block}
   let thinkT = 0, thinkTok = 0;
   const think = i => {
     const my = ++thinkTok; clearTimeout(thinkT); clearTimeout(autoT);
-    deck.querySelectorAll('.word.show').forEach(w => w.classList.remove('show'));
+    deck.querySelectorAll('.word.show').forEach(w => w.classList.remove('show')); deck.children[i].classList.remove('done');   /* v584: en tornar enrere, la paraula i el tic no tapen «Com es diu?» */
     const T = THINK[gap] || 2500, bar = $('thinkbar'); $('thinkbox').classList.add('on');
     bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)'; void bar.offsetWidth; bar.style.transition = `transform ${T}ms linear`; bar.style.transform = 'scaleX(0)';
     thinkT = setTimeout(() => { if (my !== thinkTok || paused) return; $('thinkbox').classList.remove('on');
@@ -162,7 +162,7 @@ body.auto.paused .paused-tag{display:block}
     rec.onend = () => { if (my !== token || heard === true || !talk) return; listening = false; tries++;
       if (heard === 'wrong') { chime(false); show(`Torna-ho a provar: ${COLORS[want].w}`, 'ko'); setTimeout(() => { if (my === token) say(want, listen); }, 900); }
       else if (tries < 3) listen(); else show('Toca per tornar a provar', 'ko'); };
-    try { rec.start(); listening = true; show(`Digues: ${COLORS[want].w}`, 'hear'); } catch { show('Toca per tornar a provar', 'ko'); }
+    try { rec.start(); listening = true; show(`Digues: ${COLORS[want].w}${COLORS[want].f ? ' / ' + COLORS[want].f : ''}`, 'hear'); } catch { show('Toca per tornar a provar', 'ko'); }
   };
   const success = i => { tries = 0; chime(true); deck.children[i].classList.add('done'); show('Molt bé!', 'ok');
     setTimeout(() => { if (cur !== i) return;   /* v579 (ella): si ja ha passat amb el dit, no en saltis una altra */ if (i < COLORS.length - 1) go(i + 1); else finRep(); }, 1000); };

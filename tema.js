@@ -351,3 +351,7 @@ window.QPUNTS = (() => {
 /* v582 (ella): la FRASE D'INSTRUCCIÓ de cada activitat d'Aprendre, escrita i dita abans de començar */
 window.QFRASE = mode => { const u = TEMA.unit, L = u === 'lletres', o = {nombres: ' el nombre', lletres: ' la lletra', colors: ' el color', dies: '', mesos: ''}[u], M = 'Mira' + (o === undefined ? ' el dibuix' : o) + ' i ', p = L ? 'el nom' : 'la paraula', la = L ? '-lo' : '-la';
   return {mira: M + 'escolta ' + p + '.', repeteix: 'Escolta ' + p + ' i repeteix' + la + '.', pensa: M + 'digues ' + p + '.', dictat: 'Escolta ' + p + ' i escriu' + la + '.', escriu: M + 'escriu ' + p + '.'}[mode] || ''; };
+
+/* v584 (ella): PARAULES AMB DUES FORMES (un / una, dos / dues), a la mateixa bola: la veu diu la primera, fa una pausa curta i diu la segona. Si mentrestant es toca una altra cosa, la segona no es diu */
+{ let tok = 0; window.diuF = (K, then, pausa = 700) => { const my = ++tok; window.VEU2 = false; if (!K.f) return sayCa(K.w, then);
+    window.VEU2 = true; sayCa(K.w, () => { if (my !== tok) return; setTimeout(() => { if (my !== tok) return; window.VEU2 = false; sayCa(K.f, then); }, pausa); }); }; }
