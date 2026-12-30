@@ -231,7 +231,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       levels: [{k:9, pen:0, rk:'tots-0-p', lower:false, time:0, count:true, calm:true, first:true}, {k:16, pen:1, time:20 /* 15-12-2026 (ella): Mitjà 20 s (abans 2,5 s per bola) */, trep:true, lower:false, unit:'colors', rk:'tots-1c'},   /* 15-12-2026 (ella): Mitjà també contrarellotge (2,5 s per bola) */   /* 15-12-2026 (ella): FÀCIL/TRANQUIL sense temps i sobre 10 */  {k:N, pen:2, time:Math.max(10, Math.round(12 + (N - 10) * 1.3)) /* 15-12-2026 (ella): Difícil 12 s amb 10 elements, 25 s amb 20 (abans 15/30) */, trep:true, lower:false, unit:'colors', stars:[8, 14, 20], rk:'tots-2c'}]   /* 15-12-2026 (ella): Difícil = 2 s per bola (10 → 20 s, 20 → 40 s) i últims segons trepidants (abans 30 s) */,   // Difícil: compte enrere de 30 s
       start() { const set = this.k >= N ? [...Array(N).keys()] : this.k === 9 ? pickEasy9() : pickApart(this.k); st.total = set.length; st.left16 = shuffle([...set]); st.pen = 0; $('slabel').textContent = this.first ? 'punts' : 'segons'; if (this.first) st.maxv = 10; /* 15-12-2026 (ella): al Tranquil, acabar = 10 */
         if (this.lv >= 1) { $('gscore').hidden = true; $('tsec').hidden = false; $('tsec').textContent = this.time; }   // Difícil: els segons al costat de la barra, sense el requadre de punts
-        arena.innerHTML = `<p class="bigname" id="nx"></p><div class="grid16${set.length === 10 ? ' g5' : ''}">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
+        arena.innerHTML = `<p class="bigname" id="nx"></p><div class="grid16${set.length === 10 ? ' g5' : set.length === 11 ? ' g11' : ''}">${shuffle([...set]).map(v => `<button class="opt" type="button" data-v="${v}" aria-label="Taca de color">${blob(v)}</button>`).join('')}</div>`;
         st.n = st.left16.pop(); $('nx').textContent = W[st.n]; say(W[st.n]); if (this.lv === 2) { $('slabel').textContent = TEMA.unit;   // la veu diu el color quan surt escrit
           // Difícil: botó per tornar a començar, a baix de tot
           arena.querySelector('.grid16').classList.add('wbtn'); arena.insertAdjacentHTML('beforeend', '<div class="qbar"><button class="restart" id="rst" type="button">↻ Torna a començar</button>' + (window.QCOFRE ? QCOFRE.boto().outerHTML : '') + '</div>' /* v465: + cofre */);
@@ -400,8 +400,8 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       pickN() { const ST = [[1], [1, -1, 2], [2, -2, 3, -1]][this.lv] || [1];
         if (TEMA.cicle) { const SC = N <= 4 ? [[1], [1, -1], [1, -1, 2]][this.lv] || [1] : ST;   // dies, mesos, estacions: la sèrie fa la volta (diumenge → dilluns)
           return [...Array(this.Q)].map(() => { const d = SC[rnd(SC.length)], a0 = rnd(N), v = [0, 1, 2, 3].map(k => ((a0 + d * k) % N + N) % N); return {seq: v.slice(0, 3), a: v[3], cs: v.slice(0, 3), num: true}; }); }
-        return [...Array(this.Q)].map(() => { for (;;) { const d = ST[rnd(ST.length)], a0 = 1 + rnd(N), seq = [0, 1, 2, 3].map(k => a0 + d * k);
-          if (seq.every(x => x >= 1 && x <= N)) { const v = seq.map(x => x - 1); return {seq: v.slice(0, 3), a: v[3], cs: v.slice(0, 3), num: true}; } } }); },
+        return [...Array(this.Q)].map(() => { for (;;) { const Z = TEMA.zero ? 1 : 0 /* v579: 0-10 */, d = ST[rnd(ST.length)], a0 = 1 - Z + rnd(N), seq = [0, 1, 2, 3].map(k => a0 + d * k);
+          if (seq.every(x => x >= 1 - Z && x <= N - Z)) { const v = seq.map(x => x ? x - 1 : N - 1); return {seq: v.slice(0, 3), a: v[3], cs: v.slice(0, 3), num: true}; } } }); },
       color(it) { return it.a; },
       prompt(it) { return `<div class="serie">${it.seq.map(v => `<span class="sb">${blob(v)}</span>`).join('')}<span class="sq">?</span></div>`; },
       ocls() { return oc(this.opts); },

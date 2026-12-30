@@ -195,7 +195,7 @@ const TEMES = {
       tots: 'Toca la lletra que llegeixes.', bombolles: 'Toca les bombolles de la lletra que et diem.', parelles: 'Toca un nom i després la seva lletra.',
       falta: 'Mira bé les lletres. Quina ha desaparegut?', simon: 'Mira l’ordre de les lletres i repeteix-lo.', serie: 'Mira la sèrie. Quina lletra ve ara?',
       duel: 'Dues persones. Qui toca primer la lletra bona, guanya el punt.'}},
-  n10: {id: 'n10', nom: 'Nombres 1-10', grup: 1, data: 'nombres10-data.js', unit: 'nombres', sing: 'nombre', ordre: 'num',
+  n10: {id: 'n10', nom: 'Nombres 0-10', zero: true, grups: [11], grup: 1, data: 'nombres10-data.js', unit: 'nombres', sing: 'nombre', ordre: 'num',
     jocs: ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'intrus', 'serie', 'sopa', 'duel'],
     how: {quin: 'Mira el nombre i toca el seu nom.', lletres: 'Toca les lletres en ordre i escriu el nombre.', memory: 'Gira les cartes i troba les parelles: el nombre i el seu nom.',
       tots: 'Toca el nombre que llegeixes.', bombolles: 'Toca les bombolles del nombre que et diem.', parelles: 'Toca un nom i després el seu nombre.',

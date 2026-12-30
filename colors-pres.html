@@ -20,7 +20,7 @@ body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#fff8
 button{font:inherit;cursor:pointer}
 .deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;display:grid;align-content:center;justify-items:center;gap:10px;
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;align-content:center;justify-items:center;gap:10px;
   padding:max(70px,env(safe-area-inset-top)) 20px 150px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(70% 50% at 50% 42%,color-mix(in srgb,var(--c) 22%,#fff8ec),#fff8ec)}
 .big{all:unset;cursor:pointer;display:block;border-radius:50%}
 .big .blob{width:min(72vw,46vh,380px);height:min(72vw,46vh,380px);filter:drop-shadow(0 10px 0 rgba(0,0,0,.12))}
@@ -44,6 +44,7 @@ body.pensa .slide.done .word{visibility:visible}
 @keyframes rin{from{opacity:0;transform:translateX(-20px)}}
 body.auto .bar button{display:none}
 body.auto .slide{padding-bottom:60px}
+@media (max-height:740px){body:not(.auto) .slide{padding-bottom:225px}body:not(.auto) .big svg{width:min(56vw,28vh)!important;height:auto!important}body:not(.auto) .pill{bottom:calc(128px + env(safe-area-inset-bottom))}}   /* v579: «Digues: …» tapava la paraula als mòbils petits */
 body.pensa .word{visibility:hidden}
 body.pensa .word.show{visibility:visible;animation:zoomword .9s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes zoomword{0%{transform:scale(3.2);opacity:0}45%{opacity:1}100%{transform:scale(1);opacity:1}}
@@ -160,7 +161,7 @@ body.auto.paused .paused-tag{display:block}
     try { rec.start(); listening = true; show(`Digues: ${COLORS[want].w}`, 'hear'); } catch { show('Toca per tornar a provar', 'ko'); }
   };
   const success = i => { tries = 0; chime(true); deck.children[i].classList.add('done'); show('Molt bé!', 'ok');
-    setTimeout(() => { if (i < COLORS.length - 1) go(i + 1); else { senderDone(2); talk = false; MISSIO.mark('apren', {quiet: true}); hide(); ESP.done(GLAF); } }, 1000); };
+    setTimeout(() => { if (cur !== i) return;   /* v579 (ella): si ja ha passat amb el dit, no en saltis una altra */ if (i < COLORS.length - 1) go(i + 1); else { senderDone(2); talk = false; MISSIO.mark('apren', {quiet: true}); hide(); ESP.done(GLAF); } }, 1000); };
   pill.addEventListener('click', () => { if (talk && !listening) { tries = 0; say(cur, listen); } });
 
   const after = () => talk ? listen : auto ? autoNext : null;

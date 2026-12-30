@@ -977,3 +977,11 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 30-12-2026 (v578, ella: «Jo posaria colors al 3», «A Cc»): a la clariana i a la zona 1 del racó, Colors passa al 3r lloc (Nombres · Dies, mesos i estacions · Colors · El cos · La salut); la primera vegada fa pampallugues Nombres, no Colors; la pestanya de la carpeta que fa pampallugues ja no surt per davant de la d’abans. Provat a 360 i 390.
 
 - 30-12-2026 (nota, sense canvis a l’app): tasca nova d’ella: «vull un rap per a cada cofre». Revisió de Nombres 1-10 en curs: proposades tres coses (el zero; una i dues; «Aprèn els 10 nombres») i la pregunta «un o u, dos, tres»; ella encara no ha contestat.
+
+## v579 (30-12-2026) · Nombres 0-10 i arreglos d'Aprendre
+- Ella: «Les tres ok / Un dos, tres / Cc»: Nombres 1-10 → 0-10 (zero, 11 nombres); «una» i «dues» petits a la targeta del cofre (la veu diu els dos); «Aprèn els N nombres». La sèrie accepta el 0; Tots, graella 4+4+3.
+- Ella: «El botó aprèn és massa estret, no és com jugar / Cc»: més alt a tots els temes (també Gramàtica), lletra i puntets més grans.
+- Ella: al final d'una activitat d'Aprendre es transparentava el dibuix de sota: fons opac (espurnes.js).
+- Ella: a «Ara tu!», passant amb el dit, saltaven dues paraules: scroll-snap-stop, i si ja s'ha passat, el «Molt bé!» no en passa una altra. No reproduït aquí: que ho provi ella.
+- «Digues: …» tapava la paraula als mòbils petits: arreglat.
+- Vist i no tocat: Duel Difícil a 360x640, «Persona A» tapa un tros de «Toca:» i les boles de baix surten una mica.
