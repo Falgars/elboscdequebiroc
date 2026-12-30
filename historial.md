@@ -975,3 +975,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 30-12-2026 (nota, sense canvis a l’app): per als vídeos, ella vol recordar dos programes: Google Flow i Adobe Firefly.
 
 - 30-12-2026 (v578, ella: «Jo posaria colors al 3», «A Cc»): a la clariana i a la zona 1 del racó, Colors passa al 3r lloc (Nombres · Dies, mesos i estacions · Colors · El cos · La salut); la primera vegada fa pampallugues Nombres, no Colors; la pestanya de la carpeta que fa pampallugues ja no surt per davant de la d’abans. Provat a 360 i 390.
+
+- 30-12-2026 (nota, sense canvis a l’app): tasca nova d’ella: «vull un rap per a cada cofre». Revisió de Nombres 1-10 en curs: proposades tres coses (el zero; una i dues; «Aprèn els 10 nombres») i la pregunta «un o u, dos, tres»; ella encara no ha contestat.
