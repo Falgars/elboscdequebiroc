@@ -963,3 +963,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 30-12-2026 (v573, ella: «Desa la imatge sí. Envia-la no. Torna al bosc no. Icona portada sí que es vegi»; després, «No molesta una mica la icona?», «Potser es veu massa poc», «O com abans, ja estava bé», «Cc»): a la pantalla final del camí només queden «Desa la imatge» i la icona de la portada. Provat a 360 i 390.
 
 - 30-12-2026 (nota, sense canvis a l'app): ella fa la llista de tasques (Vocabulari, Reptes, vídeos, imatges, Comunicació, Gramàtica, músiques i so) i vol treballar per parts, sense afanyar-se amb Gramàtica ni Comunicació.
+
+- 30-12-2026 (v574, ella: «Al progrés els punts extra els posaria a la secció corresponent, s’entén més»; «Total compta monedes també. És esforç»; «Cc»): a «El meu progrés», les monedes surten a la fila de cada apartat i el TOTAL suma premis i monedes. La targeta de monedes del costat del TOTAL, amagada. Provat a 360 i 390, llocs 1, 3 i 5.
