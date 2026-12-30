@@ -993,3 +993,10 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## v581 (30-12-2026) · Nombres 20-100
 - vint-i-un, trenta-un, quaranta-un… a Vocabulari, Nombres grans, Reptes i cofres (font: Optimot; el micròfon accepta també la forma amb «u»).
 - Dictat i Escriu-ho: la paraula llarga cap en una sola línia. Mira i tria (20-100): respostes en dues columnes. Duel Difícil en mòbils baixos: tot hi cap i «Persona A» no tapa la frase (allà, sense «Toca:»).
+
+## v582 (30-12-2026) · Repàs d'Aprendre (Nombres 0-10, val per a tots els temes)
+- Diapositiva de cada apartat: dau i premi més grans, més separats i més amunt. Carpeta «El cos» → «El cos humà».
+- Llista d'Aprèn: títol separat de la copa. Cofre: «una» i «dues» de la mateixa mida, en blau.
+- Tic a sota i al mig. «Ara tu!» s'acaba també sense micròfon. Frase d'instrucció a les cinc activitats. Compte enrere amb segons iguals. En acabar, torna sol a la llista. Dictat i Escriu-ho més grans.
+- Carpeta buida «El rap» (7a). L'arbre de Vocabulari passa a ser un cirerer d'arboç, amb un fruit per activitat (sense groc).
+- Provades sis plantes (gira-sol, rosa canina, primavera, arboç, ginesta, grèvol): eines/planta/.
