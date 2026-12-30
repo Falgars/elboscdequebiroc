@@ -94,10 +94,10 @@ const ESP = (() => {
   const pom = (x, y, r, k = 1, n = 6) => [...Array(n)].map((_, i) => afulla(x, y, r + i * 360 / n, k, i % 2 ? '#6cba52' : '#4d9e3f')).join('');
   const aflor = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">` + [[-7, 0], [0, 5], [7, 0]].map(([a, b]) => `<path d="M0 -7L${a} ${b}" stroke="#c26a5a" stroke-width="1.4"/><path d="M${a} ${b}c-5 1 -5 7 -2 9l-1 2h6l-1 -2c3 -2 3 -8 -2 -9z" fill="#fff6ee" stroke="#d08f7a" stroke-width="1.1"/>`).join('') + '</g>';
   // la copa de la pàgina del tema: X = tronc, cy = centre; lab = lloc del títol verd, perquè cap fruit hi quedi a sota
-  const arbocCopa = (X, cy, n, lab, nou) => { const P = [], C = [[58, 6], [20, -8], [86, 20], [14, 46], [38, 28], [66, -22], [104, -4], [38, -32], [40, 2], [12, 20], [42, 56], [13, -34], [20, 68]].map(([x, y]) => [X + x, cy + y]);
-    for (const [x, y] of C) { if (P.length === 7) break; if (lab && x > lab[0] - 11 && x < lab[2] + 11 && y > lab[1] - 13) continue; if (P.some(q => Math.hypot(q[0] - x, q[1] - y) < 21)) continue; P.push([x, y]); }
+  const arbocCopa = (X, cy, n, lab, nou) => { /* v583 (ella): ELS FRUITS, SEMPRE AL MATEIX LLOC a la pàgina del tema i a la llista d'Aprèn (abans es movien per no quedar sota el títol). El 3r, a la punta de dalt de la copa */
+    const P = [[62, -12], [20, -22], [104, -8], [12, 8], [41, -5], [82, -30], [15, 36]].map(([x, y]) => [X + x, cy + y]);
     return `<circle cx="${X + 86}" cy="${cy + 2}" r="30" fill="url(#tcp)"/>` + pom(X + 100, cy - 2, 8, .85) + pom(X + 74, cy - 24, 25, .8) + pom(X + 6, cy - 18, 12, .95) + pom(X + 46, cy - 14, 0, .95) + pom(X + 76, cy + 14, 20, .9) + pom(X + 26, cy + 14, 30, .95) + pom(X + 2, cy + 44, 5, .9) + pom(X + 44, cy + 42, 15, .85) + pom(X + 16, cy + 62, 40, .75)
-      + aflor(X + 84, cy - 12) + aflor(X + 30, cy - 22) + aflor(X + 2, cy + 4) + aflor(X + 30, cy + 44) + P.slice(0, n).map(([x, y], i) => fruit(x, y, 10.5, fcol(i), nou && i === n - 1)).join(''); };
+      + aflor(X + 83, cy - 4) + aflor(X + 45, cy - 31) + aflor(X, cy - 6) + aflor(X + 34, cy + 47) + P.slice(0, n).map(([x, y], i) => fruit(x, y, 10.5, fcol(i), nou && i === n - 1)).join(''); };
   const ESARBOC = () => typeof TEMA !== 'undefined' && TEMA.sec !== 'Gramàtica' && /colors-/.test(location.pathname);
   const brotLloc = act => { try { return JSON.parse(localStorage.getItem(TEMA.K + 'brot')).indexOf(act); } catch { return 0; } };   /* quin fruit és el d'aquesta activitat */
   const brotFet = act => { let L = []; try { L = JSON.parse(localStorage.getItem(TEMA.K + 'brot')) || []; } catch {} const nou = act && !L.includes(act); if (nou) { L.push(act); try { localStorage.setItem(TEMA.K + 'brot', JSON.stringify(L)); } catch {} } return {n: Math.min(6, L.length), nou}; };

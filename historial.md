@@ -1000,3 +1000,8 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - Tic a sota i al mig. «Ara tu!» s'acaba també sense micròfon. Frase d'instrucció a les cinc activitats. Compte enrere amb segons iguals. En acabar, torna sol a la llista. Dictat i Escriu-ho més grans.
 - Carpeta buida «El rap» (7a). L'arbre de Vocabulari passa a ser un cirerer d'arboç, amb un fruit per activitat (sense groc).
 - Provades sis plantes (gira-sol, rosa canina, primavera, arboç, ginesta, grèvol): eines/planta/.
+
+## v583 (30-12-2026) · Escriure menys i arbre igual
+- Dictat i Escriu-ho: 5 paraules cadascun (abans 10), diferents; en tornar-hi, primer les menys escrites. Tots dos amb compte enrere.
+- El fruit neix del tic i vola a l'arbre. Fruits al mateix lloc a les dues pàgines. 7 punts al botó d'Aprendre.
+- Mòbil petit: títol més avall perquè no tapi fruits; amb títols de dues línies, la llista s'estreny.

@@ -51,7 +51,7 @@ body.end main>*:not(.fin){display:none}body.end .fin{display:flex}body.end .kb{d
 .wok{width:clamp(40px,11vw,52px);height:clamp(40px,11vw,52px);margin-left:6px;align-self:center;animation:wok .5s cubic-bezier(.2,1.4,.4,1) both}
 .wok svg{width:100%;height:100%}
 .slots{position:relative}.slots .wok{position:absolute;left:50%;top:calc(100% + 7px);margin:0;translate:-50% 0}@media (max-height:740px){.slots .wok{width:30px;height:30px;top:calc(100% + 4px)}}   /* v582: el tic, a sota i al mig */
-.qfr{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#2f5d3a}.qfr p{font:700 clamp(27px,7.6vw,34px)/1.3 Quicksand,sans-serif;color:#fff;text-align:center;text-wrap:balance;margin:0;padding:0 26px;max-width:460px}
+.qfr{position:fixed;inset:0;z-index:30;display:grid;place-items:center;align-content:center;gap:34px;background:#2f5d3a}.qfr b{display:grid;place-items:center;width:170px;height:170px;border-radius:50%;background:#ff9f1c;border:8px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.2);font:900 110px/1 Quicksand,sans-serif;color:#fff;animation:qfpop .5s}@keyframes qfpop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12)}100%{transform:none;opacity:1}}.qfr p{font:700 clamp(27px,7.6vw,34px)/1.3 Quicksand,sans-serif;color:#fff;text-align:center;text-wrap:balance;margin:0;padding:0 26px;max-width:460px}
 @keyframes wok{from{transform:scale(0) rotate(-30deg)}}
 #conf{position:fixed;inset:0;z-index:35;pointer-events:none}
 .fin button{min-height:56px;padding:0 26px;border-radius:999px;border:0;background:#3f9b57;color:#fff;font-weight:800;font-size:20px;box-shadow:0 4px 0 #2a6e3d}
@@ -105,7 +105,7 @@ body.end main>*:not(.fin){display:none}body.end .fin{display:flex}body.end .kb{d
   const show = () => { const v = order[pos]; word = WR(COLORS[v].w); typed = []; sensAc = []; lock = false;
     $('pic').innerHTML = blob(v); $('dots').innerHTML = order.map((_, i) => `<i class="${i < pos ? 'ok' : i === pos ? 'now' : ''}"></i>`).join('');
     slots(); if (MODE === 'dictat') setTimeout(say, 250); };
-  const done = () => { lock = true; $('slots').classList.add('done'); try { ESP.ding(); } catch {}   /* 16-12-2026 (ella): cada paraula bé = sorollet + tic */
+  const done = () => { lock = true; try { const e = escrites(), w = COLORS[order[pos]].w; e[w] = e[w] || [0, 0]; e[w][MI]++; localStorage.setItem(KE, JSON.stringify(e)); } catch {} $('slots').classList.add('done'); try { ESP.ding(); } catch {}   /* 16-12-2026 (ella): cada paraula bé = sorollet + tic */
     const t = document.createElement('span'); t.className = 'wok'; t.innerHTML = ESP.CHECK; $('slots').appendChild(t); setTimeout(say, 350);   /* el tic, al costat de la paraula */
     setTimeout(() => { pos++; if (pos < order.length) show(); else end(); }, 1500); };
   const key = k => { if (lock) return; const i = nextIdx();
@@ -128,11 +128,24 @@ body.end main>*:not(.fin){display:none}body.end .fin{display:flex}body.end .kb{d
       if (t - t0 < 4500) requestAnimationFrame(f); else c.remove(); }; requestAnimationFrame(f); };
   const end = () => { document.body.classList.add('end'); $('fintxt').innerHTML = MODE === 'escriu' ? 'Molt bé!<br>Has treballat molt!' : 'Fantàstic!<br>T’has esforçat molt!';
     $('fintxt').innerHTML = ''; ESP.apren(MODE === 'escriu' ? 'Estàs avançant molt!' : 'Fantàstic!<br>Has practicat molt!', null, MODE);   /* frases d'ella (16-12-2026) */ };   /* 16-12-2026 (ella): final verd d'Aprendre (abans pluja d'or, guardada a conf()) */
-  const start = () => { document.body.classList.remove('end'); order = mix([...COLORS.keys()]).slice(0, Math.min(10, COLORS.length)); pos = 0; show(); };
+  /* v583 (ella): 5 paraules al Dictat i 5 a Escriu-ho (abans 10 i 10). Amb 11, 5 i 6; amb 12, 6 i 6; les lletres de l'abecedari, 10 (són un sol toc).
+     Surten primer les que s'han escrit menys vegades i, si n'hi ha d'iguals, les que no s'han fet en aquesta activitat. Es desa a quebiroc-<tema>-escrites. */
+  const KE = TEMA.K + 'escrites', escrites = () => { try { return JSON.parse(localStorage.getItem(KE)) || {}; } catch { return {}; } }, MI = MODE === 'escriu' ? 1 : 0;
+  const quantes = () => { const L = COLORS.length; return Math.min(L, TEMA.unit === 'lletres' ? 10 : L === 12 || (L === 11 && MI) ? 6 : 5); };
+  const tria = () => { const e = escrites(), c = i => e[COLORS[i].w] || [0, 0]; return mix([...COLORS.keys()]).sort((a, b) => (c(a)[0] + c(a)[1]) - (c(b)[0] + c(b)[1]) || c(a)[MI] - c(b)[MI]).slice(0, quantes()); };
+  const start = () => { document.body.classList.remove('end'); order = tria(); pos = 0; show(); };
   $('again').addEventListener('click', start);
-  /* v582 (ella): primer, la frase escrita i dita; sense números, perquè aquí no hi ha pressa */
+  /* v582 (ella): primer, la frase escrita i dita */
   const fr = window.QFRASE ? QFRASE(MODE) : '';
-  if (fr && window.QLLEGIR) { const q = document.createElement('div'); q.className = 'qfr'; q.innerHTML = `<p>${fr}</p>`; document.body.appendChild(q); QLLEGIR(fr, () => setTimeout(() => { q.remove(); start(); }, 650)); } else start();
+  /* v583 (ella): també amb COMPTE ENRERE 4-3-2-1, igual que les altres activitats d'Aprendre (colors-pres.html) */
+  const compta = then => { const q = document.createElement('div'); q.className = 'qfr'; q.innerHTML = `<p>${fr}</p><b style="visibility:hidden">4</b>`; document.body.appendChild(q); const num = q.querySelector('b'); let k = 4, nx = 0, X = null; try { X = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+    const so = (fs, type, len, vol) => { try { if (X.state === 'suspended') X.resume(); fs.forEach((f, i) => { const os = X.createOscillator(), gn = X.createGain(), t = X.currentTime + i * .1; os.type = type; os.frequency.value = f; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(vol, t + .015); gn.gain.exponentialRampToValueAtTime(.001, t + len); os.connect(gn).connect(X.destination); os.start(t); os.stop(t + len + .05); }); } catch {} };
+    const step = () => { if (!nx) nx = performance.now(); num.style.animation = 'none'; void num.offsetWidth; num.style.animation = '';
+      if (k > 0) { num.textContent = k; so([1200], 'square', .05, .05); k--; nx += 1000; setTimeout(step, Math.max(0, nx - performance.now())); }
+      else { so([523, 659, 784, 1047], 'triangle', .3, .16); q.remove(); then(); } };
+    const va = () => { num.style.visibility = ''; step(); };
+    if (fr && window.QLLEGIR) QLLEGIR(fr, () => setTimeout(va, 650)); else va(); };
+  compta(start);
 })();
 </script>
 </body>
