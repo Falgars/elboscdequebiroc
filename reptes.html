@@ -32,6 +32,18 @@ main{padding:24px 20px 32px;max-width:720px;margin:0 auto;display:grid;gap:38px}
 .folder strong{display:block;font:700 clamp(26px,7.5vw,32px)/1.1 Quicksand,sans-serif}
 .folder small{font:700 15px Quicksand,sans-serif;opacity:.95}
 .day.jug{background:linear-gradient(135deg,#ffb36b,#f07c22);color:#4a1f00;box-shadow:0 6px 0 #c2570c;margin-top:-16px}   /* Seguim jugant: taronja, com «Jugar» a l'arbre */
+/* v587 (31-12-2026): entrada nova. Bosc = una escena; racó = tres targetes */
+html:has(#ent),body:has(#ent){overflow:hidden}
+#ent{position:fixed;left:0;right:0;padding:0;margin:0;max-width:none;display:block;overflow:hidden;background:#222c60}
+#ent>svg{display:block;-webkit-user-select:none;user-select:none}
+.rt{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}.rt:focus-visible{filter:drop-shadow(0 0 6px #ffe08a)}.rt:not(.rbus):active{opacity:.85}
+.feta .rcarta,.feta .rb1,.nova .rb0{display:none}
+.cu{animation:cuv 7s ease-in-out infinite alternate}.c1{animation-duration:9s;animation-delay:-3s}.c2{animation-duration:8s;animation-delay:-5s}.c3{animation-duration:10s;animation-delay:-2s}.c4{animation-duration:8.5s;animation-delay:-6s}
+@keyframes cuv{0%{transform:translate(0,0);opacity:.95}30%{transform:translate(-9px,-12px);opacity:.45}60%{transform:translate(8px,-6px);opacity:1}100%{transform:translate(-5px,9px);opacity:.6}}
+.eraco{background:#fff1d8}.eraco #ent{background:#fff1d8;display:flex;flex-direction:column;justify-content:space-evenly;gap:16px;padding:12px 16px 20px}
+.rc{position:relative;flex:1 1 0;max-height:46vw;overflow:hidden;border-radius:26px;background:var(--a);box-shadow:0 7px 0 var(--b);text-decoration:none;display:flex;align-items:center;-webkit-tap-highlight-color:transparent}
+.rc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.rc strong{position:relative;padding-left:20px;color:var(--t);font:800 clamp(28px,8.4vw,36px)/1.12 Quicksand,sans-serif}.rc:active{transform:translateY(3px)}
+@media (prefers-reduced-motion:reduce){.cu{animation:none}}
 </style>
 </head>
 <body data-tab="rep" class="toplevel">
@@ -39,6 +51,9 @@ main{padding:24px 20px 32px;max-width:720px;margin:0 auto;display:grid;gap:38px}
   <a class="back" href="./" aria-label="Torna a Quebiroc"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <h1>Reptes</h1>
 </header>
+<main id="ent"></main>
+<!-- 31-12-2026 (v587): la llista d'abans, GUARDADA (no es veu): les targetes i les carpetes una sota l'altra. Les carpetes de preguntes ara són a reptes-curiositats.html -->
+<template id="vell">
 <main>
   <a class="day" href="reptes-dia.html" aria-label="Repte del dia"><span class="ic" aria-hidden="true">✉️</span><span><strong>Repte del dia</strong><small>Una carta nova cada dia</small></span></a>   <!-- 17-12-2026 (ella): la bústia del roure -->
   <a class="day jug" href="reptes-jocs.html" aria-label="Seguim jugant"><span class="ic" aria-hidden="true">🎲</span><span><strong>Seguim jugant</strong><small>Jocs amb totes les paraules</small></span></a>   <!-- 15-12-2026 (ella): jocs que barregen temes de Vocabulari; 50 punts per joc -->
@@ -56,17 +71,9 @@ main{padding:24px 20px 32px;max-width:720px;margin:0 auto;display:grid;gap:38px}
     <a class="folder" href="reptes-quiz.html?c=mat" style="--fc:#d99a1b;--ft:#a8740f"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6M3 6h6M15 6h6M4 15l5 5M9 15l-5 5M15 16h6M15 20h6"/></svg></span><span><strong>Matemàtiques</strong><!--<small>🌱🌿🌳</small>  24-12-2026 (ella): fora els 3 simbolets dels nivells, «més aviat molesten» --></span></a>
   </div>
 </main>
+</template>
 <script src="simbols.js"></script><script src="espurnes.js"></script>
-<script>/* 9-12-2026 (ella): GLA a cada carpeta de Reptes: gris → daurada quan totes les seves rondes s'han fet */
-document.querySelectorAll('.folder').forEach(f => { const h = f.getAttribute('href') || ''; const ck = h.startsWith('reptes-quiz') ? (new URLSearchParams(h.split('?')[1] || '').get('c') || 'animals') : null; if (!ck) return; /* 15-12-2026 (ella): carpeta = comptador «🌰 N/M» de rondes fetes, com Vocabulari (abans SIMB.put a la cantonada) */
-  let ids = null; try { ids = JSON.parse(localStorage.getItem('quebiroc-reptes-rondes-' + ck)); } catch {}
-  const M = ids && ids.length ? ids.length : ({animals: 12, geo: 8, mon: 11, pla: 6, cos: 4, esp: 4, tem: 4, mtr: 4, ter: 4, mat: 8, din: 4})[ck] || 0, N = ids ? ids.filter(id => SIMB.ronda(ck, id)).length : 0;
-  const c = document.createElement('small'); c.className = 'rcnt2'; c.innerHTML = `${N}/${M}`;   /* 24-12-2026 (ella, a): només «0/7», sense la moneda de 50 (no s'entenia). Abans: `<i>${SIMB.moneda(N > 0)}</i>${N}/${M}` */   /* 17-12-2026 (ella): ✓ en lloc de gla */ f.querySelector('span:not(.ic)').appendChild(c); });
-const stc = document.createElement('style'); stc.textContent = '.rcnt2{display:flex!important;align-items:center;gap:6px;margin-top:6px;font:800 21px/1 Quicksand,sans-serif!important;background:rgba(0,0,0,.2);border-radius:999px;padding:4px 14px 4px 8px;width:max-content}.rcnt2 i{width:24px;height:30px;display:block}.rcnt2 i svg{width:100%;height:100%;display:block}'; document.head.appendChild(stc);
-/* v536 (28-12-2026, ella: «quadrats a totes les carpetes»): a la cantonada, un quadrat gris → gla (o moneda) quan s'hi ha fet alguna cosa */
-document.querySelectorAll('.folder, .day').forEach(f => { const h = f.getAttribute('href') || '', P = h.includes('dia') ? ['dia:'] : h.includes('jocs') ? ['abc:', 'vent:', 'sis:', 'temes:', 'volen:'] : [(new URLSearchParams(h.split('?')[1] || '').get('c') || 'animals') + ':'];
-  const i = document.createElement('i'); i.className = 'qcan'; i.innerHTML = QREP.grup(P); f.style.position = 'relative'; f.appendChild(i); });
-const stq = document.createElement('style'); stq.textContent = '.qcan{position:absolute;top:-10px;right:-6px;--qs:44px;font-style:normal;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}'; document.head.appendChild(stq);</script>
-<script src="tabbar.js"></script>
+<!-- v587: les marques de les carpetes, ara a reptes-curiositats.html -->
+<script src="tabbar.js"></script><script src="reptes-dib.js"></script><script src="reptes-entrada.js"></script>
 </body>
 </html>

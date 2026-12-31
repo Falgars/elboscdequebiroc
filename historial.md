@@ -1018,3 +1018,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 ## v586 (31-12-2026) · Punts i botonets
 - Els punts del botó d'Aprendre marquen les activitats fetes de debò, no quantes.
 - Botonets sense negre: gris, verd o vermell (Aprendre, Cops de vent, Paraula amagada, Lletres que volen).
+
+- 31-12-2026, v587: REPTES NOU. Entrada del bosc com una escena (roure de nit, dos rètols de fusta, bústia que obre el repte directament amb la Queralt); racó amb tres targetes. Les preguntes passen a la pantalla nova «Curiositats» (lupes al bosc, carpetes al racó). Seguim jugant, al bosc, amb rètols de fusta i un dibuix per joc. Botó dels dies anteriors a dalt a la dreta de la carta. Descartat: bústia de túnel (americana), lluna, fusta amb vetes i claus, nusos amb puntes, quadrats a l'entrada. Provat a 360x640, 390x780 i 412x915. Pendent: la carta i les pantalles de dins del racó. També: mapa del bosc i mostra de rap a `eines/`.

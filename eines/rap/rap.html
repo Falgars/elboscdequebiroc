@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:Q;src:url(../../lletres/Quicksand.ttf);font-weight:300 700}
+*{box-sizing:border-box}body{margin:0;width:390px;height:780px;overflow:hidden;background:radial-gradient(circle at 50% 26%,#3f7a4c,#1f4429 72%);font-family:Q;color:#fff;position:relative}
+#ball{position:absolute;left:50%;top:62px;width:190px;height:190px;margin-left:-95px;border-radius:50%;display:grid;place-items:center;font:700 118px/1 Q;text-shadow:0 4px 0 rgba(0,0,0,.25);box-shadow:inset -14px -18px 34px rgba(0,0,0,.32),inset 14px 16px 30px rgba(255,255,255,.28),0 16px 26px rgba(0,0,0,.35)}
+#bot{position:absolute;left:0;right:0;top:284px;display:flex;justify-content:center;gap:14px}#bot i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.22)}
+#ll{position:absolute;left:14px;right:14px;top:342px;height:400px;overflow:hidden}.v{position:absolute;left:0;right:0;text-align:center;font-weight:700;transform-origin:50% 50%;white-space:normal;line-height:1.14;text-wrap:balance;translate:0 -50%}
+.v span{margin:0;display:inline-block}</style><body><div id="ball"></div><div id="bot"><i></i><i></i><i></i><i></i></div><div id="ll"></div>
+<script>let L,B;const C=['#475569','#e63946','#f77f00','#d99a00','#2a9d8f','#2f8a4c','#1d6fd6','#5a3fd0','#a03ab8','#d6336c','#7a5230'];
+const init=l=>{L=l;B=60/l.bpm;ll.innerHTML=l.versos.map(v=>`<div class="v">${v.map(w=>`<span>${w[0]}</span>`).join(' ')}</div>`).join('');document.querySelectorAll('.v').forEach(e=>{e.style.fontSize='40px';e.style.fontSize='37px'})};
+const es=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const pinta=t=>{const b=t/B-L.intro*4,N=L.versos.length;let c=Math.floor(b/4),pos=c+es((b-c*4-3.55)/.45);pos=Math.max(0,Math.min(N-1,pos));let num=null,tn=-9;
+ document.querySelectorAll('.v').forEach((e,i)=>{const d=i-pos,a=Math.abs(d);e.style.top=(148+d*100)+'px';e.style.opacity=b<0?(a<2.6?.9-a*.25:0):Math.max(0,a<.5?1:d<0?.42-.3*(a-1):.62-.2*(a-1));e.style.transform=`scale(${1.0-.2*Math.min(1,a)})`;
+  [...e.children].forEach((s,k)=>{const w=L.versos[i][k],q=b-(i*4+w[1]);const fet=q>=0&&b>=0;const p=fet&&q<.5?1+.12*(1-q/.5):1;s.style.transform=`scale(${p})`;const f=(w[2]||'').endsWith('f');s.style.color=fet?(f?'#9fd4ff':w[2]?'#ffb347':'#fff3c4'):'rgba(255,255,255,.62)';if(w[2]&&fet&&i*4+w[1]>tn){tn=i*4+w[1];num=w[2]}})});
+ const bt=((t/B)%4+4)%4;[...bot.children].forEach((e,i)=>{const on=Math.floor(bt)===i;e.style.background=on?'#ff9f1c':'rgba(255,255,255,.22)';e.style.transform=`scale(${on?1.5-.4*(bt%1):1})`});
+ const q=b-tn;if(num===null){const k=Math.max(1,Math.ceil(-b));ball.textContent=k<=4?k:'♪';ball.style.background='#ff9f1c';ball.style.transform=`scale(${1+.08*(1-(t/B)%1)})`;if(k<=4){}}
+ else{const n=parseInt(num);ball.textContent=n;ball.style.background=C[n];ball.style.transform=`scale(${(q<.5?.86+.26*Math.sin(Math.min(1,q/.5)*Math.PI*.62):1.1-.1*es((q-.5)*2))+.03*(1-(t/B)%1)})`}}
+</script>

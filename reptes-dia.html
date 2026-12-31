@@ -81,11 +81,16 @@ body.escriu .shelf{height:58px}
 .lvn i{font-style:normal;--qs:26px;vertical-align:middle}.lvn button.on .qmk b{color:#fff!important}.lvn{display:flex;gap:8px;margin:10px 0 2px}.lvn{flex-wrap:wrap}.lvn button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:42px;padding:0 10px;border-radius:999px;border:2px solid #e2c99a;background:#fff;font-weight:800;font-size:16px;color:#5c3510}.lvn button.on{background:#2f9e44;border-color:#2f9e44;color:#fff}
 h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
 @media (prefers-reduced-motion:reduce){#bus.nova{animation:none}.paper.obre{animation:none}}
+/* v587: entrar directament (#avui, #prest), sense veure la pantalla de la bústia; botó dels dies anteriors a dalt a la dreta */
+html.dins,html.dins body{background:#5c3a1d}.dins #fora{display:none!important}.dins #dins{transition:none}
+#dant{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;width:48px;height:48px;border:0;border-radius:13px;background:#fff8e6;display:none;place-items:center;z-index:50;box-shadow:0 3px 0 rgba(0,0,0,.25);padding:0}.dins body:not(.dies):not(.resolt) #dant{display:grid}
 </style>
 </head>
 <body>
 <a class="back" id="back" href="reptes.html" aria-label="Torna a Reptes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
+<script>if (/^#(avui|prest)$/.test(location.hash)) document.documentElement.classList.add('dins');</script>
+<button type="button" id="dant" aria-label="Dies anteriors"><svg viewBox="-20 -18 40 34" width="34" height="30" aria-hidden="true"><rect x="-15" y="-14" width="26" height="18" rx="3" fill="#f2d9a8" stroke="#8a5a2b" stroke-width="2"/><rect x="-11" y="-7" width="26" height="19" rx="3" fill="#fff" stroke="#8a5a2b" stroke-width="2"/><path d="M-10 -6L2 4L14 -6" fill="none" stroke="#8a5a2b" stroke-width="2"/></svg></button>
 <!-- FORA: el roure amb la bústia -->
 <section class="scene" id="fora">
   <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -160,7 +165,7 @@ h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
   const goIn = (n, anim) => { $('fora').hidden = true; $('dins').hidden = false; show(n, anim); };
   const lvl = () => { try { return localStorage.getItem('quebiroc-repte-nivell') === '1' ? 1 : 0; } catch { return 0; } };   // per defecte, Fàcil
   const nrm = c => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const show = (n, anim) => { document.body.classList.remove('resolt'); document.body.classList.add('escriu'); const r = R[idx(n)], done = fets.includes(n);
+  const show = (n, anim) => { document.body.classList.remove('dies'); document.body.classList.remove('resolt'); document.body.classList.add('escriu'); const r = R[idx(n)], done = fets.includes(n);
     const m = r.a.match(/^(el |la |els |les |un |una |l’|l')?(.*)$/i), art = m[1] || '', ans = [...m[2]];
     const cel = ans.map(ch => /[a-zà-üç·]/i.test(ch) ? {ch, v: '', fix: false} : {ch, sep: true});
     const LV = lvl(), P = LV === 0 && r.f ? r.f.map(x => x === 'DIB' ? r.p.find(y => y && y.d) : x) : r.p;   // 23-12-2026 (ella, a): 🌱 Fàcil = pistes en català fàcil (r.f), 🌳 Difícil = les d'abans (r.p)
@@ -213,7 +218,7 @@ h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
   addEventListener('keydown', e => { if (!document.body.classList.contains('escriu')) return; if (e.key === 'Backspace') KEY('⌫'); else if (/^[a-zà-üç·]$/i.test(e.key)) KEY(e.key.toLowerCase()); });
   const MGRIS = (typeof ESP !== 'undefined' && ESP.GLAG) || /* v464: gla grisa; abans la moneda de 50 grisa */ '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#e4e7e3" stroke="#9aa39a" stroke-width="6"/><text x="50" y="64" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="800" font-size="40" fill="#8a918a">50</text></svg>';   // 23-12-2026 (ella): cada sobre porta la seva moneda de 50: grisa = per guanyar, daurada = guanyada
   const monF = () => { try { return JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch { return []; } };
-  const prest = () => { $('fora').hidden = true; $('dins').hidden = false; document.body.classList.remove('resolt', 'escriu'); $('shelf').classList.remove('pist'); books();
+  const prest = () => { document.body.classList.add('dies'); $('fora').hidden = true; $('dins').hidden = false; document.body.classList.remove('resolt', 'escriu'); $('shelf').classList.remove('pist'); books();
     const L = []; for (let k = 0; k < R.length; k++) L.push(avui - k);   // ella (17-12-2026): s'han de veure els reptes dels dies anteriors; tants dies com reptes, sense repetir-ne cap
     $('lib').innerHTML = `<h1 class="lt">Dies anteriors</h1><div class="prest-grid">${L.map(n => `<button class="pc${fets.includes(n) ? ' fet' : ''}" type="button" data-n="${n}"><span class="env">✉️</span><span class="pcm">${QREP.mini([0, 1].map(l => 'dia:' + idx(n) + ':' + l))}</span><span>${n === avui ? 'Avui' : DIES[new Date(n * DAY + 12 * 36e5).getDay()]}<small>${nomDia(n).split(' ').slice(1).join(' ')}</small></span></button>`).join('')}</div>`;
     $('lib').querySelectorAll('.pc').forEach(b => b.onclick = () => show(+b.dataset.n, true)); };
@@ -234,7 +239,8 @@ h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
       q.animate(steps, {duration: 1500, delay: 250, easing: 'ease-in-out', fill: 'forwards'});
       c.animate([{left: '72%', top: '58%'}, {left: '46%', top: '64%'}, {left: '42%', top: '48%'}, {left: '39%', top: '55%', transform: 'translate(-50%,-50%) scale(.2)', opacity: 0}], {duration: 1500, delay: 250, easing: 'ease-in-out', fill: 'forwards'})
         .onfinish = () => { $('fora').style.opacity = 0; setTimeout(() => { $('fora').style.opacity = ''; goIn(avui, true); busy = false; }, 450); }; }; };
-  if (location.hash === '#prest') prest();
+  if (location.hash === '#prest') prest(); else if (location.hash === '#avui') goIn(avui, true);   /* v587: la bústia ara és a Reptes i obre el repte directament; la pantalla del roure de dia queda guardada (sense #) */
+  $('dant').onclick = prest;
 })();
 </script>
 </body>
