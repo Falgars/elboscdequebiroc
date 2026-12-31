@@ -397,8 +397,8 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
         return [...Array(this.Q)].map(() => { const p = this.pat[rnd(this.pat.length)], cs = shuffle([...pool]).slice(0, 3), map = {A: cs[0], B: cs[1], C: cs[2]}, len = p.length * 2 + 1;
           const seq = [...Array(len)].map((_, i) => map[p[i % p.length]]); return {seq: seq.slice(0, -1), a: seq[seq.length - 1], cs}; }); },
       // NOMBRES (7-12-2026): sèries que pugen o baixen (1, 2, 3… / 2, 4, 6… / 9, 8, 7…)
-      pickN() { const ST = [[1], [1, -1, 2], [2, -2, 3, -1]][this.lv] || [1];
-        if (TEMA.cicle) { const SC = N <= 4 ? [[1], [1, -1], [1, -1, 2]][this.lv] || [1] : ST;   // dies, mesos, estacions: la sèrie fa la volta (diumenge → dilluns)
+      pickN() { const ST = TEMA.unit === 'lletres' ? [1] /* v594: l'abecedari, sempre seguit */ : [[1], [1, -1, 2], [2, -2, 3, -1]][this.lv] || [1];
+        if (TEMA.cicle) { const SC = [1];   /* v594: dies, mesos i estacions, SEMPRE SEGUITS i endavant (dilluns, dimarts, dimecres…), a tots els nivells. Abans, a Mitjà i Difícil, també enrere i saltant: N <= 4 ? [[1], [1, -1], [1, -1, 2]][this.lv] || [1] : ST */   // dies, mesos, estacions: la sèrie fa la volta (diumenge → dilluns)
           return [...Array(this.Q)].map(() => { const d = SC[rnd(SC.length)], a0 = rnd(N), v = [0, 1, 2, 3].map(k => ((a0 + d * k) % N + N) % N); return {seq: v.slice(0, 3), a: v[3], cs: v.slice(0, 3), num: true}; }); }
         return [...Array(this.Q)].map(() => { for (;;) { const Z = TEMA.zero ? 1 : 0 /* v579: 0-10 */, d = ST[rnd(ST.length)], a0 = 1 - Z + rnd(N), seq = [0, 1, 2, 3].map(k => a0 + d * k);
           if (seq.every(x => x >= 1 - Z && x <= N - Z)) { const v = seq.map(x => x ? x - 1 : N - 1); return {seq: v.slice(0, 3), a: v[3], cs: v.slice(0, 3), num: true}; } } }); },

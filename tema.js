@@ -194,17 +194,17 @@ const TEMES = {
   dia: {id: 'dia', nom: 'Els diacrítics', sec: 'Gramàtica', data: 'diacritics-data.js', unit: 'paraules', sing: 'paraula'},
   die: {id: 'die', nom: 'La dièresi', sec: 'Gramàtica', data: 'dieresi-data.js', unit: 'paraules', sing: 'paraula'},
   ab: {id: 'ab', nom: 'L’abecedari', sec: 'Gramàtica', data: 'lletres-data.js', unit: 'lletres', sing: 'lletra', quin: 'Quina lletra', els: 'les lletres', dels: 'de les lletres', ordre: 'num', parella: ['quin', 'serie'],
-    jocs: ['quin', 'memory', 'bombolles', 'parelles', 'falta', 'simon', 'serie', 'duel'], how: {quin: 'Mira la lletra i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: la lletra i el seu nom.',
+    jocs: ['quin', 'memory', 'bombolles', 'parelles', 'falta', 'serie', 'duel'], senseSimon: true, how: {quin: 'Mira la lletra i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: la lletra i el seu nom.',
       tots: 'Toca la lletra que llegeixes.', bombolles: 'Toca les bombolles de la lletra que et diem.', parelles: 'Toca un nom i després la seva lletra.',
       falta: 'Mira bé les lletres. Quina ha desaparegut?', simon: 'Mira l’ordre de les lletres i repeteix-lo.', serie: 'Mira la sèrie. Quina lletra ve ara?',
       duel: 'Dues persones. Qui toca primer la lletra bona, guanya el punt.'}},
   ab1: {id: 'ab1', nom: 'Lletres A-M', sec: 'Gramàtica', data: 'lletres-data.js', unit: 'lletres', sing: 'lletra', quin: 'Quina lletra', els: 'les lletres', dels: 'de les lletres', ordre: 'num', parella: ['quin', 'serie'],
-    jocs: ['quin', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'serie', 'duel'], how: {quin: 'Mira la lletra i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: la lletra i el seu nom.',
+    jocs: ['quin', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'serie', 'duel'], senseSimon: true, how: {quin: 'Mira la lletra i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: la lletra i el seu nom.',
       tots: 'Toca la lletra que llegeixes.', bombolles: 'Toca les bombolles de la lletra que et diem.', parelles: 'Toca un nom i després la seva lletra.',
       falta: 'Mira bé les lletres. Quina ha desaparegut?', simon: 'Mira l’ordre de les lletres i repeteix-lo.', serie: 'Mira la sèrie. Quina lletra ve ara?',
       duel: 'Dues persones. Qui toca primer la lletra bona, guanya el punt.'}},
   ab2: {id: 'ab2', nom: 'Lletres N-Z', sec: 'Gramàtica', data: 'lletres-data.js', unit: 'lletres', sing: 'lletra', quin: 'Quina lletra', els: 'les lletres', dels: 'de les lletres', ordre: 'num', parella: ['parelles', 'serie'],
-    jocs: ['quin', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'serie', 'duel'], how: {quin: 'Mira la lletra i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: la lletra i el seu nom.',
+    jocs: ['quin', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'serie', 'duel'], senseSimon: true, how: {quin: 'Mira la lletra i toca el seu nom.', memory: 'Gira les cartes i troba les parelles: la lletra i el seu nom.',
       tots: 'Toca la lletra que llegeixes.', bombolles: 'Toca les bombolles de la lletra que et diem.', parelles: 'Toca un nom i després la seva lletra.',
       falta: 'Mira bé les lletres. Quina ha desaparegut?', simon: 'Mira l’ordre de les lletres i repeteix-lo.', serie: 'Mira la sèrie. Quina lletra ve ara?',
       duel: 'Dues persones. Qui toca primer la lletra bona, guanya el punt.'}},
@@ -242,19 +242,19 @@ const TEMES = {
   // DIES, MESOS I ESTACIONS (8-12-2026, ella): tres temes separats amb el motlle. Bola: dies = abreviatura, mesos = número, estacions = dibuix.
   // Sense L'intrús (no té sentit); La sèrie fa la volta (cicle: diumenge → dilluns, desembre → gener, hivern → primavera). Estacions (4 paraules) sense Què ha desaparegut?.
   dies: {id: 'dies', nom: 'Dies', grup: 2, cicle: true, data: 'dies-data.js', unit: 'dies', sing: 'dia', ordre: 'num',
-    jocs: JOCS_T,
+    jocs: JOCS_T.filter(j => j !== 'simon'), senseSimon: true,
     how: {quin: 'Mira l’abreviatura i toca el nom del dia.', lletres: 'Toca les lletres en ordre i escriu el dia.', memory: 'Gira les cartes i troba les parelles: l’abreviatura i el seu dia.',
       tots: 'Toca el dia que llegeixes.', bombolles: 'Toca les bombolles del dia que et diem.', parelles: 'Toca un dia i després la seva abreviatura.',
       falta: 'Mira bé els dies. Quin ha desaparegut?', simon: 'Mira l’ordre dels dies i repeteix-lo.', serie: 'Mira la sèrie. Quin dia ve ara?',
       sopa: 'Busca els dies amagats. Passa el dit per sobre de cada dia, o toca’n les lletres una per una.', duel: 'Dues persones. Qui toca primer el dia bo, guanya el punt.'}},
   mesos: {id: 'mesos', nom: 'Mesos', grup: 2, cicle: true, data: 'mesos-data.js', unit: 'mesos', sing: 'mes', ordre: 'num',
-    jocs: JOCS_T,
+    jocs: JOCS_T.filter(j => j !== 'simon'), senseSimon: true,
     how: {quin: 'Mira el número i toca el nom del mes.', lletres: 'Toca les lletres en ordre i escriu el mes.', memory: 'Gira les cartes i troba les parelles: el número i el seu mes.',
       tots: 'Toca el mes que llegeixes.', bombolles: 'Toca les bombolles del mes que et diem.', parelles: 'Toca un mes i després el seu número.',
       falta: 'Mira bé els mesos. Quin ha desaparegut?', simon: 'Mira l’ordre dels mesos i repeteix-lo.', serie: 'Mira la sèrie. Quin mes ve ara?',
       sopa: 'Busca els mesos amagats. Passa el dit per sobre de cada mes, o toca’n les lletres una per una.', duel: 'Dues persones. Qui toca primer el mes bo, guanya el punt.'}},
   est: {id: 'est', nom: 'Estacions', grup: 2, cicle: true, data: 'estacions-data.js', unit: 'estacions', sing: 'estació', ordre: 'num',
-    jocs: JOCS_T.filter(j => j !== 'falta'),
+    jocs: JOCS_T.filter(j => j !== 'falta' && j !== 'simon'), senseSimon: true,
     how: {quin: 'Mira el dibuix i toca el nom de l’estació.', lletres: 'Toca les lletres en ordre i escriu l’estació.', memory: 'Gira les cartes i troba les parelles: el dibuix i la seva estació.',
       tots: 'Toca l’estació que llegeixes.', bombolles: 'Toca les bombolles de l’estació que et diem.', parelles: 'Toca una estació i després el seu dibuix.',
       simon: 'Mira l’ordre de les estacions i repeteix-lo.', serie: 'Mira la sèrie. Quina estació ve ara?',
@@ -299,11 +299,13 @@ if (TEMA.etiq) document.addEventListener('DOMContentLoaded', () => {
 window.QPUNTS = (() => {
   const SEQ = ['quin', 'lletres', 'memory', 'tots', 'bombolles', 'parelles', 'falta', 'simon', 'intrus', 'serie', 'sopa'], llista = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
   // la parella de jocs de cada tema (abans, a colors-apren.html). Quan es guanya el 1r premi queda DESADA (`quebiroc-<tema>-parella`): afegir temes nous mou la roda i, sense això, els premis guanyats es perdrien
-  let PAR = null; const parella = id => { const T = TEMES[id]; if (!T) return []; const d = llista('quebiroc-' + id + '-parella'); if (d.length === 2) return d; if (T.parella) return T.parella; if (T.sec && T.sec !== 'Vocabulari') return [1, 2];
+  let PAR = null; const parella0 = id => { const T = TEMES[id]; if (!T) return []; const d = llista('quebiroc-' + id + '-parella'); if (d.length === 2) return d; if (T.parella) return T.parella; if (T.sec && T.sec !== 'Vocabulari') return [1, 2];
     if (!PAR) { PAR = {}; const gk = t => String(t.grup ?? 99).split('-').map(Number), cmp = (a, b) => { const x = gk(a), y = gk(b); for (let i = 0; i < 3; i++) { const e = (x[i] ?? -1) - (y[i] ?? -1); if (e) return e; } return 0; }; let k = 0;
-      Object.values(TEMES).filter(t => (!t.sec || t.sec === 'Vocabulari') && !t.parella).sort(cmp).forEach(t => { const u = t.un ? 'g' + t.grup : t.id; if (PAR[u]) return; const ok = g => !t.jocs || t.jocs.includes(g), got = [];
+      Object.values(TEMES).filter(t => (!t.sec || t.sec === 'Vocabulari') && !t.parella).sort(cmp).forEach(t => { const u = t.un ? 'g' + t.grup : t.id; if (PAR[u]) return; const ok = g => !t.jocs || t.jocs.includes(g) || (g === 'simon' && t.senseSimon), got = [];
         for (let n = 0; got.length < 2 && n < SEQ.length * 2; n++, k++) { const g = SEQ[k % SEQ.length]; if (ok(g) && !got.includes(g)) got.push(g); } PAR[u] = got; }); }
     const p = PAR[T.un ? 'g' + T.grup : T.id]; return p && p.length === 2 ? p : ['quin', 'lletres']; };
+  // v594: a dies, mesos, estacions i abecedari ja no hi ha «Repeteix l'ordre» (senseSimon): ensenyava un ordre a l'atzar. Si era de la parella i no s'havia fet, ara hi va un altre joc; si ja s'havia fet, el premi es queda
+  const parella = id => { const p = parella0(id), T = TEMES[id]; if (!T || !T.senseSimon || !p.includes('simon') || llista('quebiroc-' + id + '-fets').includes('simon')) return p; return p.map(g => g === 'simon' ? ['serie', 'quin', 'lletres'].find(x => !p.includes(x) && T.jocs.includes(x)) : g); };
   const desaParella = id => { try { const K = 'quebiroc-' + id + '-parella'; if (!localStorage.getItem(K)) localStorage.setItem(K, JSON.stringify(parella(id))); } catch {} };
   const premis = id => { const f = llista('quebiroc-' + id + '-fets'); return parella(id).filter(g => f.includes(g)); };
   const nA = id => 2 * premis(id).length;
