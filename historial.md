@@ -1050,3 +1050,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 31-12-2026, v601: Què soc?, Difícil: sense rellotge ni «Ho sé!»; cada pista oberta apaga una cuca.
 
 - 31-12-2026, v602: Què soc?, Difícil: les pistes surten soles i, al final, 20 segons per escriure. A prova.
+
+- 31-12-2026, v603: Què soc?: nota 10 o 7 al final i tics; sense comptar cuques.
