@@ -52,7 +52,7 @@ MIS_BARREJAT=[[
  dict(t='Quina cosa soc?',a='la clau',art='la',w='clau',d='🔑',p=['Soc petita.','Soc de metall.','Em portes a la butxaca o a la bossa.','Si em perds, tens un problema.','Obro i tanco la porta.']),
  dict(t='Qui soc?',a='Dalí',art='',w='Dalí',d='🎨',p=['Vaig néixer l’any 1904, a Figueres.','Vaig viure molts anys a Portlligat.','Vaig ser pintor.','Portava un bigoti molt llarg.','En un quadre meu hi ha rellotges tous.'])]]
 MIS=[[
- dict(t='Quin animal soc?',a='el camell',d='🐫',o=['el camell','el cangur','l’elefant','el lleó'],p=['Visc en llocs molt secs.','Soc gran i tinc quatre potes.','Puc estar molts dies sense beure.','Porto persones i coses.','Tinc dos geps a l’esquena.']),
+ dict(t='Quin animal soc?',a='el camell',d='🐫',o=['el camell','el cangur','l’elefant','el lleó'],p=['Visc en llocs molt secs.','Soc gran i tinc quatre potes.','Passo molts dies sense beure.','Porto persones i coses.','Tinc dos geps a l’esquena.']),
  dict(t='Quin animal soc?',a='el conill',d='🐇',o=['el conill','el gat','la granota','l’ovella'],p=['Soc petit.','Tinc pèl.','Menjo herba.','Visc en un cau, sota terra.','Tinc les orelles molt llargues.']),
  dict(t='Quin animal soc?',a='la tortuga',d='🐢',o=['la tortuga','la granota','la serp','la gallina'],p=['Neixo d’un ou.','Puc viure molts anys.','Tinc quatre potes.','Camino a poc a poc.','Tinc una closca molt dura.'])],[
  dict(t='Quin animal soc?',a='el pingüí',art='el',w='pingüí',d='🐧',p=['Visc sobretot a l’hemisferi sud.','Menjo peix.','Nedo molt bé.','Tinc ales, però no volo.','Soc blanc i negre.']),

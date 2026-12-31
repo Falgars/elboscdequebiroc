@@ -1060,3 +1060,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 31-12-2026, v606: Què soc?, Mitjà: quatre paraules per tocar, sense dibuixos; fora «No ho sé».
 
 - 31-12-2026, v607: «Què soc?» passa a dir-se «Quin animal soc?»; a El dibuix tapat, «La resposta» en lloc de «No ho sé».
+
+- 31-12-2026, v608: Quin animal soc?: Fàcil i Mitjà més grans, un sol intent (vermell i verd) i entrada centrada.
