@@ -1056,3 +1056,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 31-12-2026, v604: Què soc?: tres nivells; Fàcil amb dibuixos, Mitjà nou (escriure sense temps).
 
 - 31-12-2026, v605: Què soc?: al Fàcil i al Mitjà, les cinc pistes juntes, perquè només hi hagi una resposta correcta.
+
+- 31-12-2026, v606: Què soc?, Mitjà: quatre paraules per tocar, sense dibuixos; fora «No ho sé».
