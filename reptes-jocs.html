@@ -32,6 +32,13 @@ body.b main::before,body.b main::after{content:"";position:absolute;top:0;bottom
 body.b main::before{left:7.95%}body.b main::after{left:82.56%}
 .ret{position:relative;z-index:1;display:block;text-decoration:none;color:#3d1f06}.ret>svg{display:block;width:100%;overflow:visible}.ret:active{opacity:.85}
 .ret .mks{position:absolute;right:5.4%;top:48%;transform:translateY(-50%);--qs:clamp(19px,5.4vw,25px);font-style:normal}.ret .mks .qmk{flex-direction:column;gap:3px}.ret .mks.nou{--qs:clamp(17px,4.7vw,22px);top:52%}.ret .mks.nou .qmk{display:grid;grid-template-columns:repeat(3,auto);gap:3px}
+/* AL RACÓ: targetes */
+body.rac{background:#fff1d8}.rac .casa{width:48px;height:48px;border-radius:13px;background:#fff;margin-left:auto;display:grid;place-items:center;flex:none}
+body.rac main{display:flex;flex-direction:column;gap:clamp(13px,calc((100svh - 110px - 5 * 28vw) / 5),24px);padding:12px 16px 26px;max-width:520px}
+.tar{display:flex;align-items:center;gap:12px;height:clamp(98px,28vw,124px);padding:0 14px 0 10px;border-radius:24px;background:var(--a);box-shadow:0 7px 0 var(--b);text-decoration:none}.tar:active{transform:translateY(3px)}
+.tar>svg{flex:none;height:84%;aspect-ratio:104/92;background:#fffaf0;border-radius:18px;padding:3px}
+.tar strong{flex:1;color:var(--t);font:800 clamp(22px,6.7vw,28px)/1.12 Quicksand,sans-serif}
+.tar .mks{position:static;transform:none;flex:none;--qs:clamp(21px,6vw,25px);font-style:normal}.tar .mks .qmk{flex-direction:column;gap:3px}.tar .mks.nou .qmk{display:grid;grid-template-columns:repeat(3,auto);gap:3px}
 </style>
 </head>
 <body>
@@ -63,6 +70,11 @@ body.b main::before{left:7.95%}body.b main::after{left:82.56%}
   // v587 (31-12-2026): AL BOSC, rètols de fusta en lloc de fulles
   if (!(window.NIV && NIV.pres) && window.RDIB) { document.body.classList.add('b'); document.querySelector('meta[name=theme-color]').content = '#222c60';
     document.getElementById('jocs').innerHTML = J.map((j, i) => `<a class="ret" href="${j.href}" aria-label="${j.nom}, ${j.te()} de ${j.de} glans"><svg viewBox="0 -4 390 120" aria-hidden="true">${i ? '' : RDIB.defs}${RDIB.jocs[i]}</svg><i class="mks${j.de === 9 ? ' nou' : ''}">${QREP.mini(US(j))}</i></a>`).join(''); }
+  // 31-12-2026: AL RACÓ, targetes de colors amb els mateixos dibuixos que al bosc (FULLES = true: les fulles d'abans)
+  const FULLES = false;
+  if (window.NIV && NIV.pres && window.RDIB && !FULLES) { document.body.classList.add('rac');
+    const K = [['#69a850', '#3f7426', '#fff'], ['#f28c3a', '#b85a18', '#3d1a00'], ['#ffd257', '#c98a0b', '#4a2a00'], ['#a8703c', '#6b4420', '#fff'], ['#5b9fd0', '#2f6d9c', '#10283a']];
+    document.getElementById('jocs').innerHTML = J.map((j, i) => `<a class="tar" href="${j.href}" aria-label="${j.nom}, ${j.te()} de ${j.de} fets" style="--a:${K[i][0]};--b:${K[i][1]};--t:${K[i][2]}"><svg viewBox="-52 -48 104 96" aria-hidden="true">${i ? '' : RDIB.defs}${RDIB.icones[i]}</svg><strong>${j.nom.replace('Paraula ', 'Paraula<br>').replace('Parelles ', 'Parelles<br>').replace('Lletres ', 'Lletres<br>')}</strong><i class="mks${j.de === 9 ? ' nou' : ''}">${QREP.mini(US(j))}</i></a>`).join(''); }
   // la gla de Reptes a la cantonada: grisa → daurada quan el joc s'ha fet alguna vegada
   document.querySelectorAll('.pr').forEach(i => { try { SIMB.put(i, 'gla' /* v464; abans 'moneda' */, /* 23-12-2026: moneda grisa/daurada (abans 'tick') */ i.dataset.fet === '1'); } catch {} });
 })();

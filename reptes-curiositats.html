@@ -34,6 +34,7 @@ body.r{background:#fff1d8;color:#3d2410}.r h1 small{color:#8a5a2b}.r main{paddin
 .folder .ic svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .folder strong{display:block;font:700 clamp(26px,7.5vw,32px)/1.1 Quicksand,sans-serif}
 .folder small{font:700 15px Quicksand,sans-serif;opacity:.95}
+.r main.lup{padding:18px 6px 44px;max-width:520px}.r .lup a{color:#3d2410}.r .lup .qcan{--qs:30px}
 </style>
 </head>
 <body>
@@ -67,7 +68,8 @@ body.r{background:#fff1d8;color:#3d2410}.r h1 small{color:#8a5a2b}.r main{paddin
   const N = {geo: 8, mon: 11, animals: 12, din: 4, pla: 6, cos: 4, esp: 4, tem: 4, mtr: 4, ter: 4, mat: 8};   // rondes de cada tema
   const L = [['geo', 'Catalunya', '⛰️'], ['mon', 'El món', '🌍'], ['animals', 'Animals', '🦊'], ['din', 'Dinosaures', '🦕'], ['pla', 'Plantes', '🌿'], ['cos', 'El cos humà', '🦴'], ['esp', 'L’espai', '🪐'], ['tem', 'El temps<br>i el clima', '⛅'], ['mtr', 'L’aigua i<br>la matèria', '💧'], ['ter', 'La Terra', '🌋'], ['mat', 'Matemàtiques', '🔢']];
   const lupa = e => `<svg viewBox="-60 -56 120 122" aria-hidden="true"><circle r="60" fill="url(#cg)"/><path d="M30 30L50 50" stroke="#4a2a10" stroke-width="15" stroke-linecap="round"/><path d="M32 32L49 49" stroke="#a8672f" stroke-width="8" stroke-linecap="round"/><circle r="42" fill="#eaf6fb" stroke="#4a2a10" stroke-width="9"/><circle r="42" fill="none" stroke="#e88232" stroke-width="5"/><text y="3" font-size="50" text-anchor="middle" dominant-baseline="central">${e}</text><path d="M-30 -8A31 31 0 0 1 -10 -29" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/></svg>`;
-  if (!PRES) { cur.className = 'lup'; cur.innerHTML = '<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="cg"><stop stop-color="#ffe08a" stop-opacity=".5"/><stop offset="1" stop-color="#ffc24d" stop-opacity="0"/></radialGradient></defs></svg>' + L.map(([k, n, e]) => `<a href="reptes-quiz.html${k === 'animals' ? '' : '?c=' + k}">${lupa(e)}<i class="qcan">${QREP.grup([k + ':'])}</i><span class="n">${n}</span></a>`).join(''); return; }
+  const CARPETES = false;   // 31-12-2026: al racó, les mateixes lupes que al bosc, sobre fons crema (true = les carpetes d'abans)
+  if (!PRES || !CARPETES) { cur.className = 'lup'; cur.innerHTML = '<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="cg"><stop stop-color="#ffe08a" stop-opacity=".5"/><stop offset="1" stop-color="#ffc24d" stop-opacity="0"/></radialGradient></defs></svg>' + L.map(([k, n, e]) => `<a href="reptes-quiz.html${k === 'animals' ? '' : '?c=' + k}">${lupa(e)}<i class="qcan">${QREP.grup([k + ':'])}</i><span class="n">${n}</span></a>`).join(''); return; }
   cur.appendChild(document.getElementById('carpetes').content.cloneNode(true));
   cur.querySelectorAll('.folder').forEach(f => { const ck = new URLSearchParams((f.getAttribute('href').split('?')[1] || '')).get('c') || 'animals'; let ids = null; try { ids = JSON.parse(localStorage.getItem('quebiroc-reptes-rondes-' + ck)); } catch {}
     const M = ids && ids.length ? ids.length : N[ck], F = ids ? ids.filter(id => SIMB.ronda(ck, id)).length : 0, c = document.createElement('small'); c.className = 'rcnt2'; c.textContent = `${F}/${M}`; f.querySelector('span:not(.ic)').appendChild(c);

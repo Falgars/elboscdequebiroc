@@ -23,6 +23,7 @@ o['cuques']=[[192,332],[168,376],[206,440],[166,476],[372,440]]
 o['jocs']=[]
 for i,(n,f,_,_,k) in enumerate(A['J']):
     o['jocs'].append(tau(16,0,358,104,S['W1'],i*3+11)+nus(31,0)+nus(322,0)+f'<g transform="translate(78 54) scale(1.04)">{f()}</g>'+A['nom'](140,53,n,28 if n!='ABC' else 34,'#3d1f06'))
+o['icones']=[f() for n,f,_,_,k in A['J']]
 # --- RACO, entrada (3 targetes, sense lletres)
 D={};s=open('racod.py').read();exec(s[:s.index("P={'1':lambda:D")],D)
 D['ferro']=B['ferro'];D['T']=lambda *a,**k:''
