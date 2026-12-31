@@ -46,7 +46,7 @@
     let r = atzar() * w.reduce((a, b) => a + b, 0), n = 0; while (r >= w[n]) { r -= w[n]; n++; }
     prevN = n; return n;
   };
-  const wcls = w => w.length > 7 ? ' long' : '';
+  const wcls = w => (w.length > 7 ? ' long' : '') + (/\S{9,}/.test(w) ? ' xl' : '');   /* v593: xl = una paraula llarga («l’orangutan»), perquè no surti del botó */
   // 3 respostes: paraules una sota l'altra (big1) o taques en fila (three); 6 respostes: 3 columnes
   const oc = (k, words) => (k === 2 || k === 3) && words ? ' big1' : k === 3 ? ' three' : k === 6 ? ' six' : '';   // 9-12-2026: també 2 (nivell fàcil 2/4/6)
   // one short riddle per colour (same order as COLORS)
@@ -473,6 +473,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
   ];
   // MOTLLE (7-12-2026): cada tema tria els seus jocs, amb nom únic i instrucció pròpia
   if (TEMA.jocs) { for (let i = GAMES.length - 1; i >= 0; i--) if (!TEMA.jocs.includes(GAMES[i].id)) GAMES.splice(i, 1);
+    /* v593: a L'intrús de Vocabulari, tots els dibuixos són iguals menys un, i el diferent és del mateix tema: la frase d'abans («Tots són mamífers menys un…») no era veritat */ if (TEMA.dib && TEMA.how && TEMA.how.intrus) TEMA.how.intrus = 'Toca el dibuix diferent.';
     GAMES.forEach(g => { if (TEMA.noms && TEMA.noms[g.id]) g.name = TEMA.noms[g.id]; if (TEMA.how && TEMA.how[g.id]) g.how = TEMA.how[g.id]; g.ico = g.ico % N; }); }
   // DOS TIPUS DE JOCS (ella, 8-12-2026): de TEMPS (Tranquil / Mitjà / Ràpid) i de PENSAR (Fàcil / Mitjà / Difícil).
   // Els de pensar van sense pressa: cap compte enrere (la dificultat és més cartes, més colors, sèries més llargues…); Cartes amagades conserva el cronòmetre.
