@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<script src="porta.js"></script><script src="nivells.js"></script><script src="pausa.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siluetes · Quebiroc</title>
+<meta name="theme-color" content="#fdf0e6"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="lletres/lletres.css" rel="stylesheet">
+<style>
+/* SILUETES (31-12-2026, idea d'ella): 4t joc de «Seguim jugant», al lloc de Parelles de temes (reptes-temes.html, guardada).
+   Surt una paraula, escrita i dita; es toca la seva silueta negra i es torna un dibuix de colors.
+   Fàcil 5 paraules i 6 siluetes, sense rellotge · Mitjà 6 i 8, 30 s · Difícil 8 i 9, totes del mateix grup, 30 s. Sempre en sobra alguna, perquè l'última no surti sola. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;height:100%}
+body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#fdf0e6;height:100svh;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 4px;flex:none}
+.back{width:48px;height:48px;border-radius:50%;background:#ef8a25;display:grid;place-items:center;flex:none}
+header h1{margin:0;font-size:24px;flex:1}
+#tria{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#tria p{margin:0;font-weight:700;font-size:20px;text-align:center;max-width:330px}
+.ex{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.sx{width:96px;height:96px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 4px 0 rgba(0,0,0,.12)}.sx svg{width:100%;height:100%;display:block;filter:brightness(0)!important}.sx.c svg{filter:none!important}
+.ex .t{background:#3d7bf0;color:#fff;border-radius:12px;padding:6px 12px}.ex .p{background:#fff;border:3px solid #e2c8ae;border-radius:12px;padding:4px 12px}
+.lvs{display:flex;flex-direction:column;gap:10px;width:min(100%,340px)}
+.lv{min-height:58px;border-radius:18px;border:3px solid #f0c9a6;background:#fff;font-weight:800;font-size:22px;color:#7a3a10;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.lv.on{background:#ffe1c6;border-color:#c2410c}
+.go{min-height:60px;width:min(100%,340px);border-radius:999px;border:0;background:#ef8a25;color:#fff;font-weight:800;font-size:24px;box-shadow:0 5px 0 #a8520c}
+#joc{flex:1;display:none;flex-direction:column;min-height:0;padding:0 12px max(12px,env(safe-area-inset-bottom))}
+body.playing #tria{display:none}body.playing #joc{display:flex}
+.info{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#7a5a3a;margin:2px 2px 6px}
+.dots{display:flex;gap:5px;flex:1;flex-wrap:wrap}.dots i{width:14px;height:14px;border-radius:50%;background:#e8d6c4}.dots i.on{background:#2fbf71}
+.tbar{height:8px;margin:0 2px 8px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;flex:none;position:relative}
+.tbar i{position:absolute;inset:0;background:#2f9e44;transform-origin:0 50%}.tbar.low i{background:#d62828}
+body.calm .tbar{visibility:hidden}
+#par{flex:none;align-self:center;display:flex;align-items:center;gap:12px;min-height:62px;margin:2px 0 10px;padding:6px 22px;border:0;border-radius:18px;background:#fff;color:#2a1a0e;font-weight:800;font-size:clamp(28px,8.6vw,36px);line-height:1.1;box-shadow:0 4px 0 rgba(0,0,0,.12)}#par svg{width:30px;height:30px;flex:none}
+.board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),minmax(0,1fr));gap:9px}
+.b{position:relative;border:0;border-radius:18px;background:#fff;padding:5px;box-shadow:0 4px 0 rgba(0,0,0,.12);min-height:0;overflow:hidden}
+.b .s{position:absolute;inset:7px;filter:brightness(0);transition:filter .45s}.b .s svg{width:100%;height:100%;display:block}
+.b.ok{background:#e3f6e4;box-shadow:inset 0 0 0 3px #2fbf71;pointer-events:none}.b.ok .s{filter:none}.b.ok.nou .s{animation:pop .5s ease-out}@keyframes pop{40%{transform:scale(1.18)}}
+.b.mal{background:#ffd9d2;animation:shk .4s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#fi{position:fixed;inset:0;background:rgba(253,240,230,.97);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:60;text-align:center}
+body.fi #fi{display:flex}
+#fi .q{width:min(36vw,140px)}#fi .q svg{width:100%;display:block}
+#fi .bg{font:800 clamp(80px,26vw,110px)/1 Quicksand,sans-serif}
+#fi .oro{background:linear-gradient(180deg,#ffe27a,#d99a12 60%,#9c6400);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #6b4300}
+#fi p{margin:0;font-weight:800;font-size:clamp(24px,7vw,30px)}
+#fi .coin{width:90px;height:90px}#fi .coin svg{width:100%;height:100%}
+#fi .acts{display:flex;flex-direction:column;gap:10px;width:min(100%,320px)}
+#fi .acts button{min-height:56px;border-radius:999px;border:0;font-weight:800;font-size:20px}
+#again{background:#ef8a25;color:#fff;box-shadow:0 4px 0 #a8520c}#tomenu{background:#fff;color:#7a3a10;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="reptes-jocs.html" aria-label="Torna a Seguim jugant"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <h1>Siluetes</h1>
+</header>
+<section id="tria">
+  <div class="ex"><span class="sx"></span><span>➜</span><span class="sx c"></span></div>
+  <p>Toca la silueta de cada paraula.</p>
+  <div class="lvs"><button type="button" class="lv" data-l="0">🌱 Fàcil</button><button type="button" class="lv" data-l="1">🌿 Mitjà</button><button type="button" class="lv" data-l="2">🌳 Difícil</button></div>
+  <button type="button" class="go" id="go">Som-hi!</button>
+</section>
+<section id="joc">
+  <div class="info"><div class="dots" id="dots"></div></div>
+  <div class="tbar" id="tbar"><i id="tfill"></i></div>
+  <button type="button" id="par" aria-label="Torna a escoltar la paraula"></button>
+  <div class="board" id="bd"></div>
+  <div class="qbar vbar"><button type="button" class="gjre" id="vre">↻ Torna a començar</button></div>   <!-- v481 (ella, «Totes. Cc»): regla v478 -->
+</section>
+<div id="fi"><div class="q" id="fq"></div><div class="bg" id="nota"></div><p id="frase"></p><div class="coin" id="coin" hidden></div>
+  <div class="acts"><button type="button" id="again">Torna a jugar</button><button type="button" id="tomenu">Altres jocs</button></div></div>
+<script src="colors-data.js"></script><script src="reptes-siluetes-data.js"></script>
+<script src="espurnes.js"></script><script src="reptes-inici.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const NP = [5, 6, 8], NS = [6, 8, 9], T = [0, 30, 30];   // paraules, siluetes i segons de cada nivell
+  // X = siluetes que es podrien confondre: mai juntes
+  const X = [['el dofí', 'el tauró'], ['l’ànec', 'el cigne'], ['el conill', 'el cangur'], ['la moto', 'la bicicleta'], ['el vaixell', 'el veler'], ['el camió', 'l’ambulància'], ['el cotxe', 'l’ambulància'], ['el camió', 'el tractor'], ['la gorra', 'el barret'], ['la forquilla', 'la pala'], ['la cullera', 'la pala'], ['la cullera', 'el ganivet'], ['la bossa', 'la motxilla'], ['la poma', 'el raïm'], ['la pera', 'la poma'], ['la pluja', 'el núvol'], ['el núvol', 'l’ovella'], ['el peu', 'la cama'], ['el flamenc', 'l’estruç'], ['el ratolí', 'l’eriçó'], ['la formiga', 'el grill'], ['l’avet', 'la palmera'], ['la pinya', 'la pastanaga'], ['la tassa', 'la tetera'], ['el mussol', 'el pingüí'], ['el peu', 'les botes'], ['la libèl·lula', 'el mosquit'], ['l’aranya', 'la formiga'], ['la pastanaga', 'el bitxo'], ['el patinet', 'el monopatí']];
+  const VEU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#ef8a25"/><path d="M16 9q2 3 0 6M18.600 6.500q4 5.500 0 11" stroke="#ef8a25" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  const say = t => { try { sayCa(t, null, .95); } catch {} };
+  let mateixa = false, llavor = 1, dau = 1;   /* v501 (ella, 27-12-2026): «↻ Torna a començar» = LA MATEIXA PARTIDA («quan torno a començar, ho vull superar»); «Torna a jugar» = una de nova */
+  const rnd = () => { dau = (dau * 48271) % 2147483647; return dau / 2147483647; };   // daus que es poden repetir: mateixa llavor = mateixa partida
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const bad = (a, b) => X.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+  { const d = SILU.find(x => x[0] === 'el conill')[1]; document.querySelectorAll('.sx').forEach(e => e.innerHTML = d); }
+  $('fq').innerHTML = ESP.QUERALT;
+  let LV = 0; try { LV = +(localStorage.getItem('quebiroc-siluetes-nivell') || 0); } catch {}
+  QGLANS.pinta('siluetes');
+  const lvs = () => document.querySelectorAll('.lv').forEach(b => b.classList.toggle('on', +b.dataset.l === LV));
+  document.querySelectorAll('.lv').forEach(b => b.onclick = () => { LV = +b.dataset.l; try { localStorage.setItem('quebiroc-siluetes-nivell', LV); } catch {} lvs(); }); lvs();
+  let fets = 0, ws = [], frz = false, t0 = 0, raf = 0, over = false;
+  const dots = () => { $('dots').innerHTML = ws.map((_, i) => `<i class="${i < fets ? 'on' : ''}"></i>`).join(''); };
+  let vist = [], nova = true; const fa = w => { const i = vist.lastIndexOf(w); return i < 0 ? 1e6 : vist.length - i; };   // primer, les que fa més temps que no surten
+  const posaPar = () => { $('par').innerHTML = `${VEU}<span>${ws[fets][0]}</span>`; say(ws[fets][0]); };
+  const ronda = () => { const n = NS[LV], gr = mix([...new Set(SILU.map(x => x[2]))]), per = LV === 2 ? n : LV === 1 ? n / 2 : 2, cnt = {}; let tria = [], ok = LV === 2 ? [] : gr;
+    if (LV === 2) { const mitjana = g => { const f = SILU.filter(x => x[2] === g).map(x => fa(x[0])).sort((a, b) => b - a).slice(0, 8); return f.reduce((a, b) => a + b, 0); }; ok = gr.slice().sort((a, b) => mitjana(b) - mitjana(a)); }
+    const omple = gs => { tria = []; for (const x of mix(SILU.filter(x => gs.includes(x[2]))).sort((a, b) => fa(b[0]) - fa(a[0]))) { if (tria.length === n) break; if (tria.filter(y => y[2] === x[2]).length >= per || tria.some(y => bad(y[0], x[0]))) continue; tria.push(x); } return tria.length === n; };
+    if (LV === 2) ok.some(g => omple([g])); else if (LV === 1) { for (let k = 0; k < 30 && !omple(mix(gr).slice(0, 2)); k++); } else omple(gr);
+    ws = mix(tria.slice(0, NP[LV])); if (nova) try { localStorage.setItem('quebiroc-siluetes-vistes', JSON.stringify([...vist, ...ws.map(x => x[0])].slice(-90))); } catch {}
+    const c = LV === 2 ? 3 : 2; $('bd').style.setProperty('--c', c); $('bd').style.setProperty('--r', Math.ceil(n / c));
+    $('bd').innerHTML = mix(tria).map((x, i) => `<button type="button" class="b" data-w="${x[0]}" aria-label="Silueta ${i + 1}"><span class="s">${x[1]}</span></button>`).join('');
+    $('bd').querySelectorAll('.b').forEach(b => b.onclick = () => tap(b)); dots(); posaPar(); };
+  const tap = b => { if (frz || over || b.classList.contains('ok') || fets >= ws.length) return;
+    if (b.dataset.w === ws[fets][0]) { b.classList.add('ok', 'nou'); b.setAttribute('aria-label', b.dataset.w); fets++; dots(); try { ESP.ding(); } catch {} try { ESP.burst(ESP.centre(b), {n: 14, r: 40}); } catch {}
+      if (fets >= ws.length) { cancelAnimationFrame(raf); return setTimeout(fin, 1300); } frz = true; setTimeout(() => { frz = false; if (!over) posaPar(); }, LV ? 450 : 900); }
+    else { b.classList.remove('mal'); void b.offsetWidth; b.classList.add('mal'); setTimeout(() => b.classList.remove('mal'), 450); frz = true; setTimeout(() => frz = false, 500); } };   // equivocar-se: tremola i mig segon quiet, sense penalitzar
+  const tick = () => { if (over) return; const left = T[LV] - (performance.now() - t0) / 1000; QINICI.barra(left, T[LV]); if (left <= 0) return fin(); if (!over) raf = requestAnimationFrame(tick); };
+  const start = () => { document.body.classList.remove('fi'); document.body.classList.add('playing'); document.body.classList.toggle('calm', !T[LV]);
+    if (!mateixa) llavor = 1 + Math.floor(Math.random() * 2147483000); dau = llavor; nova = !mateixa; if (nova) { try { vist = JSON.parse(localStorage.getItem('quebiroc-siluetes-vistes')) || []; } catch { vist = []; } if (!Array.isArray(vist)) vist = []; } mateixa = false; fets = 0; frz = false; over = false; ronda(); cancelAnimationFrame(raf); t0 = performance.now(); if (T[LV]) tick(); };
+  const fin = () => { if (over) return; over = true; cancelAnimationFrame(raf); document.body.classList.add('fi'); const n = Math.round(fets / NP[LV] * 10), top = n >= 9;   // nota sobre 10 (v482: 2 per parella)
+    $('nota').textContent = n || ''; $('nota').hidden = !n;   /* v516 (ella): amb 0, cap número: només «Ànims!» */
+    $('nota').classList.toggle('oro', top); $('frase').classList.toggle('oro', top);
+    $('frase').innerHTML = top ? 'Excel·lent!<br>Felicitats!' : n >= 8 ? 'Molt bé!<br>Felicitats!' : n >= 7 ? 'Molt bé!<br>Segueix així!' : n >= 5 ? 'Bé!<br>Segueix així!' : 'Ànims!<br>Estàs millorant!';
+    QGLANS.final('siluetes', LV, top);   /* una gla per nivell (3) */
+    if (top) try { ESP.festa(); /* v504 (ella): pluja d'or i música; abans, ESP.estel() */ } catch {} setTimeout(() => say($('frase').textContent), 400); };
+  /* 25-12-2026 (ella, v468): tocar el nivell = començar; 1a vegada, instrucció sencera + un sol «Som-hi!»; després, compte enrere amb la frase curta (reptes-inici.js). Abans: $('go').onclick = start; $('again').onclick = start; */
+  { const va = QINICI.posa({joc: 'siluetes', unica: true, nivell: () => LV, comenca: start, llarga: () => '', curta: lv => T[lv] ? `Tens ${T[lv]} segons <br>per tocar la silueta <br>de cada paraula.` : 'Toca la silueta <br>de cada paraula.'}); $('again').onclick = va; $('vre').onclick = () => { mateixa = true; over = true; cancelAnimationFrame(raf); try { QPAUSA.neteja(); speechSynthesis.cancel(); } catch {} va(); }; } $('par').onclick = () => { if (ws[fets]) say(ws[fets][0]); }; $('tomenu').onclick = () => { location.href = 'reptes-jocs.html'; };
+})();
+</script>
+</body>
+</html>

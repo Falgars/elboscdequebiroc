@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<!-- FET per eines/esbos-reptes/londres/app7.py (llista7.html): no tocar a mà. L'antic Repte del dia (endevinalles amb pistes, biblioteca): reptes-dia-antic.html, guardat -->
+<script src="porta.js"></script><script src="nivells.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repte del dia · Quebiroc</title>
+<meta name="theme-color" content="#222c60"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<link href="lletres/lletres.css" rel="stylesheet">
+<script src="simbols.js"></script><script src="colors-data.js"></script><script src="espurnes.js"></script><script src="repte-dia.js"></script>
+<script>/* #avui (la bústia) = la carta d'avui, directa; #prest (el forat de la Queralt) = els set sobres */ if (location.hash !== '#prest') location.replace('repte-' + DIA.JOCS[DIA.avui][0] + '.html');</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}html,body{margin:0;height:100%}
+body{background:#222c60;color:#2a1a0e;font:700 18px/1.12 Quicksand,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#fons{position:fixed;inset:0;width:100%;height:100%}
+#app{position:relative;max-width:480px;min-height:100svh;margin:0 auto;display:flex;flex-direction:column;padding:12px 14px 16px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:10px}header a{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}h1{margin:0;color:#fff;font-size:25px}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(140px,1fr);gap:12px 13px;max-height:760px}
+.e{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;text-decoration:none;color:inherit;filter:drop-shadow(0 4px 4px rgba(5,10,35,.45))}.e:active{transform:translateY(3px)}
+.e:last-child{grid-column:1/3;width:calc(50% - 6px);justify-self:center}.v{position:absolute;inset:0;width:100%;height:100%}
+.sg{position:absolute;left:50%;top:7px;transform:translateX(-50%);background:#fff;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;box-shadow:0 0 0 2px #7a5524}.sg svg{width:38px;height:38px}
+.e b,.e span,.e i{position:relative}.e b{font-size:16px;color:#7a3208}.e .n{font-size:18.5px;margin:3px 0 5px;text-align:center}.e i{font-style:normal;display:flex;gap:7px;--qs:23px}
+.avui{outline:4px solid #ffe27a;outline-offset:2px;border-radius:9px}
+</style>
+</head>
+<body>
+<svg id="fons" viewBox="0 0 390 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true">@@DEFS<rect width="390" height="780" fill="url(#cap)"/>@@ESTELS<path d="M0 734Q190 706 390 734V780H0z" fill="#4f9562"/></svg>
+<div id="app"><header><a href="reptes.html" aria-label="Torna a Reptes">@@FL</a><h1>Set dies, set jocs</h1></header><main id="m"></main></div>
+<script>
+{ const I = @@I;
+  document.getElementById('m').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => { const [j, dia, nom, ic, c] = DIA.JOCS[d], a = d === DIA.avui; return `<a class="e${a ? ' avui' : ''}" href="repte-${j}.html"><svg class="v" viewBox="0 0 162 130" preserveAspectRatio="none" aria-hidden="true"><g stroke="#7a5524" stroke-width="2.2" stroke-linejoin="round"><rect x="1.5" y="1.5" width="159" height="127" rx="7" fill="#fff3d6"/><path d="M3 3H159L88 60Q81 65 74 60z" fill="${c}"/></g></svg><div class="sg">${I[ic]}</div><b>${dia}${a ? ' · avui' : ''}</b><span class="n">${nom}</span><i>${QREP.mini([0, 1].map(n => DIA.unitat(j, n)))}</i></a>`; }).join(''); }
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* REPTE DEL DIA, «SET DIES, SET JOCS» (31-12-2026): el que és comú als set jocs (repte-*.html, fets per eines/esbos-reptes/londres/app7.py).
+   Quadrat de cada nivell = unitat «dia:<joc>-<carta>:<nivell>» (QREP). El joc del dia fet → la bústia ja no té carta (`quebiroc-repte2-fets`, número del dia). */
+window.DIA = (() => {
+  const JOCS = [['jeroglific', 'Diumenge', 'El jeroglífic', 'jer', '#9cc47c'], ['logica', 'Dilluns', 'Lliga caps', 'log', '#f2b84b'], ['carta', 'Dimarts', 'Una carta de…', 'car', '#ec9a5a'], ['ordre', 'Dimecres', 'Posa-ho en ordre', 'ord', '#9cc47c'], ['misteris', 'Dijous', 'Què soc?', 'que', '#8fbfe0'], ['rellotge', 'Divendres', 'Contrarellotge', 'rel', '#f2b84b'], ['tapat', 'Dissabte', 'El dibuix tapat', 'tap', '#ec9a5a']];   // 0 = diumenge
+  const CARTA = 1, K = 'quebiroc-repte2-fets', d = new Date(), dn = Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5), avui = d.getDay();
+  const unitat = (j, n) => `dia:${j}-${CARTA}:${n}`, marca = (j, n) => QREP.marca(unitat(j, n));
+  const llegeix = () => { try { const a = JSON.parse(localStorage.getItem(K)); return Array.isArray(a) ? a : []; } catch { return []; } };
+  let T = 0; const atura = () => { clearTimeout(T); T = 0; };
+  const fi = (j, n) => { const R = QREP.acaba(unitat(j, n)), pr = document.getElementById('pr'); pr.innerHTML = R.gla ? ESP.GLA : ESP.COIN; try { ESP.ding(); } catch {}
+    if (JOCS[avui][0] === j) { const L = llegeix(); if (!L.includes(dn)) { L.push(dn); try { localStorage.setItem(K, JSON.stringify(L)); } catch {} } }
+    /* si no es toca res, la gla va al roure i la moneda a Reptes; tocar la pantalla (per llegir) ho atura */
+    atura(); if (!NIV.pres) T = setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}); setTimeout(() => { location.href = R.gla ? ESP.glaDesti() : 'reptes.html?mes=1'; }, 420); }, 12000); };
+  document.addEventListener('pointerdown', atura, true); document.addEventListener('visibilitychange', () => { if (document.hidden) atura(); });
+  return {JOCS, avui, marca, unitat, fi, atura};
+})();

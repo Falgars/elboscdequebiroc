@@ -6,8 +6,13 @@ def d_abc(k=1):return ''.join(bola(x,y,l,17,'#e0a046',21,'#3a2006','#7a4f1c') fo
 def d_vent():return fulla(6,34,.3,'#e88232','#a34c12',22)+'<path d="M-42 -16h26a9 9 0 1 0 -9 -9M-44 0h20M-42 15h22a8 8 0 1 1 -8 8" stroke="#5b9fd0" stroke-width="5" fill="none" stroke-linecap="round"/>'
 def d_par():return bola(-31,-2,'P',14,'#3f9a5c',18,'#fff','#2b7a42')+bola(0,-2,'?',14,'#fff8e6',20)+bola(31,-2,'R',14,'#fff8e6',18,'#2b7a42','#3f9a5c')+'<path d="M-40 22h18M-9 22h18M22 22h18" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>'
 def d_tem():return '<path d="M-14 -20L16 16M-14 16L16 -20" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>'+''.join(f'<rect x="{x-14}" y="{y-13}" width="28" height="26" rx="6" fill="{c}" stroke="{d}" stroke-width="2.5"/>' for x,y,c,d in((-26,-20,'#e88232','#a34c12'),(-26,18,'#2f7fd0','#1f5a99'),(27,-20,'#2f7fd0','#1f5a99'),(27,18,'#e88232','#a34c12')))
+# 31-12-2026: SILUETES, al lloc de Parelles de temes (d_tem, guardada). Dues targetes: el conill en negre i en color (dibuix meu)
+def _con(x,y,neg):
+    c,b,p=('#1d1712','#1d1712','#1d1712') if neg else ('#d9a066','#7a4a1e','#f6dcc0')
+    return f'<g transform="translate({x} {y}) scale(.92)" stroke="{b}" stroke-width="2" stroke-linejoin="round"><path d="M-9 -9C-16 -28 -8 -31 -4 -12zM1 -12C2 -32 11 -30 6 -9z" fill="{c}"/><circle cx="14" cy="15" r="5" fill="{p}"/><path d="M-11 22C-14 12 -8 5 1 5C12 6 15 14 13 22z" fill="{c}"/><ellipse cx="-3" cy="-2" rx="12" ry="10.500" fill="{c}"/>'+('' if neg else '<circle cx="-8" cy="-4" r="1.8" fill="#2a1a0e" stroke="none"/><path d="M-14.500 -1l3 1.500" fill="none"/>')+'</g>'
+def d_sil():return ''.join(f'<rect x="{x-21}" y="-29" width="42" height="58" rx="9" fill="{f}" stroke="#8a5a2b" stroke-width="2.5"/>'+_con(x,3,n) for x,f,n in((-24,'#fff8e6',1),(24,'#d9f2d9',0)))
 def d_vol():return ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#cfeaf8" stroke="#3c8fc4" stroke-width="2.5"/><path d="M{x-r*.55} {y-r*.35}A{r*.65} {r*.65} 0 0 1 {x-r*.1} {y-r*.65}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'+T(x,y+r*.42,l,r*1.15,'#1f4f80') for x,y,r,l in((-20,16,19,'G'),(21,4,17,'A'),(-8,-24,16,'T')))
-J=[('ABC',d_abc,'#5a9e44','#3a6d2a',9),('Cops de vent',d_vent,'#f0a04a','#b86c1c',3),('Paraula|amagada',d_par,'#e9bf52','#b98d1f',3),('Parelles|de temes',d_tem,'#8fc07a','#55894a',3),('Lletres|que volen',d_vol,'#7fb4dc','#3f7aa8',3)]
+J=[('ABC',d_abc,'#5a9e44','#3a6d2a',9),('Cops de vent',d_vent,'#f0a04a','#b86c1c',3),('Paraula|amagada',d_par,'#e9bf52','#b98d1f',3),('Siluetes',d_sil,'#8fc07a','#55894a',3),('Lletres|que volen',d_vol,'#7fb4dc','#3f7aa8',3)]
 def qs(x,y,n,z=17):  # quadrats petits, centrats a x
     if n==9:return ''.join(qd(x+(i-4)*(z*.72+3),y,z*.72) for i in range(9))
     return ''.join(qd(x+(i-1)*(z+8),y,z) for i in range(n))

@@ -155,7 +155,7 @@ window.QREP = (() => {
   (() => { const F = ll(RF, []), N = ll(RN, {}), M = ll(RM, {}); let c = false;
     F.forEach((f, i) => { if (/^dia:[^:@]+$/.test(f)) { const u = f + ':0'; F[i] = u; if (N[f]) { N[u] = N[f]; delete N[f]; } c = true; } });
     Object.keys(M).forEach(k => { const [id, z] = k.split('|'), p = id.split(':'); if (p.length !== 2) return; let u;
-      if (['vent', 'sis', 'temes', 'volen'].includes(p[0])) u = `${p[0]}:${p[0]}:${p[1]}`; else if (p[0] === 'abc') u = `abc:abc:${p[1]}:0`; else if (p[0] === 'dia') u = id + ':0'; else { const f = F.find(x => x.startsWith(id + ':')); u = id + ':' + (f ? f.split('@')[0].split(':')[2] : 0); }
+      if (['vent', 'sis', 'temes', 'volen', 'siluetes'].includes(p[0])) u = `${p[0]}:${p[0]}:${p[1]}`; else if (p[0] === 'abc') u = `abc:abc:${p[1]}:0`; else if (p[0] === 'dia') u = id + ':0'; else { const f = F.find(x => x.startsWith(id + ':')); u = id + ':' + (f ? f.split('@')[0].split(':')[2] : 0); }
       const q = u + '|' + (z || 1); M[q] = (M[q] || 0) + M[k]; delete M[k]; c = true; });
     if (c) { put(RF, F); put(RN, N); put(RM, M); } })();
   const glans = u => ll(RF, []).filter(f => f === u || f.startsWith(u + '@')).length;

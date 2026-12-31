@@ -2,246 +2,34 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
+<!-- FET per eines/esbos-reptes/londres/app7.py (llista7.html): no tocar a mà. L'antic Repte del dia (endevinalles amb pistes, biblioteca): reptes-dia-antic.html, guardat -->
 <script src="porta.js"></script><script src="nivells.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repte del dia · Quebiroc</title>
-<meta name="theme-color" content="#bfe3c4"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
+<meta name="theme-color" content="#222c60"><link rel="manifest" href="manifest.webmanifest?v=4"><link rel="icon" href="icons/icon.svg">
 <link href="lletres/lletres.css" rel="stylesheet">
+<script src="simbols.js"></script><script src="colors-data.js"></script><script src="espurnes.js"></script><script src="repte-dia.js"></script>
+<script>/* #avui (la bústia) = la carta d'avui, directa; #prest (el forat de la Queralt) = els set sobres */ if (location.hash !== '#prest') location.replace('repte-' + DIA.JOCS[DIA.avui][0] + '.html');</script>
 <style>
-/* REPTE DEL DIA (17-12-2026, ella): el roure de la Queralt amb una BÚSTIA. Cada dia hi arriba una carta; la Queralt l'agafa,
-   puja pel tronc i entra a la BIBLIOTECA del roure, on s'obre l'enigma. Les cartes resoltes queden als prestatges (dies anteriors). */
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
-body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#bfe3c4;overflow:hidden;height:100svh;touch-action:manipulation}
-button{font:inherit;cursor:pointer}
-.back{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:48px;height:48px;border-radius:50%;background:#3f9b57;display:grid;place-items:center;z-index:50;box-shadow:0 3px 0 rgba(0,0,0,.2)}
-.scene{position:fixed;inset:0;transition:opacity .5s}
-.scene[hidden]{display:block!important;opacity:0;pointer-events:none}
-/* FORA: el roure i la bústia */
-#fora svg.bg{position:absolute;inset:0;width:100%;height:100%}
-#bus{position:absolute;left:69%;top:61%;width:min(26vw,120px);transform:translate(-50%,-50%);border:0;background:none;padding:0}
-#bus.nova{animation:busb 1.4s ease-in-out infinite}
-@keyframes busb{0%,70%,100%{transform:translate(-50%,-50%)}80%{transform:translate(-50%,-58%) rotate(-4deg)}90%{transform:translate(-50%,-50%) rotate(3deg)}}
-#bus svg{width:100%;display:block;overflow:visible}
-#q{position:absolute;width:min(20vw,86px);left:92%;top:78%;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
-#q svg{width:100%;display:block}
-#carta{position:absolute;width:min(13vw,56px);left:69%;top:55%;transform:translate(-50%,-50%) scale(0);pointer-events:none}
-.fora-cap{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 18px}
-.fora-cap p{margin:0;font-weight:800;font-size:22px;color:#1f4d2b;text-align:center;text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.btn{min-height:56px;padding:0 22px;border-radius:999px;border:0;font-weight:800;font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
-.btn.prest{background:#fff;color:#5c3510;display:flex;align-items:center;gap:10px}
-/* DINS: la biblioteca */
-#dins{background:linear-gradient(#7a4f2a,#5c3a1d);display:flex;flex-direction:column}
-.shelf{height:clamp(70px,13vh,110px);flex:none;display:flex;align-items:flex-end;gap:4px;padding:0 70px 8px 70px;border-bottom:12px solid #3e2410;background:linear-gradient(#6b4423,#5a381b)}
-.shelf i{display:block;width:clamp(12px,3.4vw,18px);border-radius:3px 3px 0 0}
-.lib{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:14px 16px max(16px,env(safe-area-inset-bottom));overflow:auto}
-.paper{position:relative;width:min(100%,460px);background:#fff8e6;border-radius:18px;padding:18px 18px 16px 18px;box-shadow:0 6px 0 rgba(0,0,0,.25);transform-origin:50% 0}
-.paper.obre{animation:obre .6s cubic-bezier(.2,1.2,.4,1) both}
-@keyframes obre{from{transform:scaleY(.1) translateY(-40px);opacity:0}}
-.paper .dt{font-size:16px;font-weight:700;color:#8a5a2b;margin:0 0 6px;padding-right:52px}
-.paper h2{margin:0;font-size:clamp(21px,6vw,26px);line-height:1.3;color:#2a1a0e}
-.paper .spk{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:#f3e3c3;display:grid;place-items:center}
-.qmini{display:inline-block;width:40px;vertical-align:middle;margin-right:6px}.qmini svg{width:100%;display:block}
-.opts{width:min(100%,460px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.op{min-height:clamp(76px,13vh,104px);border-radius:18px;border:3px solid #e2c99a;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:clamp(17px,5vw,20px);color:#2a1a0e;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.op .e{font-size:clamp(30px,9vw,40px);line-height:1}
-.op.mal{animation:shk .4s;border-color:#d62828;background:#ffe1e1}
-.op.be{border-color:#2f9e44;background:#dcf6e5}
-@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.ok{display:none;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center}
-.ok p{margin:0;font-weight:800;font-size:clamp(24px,7vw,30px)}
-.ok small{font-size:18px;opacity:.9}.ok .npis{font-size:19px;font-weight:700;color:#ffe9a8}
-.shelf.pist{justify-content:center;gap:6px}.shelf.pist i{width:clamp(16px,4.6vw,22px)}.shelf .buit{font-size:22px;opacity:.5;align-self:center}
-.vola{position:fixed;z-index:70;border-radius:3px;pointer-events:none}.ok .coin{display:flex;gap:6px}.ok .coin[hidden]{display:none}.ok .coin svg{width:72px;height:72px}.ok .coin b{align-self:center;font:800 42px/1 Quicksand,sans-serif;color:#ffe08a}
-body.resolt .opts{pointer-events:none}body.resolt .ok{display:flex}
-.pis{margin:8px 0 0;padding-left:1.3em;font-weight:700;font-size:clamp(17px,4.8vw,19px);line-height:1.35}.pis li{margin:4px 0}.pis li.nova{animation:obre .5s both;background:#fff1c9;border-radius:8px}
-.paper h2{padding-right:46px}.pdib{display:block;margin:6px 0 2px}.pdib svg{width:min(100%,220px);display:block;border-radius:12px}
-.caps{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:min(100%,460px)}
-.caps .art{font-weight:800;font-size:22px;color:#fff;margin-right:4px}
-.cx{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}.wd{display:flex;gap:4px;white-space:nowrap}
-.cp{width:var(--cw,clamp(32px,9.4vw,42px));height:calc(var(--cw,40px) * 1.25);border-radius:10px;border:3px solid #e2c99a;background:#fff8e6;font:800 min(28px,calc(var(--cw,40px) * .68))/1 Quicksand,sans-serif;color:#2a1a0e;padding:0}
-.cp.on{border-color:#ffb703;box-shadow:0 0 0 3px rgba(255,183,3,.45)}.cp.fix{background:#ffe9a8}
-.sep{width:12px}
-.cx.be .cp{background:#dcf6e5;border-color:#2f9e44;color:#1f6b35}.cx.mal{animation:shk .45s}
-.accm{color:#fff;font-weight:700;font-size:19px}.accm b{color:#ffb703;font-size:24px}
-.eines{display:flex;gap:10px}.aj{min-height:50px;padding:0 20px;border-radius:999px;border:0;background:#ffe9a8;color:#5c3510;font-weight:800;font-size:18px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
-body.resolt .eines{display:none}
-.kb{display:none;flex:none;flex-direction:column;gap:6px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:#3e2410}
-body.escriu .kb{display:flex}body.resolt .kb{display:none}
-body.escriu .shelf{height:58px}
-.kr{display:flex;justify-content:center;gap:4px}
-.k{flex:1 1 0;max-width:46px;height:clamp(40px,6.2vh,50px);border:0;border-radius:9px;background:#fff8e6;box-shadow:0 3px 0 rgba(0,0,0,.35);font:700 clamp(19px,5.8vw,25px)/1 Quicksand,sans-serif;color:#2a1a0e;padding:0}
-.k.acc{background:#ffe9a8}.k.del{flex:1.6 1 0;max-width:76px;background:#f3d9b5}
-/* Dies anteriors: els prestatges amb les cartes */
-.prest-grid{width:min(100%,460px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.pc{min-height:84px;min-width:0;border-radius:16px;border:0;background:#fff8e6;display:flex;align-items:center;gap:8px;padding:8px 10px;font-weight:800;font-size:18px;color:#2a1a0e;box-shadow:0 4px 0 rgba(0,0,0,.25);text-align:left}
-.pc .env{font-size:34px}.pc small{display:block;font-weight:700;font-size:15px;color:#8a5a2b}
-.pc.fet{background:#e3f6e6}.pc{position:relative}.pcm{position:absolute;top:calc(50% - 29px);left:-11px;--qs:26px}.pc .env{font-size:27px;margin-left:8px}.pcm .qmk{flex-direction:column;gap:3px}.pcm svg{display:block;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
-/* 23-12-2026: dos nivells de llengua */
-.lvn i{font-style:normal;--qs:26px;vertical-align:middle}.lvn button.on .qmk b{color:#fff!important}.lvn{display:flex;gap:8px;margin:10px 0 2px}.lvn{flex-wrap:wrap}.lvn button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:42px;padding:0 10px;border-radius:999px;border:2px solid #e2c99a;background:#fff;font-weight:800;font-size:16px;color:#5c3510}.lvn button.on{background:#2f9e44;border-color:#2f9e44;color:#fff}
-h1.lt{margin:6px 0 0;color:#fff;font-size:24px}
-@media (prefers-reduced-motion:reduce){#bus.nova{animation:none}.paper.obre{animation:none}}
-/* v587: entrar directament (#avui, #prest), sense veure la pantalla de la bústia; botó dels dies anteriors a dalt a la dreta */
-html.dins,html.dins body{background:#5c3a1d}.dins #fora{display:none!important}.dins #dins{transition:none}
-#dant{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;width:48px;height:48px;border:0;border-radius:13px;background:#fff8e6;display:none;place-items:center;z-index:50;box-shadow:0 3px 0 rgba(0,0,0,.25);padding:0}.dins body:not(.dies):not(.resolt) #dant{display:grid}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}html,body{margin:0;height:100%}
+body{background:#222c60;color:#2a1a0e;font:700 18px/1.12 Quicksand,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#fons{position:fixed;inset:0;width:100%;height:100%}
+#app{position:relative;max-width:480px;min-height:100svh;margin:0 auto;display:flex;flex-direction:column;padding:12px 14px 16px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:10px}header a{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}h1{margin:0;color:#fff;font-size:25px}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(140px,1fr);gap:12px 13px;max-height:760px}
+.e{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;text-decoration:none;color:inherit;filter:drop-shadow(0 4px 4px rgba(5,10,35,.45))}.e:active{transform:translateY(3px)}
+.e:last-child{grid-column:1/3;width:calc(50% - 6px);justify-self:center}.v{position:absolute;inset:0;width:100%;height:100%}
+.sg{position:absolute;left:50%;top:7px;transform:translateX(-50%);background:#fff;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;box-shadow:0 0 0 2px #7a5524}.sg svg{width:38px;height:38px}
+.e b,.e span,.e i{position:relative}.e b{font-size:16px;color:#7a3208}.e .n{font-size:18.5px;margin:3px 0 5px;text-align:center}.e i{font-style:normal;display:flex;gap:7px;--qs:23px}
+.avui{outline:4px solid #ffe27a;outline-offset:2px;border-radius:9px}
 </style>
 </head>
 <body>
-<a class="back" id="back" href="reptes.html" aria-label="Torna a Reptes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-
-<script>if (/^#(avui|prest)$/.test(location.hash)) document.documentElement.classList.add('dins');</script>
-<button type="button" id="dant" aria-label="Dies anteriors"><svg viewBox="-20 -18 40 34" width="34" height="30" aria-hidden="true"><rect x="-15" y="-14" width="26" height="18" rx="3" fill="#f2d9a8" stroke="#8a5a2b" stroke-width="2"/><rect x="-11" y="-7" width="26" height="19" rx="3" fill="#fff" stroke="#8a5a2b" stroke-width="2"/><path d="M-10 -6L2 4L14 -6" fill="none" stroke="#8a5a2b" stroke-width="2"/></svg></button>
-<!-- FORA: el roure amb la bústia -->
-<section class="scene" id="fora">
-  <svg class="bg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <rect width="360" height="640" fill="#bfe3c4"/>
-    <circle cx="300" cy="90" r="26" fill="#fff3c4"/>
-    <path d="M0 470 Q180 440 360 470 V640 H0Z" fill="#6aa84f"/>
-    <path d="M110 470 V300 Q106 250 84 214 M170 470 V300 Q176 252 202 214" stroke="#6b3f1a" stroke-width="30" fill="none" stroke-linecap="round"/>
-    <rect x="104" y="270" width="72" height="210" fill="#7a4a22"/>
-    <path d="M118 300 v150 M150 290 v170" stroke="#5c3510" stroke-width="3" opacity=".5"/>
-    <circle cx="140" cy="170" r="120" fill="#3f8f47"/><circle cx="50" cy="210" r="64" fill="#4ea55a"/><circle cx="236" cy="206" r="66" fill="#4ea55a"/><circle cx="140" cy="118" r="70" fill="#57b864"/>
-    <ellipse cx="140" cy="352" rx="18" ry="24" fill="#3b2410"/>
-    <g fill="#c98d3a"><ellipse cx="44" cy="488" rx="7" ry="9"/><ellipse cx="62" cy="496" rx="7" ry="9"/><ellipse cx="300" cy="500" rx="7" ry="9"/></g>
-  </svg>
-  <button id="bus" type="button" aria-label="La bústia: obre la carta d'avui">
-    <svg viewBox="0 0 100 130"><rect x="46" y="60" width="8" height="70" fill="#6b3f1a"/><rect x="8" y="22" width="84" height="48" rx="22" fill="#e63946" stroke="#7a1e25" stroke-width="4"/><rect x="14" y="44" width="72" height="5" fill="#7a1e25" opacity=".35"/>
-      <g id="flag"><rect x="82" y="6" width="6" height="34" fill="#7a1e25"/><path d="M88 6h22v14h-22z" fill="#ffd166" stroke="#7a1e25" stroke-width="2"/></g></svg>
-  </button>
-  <div id="carta" aria-hidden="true"><svg viewBox="0 0 60 42"><rect x="2" y="2" width="56" height="38" rx="4" fill="#fff8e6" stroke="#8a5a2b" stroke-width="3"/><path d="M3 4 L30 24 L57 4" fill="none" stroke="#8a5a2b" stroke-width="3"/></svg></div>
-  <div id="q" aria-hidden="true"></div>
-  <div class="fora-cap"><p id="foratxt">Toca la bústia</p><button type="button" class="btn prest" id="vprest">📚 Dies anteriors</button></div>
-</section>
-
-<!-- DINS: la biblioteca del roure -->
-<section class="scene" id="dins" hidden>
-  <div class="shelf" id="shelf" aria-hidden="true"></div>
-  <div class="lib" id="lib"></div>
-  <div class="kb" id="kb" aria-label="Teclat"></div>
-</section>
-
-<script src="colors-data.js"></script>
-<script src="espurnes.js"></script>
+<svg id="fons" viewBox="0 0 390 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffe3ad"/><stop offset="1" stop-color="#efbf78"/></linearGradient><linearGradient id="tr"><stop stop-color="#5a3416"/><stop offset=".35" stop-color="#8f5c2e"/><stop offset=".7" stop-color="#7a4b23"/><stop offset="1" stop-color="#4d2c12"/></linearGradient><linearGradient id="dia" x2="0" y2="1"><stop stop-color="#cfeadf"/><stop offset="1" stop-color="#f6f0cf"/></linearGradient><linearGradient id="nit" x2="0" y2="1"><stop stop-color="#1b2752"/><stop offset="1" stop-color="#3f4a86"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc24d" stop-opacity=".4"/><stop offset="1" stop-color="#ffc24d" stop-opacity="0"/></radialGradient><linearGradient id="cap" x2="0" y2="1"><stop stop-color="#222c60"/><stop offset=".5" stop-color="#3a3f80"/><stop offset=".8" stop-color="#6a4a86"/><stop offset="1" stop-color="#8d5585"/></linearGradient></defs><rect width="390" height="780" fill="url(#cap)"/><circle cx="91" cy="309" r="0.9" fill="#fff3cf" opacity=".85"/><circle cx="273" cy="64" r="1.0" fill="#fff3cf" opacity=".85"/><circle cx="385" cy="99" r="1.4" fill="#fff3cf" opacity=".85"/><circle cx="179" cy="167" r="1.3" fill="#fff3cf" opacity=".85"/><circle cx="78" cy="273" r="0.9" fill="#fff3cf" opacity=".85"/><circle cx="94" cy="46" r="1.1" fill="#fff3cf" opacity=".85"/><circle cx="160" cy="293" r="1.2" fill="#fff3cf" opacity=".85"/><circle cx="48" cy="112" r="1.8" fill="#fff3cf" opacity=".85"/><circle cx="29" cy="214" r="1.2" fill="#fff3cf" opacity=".85"/><circle cx="256" cy="135" r="1.5" fill="#fff3cf" opacity=".85"/><circle cx="194" cy="222" r="1.7" fill="#fff3cf" opacity=".85"/><circle cx="226" cy="80" r="0.9" fill="#fff3cf" opacity=".85"/><circle cx="364" cy="177" r="1.0" fill="#fff3cf" opacity=".85"/><circle cx="364" cy="202" r="1.5" fill="#fff3cf" opacity=".85"/><circle cx="340" cy="120" r="1.2" fill="#fff3cf" opacity=".85"/><circle cx="339" cy="78" r="1.6" fill="#fff3cf" opacity=".85"/><circle cx="42" cy="233" r="1.5" fill="#fff3cf" opacity=".85"/><circle cx="366" cy="276" r="1.3" fill="#fff3cf" opacity=".85"/><circle cx="80" cy="82" r="1.3" fill="#fff3cf" opacity=".85"/><circle cx="199" cy="60" r="1.7" fill="#fff3cf" opacity=".85"/><circle cx="198" cy="236" r="1.0" fill="#fff3cf" opacity=".85"/><circle cx="98" cy="43" r="1.1" fill="#fff3cf" opacity=".85"/><circle cx="106" cy="159" r="1.2" fill="#fff3cf" opacity=".85"/><circle cx="322" cy="290" r="1.0" fill="#fff3cf" opacity=".85"/><circle cx="156" cy="87" r="1.5" fill="#fff3cf" opacity=".85"/><circle cx="375" cy="97" r="1.6" fill="#fff3cf" opacity=".85"/><circle cx="119" cy="44" r="1.6" fill="#fff3cf" opacity=".85"/><circle cx="135" cy="88" r="1.2" fill="#fff3cf" opacity=".85"/><circle cx="93" cy="155" r="1.2" fill="#fff3cf" opacity=".85"/><circle cx="164" cy="205" r="1.1" fill="#fff3cf" opacity=".85"/><circle cx="41" cy="64" r="0.9" fill="#fff3cf" opacity=".85"/><circle cx="203" cy="141" r="1.6" fill="#fff3cf" opacity=".85"/><circle cx="197" cy="238" r="1.8" fill="#fff3cf" opacity=".85"/><circle cx="29" cy="45" r="0.9" fill="#fff3cf" opacity=".85"/><circle cx="152" cy="201" r="1.5" fill="#fff3cf" opacity=".85"/><circle cx="139" cy="310" r="0.8" fill="#fff3cf" opacity=".85"/><circle cx="323" cy="99" r="1.7" fill="#fff3cf" opacity=".85"/><circle cx="18" cy="310" r="1.6" fill="#fff3cf" opacity=".85"/><circle cx="381" cy="202" r="1.0" fill="#fff3cf" opacity=".85"/><circle cx="374" cy="164" r="0.9" fill="#fff3cf" opacity=".85"/><path d="M0 734Q190 706 390 734V780H0z" fill="#4f9562"/></svg>
+<div id="app"><header><a href="reptes.html" aria-label="Torna a Reptes"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#5c3510" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><h1>Set dies, set jocs</h1></header><main id="m"></main></div>
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  // REPTES (17-12-2026, ella): un repte al dia, sense nivells. Tema + pistes; l'alumne ESCRIU la resposta amb el nostre teclat,
-  // una casella per lletra. El 💡 destapa la pista següent i, quan ja no en queden, posa una lletra. Sense accent = bé, però
-  // s'ensenya la paraula amb l'accent marcat. Els enigmes antics (provisionals, de Claude) s'han tret perquè ella ho ha demanat.
-  // El número 1 és el del 17-12-2026; després, un cada dia, i quan s'acaben, tornen a començar.
-  const R = [
-    {t: 'Quin edifici del Regne Unit és?', a: 'el Big Ben', f: ["És a Londres.", "És molt alt.", "A dalt té un rellotge molt gran.", "El rellotge té quatre cares.", "Al costat hi passa un riu: el Tàmesi."], p: ['És un edifici històric.', 'La seva estació de metro més propera és Westminster.', 'Es va acabar l’any 1859.', 'Fa 96 metres d’alçada.', 'És a la riba del Tàmesi, a la punta nord del Palau de Westminster, a Londres.']},
-    {t: 'Quin arquitecte és?', a: 'Gaudí', f: ["Va viure a Barcelona.", "Va fer cases molt diferents de les altres.", "A les seves cases hi ha formes de la natura.", "Va fer la Pedrera i la Casa Batlló.", "També va fer el parc Güell."], p: ['Era català i va viure molts anys a Barcelona.', 'Va néixer l’any 1852 al Baix Camp, a prop de Reus.', 'A les seves cases hi ha poques línies rectes i moltes formes de la natura.', 'Va fer la Pedrera i la Casa Batlló, a Barcelona.', 'El parc Güell també és obra seva.']},   // cultura catalana (Claude, 17-12-2026; ella: 10 reptes de 5 pistes; la pista 1 no repeteix la pregunta)
-    {t: 'Qui soc?', a: 'Sherlock Holmes', f: ["Visc a Londres.", "Soc detectiu: resolc misteris.", "Porto un barret i una lupa.", "Toco el violí.", "El meu amic és el doctor Watson."], p: ['Visc a Londres.', 'Soc intel·ligent.', 'Els lectors calculen que vaig néixer el 1854, però no soc real.', 'M’encanta tocar el violí.', 'El nom del meu creador és Arthur.', 'El meu millor amic és D. W.', 'Tinc un enemic perillós: el professor M.', 'Em vaig barallar amb el professor M dalt de les cascades de Reichenbach, a Suïssa.']},   // 2C (ella); la 2A i la 2B estan guardades a reptes-guardats.md
-    {t: 'Quina muntanya és?', a: 'el Canigó', f: ["És al Pirineu.", "És molt alta.", "A l’hivern, a dalt hi ha neu.", "És a França, a la Catalunya del Nord.", "Molts catalans l’estimen molt."], p: ['És una muntanya del Pirineu.', 'Fa més de 2.700 metres d’alçada.', 'És a la Catalunya del Nord, a França.', 'A l’hivern, el cim sovint és blanc de neu.', 'Per a molts catalans és una muntanya molt estimada.']},   // cultura catalana (Claude, 17-12-2026; ella: 10 reptes de 5 pistes; la pista 1 no repeteix la pregunta)
-    {t: 'Quin és el nom d’aquest castell?', a: 'Urquhart', f: ["És a Escòcia.", "És al costat d’un llac molt gran.", "La gent diu que al llac hi viu un monstre.", "DIB", "El nom comença per U."], s: 'Castle', p: ['Hi ha un llac interessant i famós d’Escòcia.', 'És un llac d’aigua dolça, molt gran i fondo, a les Terres Altes d’Escòcia.', 'És entre turons i fa uns 230 metres de fondària.', 'La gent diu que hi viu un monstre aquàtic.', {t: 'Una foto famosa del 1934 semblava el monstre, però era un engany.', d: '<svg viewBox="0 0 200 90" class="pd" role="img" aria-label="Dibuix: una silueta de monstre al llac"><rect width="200" height="90" rx="12" fill="#cfe6f2"/><path d="M0 40 Q30 18 60 34 T120 28 T200 36 V46 H0Z" fill="#7aa36b"/><rect y="46" width="200" height="44" fill="#4f86a8"/><path d="M46 62 Q50 20 66 22 Q78 24 74 34 Q70 30 64 32 Q58 40 60 62Z M84 62 Q96 44 108 62Z M118 62 Q128 48 138 62Z M146 62 Q152 54 160 60" fill="#2c3e46"/><path d="M20 70 h30 M90 74 h40 M150 70 h30" stroke="#cfe6f2" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></svg>'}, 'Al costat del llac hi ha un castell.', 'El castell es va començar a construir al segle XIII.']},   // 3B (ella); la 3A està guardada a reptes-guardats.md
-    {t: 'Quina tradició és?', a: 'els castells', f: ["Es fan a la plaça.", "Moltes persones pugen unes sobre les altres.", "Fan una torre de persones.", "A dalt de tot hi puja un nen o una nena.", "Hi ha música i molta gent que mira."], p: ['Es fa a la plaça, amb molta gent i música de gralles.', 'Les persones s’enfilen unes sobre les altres.', 'A baix, molta gent fa una base forta: la pinya.', 'A dalt de tot hi puja un nen o una nena: l’enxaneta.', 'Des del 2010 és Patrimoni Cultural Immaterial de la Humanitat.']},   // cultura catalana (Claude, 17-12-2026; ella: 10 reptes de 5 pistes; la pista 1 no repeteix la pregunta)
-    {t: 'Una criatura estranya. Qui soc?', a: 'un follet', f: ["Visc al bosc.", "Visc a Irlanda.", "Vaig vestit de verd.", "Faig sabates.", "Tinc una olla d’or al final de l’arc de Sant Martí."], p: ['Soc una criatura llegendària. Visc als boscos.', 'Visc a Irlanda.', 'Passo el temps fent i arreglant sabates.', 'Tinc una olla d’or amagada al final de l’arc de Sant Martí.', 'Vaig vestit de verd.', 'M’agrada portar el meu barret verd.', 'M’encanta la música i la dansa tradicionals d’Irlanda.']},   // 4 (ella; «arc de Sant Martí» en lloc d'«arc de Sant Martí»: res religiós)
-    {t: 'Quin menjar és?', a: 'el pa amb tomàquet', f: ["Es menja molt a Catalunya.", "Es fa en un minut, sense cuinar.", "Necessites pa.", "També necessites oli i sal.", "I un tomàquet!"], p: ['Es fa en un minut, sense cuinar.', 'Es menja a tot Catalunya: per esmorzar, per sopar…', 'Necessites pa, tomàquet, oli i sal.', 'Es frega el tomàquet sobre el pa.', 'Hi ha gent que també hi frega una mica d’all.']},   // cultura catalana (Claude, 17-12-2026; ella: 10 reptes de 5 pistes; la pista 1 no repeteix la pregunta)
-    {t: 'Quina ciutat és?', a: 'Verona', f: ["És una ciutat d’Itàlia.", "És al nord d’Itàlia.", "Hi passa una història d’amor famosa: Romeu i Julieta.", "La gent hi visita el balcó de la Julieta.", "El nom comença per V."], p: ['X va ser un poeta, actor i autor de teatre anglès.', 'Molts el consideren el millor escriptor en llengua anglesa i un dels dramaturgs més grans del món.', 'Va escriure una història d’amor que es diu R. i J.', 'R. i J. vivien en aquesta ciutat italiana. Quin és el nom d’aquesta ciutat tan bonica?']},   // 5 (ella)
-    {t: 'Quin riu és?', a: 'l’Ebre', f: ["És molt llarg.", "Passa per Saragossa.", "Arriba al mar Mediterrani, a Catalunya.", "Al final fa un delta amb molt d’arròs.", "El nom comença per E."], p: ['Neix a Cantàbria.', 'És un dels rius més llargs de la península Ibèrica.', 'Passa per Saragossa.', 'Arriba al mar Mediterrani, a les Terres de l’Ebre.', 'A la desembocadura forma un delta on es cultiva molt d’arròs.']},   // cultura catalana (Claude, 17-12-2026; ella: 10 reptes de 5 pistes; la pista 1 no repeteix la pregunta)
-    {t: 'Quin monument és?', a: 'Stonehenge', f: ["És a Anglaterra.", "Està fet de pedres molt grans.", "Les pedres fan un cercle.", "És molt i molt antic.", "DIB"], p: ['Aquest monument és a Anglaterra.', 'Potser és el monument prehistòric més famós del món.', 'Els arqueòlegs creuen que es va construir fa entre 5.000 i 4.000 anys.', 'Posa aquestes lletres en l’ordre correcte: G O T E E E H S N N.', {t: 'Ho pots veure? Així és des del cel.', d: '<svg viewBox="0 0 200 160" class="pd" role="img" aria-label="Dibuix: Stonehenge vist des de dalt"><rect width="200" height="160" rx="12" fill="#8cc265"/><path d="M128 56 L196 -4 L206 10 L138 66Z" fill="#a9d184"/><circle cx="100" cy="82" r="66" fill="none" stroke="#6fa34c" stroke-width="7"/><circle cx="100" cy="82" r="58" fill="#9fcf7a"/><circle cx="100" cy="82" r="34" fill="none" stroke="#8a8f94" stroke-width="5"/><rect x="130.5" y="79.5" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(90 134.0 82.0)"/><rect x="129.8" y="86.6" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(102 133.3 89.1)"/><rect x="127.6" y="93.3" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(114 131.1 95.8)"/><rect x="124.0" y="99.5" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(126 127.5 102.0)"/><rect x="119.3" y="104.8" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(138 122.8 107.3)"/><rect x="113.5" y="108.9" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(150 117.0 111.4)"/><rect x="107.0" y="111.8" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(162 110.5 114.3)"/><rect x="100.1" y="113.3" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(174 103.6 115.8)"/><rect x="92.9" y="113.3" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(186 96.4 115.8)"/><rect x="86.0" y="111.8" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(198 89.5 114.3)"/><rect x="79.5" y="108.9" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(210 83.0 111.4)"/><rect x="73.7" y="104.8" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(222 77.2 107.3)"/><rect x="69.0" y="99.5" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(234 72.5 102.0)"/><rect x="65.4" y="93.3" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(246 68.9 95.8)"/><rect x="63.2" y="86.6" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(258 66.7 89.1)"/><rect x="62.5" y="79.5" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(270 66.0 82.0)"/><rect x="63.2" y="72.4" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(282 66.7 74.9)"/><rect x="65.4" y="65.7" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(294 68.9 68.2)"/><rect x="69.0" y="59.5" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(306 72.5 62.0)"/><rect x="73.7" y="54.2" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(318 77.2 56.7)"/><rect x="79.5" y="50.1" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(330 83.0 52.6)"/><rect x="86.0" y="47.2" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(342 89.5 49.7)"/><rect x="92.9" y="45.7" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(354 96.4 48.2)"/><rect x="100.1" y="45.7" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(366 103.6 48.2)"/><rect x="107.0" y="47.2" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(378 110.5 49.7)"/><rect x="113.5" y="50.1" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(390 117.0 52.6)"/><rect x="119.3" y="54.2" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(402 122.8 56.7)"/><rect x="124.0" y="59.5" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(414 127.5 62.0)"/><rect x="127.6" y="65.7" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(426 131.1 68.2)"/><rect x="129.8" y="72.4" width="7" height="5" rx="1" fill="#b9bcc0" stroke="#5f6468" stroke-width="1" transform="rotate(438 133.3 74.9)"/><rect x="81.0" y="89.4" width="12" height="7" rx="1.5" fill="#c4c7cb" stroke="#5f6468" stroke-width="1.2" transform="rotate(230 87.0 92.9)"/><rect x="77.1" y="80.0" width="12" height="7" rx="1.5" fill="#c4c7cb" stroke="#5f6468" stroke-width="1.2" transform="rotate(265 83.1 83.5)"/><rect x="79.3" y="70.0" width="12" height="7" rx="1.5" fill="#c4c7cb" stroke="#5f6468" stroke-width="1.2" transform="rotate(300 85.3 73.5)"/><rect x="86.8" y="63.1" width="12" height="7" rx="1.5" fill="#c4c7cb" stroke="#5f6468" stroke-width="1.2" transform="rotate(335 92.8 66.6)"/><rect x="97.0" y="61.8" width="12" height="7" rx="1.5" fill="#c4c7cb" stroke="#5f6468" stroke-width="1.2" transform="rotate(370 103.0 65.3)"/><circle cx="152" cy="42" r="3.5" fill="#b9bcc0" stroke="#5f6468"/></svg>'}]},   // 6B (ella); la 6A està guardada a reptes-guardats.md. Dibuix meu (no foto: drets)
-    {t: 'Quin pintor és?', a: 'Dalí', f: ["Va néixer a Figueres.", "Va pintar quadres molt estranys.", "Portava un bigoti molt llarg.", "En un quadre seu hi ha rellotges tous.", "El seu museu és a Figueres."], p: ['Va néixer a Figueres l’any 1904.', 'Portava un bigoti molt llarg i retorçat.', 'En un quadre seu molt famós hi ha rellotges tous.', 'Va viure molts anys a Portlligat, a Cadaqués.', 'El seu museu més gran és a Figueres.']},   // cultura catalana (Claude, 17-12-2026; ella: 10 reptes de 5 pistes; la pista 1 no repeteix la pregunta)
-    {t: 'Quin ball és?', a: 'la sardana', f: ["Es balla a Catalunya.", "Es balla en rotllana.", "La gent s’agafa de les mans.", "Tothom hi pot ballar.", "La música la toca una cobla."], p: ['Es balla a Catalunya des de fa molts anys.', 'Es balla en rotllana, agafats de les mans.', 'No cal ballar en parella: tothom hi pot entrar.', 'La música la toca una cobla.', 'Un dels instruments de la cobla és el flabiol.']},   // cultura catalana (Claude, 17-12-2026; ella: 10 reptes de 5 pistes; la pista 1 no repeteix la pregunta)
-    {t: 'Quin músic és?', a: 'Pau Casals', f: ["Va néixer al Vendrell.", "Va tocar el violoncel.", "Va ser molt famós a tot el món.", "Va viure molts anys a França.", "Es diu com en Pau, el nostre amic del bosc."], p: ['Va néixer al Vendrell l’any 1876.', 'Tocava el violoncel.', 'Va viure molts anys a Prada de Conflent, a la Catalunya del Nord.', 'L’any 1971 va parlar a les Nacions Unides, a Nova York.', 'Va viure fins als 96 anys.']},   // cultura catalana (Claude, 17-12-2026; ella: 10 reptes de 5 pistes; la pista 1 no repeteix la pregunta)
-    {t: 'Quina escriptora és?', a: 'Mercè Rodoreda', f: ["Va néixer a Barcelona.", "Va escriure novel·les.", "Una novel·la seva es diu «La plaça del Diamant».", "Va viure a França i a Suïssa.", "El nom comença per M."], p: ['Va néixer a Barcelona l’any 1908.', 'Va escriure la novel·la «La plaça del Diamant».', 'La protagonista d’aquesta novel·la es diu Colometa.', 'Va viure molts anys fora de Catalunya, a França i a Suïssa.', 'Els seus llibres s’han traduït a moltes llengües.']},   // cultura catalana (Claude, 17-12-2026; ella: 10 reptes de 5 pistes; la pista 1 no repeteix la pregunta)
-    {t: 'Quina verdura és?', a: 'el calçot', f: ["S’assembla a una ceba llarga.", "Es cou al foc i queda negre.", "Es menja amb les mans.", "Es menja amb una salsa vermella.", "Es menja sobretot a l’hivern."], p: ['S’assembla a una ceba llarga i prima.', 'Es cou a la brasa i queda negre per fora.', 'Abans de menjar-lo, es treu la part negra amb les mans.', 'Es menja mullat en una salsa vermella feta amb tomàquet, ametlles i pebrot.', 'És típic de Valls, a l’Alt Camp.']}   // cultura catalana (Claude, 17-12-2026; ella: 10 reptes de 5 pistes; la pista 1 no repeteix la pregunta)
-  ];
-  const DAY = 864e5, dn = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / DAY);   // número del dia (hora local)
-  const avui = dn(new Date()), INICI = dn(new Date(2026, 11, 17, 12)), idx = n => (((n - INICI) % R.length) + R.length) % R.length;   // el repte 1 és el del 17-12-2026
-  const DIES = ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'], MES = ['de gener', 'de febrer', 'de març', 'd’abril', 'de maig', 'de juny', 'de juliol', 'd’agost', 'de setembre', 'd’octubre', 'de novembre', 'de desembre'];
-  const nomDia = n => { const d = new Date(n * DAY + new Date().getTimezoneOffset() * 6e4 + 12 * 36e5); return `${DIES[d.getDay()]} ${d.getDate()} ${MES[d.getMonth()]}`; };
-  const K = 'quebiroc-repte2-fets';   /* clau nova: els reptes nous comencen de zero */ let fets = []; try { fets = JSON.parse(localStorage.getItem(K)) || []; } catch {}
-  const save = () => { try { localStorage.setItem(K, JSON.stringify(fets)); } catch {} };
-  const say = t => { try { typeof sayCa === 'function' && sayCa(t, null, .95); } catch {} };
-  $('q').innerHTML = ESP.QUERALT;
-  // la bústia: banderola aixecada i saltet si la carta d'avui no està resolta
-  const nova = !fets.includes(avui);
-  $('bus').classList.toggle('nova', nova); $('flag').style.transform = nova ? '' : 'rotate(90deg)'; $('flag').style.transformOrigin = '85px 38px';
-  $('foratxt').textContent = nova ? 'Toca la bústia' : 'Ja has resolt el repte d’avui';
-  // prestatge de dalt de la biblioteca: llibres de colors + les cartes resoltes
-  const books = () => { const C = ['#e63946', '#f4a261', '#2a9d8f', '#e9c46a', '#457b9d', '#8e5ad6', '#2f9e44']; $('shelf').innerHTML = Array.from({length: 14}, (_, i) => `<i style="height:${48 + (i * 37) % 30}%;background:${C[i % C.length]}"></i>`).join(''); };
-  books();
-  const goIn = (n, anim) => { $('fora').hidden = true; $('dins').hidden = false; show(n, anim); };
-  const lvl = () => { try { return localStorage.getItem('quebiroc-repte-nivell') === '1' ? 1 : 0; } catch { return 0; } };   // per defecte, Fàcil
-  const nrm = c => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const show = (n, anim) => { document.body.classList.remove('dies'); document.body.classList.remove('resolt'); document.body.classList.add('escriu'); const r = R[idx(n)], done = fets.includes(n);
-    const m = r.a.match(/^(el |la |els |les |un |una |l’|l')?(.*)$/i), art = m[1] || '', ans = [...m[2]];
-    const cel = ans.map(ch => /[a-zà-üç·]/i.test(ch) ? {ch, v: '', fix: false} : {ch, sep: true});
-    const LV = lvl(), P = LV === 0 && r.f ? r.f.map(x => x === 'DIB' ? r.p.find(y => y && y.d) : x) : r.p;   // 23-12-2026 (ella, a): 🌱 Fàcil = pistes en català fàcil (r.f), 🌳 Difícil = les d'abans (r.p)
-    let np = 1, act = cel.findIndex(c => !c.sep);
-    const ptx = x => typeof x === 'string' ? x : x.t;   // una pista pot portar un dibuix (x.d)
-    const pist = () => P.slice(0, np).map((x, i) => `<li${anim && i === np - 1 && i ? ' class="nova"' : ''}>${ptx(x)}${x.d ? `<span class="pdib">${x.d}</span>` : ''}</li>`).join('');
-    $('lib').innerHTML = `<div class="paper${anim ? ' obre' : ''}"><p class="dt"><span class="qmini">${ESP.QUERALT}</span><span class="dtt">${n === avui ? 'Avui' : 'El ' + nomDia(n)}</span></p><h2>${r.t}</h2><div class="lvn" role="group" aria-label="Dificultat"><button type="button" data-l="0" class="${LV === 0 ? 'on' : ''}">🌱 Fàcil <i>${QREP.marca('dia:' + idx(n) + ':0')}</i></button><button type="button" data-l="1" class="${LV === 1 ? 'on' : ''}">🌳 Difícil <i>${QREP.marca('dia:' + idx(n) + ':1')}</i></button></div><ol class="pis" id="pis">${pist()}</ol><button class="spk" type="button" aria-label="Escolta-ho">🔊</button></div>
-      <div class="caps"><span class="art">${art.trim()}</span><span class="cx" id="cx"></span>${r.s ? `<span class="art">${r.s}</span>` : ''}</div>
-      <div class="accm" id="acc"></div>
-      <div class="eines"><button type="button" class="aj" id="aj">💡 <span id="ajt">Una altra pista</span></button></div>
-      <div class="ok"><p>Molt bé!</p><p class="npis" id="npis"></p><div class="coin" hidden></div><small>${n === avui ? 'Demà hi haurà una carta nova a la bústia.' : 'La carta torna al prestatge.'}</small><button class="btn prest" type="button" id="aprest">📚 Dies anteriors</button></div>`;
-    // 17-12-2026 (ella, c): COMPTADOR DE PISTES = els llibres del prestatge de dalt: un per pista que queda; el 💡 en fa baixar un volant
-    const BC = ['#e63946', '#f4a261', '#2a9d8f', '#e9c46a', '#457b9d', '#8e5ad6', '#2f9e44', '#c2410c'];
-    const llibres = () => { const q = P.length - np; $('shelf').classList.add('pist'); $('shelf').innerHTML = Array.from({length: q}, (_, i) => `<i style="height:${70 + (i * 37) % 26}%;background:${BC[(i + 1) % BC.length]}"></i>`).join('') + (q ? '' : '<span class="buit">💡</span>'); };
-    let nl = 0;   // lletres d'ajuda
-    const caps = () => { $('cx').innerHTML = '<span class="wd">' + cel.map((c, i) => c.sep ? (c.ch === ' ' ? '</span><span class="wd">' : `<i class="sep">${c.ch}</i>`) : `<button type="button" class="cp${i === act ? ' on' : ''}${c.fix ? ' fix' : ''}" data-i="${i}">${c.v}</button>`).join('') + '</span>';
-      $('cx').querySelectorAll('.cp').forEach(b => b.onclick = () => { if (document.body.classList.contains('resolt')) return; act = +b.dataset.i; caps(); });
-      $('ajt').textContent = np < P.length ? 'Una altra pista' : 'Una lletra';
-      { const L = Math.max(...m[2].split(' ').map(w => w.length)), av = Math.min($('lib').clientWidth - 28, 460), cw = Math.max(24, Math.min(42, Math.floor((av - (L - 1) * 4) / L))); $('cx').style.setProperty('--cw', cw + 'px'); }   // paraules llargues: caselles més estretes perquè hi càpiguen
-      requestAnimationFrame(() => { const e = $('lib').querySelector(document.body.classList.contains('resolt') ? '.ok' : '.eines'); e && e.scrollIntoView({block: 'end', behavior: 'smooth'}); }); };   // les caselles sempre a la vista, damunt del teclat
-    const llegeix = () => say(r.t + '. ' + P.slice(0, np).map(ptx).join(' '));
-    const seg = i => { for (let k = i + 1; k < cel.length; k++) if (!cel[k].sep && !cel[k].fix) return k; for (let k = 0; k < cel.length; k++) if (!cel[k].sep && !cel[k].fix && !cel[k].v) return k; return i; };
-    const prova = () => { const L = cel.filter(c => !c.sep); if (L.some(c => !c.v)) return;
-      if (L.every(c => nrm(c.v) === nrm(c.ch))) { const exacte = L.every(c => c.v === c.ch.toLowerCase());
-        L.forEach(c => c.v = c.ch.toLowerCase()); act = -1; caps(); $('cx').classList.add('be'); say(r.a); try { ESP.ding(); } catch {}
-        if (!exacte) $('acc').innerHTML = 'S’escriu: ' + art + ans.map(ch => nrm(ch) !== ch.toLowerCase() ? `<b>${ch}</b>` : ch).join('');   // sense accent = bé, però es veu l'accent
-        if (!fets.includes(n)) { fets.push(n); save(); }
-        { const U = 'dia:' + idx(n) + ':' + LV, RA = QREP.acaba(U), c = $('lib').querySelector('.coin'); if (c) { c.hidden = false; c.innerHTML = RA.gla ? ESP.GLA : ESP.COIN /* v541: sense «+N» */; } if (RA.gla) try { ESP.glaVa(4200); } catch {} else { try { ESP.ding(); } catch {} setTimeout(() => { try { ESP.mesVa(3500); } catch {} }, 700); }   /* v563 (ella: «A Cc»): la moneda va sola a Reptes, on puja el número */   /* v536: cada repte i dificultat = un quadrat: gla o moneda */
-          const mk = $('lib').querySelector(`.lvn [data-l="${LV}"] i`); if (mk) mk.innerHTML = QREP.marca(U); }
-        $('npis').textContent = `Ho has endevinat amb ${np} ${np === 1 ? 'pista' : 'pistes'}${nl ? ` i ${nl} ${nl === 1 ? 'lletra' : 'lletres'} d’ajuda` : ''}!`;   // 17-12-2026 (ella, c): frase positiva, no resta res
-        setTimeout(() => { document.body.classList.add('resolt'); $('aprest').onclick = prest; }, 600); }
-      else { $('cx').classList.remove('mal'); void $('cx').offsetWidth; $('cx').classList.add('mal'); } };   // malament: tremola, les lletres es queden per corregir-les
-    KEY = k => { if (document.body.classList.contains('resolt') || act < 0) return;
-      if (k === '⌫') { if (!cel[act].v || cel[act].fix) { for (let i = act - 1; i >= 0; i--) if (!cel[i].sep && !cel[i].fix) { act = i; break; } } if (!cel[act].fix) cel[act].v = ''; caps(); return; }
-      if (cel[act].fix) act = seg(act); cel[act].v = k; act = seg(act); caps(); prova(); };
-    $('aj').onclick = () => { if (document.body.classList.contains('resolt')) return;
-      if (np < P.length) { const bk = $('shelf').lastElementChild; let from = bk && bk.tagName === 'I' ? bk.getBoundingClientRect() : null;
-        np++; $('pis').innerHTML = pist(); const li = $('pis').lastElementChild; li.classList.add('nova'); say(ptx(P[np - 1])); llibres(); caps();
-        if (from) { const to = li.getBoundingClientRect(), f = document.createElement('div'); f.className = 'vola'; f.style.cssText = `left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;background:${BC[(P.length - np + 1) % BC.length]}`; document.body.appendChild(f);
-          f.animate([{transform: 'translate(0,0) rotate(0)'}, {transform: `translate(${to.left + 20 - from.left}px,${to.top - from.top}px) rotate(200deg) scale(.6)`, opacity: .2}], {duration: 650, easing: 'cubic-bezier(.4,0,.3,1)'}).onfinish = () => f.remove(); }
-        return; }
-      const k = cel.findIndex(c => !c.sep && !c.fix && c.v !== c.ch.toLowerCase()); if (k < 0) return; cel[k].v = cel[k].ch.toLowerCase(); cel[k].fix = true; nl++; if (act === k) act = seg(k); caps(); prova(); };   // sense pistes noves: posa una lletra
-    $('lib').querySelectorAll('.lvn button').forEach(b => b.onclick = () => { if (document.body.classList.contains('resolt') || +b.dataset.l === LV) return; try { localStorage.setItem('quebiroc-repte-nivell', b.dataset.l); } catch {} show(n, false); });
-    $('lib').querySelector('.spk').onclick = llegeix; setTimeout(llegeix, anim ? 700 : 200); llibres(); caps();
-    if (done) $('lib').querySelector('.dtt').textContent += ' · ✓ resolt'; };
-  let KEY = () => {};
-  const KB = [['q','w','e','r','t','y','u','i','o','p'], ['a','s','d','f','g','h','j','k','l','ç'], ['z','x','c','v','b','n','m','·','⌫'], ['à','è','é','í','ï','ò','ó','ú','ü']];
-  $('kb').innerHTML = KB.map((r, i) => `<div class="kr">${r.map(k => `<button type="button" class="k${k === '⌫' ? ' del' : ''}${i === 3 ? ' acc' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'Esborra' : k}">${k}</button>`).join('')}</div>`).join('');
-  $('kb').addEventListener('click', e => { const b = e.target.closest('.k'); if (b) KEY(b.dataset.k); });
-  addEventListener('keydown', e => { if (!document.body.classList.contains('escriu')) return; if (e.key === 'Backspace') KEY('⌫'); else if (/^[a-zà-üç·]$/i.test(e.key)) KEY(e.key.toLowerCase()); });
-  const MGRIS = (typeof ESP !== 'undefined' && ESP.GLAG) || /* v464: gla grisa; abans la moneda de 50 grisa */ '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#e4e7e3" stroke="#9aa39a" stroke-width="6"/><text x="50" y="64" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="800" font-size="40" fill="#8a918a">50</text></svg>';   // 23-12-2026 (ella): cada sobre porta la seva moneda de 50: grisa = per guanyar, daurada = guanyada
-  const monF = () => { try { return JSON.parse(localStorage.getItem('quebiroc-reptes-fets')) || []; } catch { return []; } };
-  const prest = () => { document.body.classList.add('dies'); $('fora').hidden = true; $('dins').hidden = false; document.body.classList.remove('resolt', 'escriu'); $('shelf').classList.remove('pist'); books();
-    const L = []; for (let k = 0; k < R.length; k++) L.push(avui - k);   // ella (17-12-2026): s'han de veure els reptes dels dies anteriors; tants dies com reptes, sense repetir-ne cap
-    $('lib').innerHTML = `<h1 class="lt">Dies anteriors</h1><div class="prest-grid">${L.filter(n => n !== avui /* v589: la carta d’avui va sola, a la bústia */).map(n => `<button class="pc${fets.includes(n) ? ' fet' : ''}" type="button" data-n="${n}"><span class="env">✉️</span><span class="pcm">${QREP.mini([0, 1].map(l => 'dia:' + idx(n) + ':' + l))}</span><span>${n === avui ? 'Avui' : DIES[new Date(n * DAY + 12 * 36e5).getDay()]}<small>${nomDia(n).split(' ').slice(1).join(' ')}</small></span></button>`).join('')}</div>`;
-    $('lib').querySelectorAll('.pc').forEach(b => b.onclick = () => show(+b.dataset.n, true)); };
-  $('vprest').onclick = prest;
-  // ANIMACIÓ: carta que surt → la Queralt l'agafa → puja pel tronc → entra al forat → biblioteca
-  let busy = false;
-  $('bus').onclick = () => { if (busy) return; if (!nova) { goIn(avui, true); return; } busy = true; $('bus').classList.remove('nova');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce) { goIn(avui, true); return; }
-    $('flag').animate([{transform: 'rotate(0)'}, {transform: 'rotate(90deg)'}], {duration: 400, fill: 'forwards'});
-    const c = $('carta'), q = $('q');
-    c.animate([{transform: 'translate(-50%,-50%) scale(0)'}, {transform: 'translate(-50%,-180%) scale(1.3) rotate(-8deg)'}], {duration: 600, easing: 'cubic-bezier(.2,1.4,.4,1)', fill: 'forwards'});
-    try { ESP.ding(); } catch {}
-    q.style.opacity = 1;
-    const p1 = q.animate([{left: '92%', top: '78%'}, {left: '72%', top: '66%'}], {duration: 700, delay: 500, easing: 'ease-out', fill: 'forwards'});
-    p1.onfinish = () => { c.animate([{left: '69%', top: '55%'}, {left: '72%', top: '58%', transform: 'translate(-50%,-50%) scale(.7)'}], {duration: 250, fill: 'forwards'});
-      // la Queralt (amb la carta) corre fins al tronc i hi puja
-      const steps = [{left: '72%', top: '66%'}, {left: '46%', top: '72%'}, {left: '42%', top: '56%'}, {left: '39%', top: '55%', transform: 'translate(-50%,-50%) scale(.3)', opacity: 0}];
-      q.animate(steps, {duration: 1500, delay: 250, easing: 'ease-in-out', fill: 'forwards'});
-      c.animate([{left: '72%', top: '58%'}, {left: '46%', top: '64%'}, {left: '42%', top: '48%'}, {left: '39%', top: '55%', transform: 'translate(-50%,-50%) scale(.2)', opacity: 0}], {duration: 1500, delay: 250, easing: 'ease-in-out', fill: 'forwards'})
-        .onfinish = () => { $('fora').style.opacity = 0; setTimeout(() => { $('fora').style.opacity = ''; goIn(avui, true); busy = false; }, 450); }; }; };
-  if (location.hash === '#prest') prest(); else if (location.hash === '#avui') goIn(avui, true);   /* v587: la bústia ara és a Reptes i obre el repte directament; la pantalla del roure de dia queda guardada (sense #) */
-  $('dant').onclick = prest;
-})();
+{ const I = {"jer": "<svg class=\"ic\" viewBox=\"0 0 56 56\"><circle cx=\"13\" cy=\"28\" r=\"9\" fill=\"#ffd45e\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 23v10M23 28h10\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M37 26q0-9 8-9t8 9q-1 3-3 3v10H40V29q-3 0-3-3z\" fill=\"#d9a05c\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "log": "<svg class=\"ic\" viewBox=\"0 0 56 56\"><path d=\"M13 42C2 30 16 20 26 28S46 40 45 24S28 8 24 16\" fill=\"none\" stroke=\"#3a2412\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M13 42C2 30 16 20 26 28S46 40 45 24S28 8 24 16\" fill=\"none\" stroke=\"#e88232\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"13\" cy=\"43\" r=\"7\" fill=\"#5f9fd6\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"14\" r=\"7\" fill=\"#ffd45e\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "car": "<svg class=\"ic\" viewBox=\"0 0 56 56\"><rect x=\"5\" y=\"13\" width=\"46\" height=\"32\" rx=\"4\" fill=\"#fff8e6\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6 15L28 33L50 15\" fill=\"none\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"33\" r=\"6\" fill=\"#d63c2c\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "ord": "<svg class=\"ic\" viewBox=\"0 0 56 56\"><rect x=\"5\" y=\"36\" width=\"13\" height=\"14\" rx=\"2\" fill=\"#ffd45e\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"21.500\" y=\"23\" width=\"13\" height=\"27\" rx=\"2\" fill=\"#e88232\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"38\" y=\"8\" width=\"13\" height=\"42\" rx=\"2\" fill=\"#4f9562\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>", "que": "<svg class=\"ic\" viewBox=\"0 0 56 56\"><rect x=\"8\" y=\"5\" width=\"40\" height=\"46\" rx=\"5\" fill=\"#fff8e6\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 21q0-9 8-9t8 8q0 5-5 7.500q-3 1.500-3 6.500\" fill=\"none\" stroke=\"#d96a1c\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"43\" r=\"3.200\" fill=\"#d96a1c\"/></svg>", "rel": "<svg class=\"ic\" viewBox=\"0 0 56 56\"><path d=\"M23 4h10M28 4v7M44 13l4 4\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"28\" cy=\"31\" r=\"20\" fill=\"#fff8e6\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 31V11A20 20 0 0 1 47.500 35z\" fill=\"#e88232\"/><circle cx=\"28\" cy=\"31\" r=\"20\" fill=\"none\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 31V17M28 31l8 5\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"/></svg>", "tap": "<svg class=\"ic\" viewBox=\"0 0 56 56\"><rect x=\"5\" y=\"8\" width=\"46\" height=\"40\" rx=\"4\" fill=\"#bfe0ef\" stroke=\"#3a2412\" stroke-width=\"2.600\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"17\" cy=\"19\" r=\"5\" fill=\"#ffd45e\"/><path d=\"M6 46L22 28L34 46z\" fill=\"#4f9562\"/><path d=\"M28 9.500h21.500v37H28z\" fill=\"#8a6a4a\"/><path d=\"M28 28h22M39 9v37M28 9v38\" stroke=\"#5c4128\" stroke-width=\"2\"/></svg>"};
+  document.getElementById('m').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => { const [j, dia, nom, ic, c] = DIA.JOCS[d], a = d === DIA.avui; return `<a class="e${a ? ' avui' : ''}" href="repte-${j}.html"><svg class="v" viewBox="0 0 162 130" preserveAspectRatio="none" aria-hidden="true"><g stroke="#7a5524" stroke-width="2.2" stroke-linejoin="round"><rect x="1.5" y="1.5" width="159" height="127" rx="7" fill="#fff3d6"/><path d="M3 3H159L88 60Q81 65 74 60z" fill="${c}"/></g></svg><div class="sg">${I[ic]}</div><b>${dia}${a ? ' · avui' : ''}</b><span class="n">${nom}</span><i>${QREP.mini([0, 1].map(n => DIA.unitat(j, n)))}</i></a>`; }).join(''); }
 </script>
 </body>
 </html>
