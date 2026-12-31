@@ -1046,3 +1046,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 31-12-2026, v599: On és?: 2×2, 3×3 i 4×4 (abans 3×3, 4×4 i 5×5).
 
 - 31-12-2026, v600: Què soc?: un sol tema (tres animals); Difícil amb cuques de llum i «Ho sé!», a prova.
+
+- 31-12-2026, v601: Què soc?, Difícil: sense rellotge ni «Ho sé!»; cada pista oberta apaga una cuca.
