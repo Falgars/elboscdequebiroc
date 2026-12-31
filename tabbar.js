@@ -147,7 +147,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
       if (!G) {
         try {
           const html = await (await fetch('index.html')).text();
-          const doc = new DOMParser().parseFromString(html, 'text/html'); if (!(window.NIV && NIV.pres)) ['', '#b48be3', '', '#2fbf71'].forEach((c, i) => { const v = c && doc.querySelectorAll('#slides .sl.sec .ch svg')[i]; if (v) v.setAttribute('stroke', c); });   /* v591: el símbol, del color de la barra */
+          const doc = new DOMParser().parseFromString(html, 'text/html');
           /* v543 (ella): a l'entrada i al «?» de casa, 4 diapositives (sense data-fora); a cada apartat, la seva i la de la moneda */ const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl:not([data-fora])')]/* v560: totes les del bosc i, al final, la butaca. Abans: .slice(window.QFALTA ? 1 : 0, (window.NIV && NIV.pres) || window.QENTRA ? 1 : 9) */ /* v558 (ella): «Com vols aprendre?» és la PRIMERA; després, les del bosc. Al racó, només la primera (v547) */ : [doc.querySelectorAll('#slides .sl.sec')[SEC], window.NIV && NIV.pres ? null : doc.querySelector('#slides .sl[data-fora="mon"]')].filter(Boolean), s = all[0]; if (window.NIV && NIV.pres && SEC !== 'tot') all.forEach(x => { const e = x.querySelector('.eq'); if (e) e.remove(); });   /* v545: al prestatge, una sola diapositiva, sense premis */
           if (!s) return;
           {   // (8-12-2026: sempre) els dibuixos de les 2 primeres diapositives tenen l'estil a la portada: el copiem (només .art/.a1-.a4 i les seves animacions)
