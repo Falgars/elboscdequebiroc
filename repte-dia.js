@@ -2,6 +2,8 @@
    Quadrat de cada nivell = unitat «dia:<joc>-<carta>:<nivell>» (QREP). El joc del dia fet → la bústia ja no té carta (`quebiroc-repte2-fets`, número del dia). */
 window.DIA = (() => {
   const JOCS = [['jeroglific', 'Diumenge', 'El jeroglífic', 'jer', '#9cc47c'], ['logica', 'Dilluns', 'Lliga caps', 'log', '#f2b84b'], ['carta', 'Dimarts', 'Una carta de…', 'car', '#ec9a5a'], ['ordre', 'Dimecres', 'Posa-ho en ordre', 'ord', '#9cc47c'], ['misteris', 'Dijous', 'Quin animal soc?', 'que', '#8fbfe0'], ['rellotge', 'Divendres', 'Contrarellotge', 'rel', '#f2b84b'], ['tapat', 'Dissabte', 'El dibuix tapat', 'tap', '#ec9a5a']];   // 0 = diumenge
+  /* PROVA (1-1-2027): mentre es trien els 7 jocs bons, carpetes numerades en lloc de sobres amb el dia. El número d'un joc NO canvia mai; joc nou = al final de JOCS i de CARPETES. PROVA = false → tornen els set sobres */
+  const PROVA = true, CARPETES = ['logica', 'carta', 'ordre', 'misteris', 'rellotge', 'tapat', 'jeroglific'];
   const CARTA = 1, K = 'quebiroc-repte2-fets', d = new Date(), dn = Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5), avui = d.getDay();
   const unitat = (j, n) => `dia:${j}-${CARTA}:${n}`, marca = (j, n) => QREP.marca(unitat(j, n));
   const llegeix = () => { try { const a = JSON.parse(localStorage.getItem(K)); return Array.isArray(a) ? a : []; } catch { return []; } };
@@ -11,5 +13,6 @@ window.DIA = (() => {
     /* si no es toca res, la gla va al roure i la moneda a Reptes; tocar la pantalla (per llegir) ho atura */
     atura(); if (!NIV.pres) T = setTimeout(() => { document.body.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}); setTimeout(() => { location.href = R.gla ? ESP.glaDesti() : 'reptes.html?mes=1'; }, 420); }, 12000); };
   document.addEventListener('pointerdown', atura, true); document.addEventListener('visibilitychange', () => { if (document.hidden) atura(); });
-  return {JOCS, avui, marca, unitat, fi, atura};
+  if (PROVA) { const j = (location.pathname.match(/repte-(\w+)\.html/) || [])[1], n = CARPETES.indexOf(j) + 1, h = document.querySelector('#ini h1'), c = document.getElementById('cartes'); if (n && h) h.textContent = 'Joc ' + n; if (c) c.textContent = '📁 Els altres jocs'; }
+  return {PROVA, CARPETES, JOCS, avui, marca, unitat, fi, atura};
 })();
