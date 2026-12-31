@@ -43,10 +43,18 @@ CA=[[('Soc blanca i freda.|Guardo el menjar.','la nevera',[['el forn','El forn �
  ('Tallo el pa.|Vaig al costat de la forquilla.','el ganivet',[['la cullera','La cullera no talla.'],['el got','El got no talla.'],['la paella','La paella no talla.']]),
  ('Tinc terra a dins.|Hi creix una planta.','el test',[['el plat','Al plat hi ha menjar.'],['la motxilla','A la motxilla no hi viu cap planta.'],['l’ampolla','A l’ampolla hi ha aigua o suc.']])]]
 CD=['cui20|nevera','mjd20|cadira','cui20|aixeta','hab20|mirall','hab20|coixí'],['hab20|rentadora','hab20|despertador','mjd20|cortina','cui20|ganivet','jar16|test']
-MIS=[[
+# Guardat (animal, cosa i persona barrejats): els textos serviran per a cartes d'un sol tema
+MIS_BARREJAT=[[
  dict(t='Quin animal soc?',a='el camell',d='🐫',o=['el camell','el cangur','l’elefant','el lleó'],p=['Visc en llocs molt secs.','Soc gran i tinc quatre potes.','Puc estar molts dies sense beure.','Porto persones i coses.','Tinc dos geps a l’esquena.']),
  dict(t='Quina cosa soc?',a='el paraigua',d='☂️',o=['el paraigua','la porta','la maleta','l’abric'],p=['Soc a moltes cases.','M’obres i em tanques.','M’agafes amb la mà.','Em portes quan fa mal temps.','Amb mi, no et mulles.']),
  dict(t='Qui soc?',a='Antoni Gaudí',d='🏛️',o=['Antoni Gaudí','Pau Casals','Salvador Dalí','Mercè Rodoreda'],p=['Vaig viure a Barcelona.','Vaig fer cases molt diferents de les altres.','A les meves cases hi ha formes de la natura.','Vaig fer la Pedrera.','També vaig fer el parc Güell.'])],[
  dict(t='Quin animal soc?',a='el pingüí',art='el',w='pingüí',d='🐧',p=['Visc sobretot a l’hemisferi sud.','Menjo peix.','Nedo molt bé.','Tinc ales, però no volo.','Soc blanc i negre.']),
  dict(t='Quina cosa soc?',a='la clau',art='la',w='clau',d='🔑',p=['Soc petita.','Soc de metall.','Em portes a la butxaca o a la bossa.','Si em perds, tens un problema.','Obro i tanco la porta.']),
  dict(t='Qui soc?',a='Dalí',art='',w='Dalí',d='🎨',p=['Vaig néixer l’any 1904, a Figueres.','Vaig viure molts anys a Portlligat.','Vaig ser pintor.','Portava un bigoti molt llarg.','En un quadre meu hi ha rellotges tous.'])]]
+MIS=[[
+ dict(t='Quin animal soc?',a='el camell',d='🐫',o=['el camell','el cangur','l’elefant','el lleó'],p=['Visc en llocs molt secs.','Soc gran i tinc quatre potes.','Puc estar molts dies sense beure.','Porto persones i coses.','Tinc dos geps a l’esquena.']),
+ dict(t='Quin animal soc?',a='el conill',d='🐇',o=['el conill','el gat','la granota','l’ovella'],p=['Soc petit.','Tinc pèl.','Menjo herba.','Visc en un cau, sota terra.','Tinc les orelles molt llargues.']),
+ dict(t='Quin animal soc?',a='la tortuga',d='🐢',o=['la tortuga','la granota','la serp','la gallina'],p=['Neixo d’un ou.','Puc viure molts anys.','Tinc quatre potes.','Camino a poc a poc.','Tinc una closca molt dura.'])],[
+ dict(t='Quin animal soc?',a='el pingüí',art='el',w='pingüí',d='🐧',p=['Visc sobretot a l’hemisferi sud.','Menjo peix.','Nedo molt bé.','Tinc ales, però no volo.','Soc blanc i negre.']),
+ dict(t='Quin animal soc?',a='l’eriçó',art='l’',w='eriçó',d='🦔',p=['Surto de nit.','Menjo insectes i cucs.','A l’hivern, dormo molt.','Quan tinc por, faig una bola.','Tinc punxes a l’esquena.']),
+ dict(t='Quin animal soc?',a='el pop',art='el',w='pop',d='🐙',p=['Visc al mar.','No tinc ossos.','Tinc tres cors.','Puc canviar de color.','Tinc vuit braços.'])]]
