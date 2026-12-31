@@ -1040,3 +1040,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 31-12-2026, v596: «ON ÉS?» a Seguim jugant, al lloc de Paraula amagada (guardada). Mamífers nous i restaurant, a Cops de vent i a Lletres que volen.
 
 - 31-12-2026, v597: la pàgina antiga de Paraula amagada, fora de la web; còpia a `pendent/`.
+
+- 31-12-2026, v598: On és?: graelles 3×3, 4×4 i 5×5 (abans 12, 20 i 30 dibuixos).
