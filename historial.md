@@ -1036,3 +1036,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 31-12-2026, v594: NORMA: les sèries amb un ordre fix (dies, mesos, estacions, abecedari), sempre seguides. La sèrie: abans, a Mitjà i Difícil, saltava dies o anava enrere. «Repeteix l'ordre» tret d'aquests temes. Repte del dia: prova de Posa-ho en ordre a `eines/`.
 
 - 31-12-2026, v595: REPTE DEL DIA, «set dies, set jocs», publicat (una carta de cada joc). Joc nou de lògica, «Lliga caps» (dilluns). SILUETES a Seguim jugant, al lloc de Parelles de temes. Guardat: el Repte del dia d'abans (reptes-dia-antic.html).
+
+- 31-12-2026, v596: «ON ÉS?» a Seguim jugant, al lloc de Paraula amagada (guardada). Mamífers nous i restaurant, a Cops de vent i a Lletres que volen.
