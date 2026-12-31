@@ -11,7 +11,7 @@ def tria(dia,nom,tema,dades,seg,tip):
     for a,b in(('@@DIA',dia),('@@NOM',nom),('@@TEMA',tema),('@@DADES',js(dades)),('@@SEG',js(seg)),('@@TIP',js(tip))):H=H.replace(a,b)
     return H
 P={'logica':tria('Dilluns','Lliga caps','Llegeix i pensa',LOG,[0,0],'log'),'carta':tria('Dimarts','Una carta de…','Londres',LON,[0,0],'car'),'ordre':open('plantilla-ordre.html').read(),
- 'misteris':open('plantilla-misteris.html').read().replace('@@DADES',js(MIS)),'rellotge':tria('Divendres','Contrarellotge','Coses de casa',[casa(0),casa(1)],[70,50],'car'),'tapat':open('plantilla-tapat.html').read(),'jeroglific':open('plantilla-jeroglific.html').read()}
+ 'misteris':open('plantilla-misteris.html').read().replace('@@DADES',js(MIS)).replace('@@DIB',js(MDIB)),'rellotge':tria('Divendres','Contrarellotge','Coses de casa',[casa(0),casa(1)],[70,50],'car'),'tapat':open('plantilla-tapat.html').read(),'jeroglific':open('plantilla-jeroglific.html').read()}
 FL='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#5c3510" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 EST='''#app{height:100svh!important}.nv em .qmk{--qs:30px}.nv em .qmk b{color:#fff!important}
 #surt{position:absolute;left:14px;top:12px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:3}#ini h1{left:auto!important;right:104px;top:-50px!important}
@@ -32,6 +32,7 @@ for j,H in P.items():
     H=una(H,"$('pr').innerHTML = fets[k] > 1 ? MON : GLA;","DIA.fi(JOC, k);")
     H=re.sub(r'<div class="dos">(.*?)</div>',r'\1',H);H,n=re.subn(r'<button class="b" id="alt"></button><button class="b c" id="torna">Torna a jugar</button>','<div class="fin"><button class="b" id="alt"></button><a class="b c" href="reptes-dia.html#prest">Un altre joc</a><button class="b c" id="torna" aria-label="Torna a jugar">↻</button></div>',H);assert n==1,j
     H=una(H,'<section class="pan" id="ini">',f'<section class="pan" id="ini"><a id="surt" href="reptes.html" aria-label="Torna a Reptes">{FL}</a>')
+    if j=='misteris':H=una(H,"DIA.marca(JOC, i)","DIA.marca(JOC, +e.closest('.nv').dataset.n)")
     i=H.index('id="ini"');e=H.index('</section>',i);H=H[:e]+'<a id="cartes" href="reptes-dia.html#prest">✉️ Les altres cartes</a>'+H[e:]
     i=H.index('<script>\n{');H=H[:i]+'<script src="simbols.js"></script><script src="colors-data.js"></script><script src="espurnes.js"></script><script src="repte-dia.js"></script>\n'+H[i:]
     assert '@@' not in H,(j,re.findall('@@\w+',H));open(A+f'repte-{j}.html','w').write(H)

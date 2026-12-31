@@ -57,4 +57,9 @@ MIS=[[
  dict(t='Quin animal soc?',a='la tortuga',d='🐢',o=['la tortuga','la granota','la serp','la gallina'],p=['Neixo d’un ou.','Puc viure molts anys.','Tinc quatre potes.','Camino a poc a poc.','Tinc una closca molt dura.'])],[
  dict(t='Quin animal soc?',a='el pingüí',art='el',w='pingüí',d='🐧',p=['Visc sobretot a l’hemisferi sud.','Menjo peix.','Nedo molt bé.','Tinc ales, però no volo.','Soc blanc i negre.']),
  dict(t='Quin animal soc?',a='l’eriçó',art='l’',w='eriçó',d='🦔',p=['Surto de nit.','Menjo insectes i cucs.','A l’hivern, dormo molt.','Quan tinc por, faig una bola.','Tinc punxes a l’esquena.']),
- dict(t='Quin animal soc?',a='el pop',art='el',w='pop',d='🐙',p=['Visc al mar.','No tinc ossos.','Tinc tres cors.','Puc canviar de color.','Tinc vuit braços.'])]]
+ dict(t='Quin animal soc?',a='el pop',art='el',w='pop',d='🐙',p=['Visc al mar.','No tinc ossos.','Tinc tres cors.','Puc canviar de color.','Tinc vuit braços.'])],[
+ dict(t='Quin animal soc?',a='la girafa',art='la',w='girafa',d='🦒',p=['Visc a l’Àfrica.','Menjo fulles dels arbres.','Tinc taques a la pell.','Tinc les potes molt llargues.','Tinc el coll molt llarg.']),
+ dict(t='Quin animal soc?',a='el dofí',art='el',w='dofí',d='🐬',p=['Visc al mar.','Visc en grup.','Menjo peix.','Soc un mamífer i respiro aire.','Faig salts fora de l’aigua.']),
+ dict(t='Quin animal soc?',a='la granota',art='la',w='granota',d='🐸',p=['Neixo dins de l’aigua.','Quan soc petita, tinc cua.','Menjo insectes.','Tinc la pell humida.','Faig salts molt llargs.'])]]
+# ordre de MIS: fàcil, difícil, mitjà. MDIB: dibuix de cada resposta del fàcil
+MDIB={'el camell':'🐫','el cangur':'🦘','l’elefant':'🐘','el lleó':'🦁','el conill':'🐇','el gat':'🐈','la granota':'🐸','l’ovella':'🐑','la tortuga':'🐢','la serp':'🐍','la gallina':'🐔'}

@@ -29,7 +29,7 @@ main{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(140
 <div id="app"><header><a href="reptes.html" aria-label="Torna a Reptes">@@FL</a><h1>Set dies, set jocs</h1></header><main id="m"></main></div>
 <script>
 { const I = @@I;
-  document.getElementById('m').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => { const [j, dia, nom, ic, c] = DIA.JOCS[d], a = d === DIA.avui; return `<a class="e${a ? ' avui' : ''}" href="repte-${j}.html"><svg class="v" viewBox="0 0 162 130" preserveAspectRatio="none" aria-hidden="true"><g stroke="#7a5524" stroke-width="2.2" stroke-linejoin="round"><rect x="1.5" y="1.5" width="159" height="127" rx="7" fill="#fff3d6"/><path d="M3 3H159L88 60Q81 65 74 60z" fill="${c}"/></g></svg><div class="sg">${I[ic]}</div><b>${dia}${a ? ' · avui' : ''}</b><span class="n">${nom}</span><i>${QREP.mini([0, 1].map(n => DIA.unitat(j, n)))}</i></a>`; }).join(''); }
+  document.getElementById('m').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => { const [j, dia, nom, ic, c] = DIA.JOCS[d], a = d === DIA.avui; return `<a class="e${a ? ' avui' : ''}" href="repte-${j}.html"><svg class="v" viewBox="0 0 162 130" preserveAspectRatio="none" aria-hidden="true"><g stroke="#7a5524" stroke-width="2.2" stroke-linejoin="round"><rect x="1.5" y="1.5" width="159" height="127" rx="7" fill="#fff3d6"/><path d="M3 3H159L88 60Q81 65 74 60z" fill="${c}"/></g></svg><div class="sg">${I[ic]}</div><b>${dia}${a ? ' · avui' : ''}</b><span class="n">${nom}</span><i>${QREP.mini((j === 'misteris' ? [0, 2, 1] : [0, 1]).map(n => DIA.unitat(j, n)))}</i></a>`; }).join(''); }
 </script>
 </body>
 </html>
