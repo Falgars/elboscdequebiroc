@@ -21,11 +21,13 @@ def branch():
     tw=('<path d="M346 440 q-22 -8 -30 -26" /><path d="M336 350 q14 -12 30 -10" /><path d="M290 522 q-6 -18 -22 -24" />')
     leaves=''.join(f'<path d="M{x} {y} q{dx} -14 {dx*1.8} -6 q-{dx*.8} 12 -{dx*1.8} 6z" fill="{c}"/>' for x,y,dx,c in
         [(316,414,-10,'#2f6f3f'),(366,340,10,'#2a6438'),(268,500,-10,'#2f6f3f'),(330,296,8,'#2f6f3f'),(244,512,-8,'#2f6f3f')])
-    return (f'<path d="{up}" stroke="#4a2c12" stroke-width="30" fill="none" stroke-linecap="round"/>'
-            f'<path d="{lf}" stroke="#4a2c12" stroke-width="26" fill="none" stroke-linecap="round"/>'
-            f'<path d="{up}" stroke="#6b4220" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/>'
-            f'<path d="{lf}" stroke="#6b4220" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>'
-            f'<g stroke="#4a2c12" stroke-width="6" fill="none" stroke-linecap="round">{tw}</g>'+leaves+robin(318,494,1.45))
+    # 31-12-2026 (v590): la branca és d'un CIRERER D'ARBOÇ, fet amb eines/esbos-niu/cim.py. ABANS:
+    # return (f'<path d="{up}" stroke="#4a2c12" stroke-width="30" fill="none" stroke-linecap="round"/>'
+    # f'<path d="{lf}" stroke="#4a2c12" stroke-width="26" fill="none" stroke-linecap="round"/>'
+    # f'<path d="{up}" stroke="#6b4220" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/>'
+    # f'<path d="{lf}" stroke="#6b4220" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>'
+    # f'<g stroke="#4a2c12" stroke-width="6" fill="none" stroke-linecap="round">{tw}</g>'+leaves+robin(318,494,1.45))
+    return open('../esbos-niu/branca-cim.svg').read()+robin(318,494,1.45)
 def make(k):
     P=PAL[k]
     g=f'<linearGradient id="sk{k}" x1="0" x2="0" y1="0" y2="1">'+''.join(f'<stop offset="{o}" stop-color="{c}"/>' for o,c in zip((0,.45,.8,1),P['sky']))+'</linearGradient>'
