@@ -115,7 +115,7 @@ const treu = t => [...t.normalize('NFD').replace(/c\u0327/g, 'ç').replace(/[\u0
 const MAX = 6, Q = () => N[k][t]; let t = 0, res = [], queden = MAX;
 const maj = x => x[0].toUpperCase() + x.slice(1);
 const punts = () => { $('bot').innerHTML = [0,1,2,3,4].map(i => `<i class="${res[i] === undefined ? '' : res[i] ? 'be' : 'no'}"></i>`).join(''); };
-const vides = () => { $('viu').innerHTML = [...Array(MAX)].map((_, i) => FULLA('#e88232', 0).replace('<svg', `<svg class="${i < queden ? '' : 'f'}"`)).join(''); $('viu').setAttribute('aria-label', `Queden ${queden} fulles`); $('ful').className = queden ? '' : 'buit'; $('aj').textContent = queden ? '💡 Una lletra' : 'No ho sé'; };
+const vides = () => { $('viu').innerHTML = [...Array(MAX)].map((_, i) => FULLA('#e88232', 0).replace('<svg', `<svg class="${i < queden ? '' : 'f'}"`)).join(''); $('viu').setAttribute('aria-label', `Queden ${queden} fulles`); $('ful').className = queden ? '' : 'buit'; $('aj').textContent = queden ? '💡 Una lletra' : '💡 La resposta'; };
 const posa = () => { $('dib').innerHTML = Q().d; $('ful').className = ''; $('ful').innerHTML = [...Array(12)].map((_, i) => `<button data-i="${i}" aria-label="Fulla ${i + 1}">${FULLA(['#e88232','#d9a03a','#c9611a'][(i * 2 + (i >> 2)) % 3], (i * 53) % 70 - 35)}</button>`).join(''); };
 const tot = () => { $('ful').className = ''; $('ful').querySelectorAll('button').forEach((b, i) => { b.style.transitionDelay = i * 35 + 'ms'; b.className = 'o'; }); };
 const caselles = () => { $('cas').innerHTML = '<span>' + Q().art + '</span>' + [...Q().w].map((_, i) => `<i class="${i === w.length ? 'a' : ''}">${w[i] || ''}</i>`).join(''); };

@@ -1058,3 +1058,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 31-12-2026, v605: Què soc?: al Fàcil i al Mitjà, les cinc pistes juntes, perquè només hi hagi una resposta correcta.
 
 - 31-12-2026, v606: Què soc?, Mitjà: quatre paraules per tocar, sense dibuixos; fora «No ho sé».
+
+- 31-12-2026, v607: «Què soc?» passa a dir-se «Quin animal soc?»; a El dibuix tapat, «La resposta» en lloc de «No ho sé».
