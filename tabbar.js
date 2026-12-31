@@ -7,6 +7,12 @@
     ['gram', '#1fa9d6', 'gramatica.html', 'Gramàtica', `<path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/><path d="M5 19l4-1"/>`],   // GRAMÀTICA (8-12-2026, ella): només un llapis
     ['rep', '#a77bf3', 'reptes.html', 'Reptes', `<path d="M9.8 19h4.4M10.6 22h2.8"/><path d="M12 6.5a4.8 4.8 0 0 0-2.9 8.6c.5.4.7.9.7 1.4V17h4.4v-.5c0-.5.2-1 .7-1.4A4.8 4.8 0 0 0 12 6.5z"/><path d="M12 1.5v2M4.6 4.6l1.4 1.4M19.4 4.6 18 6M2 11.3h2M20 11.3h2"/>`],   // REPTES (8-12-2026, ella): una bombeta amb ratlletes de llum (pensar, idea)
   ];
+  // v591 (31-12-2026, ella): AL BOSC, a la barra hi ha els PREMIS (es veu què falta omplir). Al racó, els símbols de sempre. Els símbols (llibre, bafarades, llapis, bombeta) expliquen cada apartat a les diapositives.
+  const BOSC = !(window.NIV && NIV.pres), COLB = {com: '#b48be3', rep: '#2fbf71'}, PRB = {
+    voc: ['6 3 88 92', '<path d="M50 7L62 37L94 39L69 59L77 91L50 73L23 91L31 59L6 39L38 37Z" fill="#ffd84a" stroke="#7a4a00" stroke-width="5" stroke-linejoin="round"/>'],
+    com: ['-16.5 -16.5 33 33', [0, 1, 2, 3, 4, 5].map(i => `<ellipse cy="-7.6" rx="4.8" ry="7.8" transform="rotate(${i * 60})" fill="#b48be3" stroke="#7b55b8" stroke-width=".9"/>`).join('') + '<circle r="4" fill="#f6f2ff"/>'],
+    gram: ['-18.5 -16 37 32', '<defs><linearGradient id="barpm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ecff"/><stop offset=".5" stop-color="#4f93d6"/><stop offset="1" stop-color="#1f4f80"/></linearGradient></defs><ellipse rx="17" ry="11.5" fill="url(#barpm)" stroke="#cfe6ff" stroke-width="1.3"/><ellipse cx="-6" cy="-4" rx="6" ry="3" fill="#fff" opacity=".7"/>'],
+    rep: ['-11 -17 22 33', '<path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#e0a04a" stroke="#7a4f1c" stroke-width="1.2"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#8a5a34" stroke="#c99a6a" stroke-width=".9"/><path d="M0 -11v-4" stroke="#c99a6a" stroke-width="2" stroke-linecap="round"/>']};
   const css = `
 .tabbar{position:fixed;z-index:50;left:0;right:0;bottom:0;top:auto;display:grid;grid-template-columns:60px repeat(4,minmax(0,1fr));gap:2px;align-items:center;
   padding:7px 3px max(8px,env(safe-area-inset-bottom));background:#0b2219;border-top:2px solid #f2c14e;box-shadow:0 -8px 24px rgba(0,0,0,.25);font-family:Quicksand,system-ui,sans-serif}
@@ -16,6 +22,7 @@
 .tabbar svg{width:32px;height:32px;fill:none;stroke:var(--tc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a[aria-current=page]{background:var(--tc);border-color:#f2c14e;box-shadow:0 0 0 2px rgba(242,193,78,.35),0 4px 0 rgba(0,0,0,.35);transform:translateY(-3px)}
 .tabbar a[aria-current=page] svg{stroke:#fff}
+.tabbar a.prm svg,.tabbar a.prm[aria-current=page] svg{width:36px;height:36px;margin:-2px 0;stroke:none}.tabbar a.prm[aria-current=page]{background:#fff3d6;border-color:var(--tc);color:#2f1d0c}
 /* CASA SENSE PARAULA (8-12-2026, v200, ella): botó quadrat i més petit; així les 4 paraules tenen més lloc */
 .tabbar a.home{width:56px;height:56px;min-height:0;padding:0;justify-self:center;align-content:center}.tabbar a.home svg{width:34px;height:34px}.tabbar a.home[aria-current=page]{transform:none}
 .tabbar a:active{transform:scale(.95)}
@@ -28,8 +35,8 @@ body.has-tabbar .install{bottom:calc(92px + env(safe-area-inset-bottom))}
   const here = document.body.dataset.tab;
   const nav = document.createElement('div');
   nav.className = 'tabbar'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Seccions');
-  nav.innerHTML = tabs.map(([id, col, href, label, ico]) =>
-    `<a href="${href}" data-k="${id}" style="--tc:${col}"${id === 'pres' ? ` class="home" aria-label="${label}"` : ''}${id === here ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg>${id === 'pres' ? '' : label}</a>`).join('');
+  nav.innerHTML = tabs.map(([id, col, href, label, ico]) => { const pr = BOSC && PRB[id];
+    return `<a href="${href}" data-k="${id}" style="--tc:${BOSC && COLB[id] || col}"${id === 'pres' ? ` class="home" aria-label="${label}"` : pr ? ' class="prm"' : ''}${id === here ? ' aria-current="page"' : ''}><svg viewBox="${pr ? pr[0] : '0 0 24 24'}" aria-hidden="true">${pr ? pr[1] : ico}</svg>${id === 'pres' ? '' : label}</a>`; }).join('');
   // PORTADA SENSE BARRA DE BAIX (8-12-2026, ella, consell d'un informàtic): la portada és l'entrada; «Entra al bosc» ja hi porta
   if (!/(^|\/)(index\.html)?$/.test(location.pathname)) { document.body.appendChild(nav); document.body.classList.add('has-tabbar'); }
   // v576 (30-12-2026, ella: «Pot ser que la clariana no refresqui?»): les 6 pantalles principals es posen al dia SOLES. a) En tornar enrere, el mòbil ensenya la pàgina «congelada» d'abans: si mentrestant ha canviat res del progrés, es torna a carregar. b) Si la pàgina ha estat més de 30 minuts amagada, també (premis i versió nova).
@@ -140,7 +147,7 @@ body.toplevel header .back{display:none}body.toplevel header{grid-template-colum
       if (!G) {
         try {
           const html = await (await fetch('index.html')).text();
-          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const doc = new DOMParser().parseFromString(html, 'text/html'); if (!(window.NIV && NIV.pres)) ['', '#b48be3', '', '#2fbf71'].forEach((c, i) => { const v = c && doc.querySelectorAll('#slides .sl.sec .ch svg')[i]; if (v) v.setAttribute('stroke', c); });   /* v591: el símbol, del color de la barra */
           /* v543 (ella): a l'entrada i al «?» de casa, 4 diapositives (sense data-fora); a cada apartat, la seva i la de la moneda */ const all = SEC === 'tot' ? [...doc.querySelectorAll('#slides .sl:not([data-fora])')]/* v560: totes les del bosc i, al final, la butaca. Abans: .slice(window.QFALTA ? 1 : 0, (window.NIV && NIV.pres) || window.QENTRA ? 1 : 9) */ /* v558 (ella): «Com vols aprendre?» és la PRIMERA; després, les del bosc. Al racó, només la primera (v547) */ : [doc.querySelectorAll('#slides .sl.sec')[SEC], window.NIV && NIV.pres ? null : doc.querySelector('#slides .sl[data-fora="mon"]')].filter(Boolean), s = all[0]; if (window.NIV && NIV.pres && SEC !== 'tot') all.forEach(x => { const e = x.querySelector('.eq'); if (e) e.remove(); });   /* v545: al prestatge, una sola diapositiva, sense premis */
           if (!s) return;
           {   // (8-12-2026: sempre) els dibuixos de les 2 primeres diapositives tenen l'estil a la portada: el copiem (només .art/.a1-.a4 i les seves animacions)

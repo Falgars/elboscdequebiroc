@@ -1026,3 +1026,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 31-12-2026, v589: Reptes, al bosc: prestatge amb sobres dins del forat de la Queralt; tocar el forat = les cartes d'altres dies, tocar la bústia = sempre la d'avui (que ja no surt a la llista). Decidit «Set dies, set jocs» (un joc per dia, set sobres); es farà joc per joc.
 
 - 31-12-2026, v590: EL CIM DEL BIEL: el Biel seu en un cirerer d'arboç (abans, una branca nua); al foc de camp del cim, el mateix arbre amb el niu al peu, buit i entre les arrels. Vídeos del cim i de la cabana refets amb l'arbre nou. Reptes, decidit: botons Fàcil / Difícil quan s'obre la carta; als set jocs, mateix tema i solucions diferents; tres models segons l'activitat; divendres, rellotge als dos nivells. Prova del jeroglífic a `eines/`. Pensant-hi: un arbre per apartat.
+
+- 31-12-2026, v591: BARRA DEL BOSC amb els premis en lloc dels símbols, perquè es vegi què falta omplir; Comunicació lila i Reptes verd, també a les diapositives. El racó, igual que abans. Esbossos: `eines/esbos-barra/`.
