@@ -10,7 +10,7 @@
 <style>
 /* ON ÉS? (31-12-2026, idea d'ella): 3r joc de «Seguim jugant», al lloc de Paraula amagada (reptes-sis.html, guardada: s'assemblava a un joc conegut).
    Molts dibuixos barrejats de tot el Vocabulari; surt una paraula, escrita i dita, i s'ha de trobar i tocar. El dibuix trobat desapareix i n'apareix un altre.
-   Fàcil 3×3 i 10 paraules, sense rellotge (nota sobre 10) · Mitjà 4×4 i Difícil 5×5 (ella): quants en trobes en 60 s? (rècord propi). Mai dos dibuixos que s'assemblin alhora (grups, a eines/ones/build.js). */
+   Fàcil 2×2 i 10 paraules, sense rellotge (nota sobre 10) · Mitjà 3×3 i Difícil 4×4 (ella): quants en trobes en 60 s? (rècord propi). Mai dos dibuixos que s'assemblin alhora (grups, a eines/ones/build.js). */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;height:100%}
 body{font:18px/1.4 Quicksand,system-ui,sans-serif;color:#2a1a0e;background:#fdf0e6;height:100svh;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
@@ -81,7 +81,7 @@ body.fi #fi{display:flex}
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const NS = [9, 16, 25], CO = [3, 4, 5], T = [0, 60, 60], NP = 10;   // dibuixos, columnes i segons de cada nivell; NP = paraules a Fàcil
+  const NS = [4, 9, 16], CO = [2, 3, 4], T = [0, 60, 60], NP = 10;   // dibuixos, columnes i segons de cada nivell; NP = paraules a Fàcil
   const VEU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#ef8a25"/><path d="M16 9q2 3 0 6M18.600 6.500q4 5.500 0 11" stroke="#ef8a25" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
   const say = t => { try { sayCa(t, null, .95); } catch {} };
   let mateixa = false, llavor = 1, dau = 1;   /* v501 (ella, 27-12-2026): «↻ Torna a començar» = LA MATEIXA PARTIDA («quan torno a començar, ho vull superar»); «Torna a jugar» = una de nova */
