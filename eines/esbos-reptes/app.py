@@ -13,6 +13,13 @@ o['r1']=S['taula'](251,136,262,86,'Seguim|jugant','j',30,claus=0,ix=50).replace(
 o['r2']=S['taula'](251,250,262,82,'Curiositats','c',28,claus=0,ix=48)
 o['fanal']=B['mir'](B['branqueta'](388,210))+B['fanal'](58,268,208,140,1.1)
 q0=B['queralt'];B['queralt']=lambda *a:'<g class="rq0">'+q0(*a)+'</g>';o['forat']=B['forat'](80,418,1.32);B['queralt']=q0
+# v589: el prestatge dels sobres (cartes d'altres dies), dins del forat, i la Queralt una mica més petita a sota
+def _sob(x,r,c):return f'<g transform="translate({x} -13) rotate({r}) scale(.8)"><rect x="-13" y="-19" width="26" height="19" rx="2" fill="#fff3d6" stroke="#7a5524" stroke-width="1.5"/><path d="M-12.5 -18.5H12.5L0 -8z" fill="{c}" stroke="#7a5524" stroke-width="1.5" stroke-linejoin="round"/></g>'
+_pre='<ellipse cx="0" cy="-16" rx="40" ry="26" fill="#ffcf6b" opacity=".28"/>'+''.join(_sob(*t) for t in ((-23,-7,'#f2b84b'),(-14,5,'#ec9a5a'),(-5,-4,'#9cc47c'),(4,6,'#8fbfe0'),(13,-5,'#f2b84b'),(22,7,'#ec9a5a')))+'<path d="M-36 -13H36V-8H-36z" fill="#a8703a" stroke="#4d2c12" stroke-width="1.5"/>'
+import re as _re
+assert o['forat'].count('<g class="rq0">')==1
+o['forat']=o['forat'].replace('<g class="rq0">',_pre+'<g class="rq0">')
+o['forat'],_n=_re.subn(r'(<g class="rq0"><g transform="translate\([^)]*\) )scale\([^)]*\)',r'\1scale(0.66 0.66)',o['forat']);assert _n==1,o['forat'][-1500:]
 o['queralt']=q0(0,0,1.08)
 c1,b1=B['carta'],B['band'];b0='<path d="M44 8V48" stroke="#4a2a10" stroke-width="5"/><path d="M42 30v18h26v-17h-26z" fill="#ff8f22" stroke="#7a3a08" stroke-width="2"/>'
 B['carta']='<g class="rcarta">'+c1+'</g>';B['band']='<g class="rb1">'+b1+'</g><g class="rb0">'+b0+'</g>'

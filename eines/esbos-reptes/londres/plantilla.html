@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>@@TITOL</title>
+<meta name="claude:search" content="Prova d'un joc d'endevinalles en català. S'obre una carta de Londres i surten cinc endevinalles que comencen per «Soc». Cada una té quatre respostes i només una és correcta. Aspecte de bosc de nit, amb botons de fusta i un esquirol. @@META Al final hi ha una nota sobre deu.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Lletra Quicksand: The Quicksand Project Authors, SIL Open Font License 1.1 */
+@font-face{font-family:Quicksand;font-weight:300 700;src:url(data:font/ttf;base64,@@FONT)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#222c60;color:#fff;font:700 18px/1.3 Quicksand,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #ffe08a;outline-offset:2px}
+#fons{position:fixed;inset:0;width:100%;height:100%}
+#app{position:relative;height:100svh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:10px 16px 14px}
+.pan{flex:1;display:flex;flex-direction:column;animation:ve .45s ease both}
+@keyframes ve{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* carta */
+#ini{align-items:center;justify-content:center;gap:30px;text-align:center}
+#sobre{margin-top:52px}
+#ini h1{margin:0;font-size:32px;line-height:1.12}
+#sobre{background:none;padding:0;width:min(82vw,330px)}#sobre svg{display:block;width:100%;overflow:visible;animation:mou 2.6s ease-in-out infinite}
+@keyframes mou{50%{transform:translateY(-8px) rotate(-1.2deg)}}
+.b{min-height:58px;border-radius:20px;background:#e88232;color:#fff;font-size:23px;padding:8px 30px;box-shadow:0 6px 0 #a34c12}.b:active,.r:active{transform:translateY(3px)}
+/* joc */
+.dalt{display:flex;align-items:center;gap:12px;min-height:44px}.dalt b{font-size:23px}
+.pts{display:flex;gap:9px}.pts i{width:16px;height:16px;border-radius:50%;background:#aeb4c8;border:2px solid #fff}.pts .ok{background:#2f9e44}.pts .ko{background:#e03e2d}
+.paper{position:relative;flex:1 1 auto;margin:42px 0 16px;background:#fffaf0;color:#2a1a0e;border-radius:20px;box-shadow:0 7px 0 rgba(13,20,48,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 16px;min-height:150px}
+.paper p{margin:0;font-size:clamp(23px,6.9vw,29px);line-height:1.2;text-wrap:balance}.paper p+p{margin-top:8px}
+.paper .av{color:#9a3f12;font-size:20px;margin-top:14px;animation:ve .3s both}
+.q{position:absolute;right:18px;top:-49px;width:66px;height:56px;overflow:visible}
+.so{position:absolute;left:12px;top:-24px;width:48px;height:48px;border-radius:50%;background:#f3e3c3;display:grid;place-items:center;box-shadow:0 3px 0 #c9a66b;padding:0}
+.paper figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:center;animation:ve .4s both}
+.paper figure svg{height:clamp(84px,calc(38svh - 128px),210px);border-radius:16px}.paper figcaption{font-size:29px}
+#res{display:grid;gap:12px}
+.r{min-height:clamp(52px,8.6svh,68px);border-radius:16px;background:linear-gradient(#ffe3ad,#efbf78);color:#3d1f06;font-size:clamp(20px,5.8vw,24px);line-height:1.1;border:2.5px solid #8a5a2b;box-shadow:0 5px 0 #5a3416;padding:4px 10px;transition:opacity .3s}
+.r.ok{background:#2f9e44;color:#fff;border-color:#1f6b2e;box-shadow:0 5px 0 #17501f}.r.ko{opacity:.35}.r.nyec{animation:ny .35s}
+@keyframes ny{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* contrarellotge (nivell difícil) */
+#bar[hidden]{display:none}#bar{height:30px;border-radius:15px;background:rgba(255,255,255,.2);margin:8px 86px 0 0;flex:none;display:flex}#bar i{display:block;height:100%;min-width:46px;border-radius:15px;background:#e88232;color:#fff;font-style:normal;font-size:19px;line-height:30px;text-align:right;padding-right:10px;transition:width .1s linear}#bar.ult i{background:#e03e2d;animation:bat .5s infinite}@keyframes bat{50%{filter:brightness(1.3)}}
+#cc{position:fixed;inset:0;background:#2f5d3a;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:16px;text-align:center;font-size:clamp(26px,7.6vw,30px);line-height:1.2}#cc b{width:130px;height:130px;border-radius:50%;background:#e88232;border:6px solid #fff;display:grid;place-items:center;font-size:72px;line-height:1}#cc b:empty{visibility:hidden}
+/* final */
+#fi{align-items:center;justify-content:space-evenly;text-align:center}
+#fi h2{margin:0;font-size:32px;line-height:1.12}#nota{font-size:84px;line-height:1}#fi.or h2,#fi.or #nota{color:#ffd45e}
+#gal{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;width:100%}#gal figure{margin:0;width:calc(33.3% - 7px);background:none;padding:0}#gal svg{display:block;width:100%;border-radius:12px}#gal figcaption{font-size:16px;line-height:1.1;margin-top:5px}
+</style>
+</head>
+<body>
+<svg id="fons" viewBox="0 0 390 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true">@@DEFS<rect width="390" height="780" fill="url(#cap)"/>@@ESTELS<path d="M0 690Q100 660 210 684T390 670V780H0z" fill="#3a6b56"/><path d="M0 734Q190 706 390 734V780H0z" fill="#4f9562"/></svg>
+<div id="app">
+  <section class="pan" id="ini">
+    <h1>Una carta<br>de Londres</h1>
+    <button id="sobre" aria-label="Obre la carta"><svg viewBox="0 0 260 180" aria-hidden="true"><g transform="translate(196 27) scale(.95)"><g transform="translate(0 2)">@@QUERALT</g></g><rect x="6" y="28" width="248" height="150" rx="12" fill="#fff8e6" stroke="#8a5a2b" stroke-width="5"/><path d="M10 172L104 98M250 172L156 98" stroke="#d9b98a" stroke-width="4"/><path d="M10 34L130 118L250 34" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linejoin="round"/><circle cx="130" cy="112" r="21" fill="#e88232" stroke="#a34c12" stroke-width="3"/><path d="M130 100v22M121 108l9 8l9 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="b" id="obre">Obre la carta</button>
+  </section>
+  <section class="pan" id="joc" hidden>
+    <div class="dalt"><b>Londres</b><span class="pts" id="pts" role="img" aria-label="Progrés"></span></div>
+    <div id="bar" hidden><i></i></div>
+    <div class="paper"><button class="so" id="so" aria-label="Escolta"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z" fill="#5c3510"/><path d="M15 9q2.600 3 0 6M17.600 6.500q5 5.500 0 11" stroke="#5c3510" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><svg class="q" viewBox="-36 -48 66 56" aria-hidden="true">@@QUERALT</svg><div id="txt" aria-live="polite"></div></div>
+    <div id="res"></div>
+  </section>
+  <section class="pan" id="fi" hidden>
+    <div><div id="nota"></div><h2 id="fr"></h2></div>
+    <div id="gal"></div>
+    <button class="b" id="torna">Torna a jugar</button>
+  </section>
+</div>
+<div id="cc" hidden><span>Tens 50 segons<br>per respondre-ho tot.</span><b></b></div>
+<script>
+{
+const DIF = @@DIF, SEG = 50;   // DIF: nivell difícil, contrarellotge de tota la carta
+const D = @@D, Q = @@Q;
+const $ = i => document.getElementById(i), S = d => `<svg viewBox="0 0 200 150" aria-hidden="true">${D[d]}</svg>`;
+const barreja = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const majus = t => t.replace(/^l’(.)/, (m, c) => 'L’' + c).replace(/^./, c => c.toUpperCase());
+let L = [], n = 0, bons = [], primer = true, quiet = false, T = 0;
+// Veu catalana del mòbil, si n'hi ha
+const veu = () => { try { return speechSynthesis.getVoices().find(v => /^ca/i.test(v.lang)); } catch { return null; } };
+try { speechSynthesis.getVoices(); } catch {}
+const diu = t => { try { const v = veu(); speechSynthesis.cancel(); if (!v) return; const u = new SpeechSynthesisUtterance(t.replace(/\|/g, ' ')); u.lang = 'ca-ES'; u.voice = v; u.rate = .9; speechSynthesis.speak(u); } catch {} };
+let AC; const so = (...f) => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); f.forEach((h, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * .12; o.type = 'triangle'; o.frequency.value = h; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .38); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .4); }); } catch {} };
+const mostra = id => ['ini', 'joc', 'fi'].forEach(k => $(k).hidden = k !== id);
+const punts = () => { $('pts').innerHTML = L.map((_, i) => `<i class="${i < bons.length ? (bons[i] ? 'ok' : 'ko') : ''}"></i>`).join(''); };
+// Rellotge: només corre mentre es pensa (s'atura quan surt el dibuix)
+let queda = 0, corre = false, abans = 0, R = 0;
+const pinta = () => { $('bar').firstElementChild.style.width = Math.max(0, queda / SEG * 100) + '%'; $('bar').firstElementChild.textContent = Math.ceil(queda); $('bar').className = queda <= 5 ? 'ult' : ''; };
+const tic = t => { if (corre) { queda = Math.max(0, queda - (t - abans) / 1000); pinta(); if (queda <= 0) { corre = false; quiet = true; while (bons.length < L.length) bons.push(false); punts(); so(330, 262); T = setTimeout(final, 900); return; } } abans = t; R = requestAnimationFrame(tic); };
+const comenca = () => { clearTimeout(T); cancelAnimationFrame(R); corre = false; L = DIF ? barreja(Q) : Q; n = 0; bons = []; if (!DIF) { mostra('joc'); posa(); return; }
+  const c = $('cc'), b = c.lastElementChild; c.hidden = false; b.textContent = ''; queda = SEG; diu('Tens 50 segons per respondre-ho tot.'); let k = 3;
+  const cau = () => { if (k) { b.textContent = k--; so(440); T = setTimeout(cau, 1000); return; } c.hidden = true; $('bar').hidden = false; so(523, 659, 784, 1047); mostra('joc'); posa(); pinta(); abans = performance.now(); R = requestAnimationFrame(tic); }; T = setTimeout(cau, 2600); };
+const posa = () => { const k = L[n]; primer = true; quiet = false; punts(); $('so').hidden = !veu();
+  $('txt').innerHTML = k.q.split('|').map(l => `<p>${l}</p>`).join('');
+  $('res').innerHTML = barreja([k.a, ...k.f.map(x => x[0])]).map(o => `<button class="r">${majus(o)}</button>`).join('');
+  [...$('res').children].forEach(b => { b.onclick = () => tria(b); }); if (DIF) corre = true; else diu(k.q); };
+const tria = b => { if (quiet || b.classList.contains('ko')) return; const k = L[n], t = b.textContent;
+  if (t === majus(k.a)) { quiet = true; corre = false; b.classList.add('ok'); bons.push(primer); punts(); so(523, 659, 784); diu(k.a);
+    [...$('res').children].forEach(x => x !== b && x.classList.add('ko'));
+    T = setTimeout(() => { $('txt').innerHTML = `<figure>${S(k.d)}<figcaption>${majus(k.a)}</figcaption></figure>`; T = setTimeout(seg, DIF ? 1900 : 3000); }, 450); return; }
+  primer = false; b.classList.add('nyec', 'ko'); so(220, 175); const e = k.f.find(x => majus(x[0]) === t)[1];
+  $('txt').innerHTML = k.q.split('|').map(l => `<p>${l}</p>`).join('') + `<p class="av">${e}</p>`; diu(e); };
+const seg = () => { if (++n < L.length) posa(); else final(); };
+const final = () => { cancelAnimationFrame(R); corre = false; const N = bons.filter(Boolean).length * 2; mostra('fi'); $('fi').className = 'pan' + (N >= 9 ? ' or' : '');
+  $('nota').textContent = N || ''; const F = N >= 9 ? ['Excel·lent!', 'Felicitats!'] : N === 8 ? ['Molt bé!', 'Felicitats!'] : N >= 5 ? ['Bé!', 'Segueix així!'] : ['Ànims!', 'Estàs millorant!'];
+  $('fr').innerHTML = F.join('<br>'); $('gal').innerHTML = L.map(k => `<figure>${S(k.d)}<figcaption>${majus(k.a)}</figcaption></figure>`).join(''); so(...(N >= 9 ? [523, 659, 784, 1047] : [523, 659, 784])); diu(F.join(' ')); };
+$('obre').onclick = $('sobre').onclick = $('torna').onclick = comenca;
+$('so').onclick = () => diu(L[n].q);
+}
+</script>
+</body>
+</html>
