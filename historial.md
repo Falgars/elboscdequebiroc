@@ -1078,3 +1078,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 1-1-2027 (v619): les postals passen a Curiositats (El món i Catalunya; cap ciutat d'Espanya; fora Marràqueix i Istanbul, hi entren Amsterdam i Rio de Janeiro). «Qui m'espera?» ara es diu «A l'estació», amb el dibuix de l'andana a l'entrada. EL VIATGE, publicat a prova (només al bosc): una història amb cinc jocs i una ciutat secreta; en entrar a cada joc, primer els nivells. Ciutat secreta canviada, perquè no coincideixi amb cap postal.
 
 - 1-1-2027 (v620): un sol intent als jocs del Viatge i als de Reptes que tenen el mateix motlle (Lliga caps, Una carta de…, Contrarellotge, El dibuix tapat, El jeroglífic): vermell, es marca la bona i endavant.
+
+- 1-1-2027 (v621): L'AVENTURA DE LA SETMANA substitueix el Repte del dia al bosc: dues històries de sis capítols, amb proves pròpies i un element cada dia al LLIBRE DE LES AVENTURES, dins del cau de la Queralt. A prova: tot obert i seguit. Els jocs individuals, tots a «Jocs a part»; n'hi ha un de nou, «Quina plaça és?». «A l'estació» i El viatge d'abans, guardats a pendent/. Rètol de la bústia nou i llibres al prestatge del cau.

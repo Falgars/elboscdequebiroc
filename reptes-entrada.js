@@ -6,8 +6,8 @@
   document.documentElement.style.setProperty('--c', T); const mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = T;
   document.body.classList.add(PRES ? 'eraco' : 'ebosc');
   const dn = d => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);   // el mateix dia que reptes-dia.html
-  const nova = () => { try { return !(JSON.parse(localStorage.getItem('quebiroc-repte2-fets')) || []).includes(dn(new Date())); } catch { return true; } };
-  const desti = () => 'reptes-dia.html#avui';   // v589: la bústia, sempre la carta d'avui (abans, si ja era feta, els dies anteriors)
+  const nova = () => PRES || !window.HDIES || HDIES.nou();   // v621: L'AVENTURA DE LA SETMANA: hi ha un capítol nou per fer
+  const desti = () => PRES ? 'reptes-dia.html#prest' : 'historia.html';   // v621: bústia = l'aventura de la setmana (al bosc); al racó, els jocs a part. Abans: reptes-dia.html#avui.   // v589: la bústia, sempre la carta d'avui (abans, si ja era feta, els dies anteriors)
   const quiet = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let busy = false;
   const vora = () => { const h = document.querySelector('header'), b = document.querySelector('.tabbar'); const y0 = Math.round(h.getBoundingClientRect().bottom), y1 = b ? Math.round(b.getBoundingClientRect().top) : innerHeight; main.style.top = y0 + 'px'; main.style.height = Math.max(300, y1 - y0 + 2) + 'px'; return [main.clientWidth, main.clientHeight]; };
@@ -21,8 +21,8 @@
       ${corda(cx(132))}<g transform="translate(${cx(367) - cx(132)} 0)">${corda(cx(132))}</g><g transform="translate(0 ${cp})">${P.branca}</g>
       <g transform="translate(0 ${y2 - 250})">${P.fanal}</g>
       ${retol(P.r1, 136, y1, 'reptes-jocs.html', 'Seguim jugant')}${retol(P.r2, 250, y2, 'reptes-curiositats.html', 'Curiositats')}
-      <a href="${desti()}" aria-label="Repte del dia${nova() ? ': hi ha una carta nova' : ': el d’avui ja és fet'}" class="rt rbus"><g transform="translate(0 ${b})"><rect x="0" y="330" width="390" height="234" fill="#000" opacity="0"/>${P.bustia}${P.repte}</g></a>
-      <a href="reptes-dia.html#prest" aria-label="Les cartes d’altres dies" class="rt rfor"><g transform="translate(0 ${b})"><rect x="0" y="346" width="150" height="140" fill="#000" opacity="0"/>${P.forat}</g></a>
+      <a href="${desti()}" aria-label="L’aventura de la setmana${nova() ? ': hi ha un capítol nou' : ''}" class="rt rbus"><g transform="translate(0 ${b})"><rect x="0" y="330" width="390" height="234" fill="#000" opacity="0"/>${P.bustia}${P.repte}</g></a>
+      <a href="historia.html#llibre" aria-label="El llibre de les aventures" class="rt rfor"><g transform="translate(0 ${b})"><rect x="0" y="346" width="150" height="140" fill="#000" opacity="0"/>${P.forat}</g></a>
       <g transform="translate(0 ${b})" pointer-events="none"><g class="rq" opacity="0">${P.queralt}</g><g class="rvol" opacity="0">${P.sobre}</g>${P.cuques.map(([x, y], i) => `<g class="cu c${i}"><circle cx="${x}" cy="${y}" r="15" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="2.8" fill="#fff6c2"/></g>`).join('')}</g></svg>`;
     main.querySelector('.rbus').addEventListener('click', ev => { if (!nova() || quiet() || !main.animate) return; ev.preventDefault(); if (busy) return; busy = true; carta(); });
     main.querySelector('.rfor').addEventListener('click', ev => { if (busy) ev.preventDefault(); }); };   // v589: el forat (prestatge dels sobres) = les cartes d'altres dies; la bústia = la d'avui
@@ -35,7 +35,7 @@
     q.animate([{transform: m(84, 470, .95), opacity: 1}, {transform: m(140, 452, 1), opacity: 1, offset: .2}, {transform: m(196, 482, 1.05), opacity: 1, offset: .45}, {transform: m(196, 482, 1.05), opacity: 1, offset: .52}, {transform: m(196, 482, 1.05).replace('scale(1.05)', 'scale(-1.05,1.05)'), opacity: 1, offset: .54}, {transform: m(138, 450, 1).replace('scale(1)', 'scale(-1,1)'), opacity: 1, offset: .75}, {transform: m(82, 468, .9).replace('scale(0.9)', 'scale(-.9,.9)'), opacity: 1, offset: .93}, {transform: m(82, 468, .5).replace('scale(0.5)', 'scale(-.5,.5)'), opacity: 0}], {duration: 1950, ...f});
     main.animate([{opacity: 1}, {opacity: 1, offset: .87}, {opacity: 0}], {duration: 2300, fill: 'forwards'}); };
 
-  const raco = () => { vora(); const L = [['reptes-jocs.html', 'Seguim<br>jugant', 'Seguim jugant', '#f28c3a', '#b85a18', '#3d1a00'], ['reptes-curiositats.html', 'Curiositats', 'Curiositats', '#69a850', '#3f7426', '#fff'], [desti(), 'Repte<br>del dia', 'Repte del dia' + (nova() ? ': hi ha una carta nova' : ': el d’avui ja és fet'), '#ffd257', '#c98a0b', '#4a2a00']];
+  const raco = () => { vora(); const L = [['reptes-jocs.html', 'Seguim<br>jugant', 'Seguim jugant', '#f28c3a', '#b85a18', '#3d1a00'], ['reptes-curiositats.html', 'Curiositats', 'Curiositats', '#69a850', '#3f7426', '#fff'], [desti(), 'Més<br>jocs', 'Més jocs', '#ffd257', '#c98a0b', '#4a2a00']];
     main.innerHTML = `<svg width="0" height="0" style="position:absolute">${P.defs}</svg>` + L.map((l, i) => `<a class="rc" href="${l[0]}" aria-label="${l[2]}" style="--a:${l[3]};--b:${l[4]};--t:${l[5]}"><svg viewBox="16 0 358 168" preserveAspectRatio="xMaxYMid meet" class="${nova() ? 'nova' : 'feta'}" aria-hidden="true">${P.raco[i]}</svg><strong>${l[1]}</strong></a>`).join(''); };
 
   const posa = () => { if (busy) return; (PRES ? raco : bosc)(); };
