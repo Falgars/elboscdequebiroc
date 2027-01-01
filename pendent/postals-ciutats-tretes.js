@@ -1,0 +1,3 @@
+/* Postals que ella no vol, 1-1-2027 (Marràqueix i Istanbul). Guardades, no es fan servir. */
+  ['Marràqueix', ['Casablanca', 'Dakar', 'Tunis'], [[emo('🌴', '#f8dfae', '#e0b56a', 130), 'Té molts jardins i palmeres.'], [emo('🏔️', '#bfe0f2', '#e0b56a', 124), 'Des de la ciutat es veuen muntanyes amb neu.'], [emo('🥘', '#f6dfc0', '#c9684a'), 'Té una plaça molt gran, plena de parades de menjar.'], [DB.muralles(), 'Les muralles i les cases són de color vermellós.']]],
+  ['Istanbul', ['Atenes', 'Beirut', 'El Caire'], [[emo('🐈', '#e9dcc0', '#d3c0a0'), 'Hi ha molts gats al carrer.'], [emo('🫖', '#f6e6c8', '#c9a878'), 'La gent hi beu molt te.'], [emo('⛴️', '#bfe3f2', '#4f93c9'), 'Hi passen molts vaixells.'], [DB.pontp(), 'Té ponts que uneixen Europa i Àsia.']]]

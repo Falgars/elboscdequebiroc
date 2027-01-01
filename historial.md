@@ -1074,3 +1074,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 1-1-2027 (v617): «Qui m'espera?» (a l'estació), cinquè joc triat: número 5 i tic verd.
 
 - 1-1-2027 (v618): «Quina flor és?» passa de Reptes a Vocabulari → Plantes → Flors, amb 10 flors per partida. A «Jocs per triar», secció nova a sota, «Per ara no es posen»: Posa-ho en ordre.
+
+- 1-1-2027 (v619): les postals passen a Curiositats (El món i Catalunya; cap ciutat d'Espanya; fora Marràqueix i Istanbul, hi entren Amsterdam i Rio de Janeiro). «Qui m'espera?» ara es diu «A l'estació», amb el dibuix de l'andana a l'entrada. EL VIATGE, publicat a prova (només al bosc): una història amb cinc jocs i una ciutat secreta; en entrar a cada joc, primer els nivells. Ciutat secreta canviada, perquè no coincideixi amb cap postal.

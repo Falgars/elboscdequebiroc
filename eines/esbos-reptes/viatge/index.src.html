@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>El viatge</title>
+<meta name="claude:search" content="Prova del Viatge del Bosc de Quebiroc, per aprendre català al mòbil. Set jocs, de dilluns a diumenge; cada joc dona una postal amb una lletra que es guarda en una maleta. Amb les set lletres s'endevina la ciutat.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Quicksand;font-weight:300 700;src:url(Quicksand.ttf)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;color-scheme:light;background:#222c60;color:#fff;font:700 18px/1.2 Quicksand,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:4px solid #ffe08a;outline-offset:2px}
+#fons{position:fixed;inset:0;width:100%;height:100%}
+.pan{position:relative;height:100svh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:10px 14px 12px;animation:ve .4s both;overflow-y:auto}@keyframes ve{from{opacity:0}}
+h1{margin:0;font-size:28px;line-height:1.1}#sub{margin:2px 0 8px;font-size:18px;color:#ffe9b8}
+#dies{flex:1;display:flex;flex-direction:column;gap:7px;list-style:none;margin:0;padding:0}
+#dies li{flex:1;min-height:44px;max-height:62px;display:flex}
+.bit{position:relative;flex:1;display:flex;align-items:center;gap:10px;padding:0 10px 0 0;border-radius:9px;background:#fff3d6;color:#2a1a0e;text-align:left;box-shadow:0 4px 0 #c9a66b;overflow:hidden}.bit:active{transform:translateY(3px)}
+.bit b{align-self:stretch;flex:none;width:104px;display:flex;align-items:center;padding-left:11px;background:var(--c);font-size:17px;border-right:3px dashed #fff3d6}.bit span{flex:1;font-size:19px;line-height:1.05}
+.bit i{flex:none;width:30px;height:30px;display:grid;place-items:center}.bit i u{width:25px;height:25px;border-radius:7px;background:#dcd8cc;border:2px solid #b9b4a4}.bit i svg{width:30px;height:30px}
+.mal{flex:none;position:relative;margin-top:12px;padding:16px 12px 11px;border-radius:17px;background:linear-gradient(#a9662f,#8a4f22);box-shadow:inset 0 0 0 4px #5c3215,0 5px 0 #43230d;display:block;width:100%}
+.mal::before{content:"";position:absolute;left:50%;top:-9px;width:86px;height:17px;margin-left:-43px;border:6px solid #43230d;border-bottom:0;border-radius:13px 13px 0 0}
+.mal .ll{display:flex;gap:6px}.mal .ll i{flex:1;height:50px;border-radius:7px;font-style:normal;font-size:28px;display:grid;place-items:center;background:rgba(40,18,4,.42);border:2px dashed #d9a86a;color:#d9a86a}.mal .ll .te{background:#fffaf0;border:2px solid #c9a66b;color:#a34c12}
+.mal p{margin:8px 0 0;text-align:center;font-size:18px;color:#ffeccc}.mal.ple{animation:bat 1.3s infinite}@keyframes bat{50%{transform:scale(1.025);box-shadow:inset 0 0 0 4px #ffd45e,0 5px 0 #43230d}}.mal.ple p{font-size:21px;color:#ffe08a}
+.nou{animation:cau .6s both}@keyframes cau{0%{transform:translateY(-70px) scale(1.7);opacity:0}100%{transform:none}}
+#joc{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:5;background:#222c60}
+#capa{position:fixed;inset:0;z-index:9;background:rgba(14,18,46,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;animation:ve .35s both}#capa h2{margin:0;font-size:28px;color:#ffe08a}
+.post{position:relative;width:100%;max-width:360px;min-height:204px;border-radius:9px;background:#fffaf0;color:#2a1a0e;padding:16px;display:grid;grid-template-columns:1fr 92px;gap:12px;box-shadow:0 8px 18px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+.post p{margin:0;font-size:23px;line-height:1.22}.post small{align-self:end;display:flex;align-items:center;gap:8px;font-size:18px;color:#6b4a24}.post small svg{width:54px;height:54px}
+.post em{grid-column:2;grid-row:1/3;font-style:normal;font-size:60px;line-height:1;color:#a34c12;align-self:start;height:104px;display:grid;place-items:center;background:#ffe9b8;border:4px dotted #d9a03a}
+.b{min-height:54px;padding:6px 26px;border-radius:18px;background:#e88232;color:#fff;font-size:22px;box-shadow:0 5px 0 #a34c12}.b.c{background:#fff8e6;color:#5c3510;box-shadow:0 5px 0 #c9a66b}.b:active{transform:translateY(3px)}
+.vola{animation:vola .55s ease-in forwards}@keyframes vola{to{transform:translateY(60vh) scale(.1);opacity:0}}
+#fin{gap:12px}#dalt{display:flex;align-items:center;gap:12px}.tor{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;padding:0}
+#vis{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:190px}#vis .post{margin:0 auto;min-height:170px}#vis .post em{font-size:48px;height:84px}
+#nav{display:flex;align-items:center;justify-content:center;gap:18px;font-size:19px}#nav button{width:50px;height:50px;border-radius:50%;background:#fff;color:#5c3510;font-size:28px;line-height:1;padding:0}
+#cas,#til{display:flex;justify-content:center;gap:6px}#cas i{flex:1;max-width:54px;height:58px;border-radius:10px;background:#fff;color:#2a1a0e;font-style:normal;font-size:33px;display:grid;place-items:center;border:3px solid #c9bba4}#cas .a{border-color:#e88232}#cas.be i{background:#2f8a3e;color:#fff;border-color:#1d5a29}
+#til button{flex:1;max-width:54px;height:62px;border-radius:12px;background:#ffe9b8;color:#a34c12;font-size:33px;padding:0;box-shadow:0 5px 0 #c9a66b}#til .fora{visibility:hidden}#til .ny{animation:ny .4s}#til .aju{animation:bat2 .8s infinite}@keyframes bat2{50%{background:#ffb84d}}@keyframes ny{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+#av{margin:0;min-height:24px;text-align:center;font-size:20px;color:#ffe9b8}
+#foto{align-items:center;justify-content:space-evenly;text-align:center}#foto figure{margin:0;width:100%;background:#fffaf0;padding:10px 10px 12px;border-radius:8px;transform:rotate(-1.5deg);box-shadow:0 8px 18px rgba(0,0,0,.45);color:#2a1a0e;font-size:30px}#foto figure svg{display:block;width:100%;max-height:46svh;margin-bottom:8px}.or{color:#ffd45e;font-size:36px;line-height:1.1;margin:0}
+#pl i{position:fixed;top:-20px;width:9px;height:14px;z-index:20;animation:plou linear forwards;pointer-events:none}@keyframes plou{to{transform:translateY(106vh) rotate(700deg)}}
+#net{flex:none;background:none;color:#cdd3f0;font-size:16px;padding:8px;text-decoration:underline;min-height:40px}
+@media (max-height:620px){#dies{gap:5px}#dies li{min-height:39px}.mal{margin-top:11px;padding:12px 10px 8px}.mal .ll i{height:42px}#sub{margin-bottom:5px}#net{min-height:0;padding:4px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="fons" viewBox="0 0 390 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true">@@DEFS<rect width="390" height="780" fill="url(#cap)"/>@@ESTELS<path d="M0 690Q100 660 210 684T390 670V780H0z" fill="#3a6b56"/><path d="M0 734Q190 706 390 734V780H0z" fill="#4f9562"/></svg>
+<section class="pan" id="ini"><h1>El viatge</h1><p id="sub">On són els amics del bosc?</p><ol id="dies"></ol><button class="mal" id="mal"><div class="ll"></div><p></p></button><button id="net">Torna a començar la prova</button></section>
+<section class="pan" id="fin" hidden><div id="dalt"><button class="tor" aria-label="Torna al viatge">@@FL</button><h1>Quina ciutat és?</h1></div><div id="vis"><div id="pos"></div><div id="nav"><button aria-label="Postal d’abans">‹</button><span></span><button aria-label="Postal següent">›</button></div></div><p id="av" aria-live="polite"></p><div id="cas"></div><div id="til"></div></section>
+<section class="pan" id="foto" hidden><p class="or">Excel·lent!<br>Felicitats!</p><figure></figure><button class="b">Torna al viatge</button></section>
+<iframe id="joc" title="Joc" hidden></iframe>
+<div id="capa" hidden></div><div id="pl"></div>
+<script>
+{
+const D = @@DADES, $ = i => document.getElementById(i), {JOCS, PIS, ESP} = D, SOL = 'LONDRES', NOM = 'Londres', COL = ['#f2b84b', '#ec9a5a', '#9cc47c', '#8fbfe0', '#f2b84b', '#ec9a5a', '#9cc47c'];
+let E = {f: [0,0,0,0,0,0,0], ok: 0}; try { const a = JSON.parse(localStorage.getItem('viatge-prova')); if (a && a.f && a.f.length === 7) E = a; } catch {}
+const desa = () => { try { localStorage.setItem('viatge-prova', JSON.stringify(E)); } catch {} };
+const veu = () => { try { return speechSynthesis.getVoices().find(v => /^ca/i.test(v.lang)); } catch { return null; } }; veu();
+const diu = t => { try { const v = veu(); speechSynthesis.cancel(); if (!v) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'ca-ES'; u.voice = v; u.rate = .88; speechSynthesis.speak(u); } catch {} };
+let AC; const so = (...f) => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); f.forEach((h, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * .12; o.type = 'triangle'; o.frequency.value = h; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .4); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .42); }); } catch {} };
+const pan = x => ['ini', 'fin', 'foto'].forEach(i => $(i).hidden = i !== x);
+const te = () => PIS.map((p, i) => i).filter(i => E.f[i]);
+const postal = i => `<div class="post"><p>${PIS[i][3]}</p><em aria-label="Lletra ${PIS[i][0]}">${PIS[i][0]}</em><small>${ESP[PIS[i][1]]}${PIS[i][2].replace(/^./, c => c.toUpperCase())}</small></div>`;
+let ara = -1;
+const ini = nou => { pan('ini'); $('joc').hidden = true; $('joc').removeAttribute('src'); const T = te();
+  $('dies').innerHTML = JOCS.map(([, d, n], i) => `<li><button class="bit" style="--c:${COL[i]}" data-i="${i}"><b>${d}</b><span>${n}</span><i>${E.f[i] ? ESP.GLA : '<u></u>'}</i></button></li>`).join('');
+  $('mal').className = 'mal' + (T.length === 7 ? ' ple' : ''); $('mal').firstChild.innerHTML = PIS.map((p, i) => `<i class="${E.f[i] ? 'te' : ''}${i === nou ? ' nou' : ''}">${E.f[i] ? p[0] : '?'}</i>`).join('');
+  $('mal').lastChild.textContent = T.length === 7 ? 'Obre la maleta!' : T.length ? `La maleta: ${T.length} de 7 pistes` : 'La maleta és buida'; };
+$('dies').onclick = e => { const b = e.target.closest('.bit'); if (!b) return; ara = +b.dataset.i; $('joc').hidden = false; $('joc').src = JOCS[ara][0] + '.html' + (E.f[ara] ? '#fet' : ''); };
+const tanca = nou => { $('capa').hidden = true; ini(nou); };
+addEventListener('message', e => { if (e.source !== $('joc').contentWindow || !e.data || ara < 0) return; if (e.data.viatge === 'surt') { try { speechSynthesis.cancel(); } catch {} return tanca(); }
+  if (e.data.viatge !== 'fet') return; const i = ara, nova = !E.f[i]; E.f[i]++; desa(); if (!nova) return;
+  setTimeout(() => { if (ara !== i) return; $('capa').innerHTML = `<h2>Una pista!</h2>${postal(i)}<button class="b">Desa-la a la maleta</button>`; $('capa').hidden = false; so(587, 784, 988); diu(PIS[i][3]);
+    $('capa').lastChild.onclick = () => { so(523); $('capa').querySelector('.post').classList.add('vola'); setTimeout(() => tanca(i), 520); }; }, 3200); });
+/* la maleta: les postals, i amb les set lletres s'escriu la ciutat */
+let v = 0, n = 0, err = 0, L = [];
+const mira = () => { const T = te(); v = (v + T.length) % T.length; $('pos').innerHTML = postal(T[v]); $('nav').children[1].textContent = `${v + 1} de ${T.length}`; $('nav').style.visibility = T.length > 1 ? '' : 'hidden'; };
+const cas = () => { $('cas').innerHTML = [...SOL].map((c, i) => `<i class="${i === n ? 'a' : ''}">${i < n ? c : ''}</i>`).join(''); };
+$('mal').onclick = () => { const T = te(); if (!T.length) { $('mal').lastChild.textContent = 'Juga, i guanya la primera pista!'; return; } v = T.length === 7 ? 0 : T.length - 1; n = err = 0; const ple = T.length === 7; $('cas').hidden = $('til').hidden = $('av').hidden = !ple; $('cas').className = ''; $('dalt').lastChild.textContent = ple ? 'Quina ciutat és?' : 'La maleta'; $('av').textContent = 'Posa les lletres en ordre.'; cas(); $('til').innerHTML = PIS.map(p => `<button>${p[0]}</button>`).join(''); mira(); pan('fin'); if (ple) diu('Quina ciutat és? Posa les lletres en ordre.'); };
+const passa = d => { v += d; mira(); diu(PIS[te()[v]][3]); }; $('nav').children[0].onclick = () => passa(-1); $('nav').children[2].onclick = () => passa(1); $('pos').onclick = () => diu(PIS[te()[v]][3]);
+$('dalt').firstChild.onclick = () => ini();
+$('til').onclick = e => { const b = e.target.closest('button'); if (!b || n >= 7) return; if (b.textContent !== SOL[n]) { so(220, 175); b.classList.remove('ny'); void b.offsetWidth; b.classList.add('ny'); if (++err > 2) { $('av').textContent = 'T’ajudo: toca la que brilla.'; [...$('til').children].find(x => !x.classList.contains('fora') && x.textContent === SOL[n]).classList.add('aju'); } return; }
+  b.className = 'fora'; err = 0; n++; so(440 + n * 45); cas(); if (n < 7) return; $('cas').className = 'be'; $('av').textContent = 'Molt bé!'; E.ok = 1; desa(); setTimeout(foto, 1300); };
+const am = (k, x, y, w) => ESP[k].replace('<svg', `<svg x="${x}" y="${y}" width="${w}" height="${w * (k === 'PAU' ? 1.2 : 1)}"`);
+const foto = () => { pan('foto'); const net = s => s.replace(/<rect width="200" height="150"[^>]*>/, '').replace(/<path d="M0 1[12]\d[hQ][^>]*>/g, '');
+  $('foto').children[1].innerHTML = `<svg viewBox="0 0 400 300" role="img" aria-label="Els quatre amics a Londres"><rect width="400" height="300" fill="#bfe0f2"/><g fill="#fff" opacity=".9"><ellipse cx="200" cy="40" rx="42" ry="13"/><ellipse cx="228" cy="31" rx="26" ry="13"/></g><path d="M0 176h400v60H0z" fill="#4f93c9"/><path d="M130 206h40M250 216h46M196 192h30" stroke="#a9d4ee" stroke-width="4" stroke-linecap="round"/><g transform="translate(-34 12) scale(1.35)">${net(D.NOR)}</g><g transform="translate(118 14) scale(1.35)">${net(D.REL)}</g><path d="M0 228Q200 212 400 228V300H0z" fill="#8fb96f"/><g transform="translate(262 158) scale(.66)">${net(D.BUS)}</g>${am('QUERALT', 22, 196, 92)}${am('PAU', 112, 184, 84)}${am('ROC', 192, 212, 84)}${am('BIEL', 176, 150, 54)}</svg>Som a ${NOM}!`;
+  so(523, 659, 784, 1047, 784, 1047); diu(`Excel·lent! Felicitats! Som a ${NOM}!`); $('pl').innerHTML = [...Array(70)].map(() => `<i style="left:${Math.random() * 100}%;background:${['#ffd45e', '#f2b84b', '#fff0b0', '#e0a020'][Math.random() * 4 | 0]};animation-duration:${2.2 + Math.random() * 2}s;animation-delay:${Math.random() * 1.6}s"></i>`).join(''); setTimeout(() => $('pl').innerHTML = '', 5800); };
+$('foto').lastChild.onclick = () => ini();
+$('net').onclick = () => { E = {f: [0,0,0,0,0,0,0], ok: 0}; desa(); ini(); };
+ini();
+}
+</script>
+</body>
+</html>

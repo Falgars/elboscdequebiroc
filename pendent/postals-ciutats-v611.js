@@ -1,0 +1,15 @@
+// Ciutats de les postals fins a la v618 (1-1-2027)
+/* [ciutat, tres ciutats que no poden ser, quatre diapositives [dibuix, frase]] */
+const CIU = [[
+  ['París', ['Lisboa', 'Madrid', 'Berlín'], [[emo('🥐', '#f6dfc0', '#e0b98a'), 'S’hi mengen molts croissants.'], [DB.sena(), 'Hi passa un riu amb molts ponts.'], [emo('🎨', '#d9e6f2', '#c9b39a'), 'Hi ha pintors al carrer.'], [DB.eiffel(), 'Té una torre de ferro molt alta.']]],
+  ['Nova York', ['Londres', 'Roma', 'El Caire'], [[emo('🚕', '#c9d9e6', '#8f949c'), 'Molts taxis són grocs.'], [DB.parc(), 'Té un parc molt gran al mig.'], [DB.gratacels(), 'Té edificis altíssims.'], [emo('🗽', '#bfe0f2', '#4f93c9', 130), 'Té una estàtua en una illa.']]],
+  ['Londres', ['París', 'Roma', 'Madrid'], [[DB.metro(), 'Té el metro més antic del món.'], [emo('🎡', '#f3d3b0', '#4f93c9', 130), 'Té una roda molt gran vora el riu.'], [DB.bus(), 'Els autobusos són vermells i tenen dos pisos.'], [DB.rellotge(), 'Té una torre amb un rellotge molt gran.']]],
+  ['Barcelona', ['Madrid', 'Lleida', 'Sevilla'], [[emo('🏖️', '#bfe3f2', '#f3dfae', 130), 'Té platja.'], [emo('💐', '#f6e6c8', '#c9b39a'), 'Té un passeig amb parades de flors.'], [DB.telefèric(), 'Es pot pujar a una muntanya amb telefèric.'], [DB.drac(), 'Té un drac fet de trossets de ceràmica.']]],
+  ['El Caire', ['Dakar', 'Nairobi', 'Casablanca'], [[emo('☀️', '#f8dfae', '#e0b56a'), 'Hi plou molt poc.'], [emo('🐪', '#f8dfae', '#e0b56a', 124), 'El desert és molt a prop.'], [DB.nil(), 'Hi passa un riu molt llarg.'], [DB.piràmides(), 'A prop, hi ha unes piràmides molt antigues.']]]
+], [
+  ['Roma', ['Milà', 'Atenes', 'Lisboa'], [[emo('🍝', '#f6dfc0', '#d9a070'), 'S’hi menja molta pasta.'], [emo('⛲', '#cfe3ee', '#d3c0a0', 124), 'Hi ha una font on la gent tira monedes.'], [DB.lloba(), 'El símbol de la ciutat és una lloba.'], [DB.colosseu(), 'Té un amfiteatre molt gran i molt antic.']]],
+  ['Venècia', ['Amsterdam', 'Gènova', 'Nàpols'], [[emo('🎭', '#e3d3ea', '#b99ac9'), 'Hi fan un carnaval amb màscares.'], [DB.cotxes(), 'Al centre, no hi ha cotxes.'], [DB.ponts(), 'Té molts canals i molts ponts.'], [DB.gòndola(), 'S’hi passeja amb gòndola.']]],
+  ['Tòquio', ['Pequín', 'Bangkok', 'Hanoi'], [[emo('🍣', '#f3e3d3', '#c9a878'), 'S’hi menja molt peix cru.'], [emo('🌸', '#d9ecf6', '#a9cf8c'), 'A la primavera, hi floreixen els cirerers.'], [emo('🚄', '#cfe3ee', '#9ccb7c', 120), 'D’aquí surten trens molt ràpids.'], [emo('🗼', '#bfe0f2', '#9ccb7c', 134), 'Té una torre vermella i blanca.']]],
+  ['Girona', ['Tarragona', 'Lleida', 'Reus'], [[DB.muralla(), 'Es pot caminar per dalt de la muralla.'], [emo('🌷', '#f6e6c8', '#9ccb7c'), 'Al maig, s’omple de flors.'], [DB.pontv(), 'Té un pont vermell de ferro.'], [DB.cases(), 'Té cases de colors vora el riu.']]],
+  ['Tarragona', ['Girona', 'Lleida', 'Vic'], [[emo('⚓', '#bfe3f2', '#4f93c9'), 'Té un port gran.'], [DB.castell(), 'S’hi fan castells: torres de persones.'], [DB.aqüeducte(), 'A prop, hi ha un pont romà que portava aigua.'], [DB.amfiteatre(), 'Té un amfiteatre romà davant del mar.']]]
+]];

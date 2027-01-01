@@ -568,6 +568,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   // Continents: 6 (Amèrica junta, com s'ensenya a Catalunya). Fronteres entre països: MAI (n'hi ha de discutides).
   const ZN = {"eve": "l'Everest", "sah": "el Sàhara", "ama": "l'Amazònia", "nil": "el Nil", "pn": "el pol Nord", "ps": "el pol Sud", "and": "els Andes", "gro": "Groenlàndia", "mad": "Madagascar", "cat": "Catalunya",   /* 24-12-2026: On és? */ "bcn": "Barcelona", "gi": "Girona", "ll": "Lleida", "ta": "Tarragona", "tor": "Tortosa", "mar": "el mar Mediterrani", "pir": "els Pirineus", "ebre": "l'Ebre", "seg": "el Segre", "ter": "el Ter", "llo": "el Llobregat", "del": "el delta de l'Ebre", "fr": "França", "ad": "Andorra", "ar": "l'Aragó", "va": "la Comunitat Valenciana",   /* 24-12-2026: mapa de Catalunya */ "af": "l'Àfrica", "am": "Amèrica", "as": "l'Àsia", "eu": "Europa", "oc": "Oceania", "an": "l'Antàrtida", "pa": "l'oceà Pacífic", "at": "l'oceà Atlàntic", "in": "l'oceà Índic", "ar": "l'oceà Àrtic"};
   const GEO = [   // 23-12-2026, v443 (ella): respostes d’1 o 2 paraules (amb article si cal), mai frases; Fàcil i Mitjà amb dibuix, Difícil sense. Versió d’abans: eines/quiz-abans-v443.js
+    {"id": "postals", "nom": "D’on són les postals?", "ico": "📮", "href": "repte-ciutats.html?c=geo"},   /* v619 (ella): joc a part, abans als Reptes del dia */
     /* 24-12-2026 (ella, «A Cc»): la ronda «El món» (continents i oceans) ha passat a la carpeta nova EL MÓN (const MON, més avall) */
     // 24-12-2026 (ella: «A Cc»): 6 RONDES NOVES DE CATALUNYA: el mapa (dibuix meu, mapa-cat.js) i 5 temes (text a eines/quizzos/catalunya2.txt)
     {"id": "map", "nom": "El mapa", "ico": "🗺️", "mapa": "cat", "q": [
@@ -878,6 +879,7 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   ];
   // 24-12-2026 (ella, «A Cc»): CARPETA NOVA «EL MÓN» (Geografia partida en dues: Catalunya i El món). Una ronda per tema; textos a eines/quizzos/mon.txt
   const MON = [
+    {"id": "postals", "nom": "D’on són les postals?", "ico": "📮", "href": "repte-ciutats.html?c=mon"},   /* v619 (ella): joc a part, abans als Reptes del dia */
     {"id": "mon", "nom": "Continents i oceans", "ico": "🌍", "q": [
       [  // 🌱 Fàcil
         {"t": "tap", "id": "af", "q": "Toca l'Àfrica"},
@@ -2878,11 +2880,11 @@ main{flex:1;display:flex;flex-direction:column;padding:16px 16px 24px;max-width:
   // UNA SOLA PANTALLA PER TRIAR: el nivell i el ritme, i «Som-hi!»
   // LLISTA DE RONDES (Al mar, A la granja…): només les que tenen preguntes es poden obrir
   function rounds() { document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm); RD = null;
-    main.innerHTML = `<div class="rounds">${CR.r.map((r, i) => `<button type="button" class="rd${r.q ? '' : ' soon'}" data-r="${i}"${r.q ? '' : ' disabled'}><b>${r.ico}</b><span>${r.nom}${r.q ? `<i class="rmk">${QREP.mini([0, 1, 2].map(l => CK + ':' + r.id + ':' + l))}</i>` : '<small>Aviat</small>'}</span></button>`).join('')}</div>`;
+    main.innerHTML = `<div class="rounds">${CR.r.map((r, i) => `<button type="button" class="rd${r.q || r.href ? '' : ' soon'}" data-r="${i}"${r.q || r.href ? '' : ' disabled'}><b>${r.ico}</b><span>${r.nom}${r.q || r.href ? `<i class="rmk">${QREP.mini((r.href ? [0, 1] : [0, 1, 2]).map(l => CK + ':' + r.id + ':' + l))}</i>` : '<small>Aviat</small>'}</span></button>`).join('')}</div>`;
     // 9-12-2026 (ella): GLA a cada ronda (gris → daurada quan s'ha fet a qualsevol nivell); la llista de rondes es guarda perquè la carpeta sàpiga quan és completa
-    try { localStorage.setItem('quebiroc-reptes-rondes-' + CK, JSON.stringify(CR.r.filter(r => r.q).map(r => r.id))); } catch {}
+    try { localStorage.setItem('quebiroc-reptes-rondes-' + CK, JSON.stringify(CR.r.filter(r => r.q || r.href).map(r => r.id))); } catch {}
     if (false /* v536: ara, tres quadrats sota el nom */ && window.SIMB) main.querySelectorAll('.rd').forEach((b, i) => SIMB.put(b, 'gla' /* v464; abans 'moneda' */, /* 23-12-2026: moneda grisa/daurada (abans 'tick') */ CR.r[i].q && SIMB.ronda(CK, CR.r[i].id))   /* 17-12-2026 (ella): ✓ en lloc de gla */);
-    main.querySelectorAll('.rd[data-r]').forEach(b => b.onclick = () => { RD = CR.r[+b.dataset.r]; R = RD.q; document.querySelector('header h1').textContent = RD.nom; choose(); }); }
+    main.querySelectorAll('.rd[data-r]').forEach(b => b.onclick = () => { RD = CR.r[+b.dataset.r]; if (RD.href) { location.href = RD.href; return; } R = RD.q; document.querySelector('header h1').textContent = RD.nom; choose(); }); }
   // 9-12-2026 (ella): ✓ verd a cada nivell ja fet d'aquesta ronda (✓ = activitat feta; la gla = ronda/carpeta)
   const FET = i => { try { return (JSON.parse(get('fets', '[]')) || []).includes(CK + ':' + RD.id + ':' + i); } catch { return false; } };
   function choose() { stopFan(); FINAL = null; document.body.classList.remove('playing'); $('dots').innerHTML = ''; clearInterval(tm);
