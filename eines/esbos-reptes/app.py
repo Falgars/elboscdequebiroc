@@ -25,7 +25,7 @@ o['forat'],_n=_re.subn(r'(<g class="rq0"><g transform="translate\([^)]*\) )scale
 o['queralt']=q0(0,0,1.08)
 c1,b1=B['carta'],B['band'];b0='<path d="M44 8V48" stroke="#4a2a10" stroke-width="5"/><path d="M42 30v18h26v-17h-26z" fill="#ff8f22" stroke="#7a3a08" stroke-width="2"/>'
 B['carta']='<g class="rcarta">'+c1+'</g>';B['band']='<g class="rb1">'+b1+'</g><g class="rb0">'+b0+'</g>'
-o['bustia']=B['ombra'](292,492,46)+B['ferro'](286,394,1.2);o['repte']=S['tau'](196,464,180,57,S['W1'],29,0,0)+B['T'](286,488,'L’aventura',25,'#3d1f06')+B['T'](286,512,'de la setmana',23,'#3d1f06')  # v621; abans: S['sign'](286,528,'Repte del dia',184,26)
+o['bustia']=B['ombra'](292,492,46)+B['ferro'](286,394,1.2);o['repte']=S['tau'](196,464,180,57,S['W1'],29,0,0)+B['T'](286,488,'El misteri',25,'#3d1f06')+B['T'](286,512,'de la setmana',23,'#3d1f06')  # v621; abans: S['sign'](286,528,'Repte del dia',184,26)
 o['sobre']=c1
 o['cuques']=[[192,332],[168,376],[206,440],[166,476],[372,440]]
 # --- BOSC, Seguim jugant

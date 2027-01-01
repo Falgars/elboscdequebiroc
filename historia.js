@@ -25,12 +25,12 @@
   const lloc = cau => { document.body.classList.toggle('cau', cau); const u = location.pathname + location.search + (cau ? '#llibre' : ''); try { history.replaceState(null, '', u); } catch {} };
   const torna = () => CAU() ? llibre(h) : setmana(h);
 
-  /* EL CAU (v623, idea d'ella): un sol lloc per triar. La Queralt ensenya el sobre d'aquesta setmana; a sota, totes les altres aventures */
+  /* EL CAU (v623, idea d'ella): un sol lloc per triar. La Queralt ensenya el sobre d'aquesta setmana; a sota, tots els altres misteris */
   const fetsP = i => `<em class="pts">${D.est(i).f.map(x => `<i class="${x ? 'f' : ''}"></i>`).join('')}</em>`;
   const cau = () => {
     net(); lloc(false); document.body.classList.add('cau'); const a = D.ara(), v = D.visible(a) && D.surten(a), ok = D.est(a).ok, al = [...Array(D.N)].map((_, i) => i).filter(i => i !== a && D.visible(i) && D.surten(i));
-    posa('tri', cap('El cau de la Queralt') + `<div id="dalt"><div id="qs">${HDIB.QUERALT.replace(/<ellipse cx="73" cy="64".*?<\/svg>/, '<path d="M62 66Q72 84 90 85" fill="none" stroke="#b85a24" stroke-width="9" stroke-linecap="round"/></svg>')}</div><button id="sob"><svg viewBox="0 0 220 150" preserveAspectRatio="none" aria-hidden="true"><path d="M3 3H217V147H3z" fill="#fffaf0" stroke="#4d2c12" stroke-width="4"/><path d="M4 4L110 62L216 4" fill="#f3e0b8" stroke="#4d2c12" stroke-width="4" stroke-linejoin="round"/></svg><svg id="lac" viewBox="-13 -18 26 34" aria-hidden="true"><circle r="13" cy="1" fill="#c9503a"/><path d="M-5 0c0 6 2 9 5 10 3-1 5-4 5-10z" fill="#ffe08a"/><path d="M-6 0c0-4 3-6 6-6s6 2 6 6z" fill="#fff3d6"/></svg><small>L’aventura de la setmana</small><b>${v ? L[a].q : 'Quina serà la propera?'}</b>${v ? ok ? '<em class="pts">✓</em>' : fetsP(a) : ''}</button><svg id="pota" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12Q4 3 16 4Q28 5 27 12Q27 20 15 20Q3 21 2 12z" fill="#c8682c" stroke="#4d2c12" stroke-width="2.500"/><path d="M20 8h6M21 13h6" stroke="#4d2c12" stroke-width="2" stroke-linecap="round"/></svg></div>`
-      + (al.length ? `<h2>Les altres aventures</h2><div id="alt2">${al.map(i => { const E = D.est(i); return `<button data-i="${i}"><span class="${E.ok ? '' : 'boira'}">${L[i].foto(!!E.ok)}${E.ok ? '' : BOIRA}</span><b>${E.ok ? '✓ ' : ''}${L[i].q}</b>${E.ok || !E.f.some(Boolean) ? '' : fetsP(i)}</button>`; }).join('')}</div>` : '<div style="flex:1"></div>')
+    posa('tri', cap('El cau de la Queralt') + `<div id="dalt"><div id="qs">${HDIB.QUERALT.replace(/<ellipse cx="73" cy="64".*?<\/svg>/, '<path d="M62 66Q72 84 90 85" fill="none" stroke="#b85a24" stroke-width="9" stroke-linecap="round"/></svg>')}</div><button id="sob"><svg viewBox="0 0 220 150" preserveAspectRatio="none" aria-hidden="true"><path d="M3 3H217V147H3z" fill="#fffaf0" stroke="#4d2c12" stroke-width="4"/><path d="M4 4L110 62L216 4" fill="#f3e0b8" stroke="#4d2c12" stroke-width="4" stroke-linejoin="round"/></svg><svg id="lac" viewBox="-13 -18 26 34" aria-hidden="true"><circle r="13" cy="1" fill="#c9503a"/><path d="M-5 0c0 6 2 9 5 10 3-1 5-4 5-10z" fill="#ffe08a"/><path d="M-6 0c0-4 3-6 6-6s6 2 6 6z" fill="#fff3d6"/></svg><small>El misteri de la setmana</small><b>${v ? L[a].q : 'Quin serà el proper?'}</b>${v ? ok ? '<em class="pts">✓</em>' : fetsP(a) : ''}</button><svg id="pota" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12Q4 3 16 4Q28 5 27 12Q27 20 15 20Q3 21 2 12z" fill="#c8682c" stroke="#4d2c12" stroke-width="2.500"/><path d="M20 8h6M21 13h6" stroke="#4d2c12" stroke-width="2" stroke-linecap="round"/></svg></div>`
+      + (al.length ? `<h2>Els altres misteris</h2><div id="alt2">${al.map(i => { const E = D.est(i); return `<button data-i="${i}"><span class="${E.ok ? '' : 'boira'}">${L[i].foto(!!E.ok)}${E.ok ? '' : BOIRA}</span><b>${E.ok ? '✓ ' : ''}${L[i].q}</b>${E.ok || !E.f.some(Boolean) ? '' : fetsP(i)}</button>`; }).join('')}</div>` : '<div style="flex:1"></div>')
       + '<div id="peu"><button id="bll">📖 El llibre</button><a href="reptes-dia.html#prest">📁 Jocs a part</a></div>');
     enrere(() => { location.href = 'reptes.html'; }); $('sob').onclick = () => { so(523, 659); setmana(a); }; $('bll').onclick = () => { so(480); llibre(a); };
     if ($('alt2')) $('alt2').onclick = e => { const b = e.target.closest('button'); if (!b) return; so(480); const i = +b.dataset.i; D.est(i).ok ? llibre(i) : setmana(i); };
@@ -40,8 +40,8 @@
   const llibre = (i) => {
     net(); h = i; lloc(true); const buida = i >= D.N || !D.visible(i), H = L[i], E = buida ? {f: [0, 0, 0, 0, 0, 0], ok: 0} : D.est(i), seg = buida ? -1 : D.seg(i), surten = buida ? 0 : D.surten(i), ok = E.ok;
     const ult = Math.max(...[...Array(D.N)].map((_, j) => D.visible(j) ? j : -1)) + 1, te = E.f.some(Boolean);
-    const q = buida || !surten ? 'Quina serà la propera aventura?' : ok ? H.fi.p === 'lletres' ? H.fi.diu : H.nom : H.q;
-    posa('lli', cap('El llibre de les aventures') + `<div id="llib"><div class="pg${surten ? '' : ' gris'}" id="p1"><h1>${q}</h1><div class="${ok ? '' : 'boira'}" style="flex:1;min-height:0;display:flex;flex-direction:column" id="fb"><div id="fo">${buida ? GRIS : H.foto(!!ok)}${ok ? '' : BOIRA}</div></div></div>
+    const q = buida || !surten ? 'Quin serà el proper misteri?' : ok ? H.fi.p === 'lletres' ? H.fi.diu : H.nom : H.q;
+    posa('lli', cap('El llibre dels misteris') + `<div id="llib"><div class="pg${surten ? '' : ' gris'}" id="p1"><h1>${q}</h1><div class="${ok ? '' : 'boira'}" style="flex:1;min-height:0;display:flex;flex-direction:column" id="fb"><div id="fo">${buida ? GRIS : H.foto(!!ok)}${ok ? '' : BOIRA}</div></div></div>
       <div class="pg" id="p2"><ul id="els">${DIES.map((d, n) => { const t = E.f[n] > 0, x = H && H.caps[n]; return `<li><button data-n="${n}" class="${t ? 'te' : 'tan'}" ${t ? '' : 'disabled'} aria-label="${d}${t ? ': ' + x.e[1] : ''}"><b>${d}</b><u>${t ? x.e[0] + (x.l ? `<span class="ll">${x.l}</span>` : '') : '?'}</u><s>${t ? x.e[1] : ''}</s></button></li>`; }).join('')}</ul><div id="dit2" hidden></div></div></div>`
       + `<div id="nav"><button aria-label="Pàgina d’abans" ${i ? '' : 'disabled'}>‹</button><span>${i + 1} de ${ult + 1}</span><button aria-label="Pàgina següent" ${i < ult ? '' : 'disabled'}>›</button><a id="part" href="reptes-dia.html#prest">📁 Jocs a part</a></div>`
       + (!buida && surten && !ok ? `<button class="b" id="va">${te ? 'Continua ➜' : 'Comença ➜'}</button>` : ''));
@@ -56,9 +56,9 @@
   const setmana = (i, neix = -1, res = false) => {
     net(); h = i; lloc(false); const H = L[i], E = D.est(i), surten = D.surten(i), fets_ = E.f.map(Boolean), seg = D.seg(i), ara = seg >= 0 && seg < surten ? seg : -1, LLE = H.fi.p === 'lletres', N = H.nom.toUpperCase();
     let sel = neix >= 0 ? neix : E.ok ? -1 : fets_.lastIndexOf(true), n = 0, err = 0, quiet = false;
-    posa('set', cap(!surten ? 'L’aventura de la setmana' : H.q) + `<div id="pos"><div id="dp"></div><p id="pt" aria-live="polite"></p></div><div id="six">${AB.map((d, k) => `<button data-n="${k}" aria-label="${DIES[k]}">${d}<u></u></button>`).join('')}</div><div id="baix"></div>`);
+    posa('set', cap(!surten ? 'El misteri de la setmana' : H.q) + `<div id="pos"><div id="dp"></div><p id="pt" aria-live="polite"></p></div><div id="six">${AB.map((d, k) => `<button data-n="${k}" aria-label="${DIES[k]}">${d}<u></u></button>`).join('')}</div><div id="baix"></div>`);
     enrere(() => { if (res) setmana(i); else cau(); });
-    const postal = veure => { const x = sel >= 0 && H.caps[sel]; $('dp').className = x || E.ok ? '' : 'boira'; $('dp').innerHTML = x ? x.d : H.foto(!!E.ok) + (E.ok ? '' : BOIRA); $('pt').innerHTML = x ? `<b>${maj(x.e[1])}.</b> ${x.e[2]}` : !surten ? 'Quina serà la propera aventura?' : E.ok ? H.fi.diu : 'Sis dies, sis pistes.';
+    const postal = veure => { const x = sel >= 0 && H.caps[sel]; $('dp').className = x || E.ok ? '' : 'boira'; $('dp').innerHTML = x ? x.d : H.foto(!!E.ok) + (E.ok ? '' : BOIRA); $('pt').innerHTML = x ? `<b>${maj(x.e[1])}.</b> ${x.e[2]}` : !surten ? 'Quin serà el proper misteri?' : E.ok ? H.fi.diu : 'Sis dies, sis pistes.';
       [...$('six').children].forEach((b, k) => { b.className = fets_[k] ? k === sel ? 'ar' : '' : k === ara ? 'seg' : 'b0'; b.disabled = !fets_[k] && k !== ara; b.lastChild.innerHTML = fets_[k] ? H.caps[k].e[0] : k === ara ? '▶' : '?'; });
       if (veure && x) diu(maj(x.e[1]) + '. ' + x.e[2]); };
     postal(false);
@@ -67,7 +67,7 @@
     const caselles = () => `<div class="ql" id="cas">${[...N].map((x, k) => `<i class="${k < n ? 'be' : k === n && res ? 'a' : ''}">${k < n ? x : ''}</i>`).join('')}</div>`;
     const sota = () => { if (res) return; if (E.ok) n = N.length;
       $('baix').innerHTML = (LLE && surten ? E.ok ? caselles() : `<div class="ql">${H.caps.map((x, k) => fets_[k] ? `<i class="${k === neix ? 'cau' : ''}">${x.l}</i>` : '<i class="v"></i>').join('')}</div>` : '')
-        + (ara >= 0 ? `<button class="b" id="va">${ara ? DIES[ara] : 'Comença'} ➜</button>` : seg < 0 && !E.ok ? '<button class="b" id="va">Resol l’aventura ➜</button>' : E.ok ? '<button class="b" id="va">Mira el llibre ➜</button>' : '');
+        + (ara >= 0 ? `<button class="b" id="va">${ara ? DIES[ara] : 'Comença'} ➜</button>` : seg < 0 && !E.ok ? '<button class="b" id="va">Resol el misteri ➜</button>' : E.ok ? '<button class="b" id="va">Mira el llibre ➜</button>' : '');
       if ($('va')) $('va').onclick = () => { if (ara >= 0) { c = ara; return nivells(); } if (E.ok) return llibre(i); resol(); }; };
     sota();
     if (neix >= 0) { const b = $('six').children[neix]; b.classList.add('neix'); so(523, 659, 784); despres(() => { try { ESP.estel(); } catch {} const x = H.caps[neix]; diu(maj(x.e[1]) + '. ' + x.e[2] + (x.l ? ` La lletra d’avui és la ${x.l}.` : '')); }, 850); }
@@ -87,12 +87,12 @@
 
   /* LA QUERALT GUARDA EL LLIBRE: la postal i els sis elements cauen a la pàgina, el llibre es tanca i ella el puja al prestatge */
   const guarda = i => { net(); h = i; document.body.classList.add('cau'); const H = L[i], n = [...Array(D.N)].filter((_, j) => D.est(j).ok).length;
-    posa('gua', `<p id="gt" aria-live="polite">La Queralt ho guarda al llibre.</p><div id="pre"><i style="height:70%;background:#5a9e5f"></i><i style="height:84%;background:#e8792e"></i><u id="lloc"></u><i style="height:78%;background:#3f86b8"></i><i style="height:66%;background:#f2b84b"></i></div><div id="gl"><div id="g1"><div id="gf">${H.foto(true)}</div></div><div id="g2">${H.caps.map((x, k) => `<b style="animation-delay:${1.1 + k * .28}s">${x.e[0]}</b>`).join('')}</div><div id="gc"><svg viewBox="-13 -18 26 34" width="58" height="76" aria-hidden="true"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#e0a046" stroke="#4d2c12" stroke-width="1.400"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#8a5a2b" stroke="#4d2c12" stroke-width="1.400"/><path d="M0 -11v-4" stroke="#4d2c12" stroke-width="2"/></svg><span>El llibre de<br>les aventures</span></div></div><div id="gq">${HDIB.QUERALT}</div><button class="b" id="va" style="visibility:hidden">Obre el llibre ➜</button>`);
+    posa('gua', `<p id="gt" aria-live="polite">La Queralt ho guarda al llibre.</p><div id="pre"><i style="height:70%;background:#5a9e5f"></i><i style="height:84%;background:#e8792e"></i><u id="lloc"></u><i style="height:78%;background:#3f86b8"></i><i style="height:66%;background:#f2b84b"></i></div><div id="gl"><div id="g1"><div id="gf">${H.foto(true)}</div></div><div id="g2">${H.caps.map((x, k) => `<b style="animation-delay:${1.1 + k * .28}s">${x.e[0]}</b>`).join('')}</div><div id="gc"><svg viewBox="-13 -18 26 34" width="58" height="76" aria-hidden="true"><path d="M-7 -2c0 9 3 14 7 16 4-2 7-7 7-16z" fill="#e0a046" stroke="#4d2c12" stroke-width="1.400"/><path d="M-9 -2c0-6 4-9 9-9s9 3 9 9z" fill="#8a5a2b" stroke="#4d2c12" stroke-width="1.400"/><path d="M0 -11v-4" stroke="#4d2c12" stroke-width="2"/></svg><span>El llibre<br>dels misteris</span></div></div><div id="gq">${HDIB.QUERALT}</div><button class="b" id="va" style="visibility:hidden">Obre el llibre ➜</button>`);
     so(392, 494); diu('La Queralt ho guarda al llibre.'); const g = $('gua'), pas = (ms, f) => { const jo = partida; setTimeout(() => { if (jo === partida && g.isConnected) f(); }, ms); };
     H.caps.forEach((_, k) => pas(1100 + k * 280, () => so(520 + k * 50)));
     pas(3500, () => { g.classList.add('tanca'); so(330, 262); });
     pas(4500, () => { const l = $('lloc').getBoundingClientRect(), b = $('gl').getBoundingClientRect(); $('gl').style.transform = `translate(${l.left + l.width / 2 - b.left - b.width / 2}px,${l.bottom - b.bottom}px) scale(${Math.min(l.width / b.width, 2 * l.height / b.height)})`; $('gq').style.transform = `translate(${l.left + l.width / 2 - b.left - b.width / 2 + 70 - ($('gq').getBoundingClientRect().left + 52 - b.left - b.width / 2)}px,${l.bottom - $('gq').getBoundingClientRect().bottom + 4}px) scale(.8)`; });
-    pas(5900, () => { try { ESP.estel(); } catch {} $('gt').textContent = n === 1 ? 'Ja hi ha la primera aventura!' : `Ja hi ha ${n} aventures!`; diu($('gt').textContent); $('va').style.visibility = 'visible'; });
+    pas(5900, () => { try { ESP.estel(); } catch {} $('gt').textContent = n === 1 ? 'Ja hi ha el primer misteri!' : `Ja hi ha ${n} misteris!`; diu($('gt').textContent); $('va').style.visibility = 'visible'; });
     $('va').onclick = () => llibre(i); };
 
   /* ───── NIVELLS, sempre el primer ───── */
@@ -204,7 +204,7 @@
   /* ───── RESULTAT ───── */
   const resultat = () => { net(); const C = L[h].caps[c], E = D.est(h), nova = !E.f[c], ult = c === 5; E.f[c]++; D.desa(); const g = QREP.acaba(unitat(h, c, k)).gla, n = res.filter(Boolean).length * 2, or = n === 10;
     const txt = or ? ['Excel·lent!', 'Felicitats!'] : n === 8 ? ['Molt bé!', 'Felicitats!'] : n === 6 ? ['Bé!', 'Segueix així!'] : ['Ànims!', 'Estàs millorant!'];
-    posa('fi', `<figure><em id="em" class="${or ? 'or' : ''}">${txt.join('<br>')}</em><b id="no" class="${or ? 'or' : ''}">${n || ''}</b></figure><div id="pr">${g ? ESP.GLA : ESP.COIN}</div><div id="nouel"><u>${C.e[0]}</u><span><b>${maj(C.e[1])}</b>${C.e[2]}</span>${C.l ? `<i>${C.l}</i>` : ''}</div>` + (nova ? `<button class="b" id="va">Guarda la pista ➜</button>` : `<div class="dos"><button class="b" id="va">${ult && !E.ok ? 'Resol l’aventura' : CAU() ? 'El llibre' : 'Les pistes'}</button><button class="b c" id="alt">${['Fes el mitjà', 'Fes el difícil', 'Fes el fàcil'][k]}</button><button class="b c r" id="re" aria-label="Torna a jugar">↻</button></div>`));
+    posa('fi', `<figure><em id="em" class="${or ? 'or' : ''}">${txt.join('<br>')}</em><b id="no" class="${or ? 'or' : ''}">${n || ''}</b></figure><div id="pr">${g ? ESP.GLA : ESP.COIN}</div><div id="nouel"><u>${C.e[0]}</u><span><b>${maj(C.e[1])}</b>${C.e[2]}</span>${C.l ? `<i>${C.l}</i>` : ''}</div>` + (nova ? `<button class="b" id="va">Guarda la pista ➜</button>` : `<div class="dos"><button class="b" id="va">${ult && !E.ok ? 'Resol el misteri' : CAU() ? 'El llibre' : 'Les pistes'}</button><button class="b c" id="alt">${['Fes el mitjà', 'Fes el difícil', 'Fes el fàcil'][k]}</button><button class="b c r" id="re" aria-label="Torna a jugar">↻</button></div>`));
     try { ESP.ding(); } catch {} if (or) try { ESP.festa(); } catch {} diu(txt.join(' ')); $('va').onclick = () => { try { ESP.festaFi(); } catch {} if (ult && !E.ok && !nova) return resol(); if (nova) setmana(h, c); else torna(); };
     if ($('alt')) { $('alt').onclick = () => { k = (k + 1) % 3; prova(); }; $('re').onclick = () => prova(); } };
 
@@ -216,7 +216,7 @@
 
   $('ests').innerHTML = [...Array(26)].map((_, i) => `<circle cx="${(i * 97 + 31) % 390}" cy="${(i * 53 + 17) % 330}" r="${1 + i % 3 * .5}"/>`).join('');
   document.addEventListener('visibilitychange', () => { if (document.hidden) calla(); });
-  if (CAU()) document.title = 'El llibre de les aventures · Quebiroc';
+  if (CAU()) document.title = 'El llibre dels misteris · Quebiroc';
   CAU() ? llibre(D.ara()) : cau();
   window.QHIST = {setmana, cau, get r() { return R[t]; }, get t() { return t; }, get c() { return c; }};   // per a les proves automàtiques
 })();

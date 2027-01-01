@@ -12,7 +12,7 @@ window.HDIES = (() => {
   const visible = i => i < N && (prova || set >= i || (set === i - 1 && dia === 6));                     // el diumenge ja es veu la pàgina següent
   const seg = i => est(i).f.findIndex(x => !x);                                                        // el capítol que toca (-1: tots fets)
   const falta = i => visible(i) && !est(i).ok && (seg(i) < 0 || seg(i) < surten(i));                       // hi ha un capítol per fer, o l'aventura per resoldre
-  /* la bústia: a la PROVA, la primera aventura que falta; amb els dies de debò, la d'aquesta setmana (les d'abans són al llibre). Diumenge, si ja és resolta, la següent en gris */
+  /* la bústia: a la PROVA, el primer misteri que falta; amb els dies de debò, la d'aquesta setmana (les d'abans són al llibre). Diumenge, si ja és resolta, la següent en gris */
   const ara_ = () => { if (!prova) { const i = Math.max(0, Math.min(N - 1, set)); return dia === 6 && est(i).ok && visible(i + 1) ? i + 1 : i; } for (let i = 0; i < N; i++) if (falta(i)) return i; return N - 1; };
   const nou = () => falta(ara_());
   return {N, E, est, desa, surten, visible, seg, ara: ara_, nou, prova};
