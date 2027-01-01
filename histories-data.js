@@ -3,7 +3,7 @@
    Proves (motor a historia.js): escena · compara · pregunta · nota · rellotge · sino · cistell · panell · parades · monedes. Final: tria (4 dibuixos) o lletres. */
 window.HISTORIES = (() => {
   const B = window.HDIB, O = 'stroke="#2a1a0e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"', R = (n, f) => [...Array(n)].map((_, i) => f(i)).join('');
-  const a = (k, x, y, w, gir) => { const h = /^(PAUD|ANNA|CAR|MET|CUI|PES)$/.test(k) ? w * 226 / 120 : w, z = B[k].replace('<svg', `<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="visible"`); return gir ? `<g transform="translate(${2 * x + w} 0) scale(-1 1)">${z}</g>` : z; };
+  const a = (k, x, y, w, gir) => { const h = !/^(BIEL|ROC|QUERALT)$/.test(k) ? w * 226 / 120 : w, z = B[k].replace('<svg', `<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="visible"`); return gir ? `<g transform="translate(${2 * x + w} 0) scale(-1 1)">${z}</g>` : z; };
   const qd = (b, d, h = 300, w = 360) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-200" y="-300" width="${w + 400}" height="${h + 600}" fill="${b}"/>${d}</svg>`;
   const el = d => `<svg viewBox="0 0 60 60" aria-hidden="true">${d}</svg>`;
   /* el bosc: cel segons l'hora */
@@ -99,5 +99,5 @@ window.HISTORIES = (() => {
       e: [el(`<path d="M0 44H60V60H0z" fill="#4f93c9"/><path d="M16 50V12M44 50V12" stroke="#c8402c" stroke-width="5"/><path d="M0 30Q10 28 16 14Q30 40 44 14Q50 28 60 30" fill="none" stroke="#c8402c" stroke-width="3"/><path d="M0 36H60" stroke="#a02c1e" stroke-width="5"/>`), 'el pont', 'Un pont vermell, molt llarg, passa per damunt del riu.'], l: 'L'}],
     fi: {p: 'lletres', t: 'Quina ciutat és?', f: ['L’Anna ens ensenya la seva ciutat.', 'Ens fem una foto tots junts.', 'I ja la tenim al llibre!']}};
   H2.nom = H2.nom[0] + H2.nom.slice(1).toLowerCase(); H2.fi.diu = `Som a ${H2.nom}!`;
-  return {DIES, L: [H1, H2], B, a};
+  return {DIES, L: [H1, H2], B, a, qd, el, R, O, bosc, bust, amics, tram, PROVA_BOSC, LL_BOSC, MATI, ALBA, NIT, PLUJA, LLUNA, SOL};
 })();
