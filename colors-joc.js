@@ -459,6 +459,16 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
           if (S.taps.length >= 2) check(S.taps, true); paint(); };
         box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); },
       value() { return st.sopa ? st.sopa.found.length : 0; } },
+    /* v618 (1-1-2027, ella): «QUINA FLOR ÉS?», només a Plantes → Flors (era als Reptes). Un nom i quatre dibuixos, 10 vegades; UN SOL INTENT: la bona surt verda. Mentre s'ensenya la resposta, el temps no corre. Les flors que s'assemblen (SEM), mai juntes */
+    { id:'flor', sayFirst:true, how:'Toca la flor que llegeixes.', name:'Quina flor és?', desc:'Un nom i quatre dibuixos.', c:'#d6498f', time:35, tag:'', ico:4,
+      SEM: ['la ginesta|la mimosa', 'el clavell|la dàlia|l’hibisc', 'la violeta|el pensament|l’hepàtica|l’orquídia', 'el jacint|l’hortènsia|la campaneta', 'la margarida|el gessamí|el narcís', 'el gira-sol|el narcís', 'el nenúfar|l’hibisc'].map(x => x.split('|')),
+      levels: [{time:0, count:true, calm:true}, {time:35, trep:true}, {time:25, trep:true}],
+      xoca(a, b) { return this.SEM.some(g => g.includes(W[a]) && g.includes(W[b])); },
+      start() { st.deck = shuffle([...Array(N).keys()]).slice(0, 10); st.maxv = st.deck.length; st.tot = st.deck.length; if (this.lv >= 1) { $('tsec').hidden = false; $('tsec').textContent = this.time; } },
+      frame(dt) { if (st.lock && this.time) st.left += dt; if (this.lv >= 1) $('tsec').textContent = Math.max(0, Math.ceil(st.left)); },
+      next() { if (!st.deck.length) return finish(); const n = st.n = st.deck.pop(), op = [n]; for (const v of shuffle([...Array(N).keys()])) if (op.length < 4 && !op.some(y => y === v || this.xoca(v, y))) op.push(v);
+        arena.innerHTML = `<small class="flon">${st.tot - st.deck.length} de ${st.tot}</small><p class="bigname easy" id="nx">${W[n]}</p><div class="opts flo4">${shuffle(op).map((v, i) => `<button class="opt picopt" type="button" data-v="${v}" aria-label="Dibuix ${i + 1}">${blob(v)}</button>`).join('')}</div>`; say(W[n]); },
+      tap(b) { const be = +b.dataset.v === st.n; if (be) good(b, st.n); else { bad(b); arena.querySelector(`[data-v="${st.n}"]`).classList.add('good'); } later(() => this.next(), be ? 600 : 1700); } },
     { id:'duel', cat:'Per a dos', duel:true, how:'Dues persones. Qui toca primer el color bo, guanya el punt.', name:'Duel', desc:'Dos jugadors, un mòbil. Qui toca primer el color bo guanya el punt. El primer a 5 guanya!', c:'#ef476f', time:0, count:true, tag:'2 jugadors · el primer a 5', ico:19,
       levels: [{opts:3, espera:700}, {opts:4, espera:1200}, {opts:6, espera:2000}],   /* 15-12-2026 (ella): Difícil, 6 respostes per persona */
       start() { st.pts = [0, 0]; arena.className = 'arena duel'; $('slabel').textContent = 'A – B'; $('tbar').style.transform = 'scaleX(0)'; this.round(); },
@@ -475,6 +485,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
   if (TEMA.jocs) { for (let i = GAMES.length - 1; i >= 0; i--) if (!TEMA.jocs.includes(GAMES[i].id)) GAMES.splice(i, 1);
     /* v593: a L'intrús de Vocabulari, tots els dibuixos són iguals menys un, i el diferent és del mateix tema: la frase d'abans («Tots són mamífers menys un…») no era veritat */ if (TEMA.dib && TEMA.how && TEMA.how.intrus) TEMA.how.intrus = 'Toca el dibuix diferent.';
     GAMES.forEach(g => { if (TEMA.noms && TEMA.noms[g.id]) g.name = TEMA.noms[g.id]; if (TEMA.how && TEMA.how[g.id]) g.how = TEMA.how[g.id]; g.ico = g.ico % N; }); }
+  if (GAMES.some(g => g.id === 'flor')) { NUM.flor = 12; NUM.duel = 13; }   // v618: el Duel, sempre l'últim
   // DOS TIPUS DE JOCS (ella, 8-12-2026): de TEMPS (Tranquil / Mitjà / Ràpid) i de PENSAR (Fàcil / Mitjà / Difícil).
   // Els de pensar van sense pressa: cap compte enrere (la dificultat és més cartes, més colors, sèries més llargues…); Cartes amagades conserva el cronòmetre.
   const PENSAR = ['memory', 'falta', 'simon', 'intrus', 'serie', 'sopa'];
@@ -570,7 +581,7 @@ const clearConfetti = () => { ['again', 'tomenu', 'rcofre'].forEach(k => { const
       if (rb !== null) cr.textContent = `🏆 El teu rècord: ${G.lower ? dec(rb) : rb}${G.Q ? ' de ' + G.Q : ''}`;
       /* 15-12-2026 (ella): a TOTS els jocs amb temps (Mitjà i Ràpid), al 3-2-1: «Tens N segons per…» (abans només al Ràpid i sense l'objectiu) */
       const secs = G.duel ? 0 : G.time || (G.id === 'sopa' && !G.calm ? G.T : 0);
-      if (G.lv >= 1 && secs) { const GOAL = {quin: `per encertar ${Math.min(10, N)} ${TEMA.unit || 'paraules'}`, memory: 'per fer totes les parelles', parelles: 'per fer totes les parelles', lletres: `per escriure ${Math.min(G.nw || 5, N)} paraules`, tots: (u => `per trobar ${/^(paraules|lletres|estacions|peces|professions)$/.test(u) ? 'totes les' : 'tots els'} ${u}`)(TEMA.unit || 'paraules'), falta: 'per fer 5 rondes', intrus: `per fer ${G.Q || 5} rondes`, serie: 'per fer 5 rondes', sopa: 'per trobar-les totes', simon: 'per fer la sèrie més llarga', bombolles: 'per tocar 10 bombolles'};
+      if (G.lv >= 1 && secs) { const GOAL = {flor: 'per trobar 10 flors', quin: `per encertar ${Math.min(10, N)} ${TEMA.unit || 'paraules'}`, memory: 'per fer totes les parelles', parelles: 'per fer totes les parelles', lletres: `per escriure ${Math.min(G.nw || 5, N)} paraules`, tots: (u => `per trobar ${/^(paraules|lletres|estacions|peces|professions)$/.test(u) ? 'totes les' : 'tots els'} ${u}`)(TEMA.unit || 'paraules'), falta: 'per fer 5 rondes', intrus: `per fer ${G.Q || 5} rondes`, serie: 'per fer 5 rondes', sopa: 'per trobar-les totes', simon: 'per fer la sèrie més llarga', bombolles: 'per tocar 10 bombolles'};
         let ph = `Tens ${secs} segons ${GOAL[G.id] || ''}`.trim();
         if (G.id === 'memory' || G.id === 'parelles') { const mh = (GAMES.find(g => g.id === 'memory') || {}).how || '', m = /:\s*(.+?)\.?$/.exec(mh); if (m) ph += ', ' + m[1].replace(' i el seu ', ' amb el seu '); }   // «…, el color amb el seu nom»
         /* 15-12-2026 (ella, opció a): al Mitjà i al Ràpid NOMÉS aquesta frase, gran, al lloc de la instrucció, i la veu la diu */
