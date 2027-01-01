@@ -59,10 +59,10 @@
     posa('set', cap(!surten ? 'El misteri de la setmana' : H.q) + `<div id="pos"><div id="dp"></div><p id="pt" aria-live="polite"></p></div><div id="six">${AB.map((d, k) => `<button data-n="${k}" aria-label="${DIES[k]}">${d}<u></u></button>`).join('')}</div><div id="baix"></div>`);
     enrere(() => { if (res) setmana(i); else cau(); });
     const postal = veure => { const x = sel >= 0 && H.caps[sel]; $('dp').className = x || E.ok ? '' : 'boira'; $('dp').innerHTML = x ? x.d : H.foto(!!E.ok) + (E.ok ? '' : BOIRA); $('pt').innerHTML = x ? `<b>${maj(x.e[1])}.</b> ${x.e[2]}` : !surten ? 'Quin serà el proper misteri?' : E.ok ? H.fi.diu : 'Sis dies, sis pistes.';
-      [...$('six').children].forEach((b, k) => { b.className = fets_[k] ? k === sel ? 'ar' : '' : k === ara ? 'seg' : 'b0'; b.disabled = !fets_[k] && k !== ara; b.lastChild.innerHTML = fets_[k] ? H.caps[k].e[0] : k === ara ? '▶' : '?'; });
+      [...$('six').children].forEach((b, k) => { b.className = fets_[k] ? k === sel ? 'ar' : '' : k === ara ? 'seg' : 'b0'; b.disabled = !fets_[k];   /* v625 (ella): una sola manera d'entrar, el botó taronja; el dia que toca, només la vora */ b.lastChild.innerHTML = fets_[k] ? H.caps[k].e[0] : '?'; });
       if (veure && x) diu(maj(x.e[1]) + '. ' + x.e[2]); };
     postal(false);
-    $('six').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled || quiet) return; const k = +b.dataset.n; if (!fets_[k]) { c = k; return nivells(); } if (sel === k && !res && neix !== k) { c = k; return repeteix(); } neix = -1; sel = k; postal(true); };
+    $('six').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled || quiet) return; const k = +b.dataset.n; if (sel === k && !res && neix !== k) { c = k; return repeteix(); } neix = -1; sel = k; postal(true); };
     const repeteix = () => { $('pt').innerHTML = '<button class="b c" id="rep">↻ Torna a jugar</button>'; $('rep').onclick = () => nivells(); };
     const caselles = () => `<div class="ql" id="cas">${[...N].map((x, k) => `<i class="${k < n ? 'be' : k === n && res ? 'a' : ''}">${k < n ? x : ''}</i>`).join('')}</div>`;
     const sota = () => { if (res) return; if (E.ok) n = N.length;

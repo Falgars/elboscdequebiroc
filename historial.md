@@ -1086,3 +1086,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 1-1-2027 (v623): EL CAU DE LA QUERALT, un sol lloc per triar: el sobre de l'aventura de la setmana i, a sota, totes les altres. La bústia i el forat hi porten tots dos. Tret d'un dibuix gris una pista massa clara.
 
 - 1-1-2027 (v624): «aventura» passa a dir-se «misteri» a tota la web (bústia, cau, llibre i botons).
+
+- 1-1-2027 (v625): al misteri de la setmana, una sola manera d'entrar al capítol: el botó taronja. Fora el triangle del quadrat.
