@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Quina flor és?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#222c60;color:#fff;font:700 18px/1.25 Quicksand,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible,g:focus-visible{outline:4px solid #ffe08a;outline-offset:2px}
+#fons{position:fixed;inset:0;width:100%;height:100%}
+#app{position:relative;height:100svh;max-width:480px;margin:0 auto}
+.pan{height:100%;display:flex;flex-direction:column;animation:ve .45s ease both;overflow-x:hidden;overflow-y:auto}@keyframes ve{from{opacity:0}}
+.paper{position:relative;margin:66px 14px 0;background:#fffaf0;color:#2a1a0e;border-radius:20px;box-shadow:0 6px 0 rgba(13,20,48,.35)}
+.q{position:absolute;right:16px;overflow:visible}
+h1{position:absolute;margin:0;color:#fff;font-size:25px;height:42px;display:flex;align-items:center}
+#ini{justify-content:center;padding-bottom:4svh}#ini .paper{display:flex;flex-direction:column;align-items:center;gap:11px;padding:22px 16px;margin-top:0}#ini .q{width:84px;height:80px;top:-77px}#ini h3{margin:0;font-size:clamp(28px,8.2vw,34px);line-height:1.1;text-align:center}#ini h2{margin:0 0 4px;color:#a34c12;font-size:21px;line-height:1.15;text-align:center}
+.nv{width:100%;min-height:clamp(60px,11svh,92px);border-radius:18px;display:flex;align-items:center;gap:14px;padding:0 16px;font-size:29px;color:#fff;text-align:left}.nv.f{background:#3f8540;box-shadow:0 5px 0 #295c2b}.nv.m{background:#a87512;box-shadow:0 5px 0 #734d08}.nv.d{background:#c9611a;box-shadow:0 5px 0 #87400f}.nv span{flex:1}.nv em{font-style:normal;display:flex;align-items:center;gap:4px;font-size:20px}
+.b{min-height:46px;border-radius:17px;background:#e88232;color:#fff;font-size:20px;padding:5px 24px;box-shadow:0 5px 0 #a34c12}.b.c{background:#fff8e6;color:#5c3510;box-shadow:0 5px 0 #c9a66b}.b:active{transform:translateY(3px)}
+#joc{padding:10px 12px 14px;gap:12px}#dalt{flex:none;display:flex;align-items:center;gap:12px;height:42px}#tor{width:42px;height:42px;border-radius:50%;background:#fff;color:#5c3510;font-size:26px;flex:none}#n20{font-size:20px;min-width:52px;text-align:right}
+#rel{flex:1;display:flex;align-items:center;gap:9px;font-size:23px}#rel span{flex:1;height:15px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}#rel i{display:block;height:100%;border-radius:9px;background:#f2a13a}#rel b{min-width:30px;text-align:right}#rel.poc i{background:#ef5b4c}#rel.poc b{color:#ffb3a6}
+#nom{flex:none;min-height:clamp(62px,11svh,86px);border-radius:20px;background:#fffaf0;color:#2a1a0e;font-size:clamp(30px,9vw,38px);box-shadow:0 5px 0 #c9a66b}#camp{flex:1;min-height:0;padding:4px 3px}
+#qua{height:100%;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,1fr);gap:13px;max-height:470px}#qua button{padding:10px;border-radius:20px;background:#fff;box-shadow:0 5px 0 #b9a67f;animation:ve .18s}#qua svg{display:block;width:100%;height:100%}#qua .si{background:#c9efc9;box-shadow:0 0 0 6px #2f9e44}#qua .mal{background:#ffd0c8;box-shadow:0 0 0 6px #d63c2c;animation:ny .4s}#qua .no{opacity:.4}
+#cte{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}#cte p{margin:0;font-size:29px}#cte b{width:130px;height:130px;border-radius:50%;background:#e88232;border:6px solid #fff;display:grid;place-items:center;font-size:72px}#cte b:empty{visibility:hidden}
+.mi{margin:2px 0 6px;font-size:18px;color:#a34c12}.mir{display:flex;justify-content:center;gap:8px}.mir span{flex:0 1 25%;font-size:16px;line-height:1.1}.mir svg{display:block;width:100%;max-height:78px;margin-bottom:3px}
+#fi{align-items:center;justify-content:space-evenly;text-align:center;padding:14px 18px;gap:8px}#fi figure{margin:0;background:#fffaf0;color:#2a1a0e;border-radius:22px;padding:14px;width:100%;box-shadow:0 6px 0 rgba(13,20,48,.35)}#em{display:block;font-style:normal;color:#2f7a47;font-size:29px;line-height:1.15}#nota{display:block;font-size:66px;line-height:1.05;color:#c9611a}#nota:empty{display:none}#fi .or{color:#b87a06}#pr svg{height:100%;width:auto}#fd{margin-top:8px}
+@keyframes ny{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (max-height:600px){.nv{min-height:56px}#ini .paper{padding:14px 16px;gap:9px}#dit{min-height:66px;padding:5px 8px}#alta,#lle{width:50px;height:50px}#joc{gap:7px;padding-top:7px}#nota{font-size:44px}#em{font-size:24px}#fi{padding:8px 14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="fons" viewBox="0 0 390 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true">@@DEFS<rect width="390" height="780" fill="url(#cap)"/>@@ESTELS<path d="M0 690Q100 660 210 684T390 670V780H0z" fill="#3a6b56"/><path d="M0 734Q190 706 390 734V780H0z" fill="#4f9562"/></svg>
+<div id="app">
+  <section class="pan" id="ini"><div class="paper"><h1 style="left:4px"></h1><svg class="q" viewBox="-54 -88 92 90" aria-hidden="true">@@QUERALT</svg><h3>Quina flor és?</h3><h2>Un nom i quatre dibuixos.</h2><button class="nv f" data-n="0"><b>🌱</b><span>Fàcil</span><em></em></button><button class="nv m" data-n="1"><b>🌿</b><span>Mitjà</span><em></em></button><button class="nv d" data-n="2"><b>🌳</b><span>Difícil</span><em></em></button></div></section>
+  <section class="pan" id="joc" hidden><div id="dalt"><button id="tor" aria-label="Enrere">‹</button><div id="rel"><span><i></i></span><b></b></div><b id="n20"></b></div>
+    <button id="nom" aria-label="Torna-ho a escoltar"></button><div id="camp"></div>
+  </section>
+  <section class="pan" id="fi" hidden><figure><em id="em"></em><b id="nota"></b><div id="fd"></div></figure><div id="pr"></div><div class="dos"><button class="b" id="alt"></button><button class="b c" id="torna">Torna a jugar</button></div></section>
+</div>
+<script>
+{
+/* QUINA FLOR ÉS? (joc 10, 1-1-2027): un nom i quatre dibuixos, 20 vegades (les 20 flors, una vegada cadascuna). FÀCIL sense rellotge; MITJÀ i DIFÍCIL contrarellotge. Mentre s'ensenya la resposta, el temps no corre. */
+const GLA = @@GLA, MON = @@MON, $ = i => document.getElementById(i), fets = [0,0,0];
+let k = 0, t = 0, res = [], quiet = false, tm, frase = '', vist = false, partida = 0;
+const veu = () => { try { return speechSynthesis.getVoices().find(v => /^ca/i.test(v.lang)); } catch { return null; } }; veu();
+const diu = s => { try { const v = veu(); speechSynthesis.cancel(); if (!v) return; const u = new SpeechSynthesisUtterance(s); u.lang = 'ca-ES'; u.voice = v; u.rate = k ? .9 : .82; speechSynthesis.speak(u); } catch {} };
+let AC; const so = (...f) => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); f.forEach((h, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * .12; o.type = 'triangle'; o.frequency.value = h; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .38); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .4); }); } catch {} };
+const pan = id => ['ini','joc','fi'].forEach(x => $(x).hidden = x !== id);
+const atz = n => Math.floor(Math.random() * n), tria = L => L[atz(L.length)], mescla = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = atz(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const inici = () => { clearTimeout(tm); clearInterval(rel); partida++; try { speechSynthesis.cancel(); } catch {} document.querySelectorAll('.nv em').forEach((e, i) => e.innerHTML = !fets[i] ? '<u></u>' : GLA + (fets[i] > 1 ? MON + (fets[i] > 2 ? fets[i] - 1 : '') : '')); pan('ini'); };
+const F = @@FLORS, TEMPS = [0, 70, 45];
+/* flors que s'assemblen: mai juntes a la mateixa pantalla */
+const SEM = ['la ginesta|la mimosa', 'el clavell|la dàlia|l’hibisc', 'la violeta|el pensament|l’hepàtica|l’orquídia', 'el jacint|l’hortènsia|la campaneta', 'la margarida|el gessamí|el narcís', 'el gira-sol|el narcís', 'el nenúfar|l’hibisc'].map(x => x.split('|')), xoca = (a, b) => SEM.some(g => g.includes(a) && g.includes(b));
+let O = [], op = [], queda = 0, ult = 0, rel = 0, sec = 0;
+const para = () => { clearInterval(rel); rel = 0; }, pinta = () => { const q = Math.max(0, queda / TEMPS[k]), n = Math.ceil(Math.max(0, queda)); $('rel').querySelector('i').style.width = q * 100 + '%'; $('rel').querySelector('b').textContent = n; $('rel').classList.toggle('poc', n < 6); if (n !== sec) { sec = n; if (n > 0 && n < 6) so(392); } };
+const corre = () => { if (!k) return; para(); ult = performance.now(); rel = setInterval(() => { const a = performance.now(); if (!document.hidden) queda -= Math.min(.5, (a - ult) / 1000); ult = a; pinta(); if (queda <= 0) { para(); quiet = true; clearTimeout(tm); so(330, 262); const jo = partida; tm = setTimeout(() => { if (jo === partida) final(); }, 700); } }, 100); };
+const torn = () => { const f = O[t]; quiet = false; op = [f]; for (const x of mescla(F)) if (op.length < 4 && !op.some(y => y === x || xoca(x[0], y[0]))) op.push(x); op = mescla(op); $('n20').textContent = `${t + 1}/20`; $('nom').textContent = f[0]; $('nom').hidden = false; $('camp').innerHTML = `<div id="qua">${op.map((x, i) => `<button data-i="${i}" aria-label="Dibuix ${i + 1}">${x[1]}</button>`).join('')}</div>`; $('qua').onclick = e => { const b = e.target.closest('button'); if (b) toc(b); }; diu(f[0]); corre(); };
+const toc = b => { if (quiet) return; quiet = true; para(); const be = op[+b.dataset.i] === O[t], jo = partida; res[t] = be; [...$('qua').children].forEach((x, i) => x.className = op[i] === O[t] ? 'si' : x === b ? 'mal' : be ? '' : 'no'); be ? so(587, 784) : so(220, 175); tm = setTimeout(() => { if (jo !== partida) return; if (++t < 20) torn(); else final(); }, be ? 420 : 1700); };
+$('nom').onclick = () => { if (O[t]) diu(O[t][0]); };
+const comenca = x => { clearTimeout(tm); para(); partida++; k = x; t = 0; res = []; quiet = true; O = mescla(F); queda = TEMPS[k]; sec = 0; $('rel').style.visibility = k ? '' : 'hidden'; if (k) pinta(); $('n20').textContent = ''; $('nom').hidden = true; pan('joc');
+  const f = k ? `Tens ${TEMPS[k]} segons.` : 'Toca la flor que diu el botó.', jo = partida; let n = k ? 3 : 4; $('camp').innerHTML = `<div id="cte"><p>${f}</p><b></b></div>`; diu(f); const c = () => { if (jo !== partida) return; if (!n) { so(523, 659, 784); torn(); return; } $('cte').querySelector('b').textContent = n--; so(440); tm = setTimeout(c, 900); }; tm = setTimeout(c, 2300); };
+const final = () => { para(); fets[k]++; const b = res.filter(Boolean).length, n = Math.round(b / 2), or = n >= 9; $('em').innerHTML = or ? 'Excel·lent! <br>Felicitats!' : n === 8 ? 'Molt bé! <br>Felicitats!' : n === 7 ? 'Molt bé! <br>Segueix així!' : n > 4 ? 'Bé! <br>Segueix així!' : 'Ànims! <br>Estàs millorant!'; $('em').className = $('nota').className = or ? 'or' : ''; $('nota').textContent = n || ''; if (or) try { ESP.festa(); } catch {} else so(523, 659, 784, 1047); diu($('em').textContent);
+  const m = O.filter((_, i) => res[i] === false).slice(0, 4); $('fd').innerHTML = m.length ? `<p class="mi">Mira-les bé:</p><div class="mir">${m.map(x => `<span>${x[1]}${x[0]}</span>`).join('')}</div>` : ''; $('pr').innerHTML = fets[k] > 1 ? MON : GLA; $('alt').textContent = ['Fes el mitjà', 'Fes el difícil', 'Fes el fàcil'][k]; pan('fi'); };
+document.querySelectorAll('.nv').forEach(b => b.onclick = () => comenca(+b.dataset.n)); $('tor').onclick = inici; $('torna').onclick = () => comenca(k); $('alt').onclick = () => comenca((k + 1) % 3);
+inici();
+}
+</script>
+</body>
+</html>

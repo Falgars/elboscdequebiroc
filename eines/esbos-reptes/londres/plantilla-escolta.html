@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>@@NOM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#222c60;color:#fff;font:700 18px/1.25 Quicksand,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible,g:focus-visible{outline:4px solid #ffe08a;outline-offset:2px}
+#fons{position:fixed;inset:0;width:100%;height:100%}
+#app{position:relative;height:100svh;max-width:480px;margin:0 auto}
+.pan{height:100%;display:flex;flex-direction:column;animation:ve .45s ease both;overflow-x:hidden;overflow-y:auto}@keyframes ve{from{opacity:0}}
+.paper{position:relative;margin:66px 14px 0;background:#fffaf0;color:#2a1a0e;border-radius:20px;box-shadow:0 6px 0 rgba(13,20,48,.35)}
+.q{position:absolute;right:16px;overflow:visible}
+h1{position:absolute;margin:0;color:#fff;font-size:25px;height:42px;display:flex;align-items:center}
+#ini{justify-content:center;padding-bottom:4svh}#ini .paper{display:flex;flex-direction:column;align-items:center;gap:11px;padding:22px 16px;margin-top:0}#ini .q{width:84px;height:80px;top:-77px}#ini h3{margin:0;font-size:clamp(28px,8.2vw,34px);line-height:1.1;text-align:center}#ini h2{margin:0 0 4px;color:#a34c12;font-size:21px;line-height:1.15;text-align:center}
+.nv{width:100%;min-height:clamp(60px,11svh,92px);border-radius:18px;display:flex;align-items:center;gap:14px;padding:0 16px;font-size:29px;color:#fff;text-align:left}.nv.f{background:#3f8540;box-shadow:0 5px 0 #295c2b}.nv.m{background:#a87512;box-shadow:0 5px 0 #734d08}.nv.d{background:#c9611a;box-shadow:0 5px 0 #87400f}.nv span{flex:1}.nv em{font-style:normal;display:flex;align-items:center;gap:4px;font-size:20px}
+.b{min-height:46px;border-radius:17px;background:#e88232;color:#fff;font-size:20px;padding:5px 24px;box-shadow:0 5px 0 #a34c12}.b.c{background:#fff8e6;color:#5c3510;box-shadow:0 5px 0 #c9a66b}.b:active{transform:translateY(3px)}
+#joc{padding:10px 10px 12px;gap:9px}#dalt{flex:none;display:flex;align-items:center;gap:12px;height:42px}#tor{width:42px;height:42px;border-radius:50%;background:#fff;color:#5c3510;font-size:26px;flex:none}#dalt b{flex:1;font-size:21px;line-height:1.05}
+#bot{display:flex;gap:7px}#bot i{width:17px;height:17px;border-radius:50%;background:#aeb3bd}#bot .be{background:#4cc264}#bot .no{background:#ef5b4c}
+#dit{flex:none;display:flex;align-items:center;gap:10px;min-height:clamp(74px,13svh,98px);padding:8px 10px;border-radius:18px;background:#fffaf0;color:#2a1a0e}#dit p{flex:1;margin:0;font-size:clamp(20px,5.8vw,24px);line-height:1.15;text-align:center}
+#alta,#lle{flex:none;width:58px;height:58px;padding:0;border-radius:50%;background:#e88232;color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #a34c12}#lle{background:#fff;color:#5c3510;font-size:23px;box-shadow:0 4px 0 #c9a66b}#alta:active,#lle:active{transform:translateY(3px)}
+#camp{flex:1;min-height:0;position:relative;border-radius:18px}
+#fi{align-items:center;justify-content:space-evenly;text-align:center;padding:14px 18px;gap:8px}#fi figure{margin:0;background:#fffaf0;color:#2a1a0e;border-radius:22px;padding:14px;width:100%;box-shadow:0 6px 0 rgba(13,20,48,.35)}#em{display:block;font-style:normal;color:#2f7a47;font-size:29px;line-height:1.15}#nota{display:block;font-size:66px;line-height:1.05;color:#c9611a}#nota:empty{display:none}#fi .or{color:#b87a06}#pr svg{height:100%;width:auto}#fd{margin-top:8px}
+@keyframes ny{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@@CSS
+@media (max-height:600px){.nv{min-height:56px}#ini .paper{padding:14px 16px;gap:9px}#dit{min-height:66px;padding:5px 8px}#alta,#lle{width:50px;height:50px}#joc{gap:7px;padding-top:7px}#nota{font-size:44px}#em{font-size:24px}#fi{padding:8px 14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="fons" viewBox="0 0 390 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true">@@DEFS<rect width="390" height="780" fill="url(#cap)"/>@@ESTELS<path d="M0 690Q100 660 210 684T390 670V780H0z" fill="#3a6b56"/><path d="M0 734Q190 706 390 734V780H0z" fill="#4f9562"/></svg>
+<div id="app">
+  <section class="pan" id="ini"><div class="paper"><h1 style="left:4px"></h1><svg class="q" viewBox="-54 -88 92 90" aria-hidden="true">@@QUERALT</svg><h3>@@NOM</h3><h2>@@SUB</h2><button class="nv f" data-n="0"><b>🌱</b><span>Fàcil</span><em></em></button><button class="nv m" data-n="1"><b>🌿</b><span>Mitjà</span><em></em></button><button class="nv d" data-n="2"><b>🌳</b><span>Difícil</span><em></em></button></div></section>
+  <section class="pan" id="joc" hidden><div id="dalt"><button id="tor" aria-label="Enrere">‹</button><b id="tt"></b><span id="bot"></span></div>
+    <div id="dit"><button id="alta" aria-label="Torna-ho a escoltar"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 13h6l8-7v22l-8-7H4z" fill="#fff"/><path d="M22 12q4 5 0 10M26 8q8 9 0 18" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/></svg></button><p id="tx" aria-live="polite"></p><button id="lle" aria-label="Llegeix la frase">Aa</button></div>
+    <div id="camp"></div>
+  </section>
+  <section class="pan" id="fi" hidden><figure><em id="em"></em><b id="nota"></b><div id="fd"></div></figure><div id="pr"></div><div class="dos"><button class="b" id="alt"></button><button class="b c" id="torna">Torna a jugar</button></div></section>
+</div>
+<script>
+{
+/* JOCS D'ESCOLTAR (8 i 9, 1-1-2027): cinc rondes, 2 punts cadascuna, sense rellotge a cap nivell. FÀCIL: la frase, dita i escrita. MITJÀ i DIFÍCIL: només la veu; «Aa» l'ensenya escrita (no resta res). Mòbil sense veu catalana → sempre escrita. */
+const GLA = @@GLA, MON = @@MON, $ = i => document.getElementById(i), fets = [0,0,0];
+let k = 0, t = 0, res = [], quiet = false, tm, frase = '', vist = false, partida = 0;
+const veu = () => { try { return speechSynthesis.getVoices().find(v => /^ca/i.test(v.lang)); } catch { return null; } }; veu();
+const diu = s => { try { const v = veu(); speechSynthesis.cancel(); if (!v) return; const u = new SpeechSynthesisUtterance(s); u.lang = 'ca-ES'; u.voice = v; u.rate = k ? .9 : .82; speechSynthesis.speak(u); } catch {} };
+let AC; const so = (...f) => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); f.forEach((h, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * .12; o.type = 'triangle'; o.frequency.value = h; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .38); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .4); }); } catch {} };
+const pan = id => ['ini','joc','fi'].forEach(x => $(x).hidden = x !== id);
+const atz = n => Math.floor(Math.random() * n), tria = L => L[atz(L.length)], mescla = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = atz(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const inici = () => { clearTimeout(tm); partida++; try { speechSynthesis.cancel(); } catch {} document.querySelectorAll('.nv em').forEach((e, i) => e.innerHTML = !fets[i] ? '<u></u>' : GLA + (fets[i] > 1 ? MON + (fets[i] > 2 ? fets[i] - 1 : '') : '')); pan('ini'); };
+const punts = () => { $('bot').innerHTML = [0,1,2,3,4].map(i => `<i class="${res[i] === undefined ? '' : res[i] ? 'be' : 'no'}"></i>`).join(''); };
+const escrita = si => { vist = si; $('tx').textContent = si ? frase : 'Escolta…'; $('lle').hidden = si; $('alta').hidden = !veu(); };
+const dicta = s => { frase = s; escrita(!k || !veu()); diu(s); };
+$('alta').onclick = () => diu(frase); $('lle').onclick = () => { escrita(true); diu(frase); };
+/* la veu catalana pot trigar a carregar-se: s'espera fins a 2 s */
+const ambVeu = fi => { const jo = partida, a = performance.now(), m = () => { if (jo !== partida) return; if (veu() || performance.now() - a > 2000) fi(); else tm = setTimeout(m, 100); }; m(); };
+@@JS
+const comenca = x => { clearTimeout(tm); partida++; k = x; t = 0; res = []; quiet = false; punts(); $('tx').textContent = ''; $('lle').hidden = true; pan('joc'); prepara(); ambVeu(torn); };
+const final = () => { fets[k]++; const b = res.filter(Boolean).length * 2, or = b === 10; $('em').innerHTML = or ? 'Excel·lent! <br>Felicitats!' : b === 8 ? 'Molt bé! <br>Felicitats!' : b === 6 ? 'Bé! <br>Segueix així!' : 'Ànims! <br>Estàs millorant!'; $('em').className = $('nota').className = or ? 'or' : ''; $('nota').textContent = b || ''; if (or) try { ESP.festa(); } catch {} else so(523, 659, 784, 1047); diu($('em').textContent);
+  $('fd').innerHTML = resum(); $('pr').innerHTML = fets[k] > 1 ? MON : GLA; $('alt').textContent = ['Fes el mitjà', 'Fes el difícil', 'Fes el fàcil'][k]; pan('fi'); };
+const seguent = ms => { const jo = partida; tm = setTimeout(() => { if (jo !== partida) return; quiet = false; if (++t < 5) torn(); else final(); }, ms); };
+document.querySelectorAll('.nv').forEach(b => b.onclick = () => comenca(+b.dataset.n)); $('tor').onclick = inici; $('torna').onclick = () => comenca(k); $('alt').onclick = () => comenca((k + 1) % 3);
+inici();
+}
+</script>
+</body>
+</html>

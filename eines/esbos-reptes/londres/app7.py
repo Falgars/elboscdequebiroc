@@ -12,6 +12,13 @@ def tria(dia,nom,tema,dades,seg,tip):
     return H
 P={'logica':tria('Dilluns','Lliga caps','Llegeix i pensa',LOG,[0,0],'log'),'carta':tria('Dimarts','Una carta de…','Londres',LON,[0,0],'car'),'ordre':open('plantilla-ordre.html').read(),
  'misteris':open('plantilla-misteris.html').read().replace('@@DADES',js(MIS)).replace('@@DIB',js(MDIB)),'rellotge':tria('Divendres','Contrarellotge','Coses de casa',[casa(0),casa(1)],[70,50],'car'),'tapat':open('plantilla-tapat.html').read(),'jeroglific':open('plantilla-jeroglific.html').read()}
+def escolta(nom,sub,js_,css):
+    H=open('plantilla-escolta.html').read()
+    for a,b in(('@@NOM',nom),('@@SUB',sub),('@@CSS',css),('@@JS',open(js_).read())):H=H.replace(a,b)
+    return H
+P['cami']=escolta('Per on hi vaig?','Escolta i tria el carrer.','joc8-cami.js','''#camp{overflow:hidden;background:#e9dfcf}#mapa{display:block;width:100%;height:100%;font-family:Quicksand,sans-serif;font-weight:700}.fl{cursor:pointer;transition:opacity .2s}.fl .r{fill:#2f6fc0;stroke:#fff;stroke-width:4}.fl.si .r{fill:#2f8a3e}.fl.mal .r{fill:#d63c2c}.anant .fl{opacity:0;pointer-events:none}.fl{outline:none}.fl:focus-visible .r{stroke:#ffe08a}.arr{display:flex;flex-direction:column;align-items:center;font-size:24px}.arr u{text-decoration:none;font-size:72px;line-height:1.15}@media (max-height:600px){.arr u{font-size:50px}}''')
+P['flors']=open('plantilla-flors.html').read().replace('@@FLORS',js(json.load(open('flors.json'))))
+P['gent']=escolta('Qui m’espera?','Escolta com és la persona i toca-la.','joc9-gent.js','''#gent{height:100%;display:grid;gap:9px}.g3{grid-template:repeat(2,minmax(0,1fr))/repeat(4,1fr)}.g3 button{grid-column:span 2}.g3 button:last-child{grid-column:2/4}.g4{grid-template:repeat(2,minmax(0,1fr))/repeat(2,1fr)}.g6{grid-template:repeat(2,minmax(0,1fr))/repeat(3,1fr)}#gent button{position:relative;padding:6px 2px 2px;border-radius:16px;background:#f3ead8;box-shadow:0 4px 0 #b9a67f;overflow:hidden}#gent svg{display:block;width:100%;height:100%;overflow:visible}#gent .si{background:#c9efc9;box-shadow:0 0 0 5px #2f9e44}#gent .mal{background:#ffd0c8;box-shadow:0 0 0 5px #d63c2c;animation:ny .4s}#gent .no{opacity:.45}#camp{padding:5px}.trob{display:flex;gap:5px}.trob span{flex:1;background:#f3ead8;border-radius:10px;padding:3px 0;border:3px solid #c9bba4}.trob .si{border-color:#4cc264;background:#e4f6e4}.trob svg{display:block;width:100%;overflow:visible}''')
 FL='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#5c3510" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 EST='''#app{height:100svh!important}.nv em .qmk{--qs:30px}.nv em .qmk b{color:#fff!important}
 #surt{position:absolute;left:14px;top:12px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:3}#ini h1{left:auto!important;right:104px;top:-50px!important}
@@ -39,6 +46,9 @@ for j,H in P.items():
 # --- la llista: set sobres
 S7=open('../sobres7.py').read();G={};exec(S7[S7.index("S='stroke"):S7.index('F=[(')],G);I=G['I'];S=G['S']
 I['log']=G['ic'](f'<path d="M13 42C2 30 16 20 26 28S46 40 45 24S28 8 24 16" fill="none" stroke="#3a2412" stroke-width="7" stroke-linecap="round"/><path d="M13 42C2 30 16 20 26 28S46 40 45 24S28 8 24 16" fill="none" stroke="#e88232" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="43" r="7" fill="#5f9fd6" {S}/><circle cx="24" cy="14" r="7" fill="#ffd45e" {S}/>')
+I['cam']=G['ic'](f'<path d="M28 50V30Q28 20 38 20H46" fill="none" stroke="#3a2412" stroke-width="13" stroke-linecap="round"/><path d="M28 50V30Q28 20 38 20H42" fill="none" stroke="#5f9fd6" stroke-width="8" stroke-linecap="round"/><path d="M38 7L53 20L38 33z" fill="#5f9fd6" {S}/><rect x="6" y="8" width="17" height="17" rx="3" fill="#f2b84b" {S}/>')
+I['gen']=G['ic'](f'<path d="M11 51Q11 31 28 31T45 51z" fill="#5f9fd6" {S}/><circle cx="28" cy="21" r="12" fill="#e8b98c" {S}/><ellipse cx="28" cy="13" rx="19" ry="4" fill="#a8703a" {S}/><path d="M18 12Q18 3 28 3T38 12z" fill="#a8703a" {S}/>')
+I['flo']='<svg class="ic" viewBox="0 0 56 56"><path d="M28 54V30" stroke="#2f8a3c" stroke-width="4.5"/><g fill="#ef6f9a" stroke="#3a2412" stroke-width="2.4">'+''.join(f'<ellipse cx="28" cy="11" rx="6.5" ry="9" transform="rotate({a} 28 21)"/>' for a in range(0,360,60))+'</g><circle cx="28" cy="21" r="6.5" fill="#ffd45e" stroke="#3a2412" stroke-width="2.4"/></svg>'
 L=open('llista7.html').read()
-for a,b in(('@@DEFS',J['defs']),('@@ESTELS',J['estels']),('@@I',js({k:I[k] for k in('jer','log','car','ord','que','rel','tap')})),('@@FL',FL)):L=L.replace(a,b)
+for a,b in(('@@DEFS',J['defs']),('@@ESTELS',J['estels']),('@@I',js({k:I[k] for k in('jer','log','car','ord','que','rel','tap','cam','gen','flo')})),('@@FL',FL)):L=L.replace(a,b)
 assert '@@' not in L;open(A+'reptes-dia.html','w').write(L);print('fet')

@@ -1064,3 +1064,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 31-12-2026, v608: Quin animal soc?: Fàcil i Mitjà més grans, un sol intent (vermell i verd) i entrada centrada.
 
 - 1-1-2027 (v609): Repte del dia, a prova: els jocs surten dels sobres i passen a carpetes numerades («Jocs per triar»), per anar-ne creant i triar els 7 millors. Els sobres, guardats (`PROVA`, repte-dia.js).
+- 1-1-2027 (v610): jocs per triar 8 (Per on hi vaig?), 9 (Qui m’espera?) i 10 (Quina flor és?). Els dos primers, d'escoltar; el 10 potser anirà a Vocabulari.
