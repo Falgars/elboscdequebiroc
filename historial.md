@@ -1071,3 +1071,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 1-1-2027 (v614): «El dibuix tapat», segon joc triat: número 2 i tic verd.
 - 1-1-2027 (v615): «Lliga caps», tercer joc triat: número 3 i tic verd.
 - 1-1-2027 (v616): «Quin animal soc?», quart joc triat: número 4 i tic verd.
+- 1-1-2027 (v617): «Qui m'espera?» (a l'estació), cinquè joc triat: número 5 i tic verd.
