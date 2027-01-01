@@ -1082,3 +1082,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 1-1-2027 (v621): L'AVENTURA DE LA SETMANA substitueix el Repte del dia al bosc: dues històries de sis capítols, amb proves pròpies i un element cada dia al LLIBRE DE LES AVENTURES, dins del cau de la Queralt. A prova: tot obert i seguit. Els jocs individuals, tots a «Jocs a part»; n'hi ha un de nou, «Quina plaça és?». «A l'estació» i El viatge d'abans, guardats a pendent/. Rètol de la bústia nou i llibres al prestatge del cau.
 
 - 1-1-2027 (v622): deu aventures noves (en total, dotze). La bústia canvia d'aspecte: postal gran, sis quadrats i les lletres a sota. El llibre del cau es queda com era, i ara la Queralt hi guarda cada aventura resolta. Sis proves noves. Arreglat: una aventura amb els sis capítols fets i sense resoldre ja no es perd.
+
+- 1-1-2027 (v623): EL CAU DE LA QUERALT, un sol lloc per triar: el sobre de l'aventura de la setmana i, a sota, totes les altres. La bústia i el forat hi porten tots dos. Tret d'un dibuix gris una pista massa clara.

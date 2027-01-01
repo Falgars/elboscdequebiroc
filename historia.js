@@ -25,7 +25,18 @@
   const lloc = cau => { document.body.classList.toggle('cau', cau); const u = location.pathname + location.search + (cau ? '#llibre' : ''); try { history.replaceState(null, '', u); } catch {} };
   const torna = () => CAU() ? llibre(h) : setmana(h);
 
-  /* EL LLIBRE DE LES AVENTURES (el cau de la Queralt) */
+  /* EL CAU (v623, idea d'ella): un sol lloc per triar. La Queralt ensenya el sobre d'aquesta setmana; a sota, totes les altres aventures */
+  const fetsP = i => `<em class="pts">${D.est(i).f.map(x => `<i class="${x ? 'f' : ''}"></i>`).join('')}</em>`;
+  const cau = () => {
+    net(); lloc(false); document.body.classList.add('cau'); const a = D.ara(), v = D.visible(a) && D.surten(a), ok = D.est(a).ok, al = [...Array(D.N)].map((_, i) => i).filter(i => i !== a && D.visible(i) && D.surten(i));
+    posa('tri', cap('El cau de la Queralt') + `<div id="dalt"><div id="qs">${HDIB.QUERALT.replace(/<ellipse cx="73" cy="64".*?<\/svg>/, '<path d="M62 66Q72 84 90 85" fill="none" stroke="#b85a24" stroke-width="9" stroke-linecap="round"/></svg>')}</div><button id="sob"><svg viewBox="0 0 220 150" preserveAspectRatio="none" aria-hidden="true"><path d="M3 3H217V147H3z" fill="#fffaf0" stroke="#4d2c12" stroke-width="4"/><path d="M4 4L110 62L216 4" fill="#f3e0b8" stroke="#4d2c12" stroke-width="4" stroke-linejoin="round"/></svg><svg id="lac" viewBox="-13 -18 26 34" aria-hidden="true"><circle r="13" cy="1" fill="#c9503a"/><path d="M-5 0c0 6 2 9 5 10 3-1 5-4 5-10z" fill="#ffe08a"/><path d="M-6 0c0-4 3-6 6-6s6 2 6 6z" fill="#fff3d6"/></svg><small>L’aventura de la setmana</small><b>${v ? L[a].q : 'Quina serà la propera?'}</b>${v ? ok ? '<em class="pts">✓</em>' : fetsP(a) : ''}</button><svg id="pota" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12Q4 3 16 4Q28 5 27 12Q27 20 15 20Q3 21 2 12z" fill="#c8682c" stroke="#4d2c12" stroke-width="2.500"/><path d="M20 8h6M21 13h6" stroke="#4d2c12" stroke-width="2" stroke-linecap="round"/></svg></div>`
+      + (al.length ? `<h2>Les altres aventures</h2><div id="alt2">${al.map(i => { const E = D.est(i); return `<button data-i="${i}"><span class="${E.ok ? '' : 'boira'}">${L[i].foto(!!E.ok)}${E.ok ? '' : BOIRA}</span><b>${E.ok ? '✓ ' : ''}${L[i].q}</b>${E.ok || !E.f.some(Boolean) ? '' : fetsP(i)}</button>`; }).join('')}</div>` : '<div style="flex:1"></div>')
+      + '<div id="peu"><button id="bll">📖 El llibre</button><a href="reptes-dia.html#prest">📁 Jocs a part</a></div>');
+    enrere(() => { location.href = 'reptes.html'; }); $('sob').onclick = () => { so(523, 659); setmana(a); }; $('bll').onclick = () => { so(480); llibre(a); };
+    if ($('alt2')) $('alt2').onclick = e => { const b = e.target.closest('button'); if (!b) return; so(480); const i = +b.dataset.i; D.est(i).ok ? llibre(i) : setmana(i); };
+  };
+
+  /* EL LLIBRE DE LES AVENTURES */
   const llibre = (i) => {
     net(); h = i; lloc(true); const buida = i >= D.N || !D.visible(i), H = L[i], E = buida ? {f: [0, 0, 0, 0, 0, 0], ok: 0} : D.est(i), seg = buida ? -1 : D.seg(i), surten = buida ? 0 : D.surten(i), ok = E.ok;
     const ult = Math.max(...[...Array(D.N)].map((_, j) => D.visible(j) ? j : -1)) + 1, te = E.f.some(Boolean);
@@ -34,7 +45,7 @@
       <div class="pg" id="p2"><ul id="els">${DIES.map((d, n) => { const t = E.f[n] > 0, x = H && H.caps[n]; return `<li><button data-n="${n}" class="${t ? 'te' : 'tan'}" ${t ? '' : 'disabled'} aria-label="${d}${t ? ': ' + x.e[1] : ''}"><b>${d}</b><u>${t ? x.e[0] + (x.l ? `<span class="ll">${x.l}</span>` : '') : '?'}</u><s>${t ? x.e[1] : ''}</s></button></li>`; }).join('')}</ul><div id="dit2" hidden></div></div></div>`
       + `<div id="nav"><button aria-label="Pàgina d’abans" ${i ? '' : 'disabled'}>‹</button><span>${i + 1} de ${ult + 1}</span><button aria-label="Pàgina següent" ${i < ult ? '' : 'disabled'}>›</button><a id="part" href="reptes-dia.html#prest">📁 Jocs a part</a></div>`
       + (!buida && surten && !ok ? `<button class="b" id="va">${te ? 'Continua ➜' : 'Comença ➜'}</button>` : ''));
-    enrere(() => { location.href = 'reptes.html'; });
+    enrere(cau);
     const [x, , y] = $('nav').children; x.onclick = () => { so(420); llibre(i - 1); }; y.onclick = () => { so(480); llibre(i + 1); };
     if ($('va')) $('va').onclick = () => setmana(i);
     /* tocar un element = la seva pista, escrita i dita; i es pot tornar a fer la prova */
@@ -46,7 +57,7 @@
     net(); h = i; lloc(false); const H = L[i], E = D.est(i), surten = D.surten(i), fets_ = E.f.map(Boolean), seg = D.seg(i), ara = seg >= 0 && seg < surten ? seg : -1, LLE = H.fi.p === 'lletres', N = H.nom.toUpperCase();
     let sel = neix >= 0 ? neix : E.ok ? -1 : fets_.lastIndexOf(true), n = 0, err = 0, quiet = false;
     posa('set', cap(!surten ? 'L’aventura de la setmana' : H.q) + `<div id="pos"><div id="dp"></div><p id="pt" aria-live="polite"></p></div><div id="six">${AB.map((d, k) => `<button data-n="${k}" aria-label="${DIES[k]}">${d}<u></u></button>`).join('')}</div><div id="baix"></div>`);
-    enrere(() => { if (res) setmana(i); else location.href = 'reptes.html'; });
+    enrere(() => { if (res) setmana(i); else cau(); });
     const postal = veure => { const x = sel >= 0 && H.caps[sel]; $('dp').className = x || E.ok ? '' : 'boira'; $('dp').innerHTML = x ? x.d : H.foto(!!E.ok) + (E.ok ? '' : BOIRA); $('pt').innerHTML = x ? `<b>${maj(x.e[1])}.</b> ${x.e[2]}` : !surten ? 'Quina serà la propera aventura?' : E.ok ? H.fi.diu : 'Sis dies, sis pistes.';
       [...$('six').children].forEach((b, k) => { b.className = fets_[k] ? k === sel ? 'ar' : '' : k === ara ? 'seg' : 'b0'; b.disabled = !fets_[k] && k !== ara; b.lastChild.innerHTML = fets_[k] ? H.caps[k].e[0] : k === ara ? '▶' : '?'; });
       if (veure && x) diu(maj(x.e[1]) + '. ' + x.e[2]); };
@@ -206,6 +217,6 @@
   $('ests').innerHTML = [...Array(26)].map((_, i) => `<circle cx="${(i * 97 + 31) % 390}" cy="${(i * 53 + 17) % 330}" r="${1 + i % 3 * .5}"/>`).join('');
   document.addEventListener('visibilitychange', () => { if (document.hidden) calla(); });
   if (CAU()) document.title = 'El llibre de les aventures · Quebiroc';
-  CAU() ? llibre(D.ara()) : setmana(D.ara());
-  window.QHIST = {get r() { return R[t]; }, get t() { return t; }, get c() { return c; }};   // per a les proves automàtiques
+  CAU() ? llibre(D.ara()) : cau();
+  window.QHIST = {setmana, cau, get r() { return R[t]; }, get t() { return t; }, get c() { return c; }};   // per a les proves automàtiques
 })();

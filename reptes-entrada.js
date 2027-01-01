@@ -22,7 +22,7 @@
       <g transform="translate(0 ${y2 - 250})">${P.fanal}</g>
       ${retol(P.r1, 136, y1, 'reptes-jocs.html', 'Seguim jugant')}${retol(P.r2, 250, y2, 'reptes-curiositats.html', 'Curiositats')}
       <a href="${desti()}" aria-label="L’aventura de la setmana${nova() ? ': hi ha un capítol nou' : ''}" class="rt rbus"><g transform="translate(0 ${b})"><rect x="0" y="330" width="390" height="234" fill="#000" opacity="0"/>${P.bustia}${P.repte}</g></a>
-      <a href="historia.html#llibre" aria-label="El llibre de les aventures" class="rt rfor"><g transform="translate(0 ${b})"><rect x="0" y="346" width="150" height="140" fill="#000" opacity="0"/>${P.forat}</g></a>
+      <a href="historia.html" aria-label="El cau de la Queralt: totes les aventures" class="rt rfor"><g transform="translate(0 ${b})"><rect x="0" y="346" width="150" height="140" fill="#000" opacity="0"/>${P.forat}</g></a>
       <g transform="translate(0 ${b})" pointer-events="none"><g class="rq" opacity="0">${P.queralt}</g><g class="rvol" opacity="0">${P.sobre}</g>${P.cuques.map(([x, y], i) => `<g class="cu c${i}"><circle cx="${x}" cy="${y}" r="15" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="2.8" fill="#fff6c2"/></g>`).join('')}</g></svg>`;
     main.querySelector('.rbus').addEventListener('click', ev => { if (!nova() || quiet() || !main.animate) return; ev.preventDefault(); if (busy) return; busy = true; carta(); });
     main.querySelector('.rfor').addEventListener('click', ev => { if (busy) ev.preventDefault(); }); };   // v589: el forat (prestatge dels sobres) = les cartes d'altres dies; la bústia = la d'avui
