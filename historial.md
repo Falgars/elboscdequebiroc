@@ -1088,3 +1088,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 1-1-2027 (v624): «aventura» passa a dir-se «misteri» a tota la web (bústia, cau, llibre i botons).
 
 - 1-1-2027 (v625): al misteri de la setmana, una sola manera d'entrar al capítol: el botó taronja. Fora el triangle del quadrat.
+
+- 2-1-2027 (v626): els misteris, també al racó, com a llibres en un prestatge. A Reptes del racó, la primera targeta és «El misteri de la setmana»; «Jocs a part» passa a dins dels misteris.
