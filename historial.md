@@ -1067,3 +1067,4 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 1-1-2027 (v610): jocs per triar 8 (Per on hi vaig?), 9 (Qui m’espera?) i 10 (Quina flor és?). Els dos primers, d'escoltar; el 10 potser anirà a Vocabulari.
 - 1-1-2027 (v611): joc per triar 11, «Quina ciutat és?»: quatre diapositives que es queden quietes i quatre ciutats per triar.
 - 1-1-2027 (v612): el joc 11 passa a dir-se «D'on són les postals?»: tres postals penjades d'una corda i l'última gran a sota, perquè no s'assembli a un joc conegut.
+- 1-1-2027 (v613): «D'on són les postals?», el primer joc triat: número 1 i tic verd. Els altres es corren un número.
