@@ -144,6 +144,7 @@ Aquest fitxer només diu COM ÉS ARA. Quan canviï alguna cosa, actualitza aquí
   · FOSES SUAUS: activitat → felicitació → llista (`apren0`, espurnes.js). Res de canvis de cop.
   · En acabar, es torna SOL a la llista d'Aprèn amb el tic posat (tocar = de seguida). «Ara tu!» també s'acaba sense micròfon, si es passen totes les paraules.
   · El TIC de cada paraula, a sota i al mig. Dictat i Escriu-ho: dibuix i quadrats grans, sempre en una línia.
+- ★ NORMA (ella, 2-1-2027, v630): ELS PREMIS NO S'ESBORREN MAI, tampoc a la vista: en tirar enrere, una pantalla mai pot ensenyar menys premis dels que ja hi ha. Codi (porta.js): les llistes es posen al dia soles en tornar-hi, i en acabar una activitat d'Aprendre es TORNA a la llista d'on es venia (`QTORNA`), sense obrir-ne una de nova. Llista nova amb premis → afegir-la allà.
 - «L'arbre» = la pàgina Aprendre / Jugar. «Opinió» = vol la meva opinió sincera. TOT PER AL MÒBIL; l'ordinador, més endavant.
 - PENDENT: L'hora (Dies, mesos i estacions; en fer-la, afegir «hores» al títol). REVISIÓ de Nombres 0-10: Aprendre, fet; falten els jocs.
 - NOTES (30-12-2026): el magatzem és PÚBLIC i les IA el llegeixen. Notes curtes i sense frases literals d'ella. Pendent, quan ella vulgui: magatzem privat `quebiroc-notes` (l'ha de crear ella).
