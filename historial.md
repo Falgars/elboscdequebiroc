@@ -1094,3 +1094,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 2-1-2027 (v627): portada nova de Reptes al racó: marge petit, dunes de dos tons als tres botons i, al misteri, petjades fins a l'interrogant. Mirades abans 5 portades, 12 dibuixos i 6 versions.
 
 - 2-1-2027 (v628): portada nova de Reptes al bosc: bústia a l'esquerra i el carretó d'en Pau (ratlles verdes) a la dreta; sense forat ni esquirol (guardats). Els altres carretons, guardats a eines/esbos-reptes/paradeta/.
+
+- 2-1-2027 (v629): la Queralt porta la carta o el paquet de la bústia al carretó, i s'obre el misteri.
