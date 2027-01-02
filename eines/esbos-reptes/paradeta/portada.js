@@ -1,0 +1,12 @@
+/* ESBÓS (2-1-2027, sense publicar): la paradeta d'en Pau a la portada de Reptes, al bosc. No es toca res del dibuix; forat = false amaga el forat. fase: 0 quiet · 1 la Queralt corre amb el paquet · 2 el paquet és damunt de la taula */
+window.PARA = (forat, fase) => {
+  const s = document.querySelector('#ent svg'), b = +s.querySelector('.rfor g').getAttribute('transform').match(/0 (-?[\d.]+)/)[1], O = 'stroke="#3a2212" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+  const paq = (x, y, e = 1, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><rect x="-17" y="-26" width="34" height="26" rx="2" fill="#d9a066" ${O}/><path d="M0 -26V0M-17 -13H17" stroke="#c9503a" stroke-width="4"/><path d="M0 -26q-10 -11 -12 -2q2 4 12 2q10 -11 12 -2q-2 4 -12 2" fill="#e8694f" ${O}/></g>`;
+  const pau = HISTORIES.B.PAU20.replace('<svg', '<svg x="-37" y="-103" width="74" height="139.400" overflow="visible"');
+  const ample = 138, n = 6, w = ample / n;
+  const para = (x, y, e) => `<g transform="translate(${x} ${y}) scale(${e})"><ellipse cx="0" cy="36" rx="80" ry="7" fill="#1d3a24" opacity=".35"/><path d="M-62 -112V34M62 -112V34" stroke="#6b4420" stroke-width="7"/><circle cx="0" cy="-60" r="62" fill="#ffe08a" opacity=".22"/>${pau}<rect x="-72" y="-12" width="144" height="11" rx="3" fill="#b9743a" ${O}/><path d="M-66 -1H66V36H-66z" fill="#a8672f" ${O}/><path d="M-66 11H66M-66 24H66" stroke="#8a5226" stroke-width="2"/><g ${O}><rect x="-62" y="-32" width="8" height="20" fill="#c9503a"/><rect x="-53" y="-37" width="8" height="25" fill="#3f86b8"/><path d="M52 -12q-10 -8 -4 -17v-5h8v5q6 9 -4 17z" fill="#5f9f8a"/></g>${fase === 2 ? paq(31, -12, .95) : ''}${[...Array(n)].map((_, i) => `<path d="M${-69 + i * w} -128h${w}v25q-${w / 2} 11 -${w} 0z" fill="${i % 2 ? '#fff8e6' : '#e88232'}" ${O}/>`).join('')}</g>`;
+  if (!forat) s.querySelector('.rfor').style.display = 'none';
+  const N = 'http://www.w3.org/2000/svg', g = document.createElementNS(N, 'g'); g.innerHTML = `<g transform="translate(0 ${b})">${forat ? para(160, 494, .66) : para(84, 458, .96)}</g>`;
+  const bus = s.querySelector('.rbus'); bus.parentNode.insertBefore(g, bus);
+  if (fase) { s.classList.replace('nova', 'feta'); s.querySelector('.rq0').style.opacity = 0; const q = s.querySelector('.rq'); q.setAttribute('opacity', 1); q.setAttribute('transform', fase === 1 ? 'translate(208 484) scale(-1.05 1.05)' : 'translate(180 490) scale(-1 1)'); if (fase === 1) q.insertAdjacentHTML('beforeend', paq(27, 4, .95, 8)); }
+};
