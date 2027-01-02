@@ -1,0 +1,23 @@
+/* ESBOSSOS (2-1-2027): la portada 1 amb el primer botó de dos blaus i 6 llibres diferents. 1-3: marge petit · 4-6: sense marge. No publicat. */
+window.PORT1 = n => {
+  const K = '#4d2c12', S = `stroke="${K}" stroke-width="3.5" stroke-linejoin="round"`;
+  const int = (x, y, z, f = '#4a2a00') => `<text x="${x}" y="${y}" font-family="Quicksand" font-size="${z}" font-weight="700" text-anchor="middle" fill="${f}">?</text>`;
+  const ratlles = '<path d="M-40 -12Q-24 -16 -10 -8M-40 -1Q-24 -5 -10 3M-40 10Q-26 6 -14 11M40 -12Q24 -16 10 -8M40 -1Q24 -5 10 3M40 10Q26 6 14 11" fill="none" stroke="#b79a68" stroke-width="2.5" stroke-linecap="round"/>';
+  const tancat = (c, d) => `<path d="M-36 -62H44Q50 -62 50 -56V54H-36z" fill="#fff6df" ${S}/><path d="M42 -54V48M46 -54V48" stroke="#cdb890" stroke-width="1.5"/><path d="M-50 -56Q-50 -68 -38 -68H36V46H-38Q-50 46 -50 56z" fill="${c}" ${S}/><path d="M-50 56Q-50 46 -38 46H36" fill="none" ${S}/><path d="M-34 -67V45" stroke="${K}" stroke-width="3" opacity=".5"/>${d}`;
+  const obert = (c, d) => `<path d="M-54 -23V36Q-26 27 0 38Q26 27 54 36V-23z" fill="${c}" ${S}/><path d="M0 31Q-22 16 -49 26V-34Q-22 -43 0 -27z" fill="#fff6df" ${S}/><path d="M0 31Q22 16 49 26V-34Q22 -43 0 -27z" fill="#fbeac4" ${S}/>${d}`;
+  const pila = (x, y, w, c) => `<path d="M${x + 8} ${y + 4}h${w - 8}v18h-${w - 8}z" fill="#fff6df" ${S}/><path d="M${x + w} ${y}H${x + 10}Q${x} ${y} ${x} ${y + 13}T${x + 10} ${y + 26}H${x + w}v-6H${x + 16}V${y + 6}h${w - 16}z" fill="${c}" ${S}/>`;
+  const V = {
+    /* to, to clar, llibre */
+    1: ['#23566e', '#3f86a6', `<g transform="translate(316 82) rotate(7)">${tancat('#c9503a', `<circle cx="2" cy="-11" r="29" fill="#ffe08a" stroke="${K}" stroke-width="3"/>` + int(2, 5, 46))}</g>`],
+    2: ['#2f6f9a', '#62a5c9', `<g transform="translate(316 88) scale(1.02)">${obert('#e8873a', int(-25, 17, 54, '#c9503a') + '<path d="M12 -22Q28 -30 40 -26M12 -11Q28 -19 40 -15M12 0Q28 -8 40 -4M12 11Q26 4 34 6" fill="none" stroke="#b79a68" stroke-width="3" stroke-linecap="round"/>')}</g>`],
+    3: ['#1f4a70', '#3c7cab', `<g transform="translate(316 86) rotate(-6)">${tancat('#3f8540', `<path d="M-22 -56H26V36H-22z" fill="none" stroke="#ffd257" stroke-width="2.5"/><path d="M-9 -12V-22A11 11 0 0 1 13 -22V-12" fill="none" stroke="${K}" stroke-width="9"/><path d="M-9 -12V-22A11 11 0 0 1 13 -22V-12" fill="none" stroke="#e6e2d8" stroke-width="4"/><rect x="-16" y="-13" width="36" height="31" rx="6" fill="#ffd257" stroke="${K}" stroke-width="3"/><circle cx="2" cy="-1" r="5" fill="${K}"/><path d="M0 0h4l2 11h-8z" fill="${K}"/>`)}</g>`],
+    4: ['#2a6484', '#4f97b8', `<g transform="translate(262 62)">${pila(4, 62, 98, '#c9503a')}${pila(-2, 36, 92, '#f2b84b')}${pila(8, 10, 90, '#3f8540')}</g>` + `<text x="316" y="66" font-family="Quicksand" font-size="74" font-weight="700" text-anchor="middle" fill="#ffe08a" stroke="${K}" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text>`],
+    5: ['#1d4f63', '#337f98', `<g transform="translate(316 108) scale(1)">${obert('#c9503a', ratlles)}</g><text x="316" y="74" font-family="Quicksand" font-size="76" font-weight="700" text-anchor="middle" fill="#fffaf0" stroke="#a34c12" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text>`],
+    6: ['#35759f', '#1f4f78', `<g transform="translate(316 86)"><path d="M-46 -52L0 -64V60L-46 46z" fill="#fff6df" ${S}/><path d="M46 -52L0 -64V60L46 46z" fill="#e8c98a" ${S}/><path d="M-50 -58L0 -70V-62L-44 -49V44L0 56V66L-50 50z" fill="#d9702a" ${S}/><path d="M50 -58L0 -70V66L50 50z" fill="#e8873a" ${S}/><path d="M12 -60V54" stroke="${K}" stroke-width="2.5" opacity=".45"/><g transform="translate(31 12) skewY(-13)">${int(0, 4, 50, '#fff6df')}</g><path d="M-36 -32L-10 -39M-36 -18L-10 -25M-36 -4L-10 -10M-36 10L-10 5M-36 24L-18 21" stroke="#b79a68" stroke-width="3" stroke-linecap="round"/><path d="M-4 56V80L4 73L12 79V54z" fill="#c9302c" ${S}/></g>`]
+  };
+  const [a, b, d] = V[n], m = document.getElementById('ent'), c = m.querySelector('.rc'), st = document.createElement('style');
+  c.style.setProperty('--a', a); c.style.setProperty('--t', '#fff'); c.style.setProperty('--b', '#123448');
+  c.querySelector('svg').innerHTML = `<circle cx="306" cy="76" r="98" fill="${b}"/><g transform="translate(316 84) scale(.88) translate(-316 -84)">${d}</g>`;
+  st.textContent = n < 4 ? '#ent{padding:8px!important;gap:12px!important;justify-content:stretch!important}.rc{max-height:none!important;border-radius:20px!important;box-shadow:0 5px 0 var(--b)!important}#ent{padding-bottom:15px!important}' : '#ent{padding:0!important;gap:0!important;justify-content:stretch!important}.rc{max-height:none!important;border-radius:0!important;box-shadow:none!important}';
+  document.head.append(st);
+};

@@ -1090,3 +1090,5 @@ La fa una mestra jubilada: parla-li en català i de tu.
 - 1-1-2027 (v625): al misteri de la setmana, una sola manera d'entrar al capítol: el botó taronja. Fora el triangle del quadrat.
 
 - 2-1-2027 (v626): els misteris, també al racó, com a llibres en un prestatge. A Reptes del racó, la primera targeta és «El misteri de la setmana»; «Jocs a part» passa a dins dels misteris.
+
+- 2-1-2027 (v627): portada nova de Reptes al racó: marge petit, dunes de dos tons als tres botons i, al misteri, petjades fins a l'interrogant. Mirades abans 5 portades, 12 dibuixos i 6 versions.
